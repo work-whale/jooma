@@ -327,6 +327,90 @@ Started at the owner's request ("Do sweden now"), under the same rules: official
 - E2E `tests/tools/curricula-standards.spec.ts` 8 of 8 on a staging production build. New Sweden Grade 4 case: subject typed as "matematik"; subjects Swedish, Mathematics, English, Science; the percentages item ticked and sent as `se-lgr22-0f4fde44a3`; language note and CC0 credit shown.
 - Live (`LIVE_MODEL=1`, worksheet settings re-diffed: staging = production, gpt-5.6-luna, low, medium): Sweden Grade 4 with English output, the percentages item, gave an English worksheet "Percentages: Parts of a Whole" (4,025 characters, under 3 Swedish function words). 1 of 1. A first run generated an equally English sheet but failed on a broken regex in the spec (fixed; it cost one extra generation). The switches were confirmed back to false.
 
+## 7. France: programmes d'enseignement (MEN), framework `fr-prog` (BUILT 2026-11-28, phase 1)
+
+Started at the owner's request ("france left on the open license list"), under the same rules: official text only, the core four subjects.
+
+### 7.1 Owner decisions (2026-11-28)
+
+- **Phase 1 = the new programmes only** (2024 to 2026 texts), for the years each is in force in 2026-27. The 2020 and 2019 texts still in force in other years are a later build (phase 2: CE1, CE2 and CM2 languages and science, 6e science, 4e and 3e in every subject; phase 3: the lycee).
+- **A statement is one learning objective** (Objectifs d'apprentissage), word for word, without its "Exemples de réussite".
+- **The modern language programme (CP, CM1) is listed as "English"**, with the programme's own headings as the strand. It covers every foreign or regional language, not English alone.
+
+### 7.2 Sources and licence
+
+Fetched 2026-11-28 from education.gouv.fr (the site refuses plain clients; a browser user agent and Accept headers work). Saved in `docs/standards/france/` (8.1 MB). Ages are the arrêté's article on entry into force.
+
+| File | Programme | Bulletin officiel | In force 2026-27 for | sha256 |
+|---|---|---|---|---|
+| `men-c1-lang.pdf` | Langage oral et écrit, cycle 1 | n° 41, 31-10-2024 (MENE2415135A), annexe 1 | PS, MS, GS | 83321493e74b07cc4827aba17a1cd213e2de09fa3955ebea87148b7ae8aafa09 |
+| `men-c1-maths.pdf` | Premiers outils mathématiques, cycle 1 | same, annexe 2 | PS, MS, GS | d1473025200ad2f5380d8c196b3099bf9d851f3d0eddaee1c0b2344a708c48fa |
+| `men-c1-full.pdf` | Programme de l'école maternelle (science domain only) | n° 19, 7-5-2026 (MENE2608627A) | PS, MS, GS | d4ef177c83542c287cd61b1be35b8cec2416b4a21e9396361623482e42905237 |
+| `men-c2-fr.pdf` | Français, cycle 2 | n° 41, 2024, annexe 3 | CP, CE1, CE2 | 4a15d1446a0b46866a7b672b9c12fbd86ccaf6ad92ac878ded677d92ab8b102a |
+| `men-c2-maths.pdf` | Mathématiques, cycle 2 | n° 41, 2024, annexe 4 | CP, CE1, CE2 | 0fe8dfba39f78215e4d44f0dc871df80d7c9530267d6de40b49d205d3506caed |
+| `men-c2-sci.pdf` | Sciences et technologie, cycle 2 | n° 24, 11-6-2026 (MENE2611650A), annexe 1 | CP (CE1, CE2 from 2027) | 185733129faac109eda69646e4393c29e929183c16dfb8ea7e5a474cda623de8 |
+| `men-c2-lv.pdf` | Langues vivantes, cycle 2 | n° 12, 19-3-2026 (MENE2602911A), annexe 1 | CP (CE1, CE2 from 2027) | b3257eda417467b1788ea21e41c06211a7c0f6f9493e2eb8330691ed08f63cb9 |
+| `men-c3-fr.pdf` | Français, cycle 3 | n° 16, 17-4-2025 (MENE2504620A) | CM1, CM2, 6e | e7c27f55c212b5ebb92ba8b60b6b1b0761a2301e7c0d0d780171c4cfb6e121ae |
+| `men-c3-maths.pdf` | Mathématiques, cycle 3 | same | CM1, CM2, 6e | f3f79a75ca8be7f54409b8b7cee3eafd769c23d12e6c822a253454e2c703b508 |
+| `men-c3-sci.pdf` | Sciences et technologie, cycle 3 | n° 24, 2026, annexe 2 | CM1 (CM2, 6e from 2027) | 1aff166de213f84ef963d1ae478d8deeb119440c2ec9dd52be55774be71152cc |
+| `men-cm-lv.pdf` | Langues vivantes, cours moyen | n° 12, 2026, annexe 2 | CM1 (CM2 from 2027) | 5a2a35ac1ce93df468c52c3b335861a48f5b42c4c49c958dae3fb9b2b5cb4006 |
+| `men-c4-fr.pdf` | Français, cycle 4 | n° 10, 5-3-2026 (MENE2602912A), annexe 1 | 5e (4e 2027, 3e 2028) | 19359a2d376f73f4d41ceb1098bff9ea4f69ab2abb63dc486e67ea30cd338187 |
+| `men-c4-maths.pdf` | Mathématiques, cycle 4 | same, annexe 2 | 5e (4e 2027, 3e 2028) | e20a05da6c68a08c4487fc63a3345c902f5249b4bf6e950765bfb9c2da0aadb9 |
+
+Known but not built (phase 2 and 3): the 2020 cycle 2, 3 and 4 programmes (BO n° 31, 30-7-2020); English for collège and lycée (BO n° 22, 29-5-2025: 6e and seconde 2025, 5e, premiere and terminale 2026); lycee maths for seconde and premiere (BO n° 14, 2-4-2026, from 2026-27); the 2019 lycee programmes. The collège and lycée English annexes have few itemised objectives ("Contenus"), so they need a look before being built.
+
+**Licence (correction):** the handover and the Stage 3 build log said "Etalab Licence Ouverte 2.0 / CRPA". What the sites actually say, checked 2026-11-28:
+- education.gouv.fr's legal notice (https://www.education.gouv.fr/mentions-legales-du-site-educationgouvfr-4526): "Les documents publics ou officiels ne sont couverts par aucun droit d'auteur et peuvent donc être reproduits librement", and "les ''documents officiels'' sont librement réutilisables : ... les circulaires, directives et autres documents règlementaires", asking that the source be named with "© www.education.gouv.fr - MEN". The same page says other content needs permission for commercial use; that clause is about the site's own editorial content, not official documents. The programmes are annexes to arrêtés (regulatory texts), so the first clause applies.
+- Eduscol's legal notice puts its content and downloads under etalab-2.0, third-party material excepted.
+- **For the owner:** this is the publisher's own statement, not only the statute (unlike Vietnam), so it was built. If you want it in writing, one email to the Ministry's web office would settle the commercial-use reading.
+
+Credit (`credits.ts`, stored in the JSON, on `/terms` section 13): names the programmes, the six BO issues, the programmes page, says the statements are excerpts edited by Jooma into a list, and gives the mention.
+
+### 7.3 What a statement is, ages and strands
+
+- One objective from an "Objectifs d'apprentissage" table, word for word. Not statements: the examples column, "Attendus de fin d'année", "Automatismes", "Prolongements possibles", "Points de vigilance", prose, and every year or domain not in force (4e and 3e of cycle 4, CE1/CE2/CM2/6e science, CE1/CE2/CM2 languages, the maternelle physical and artistic domains).
+- **Ages:** PS 3, MS 4, GS 5 (the cycle 1 bands "À aborder avant 4 ans", "À partir de 4 ans", "À partir de 5 ans"), CP 6 ... 5e 12. The same objective in the same strand at several ages is one statement with every age.
+- **Strand:** the programme's own headings, domain first ("Nombres, calcul et résolution de problèmes : Les fractions"); a bold row label inside a table joins it ("Lecture : Identifier les mots ... : En fin de période 1", "Signaux : Lumière"). Cycle 1 language and maths start with "Langage oral et écrit" / "Premiers outils mathématiques".
+- Ids: `fr-prog-` + 10 hex digits of sha1(source|strand|text). No codes.
+
+### 7.4 What the PDFs do, and what the builder does about it
+
+`scripts/build-france-standards.mjs` reads text items with positions and real font names (unpdf; `getOperatorList` first, so bold resolves):
+- **Two layouts.** Two columns (cycle 1, cycle 2, CP and CM1 science and languages): a "-" at the left column's edge starts an objective, a symbol sub-bullet joins it. One column (cycle 3 and cycle 4 French and maths): one objective per line, a wrapped line 12 pt below, the next objective 14 to 15 pt below; "- " parts under an objective ending in ":" join it (5e).
+- **Column edge:** the right column's commonest left edge, its bullets up to 12 pt left of it (a bullet counts double, so one is enough). A run counts only after a 6 pt gap, so "»," at the end of a left line is not mistaken for the edge.
+- **Headings:** a line at the text margin (the leftmost x many lines start at) that is all bold, or 10.5 pt and over, or a year heading. Italic only counts right above a table ("Mélanges"), so a wrapped italic line ("vouloir, prendre)") stays in its objective. The title block before "Sommaire" is skipped.
+- **Small print** (under 7 pt): stacked fractions are text, numerator above and denominator below the line, and are written "1/2" (8 read, including "a/b"); ordinal endings ("2e") are written plain. Anything else stops the build (FR_FIX, empty).
+- **One table has no bullets** (CE2 data): its objectives are told apart by the gap.
+- **Hyphens:** "grapho- phonémiques" and "sujet- verbe" joined; "demi -droite" joined (30); "les verbes en -yer" and "(s - c - g)" left as printed. 14 en dashes became hyphens (brand rule).
+
+### 7.5 Counts (pinned in `tests/unit/france-standards.spec.ts`)
+
+1,410 statements; JSON 367 KB raw, 63 KB gzipped, its own on-demand chunk.
+
+| Age | 3 PS | 4 MS | 5 GS | 6 CP | 7 CE1 | 8 CE2 | 9 CM1 | 10 CM2 | 11 6e | 12 5e |
+|---|---|---|---|---|---|---|---|---|---|---|
+| French | 27 | 37 | 39 | 59 | 56 | 52 | 94 | 83 | 85 | 83 |
+| Mathematics | 17 | 28 | 35 | 66 | 65 | 51 | 129 | 115 | 101 | 104 |
+| Science | 14 | 15 | 18 | 18 | | | 38 | | | |
+| English | | | | 35 | | | 69 | | | |
+
+### 7.6 App changes
+
+- `FrameworkId` + `fr-prog`. Name "Programmes scolaires (Éducation nationale)", ages 3 to 12, loader.
+- `FRAMEWORK_PERMITTED` on, with the licence note; `FRAMEWORK_CREDIT`; `FRAMEWORK_LANGUAGE_NOTE`: "Statements are shown in French, as the Ministry of National Education publishes them. Your resource is still written in the language you choose." `/terms` section 13. The prompt's own-language line fires by framework id (as for Sweden).
+- `alignment` on the france entry; provenance. The profile's version labels now also name the CP and CM1 science and language programmes (2026) and the CE1, CE2, CM2 and 6e ones (2027).
+- Matcher: français, French and the French names of French topics (lecture, écriture, grammaire, orthographe, conjugaison, dictée, vocabulaire) → French; mathématiques → Mathematics; SVT, physique, chimie, questionner le monde, sciences et technologie → Science; anglais, langue(s) vivante(s), LVE → English. In England "French" stays a modern language.
+
+### 7.7 Tests and results (2026-11-28)
+
+- `tests/unit/france-standards.spec.ts`, 20 tests: the 13 sources by sha256; ids; clean text; eleven statements pinned word for word with strand and ages (the fractions, "a/b", the 5e parts, sub-bullets, a statement at three ages, the italic line, a period label, a row label, cycle 1 science, "(A1+)", whole « »); what is never a statement (examples, automatismes, prolongements, 4e, CE1 and CM2 science, the maternelle physical domain, rubric headings); ages by subject; pinned counts; the credit; **every statement is in its PDF**, read in pdf.js order as pieces in order (every piece but the last 12 characters or more, each within 8,000 characters of the one before; the one comma-separated fraction list is pinned instead); curriculum wiring (PS to 5e, not 4e), the subjects per year, the card, permission off, the note, terms; matcher; the own-language line. Mutation-checked: a one-letter change to every statement fails the PDF test (1,410 of 1,410), and "Ajouter 8 à un nombre." is not stitched from nearby words.
+- Updated for the expected change: `standards.spec.ts` (permitted list), `curricula-stage3-c.spec.ts` (France now has statements).
+- Whole unit suite 2,814 passed; tsc clean; ESLint clean on changed files; language check passed.
+- E2E `tests/tools/curricula-standards.spec.ts` 9 of 9 on a staging production build. New France CM1 case: subject typed "mathématiques"; subjects French, Mathematics, Science, English; a fractions objective ticked and sent as `fr-prog-4072c389c7`; language note and the MEN mention shown.
+- Live (`LIVE_MODEL=1`, worksheet settings re-diffed: staging = production, gpt-5.6-luna, low, medium): France CM1 with English output, the same objective, gave an English worksheet "Fractions greater than 1: whole numbers and parts" (4,169 characters, under 3 French function words). 1 of 1. Switches confirmed back to false.
+- Release: behind the batch C switch (`curricula_s3_c`). No migration.
+- **Upkeep:** the in-force years move each September until 2028. At 2027-09-01 the CE1, CE2, CM2, 6e science and CE1, CE2, CM2 language parts of these same PDFs come into force, and 4e for French and maths: change `ages` in `FR_SOURCES` and rebuild (no new reader needed). 3e follows in 2028.
+
 ## 4. Not tested, on purpose
 
 - How well the topic matcher picks Japanese or Chinese statements for English topics across many topics: needs many live runs (one live case per country).

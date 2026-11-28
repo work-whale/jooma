@@ -30,6 +30,10 @@
  *                          Syllabus API snapshot (same builder)
  *   - data/se-gy25.json    Sweden: the upper secondary subject syllabuses (GY25),
  *                          the same way
+ *   - data/fr-prog.json    France: the Ministry's 2024 to 2026 programmes, the
+ *                          learning objectives in French, for the years each
+ *                          is in force in 2026-27, built by
+ *                          scripts/build-france-standards.mjs
  *
  * Statements carry the AGES they apply to, not a grade name, so one file
  * serves "Grade 3" in Texas and "Year 3" in Queensland alike: a year's age
@@ -90,6 +94,7 @@ export const FRAMEWORK_NAME: Record<FrameworkId, string> = {
   "no-lk20": "LK20 curricula (Udir)",
   "se-lgr22": "Lgr22 syllabuses (Skolverket)",
   "se-gy25": "GY25 subject syllabuses (Skolverket)",
+  "fr-prog": "Programmes scolaires (Éducation nationale)",
 };
 
 /** The ages each framework has statements for. */
@@ -131,6 +136,11 @@ export const FRAMEWORK_AGES: Record<FrameworkId, readonly number[]> = {
   // 18) by level, not by year.
   "se-lgr22": [7, 8, 9, 10, 11, 12, 13, 14, 15],
   "se-gy25": [16, 17, 18],
+  // France: PS to 5e (ages 3 to 12), the new programmes only (owner,
+  // 2026-11-28). French and maths at every one of these ages; science at 3 to
+  // 6 and 9 (cycle 1, CP, CM1), English at 6 and 9 (CP, CM1). The 2020 and
+  // 2019 texts still in force elsewhere are a later build.
+  "fr-prog": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
 };
 
 /** Load one framework's statements. Each file is its own chunk, fetched
@@ -175,6 +185,8 @@ export async function loadFramework(id: FrameworkId): Promise<FrameworkData> {
       return (await import("./data/se-lgr22.json")).default as unknown as FrameworkData;
     case "se-gy25":
       return (await import("./data/se-gy25.json")).default as unknown as FrameworkData;
+    case "fr-prog":
+      return (await import("./data/fr-prog.json")).default as unknown as FrameworkData;
   }
 }
 

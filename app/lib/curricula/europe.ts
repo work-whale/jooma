@@ -303,11 +303,11 @@ export const EUROPE_CURRICULA: Curriculum[] = [
     versions: [
       {
         label:
-          "2025 programmes for French and mathematics in cycles 1 to 3; from 2026-27 the new full cycle 1 (maternelle) programme, new French, mathematics and modern language programmes in 5e, and new mathematics programmes in seconde and première",
+          "2025 programmes for French and mathematics in cycles 1 to 3; from 2026-27 the new full cycle 1 (maternelle) programme, new science and technology and modern language programmes in CP and CM1, new French, mathematics and modern language programmes in 5e, and new mathematics programmes in seconde and première",
         inForceFrom: "2026-09-01",
       },
       {
-        label: "The 2025-2028 programmes, now also in 4e (French, mathematics and modern languages) and terminale (mathematics) from 2027-28",
+        label: "The 2025-2028 programmes, now also in 4e (French, mathematics and modern languages), in CE1, CE2, CM2 and 6e for science and technology (and CE1, CE2 and CM2 for modern languages), and in terminale (mathematics) from 2027-28",
         inForceFrom: "2027-09-01",
       },
       { label: "The 2025-2028 programmes in every year, with 3e from 2028-29", inForceFrom: "2028-09-01" },
@@ -322,6 +322,7 @@ export const EUROPE_CURRICULA: Curriculum[] = [
     },
     context:
       "Schools teach in French. The school year runs from early September to early July. Use French places, names and euro amounts where a local example helps.",
+    alignment: { frameworks: ["fr-prog"], adapted: false },
     verifiedOn: "2026-11-27",
   },
   {

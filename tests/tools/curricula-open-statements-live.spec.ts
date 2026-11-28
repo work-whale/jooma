@@ -23,7 +23,7 @@ import { admin, createTeacher, deleteTeacher, setPlan, signIn, type TestTeacher 
 const NAV = { timeout: 120_000 };
 const LIVE = { timeout: 420_000 };
 const OUT = join(process.cwd(), "docs", "screenshots", "2026-11-28-open-statements-live");
-// Asia and batch B (Japan, Taiwan), Europe and batch C (Norway, Sweden): put back after.
+// Asia and batch B (Japan, Taiwan), Europe and batch C (Norway, Sweden, France): put back after.
 const KEYS = ["curricula_asia", "curricula_s3_b", "curricula_europe", "curricula_s3_c"];
 const setSwitch = (key: string, value: unknown) => admin.from("app_settings").update({ value }).eq("key", key);
 
@@ -167,6 +167,53 @@ test("LIVE sweden: a worksheet aligned to Swedish central content is written in 
   expect(words(/\b(the|and|of|to|is)\b/gi)).toBeGreaterThan(20);
   // Letter-aware edges: \b does not treat the letters å, ä and ö as letters.
   expect(words(/(?<!\p{L})(och|att|är|som|för|med|det)(?!\p{L})/giu), "Swedish function words").toBeLessThan(3);
+  expect(text).not.toMatch(/Key Stage|\bKS[1-4]\b|\bYear [0-9]/);
+});
+
+test("LIVE france: a worksheet aligned to a French objective is written in English when English is chosen, and teaches it", async ({ page }) => {
+  test.skip(process.env.LIVE_MODEL !== "1", "Live model run: set LIVE_MODEL=1 (spends real money on staging).");
+  test.setTimeout(600_000);
+  const t = await createTeacher("LvFrProg");
+  people.push(t);
+  await setPlan(t, "max", "paying");
+  for (const key of KEYS) await setSwitch(key, true);
+  await admin.from("profiles").update({ curriculum_id: "france", curriculum_confirmed_at: new Date().toISOString() }).eq("id", t.id);
+  // France defaults to French output; this teacher chose English, so the
+  // French statement must not pull the worksheet into French.
+  await page.addInitScript(() => localStorage.setItem("ll:language", JSON.stringify("en-GB")));
+  await page.route("**/api/suggest-subject", (route) => route.fulfill({ json: { subject: "", strand: "", statementIds: [] } }));
+
+  await signIn(page, t);
+  await page.goto("/tools/worksheet-generator", NAV);
+  await expect(page.getByLabel("Curriculum", { exact: true })).toHaveValue("French National Curriculum (programmes scolaires)", NAV);
+  await page.getByLabel("Year group", { exact: true }).selectOption("CM1");
+  await page.getByLabel("Subject", { exact: true }).fill("Maths");
+  await page.getByLabel("Learning objective", { exact: true }).fill("Fractions greater than 1");
+
+  const card = page.getByTestId("curriculum-alignment");
+  await card.getByRole("button", { name: /Align to curriculum/ }).click();
+  await card.getByLabel("Subject").selectOption("Mathematics", NAV);
+  await card.getByRole("checkbox", { name: /Savoir écrire une fraction supérieure à 1 comme la somme d’un entier et d’une fraction inférieure à 1/ }).click();
+
+  const sentReq = page.waitForRequest((r) => r.url().includes("/api/worksheet-generator") && r.method() === "POST", NAV);
+  await page.locator("[data-jo-generate]").click();
+  const body = (await sentReq).postDataJSON();
+  expect(body.curriculumAlign.statements.map((s: { id: string }) => s.id)).toEqual(["fr-prog-4072c389c7"]);
+
+  await expect(page.getByTestId("sheet-document")).toHaveAttribute("data-ready", "true", LIVE);
+  const text = (await page.getByTestId("sheet-document").innerText()).replace(/\s+/g, " ");
+  await page.screenshot({ path: join(OUT, "france-cm1-fractions.png"), fullPage: true });
+  results.push({ case: "france-cm1-fractions", chars: text.length, excerpt: text.slice(0, 1200) });
+
+  expect(text.length).toBeGreaterThan(300);
+  // It teaches the ticked objective: fractions above 1 as a whole number and a fraction.
+  expect(text).toMatch(/fraction/i);
+  expect(text).toMatch(/whole|mixed|improper|greater than (1|one)/i);
+  // In English: English function words, hardly any French ones (French names
+  // and places are fine), and not in England's framing.
+  const words = (re: RegExp) => (text.match(re) ?? []).length;
+  expect(words(/\b(the|and|of|to|is)\b/gi)).toBeGreaterThan(20);
+  expect(words(/(?<!\p{L})(les|des|est|une|pour|avec|dans)(?!\p{L})/giu), "French function words").toBeLessThan(3);
   expect(text).not.toMatch(/Key Stage|\bKS[1-4]\b|\bYear [0-9]/);
 });
 

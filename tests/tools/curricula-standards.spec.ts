@@ -296,6 +296,42 @@ test("a Sweden Grade 4 teacher aligns a worksheet to Lgr22 central content, in S
   expect(align.statements).toEqual([{ id: "se-lgr22-0f4fde44a3", text: "Tal i procentform och deras samband med tal i bråk- och decimalform." }]);
 });
 
+test("a France CM1 teacher aligns a worksheet to the programmes, in the Ministry's French, with a language note and credit", async ({ page }) => {
+  const t = await teacherOn("france", "StdFrance");
+  await signIn(page, t);
+  const sent = await capture(page, "/api/worksheet-generator");
+  const asked = await noSuggestions(page);
+
+  await page.goto("/tools/worksheet-generator", NAV);
+  await expect(page.getByLabel("Curriculum", { exact: true })).toHaveValue("French National Curriculum (programmes scolaires)", NAV);
+  await page.getByLabel("Year group", { exact: true }).selectOption("CM1");
+  await page.getByLabel("Subject", { exact: true }).fill("mathématiques");
+  await page.getByLabel("Learning objective", { exact: true }).fill("Fractions greater than 1");
+
+  const card = page.getByTestId("curriculum-alignment");
+  await card.getByRole("button", { name: /Align to curriculum/ }).click();
+  await expect(card.getByTestId("curriculum-alignment-name")).toContainText("France", NAV);
+  await expect.poll(() => asked.length, NAV).toBeGreaterThan(0);
+  expect(asked[0]).toMatchObject({ year: "CM1", curriculumId: "france" });
+
+  const subject = card.getByLabel("Subject");
+  await expect(subject.locator("option")).toHaveText(["Select subject", "French", "Mathematics", "Science", "English"], NAV);
+  await subject.selectOption("Mathematics");
+  const item = card.getByRole("checkbox", { name: /Savoir écrire une fraction supérieure à 1 comme la somme d’un entier et d’une fraction inférieure à 1/ });
+  await item.click();
+  await expect(item).toHaveAttribute("aria-checked", "true");
+
+  await expect(card.getByTestId("curriculum-language-note")).toContainText("Statements are shown in French, as the Ministry of National Education publishes them.");
+  await expect(card.getByTestId("curriculum-credits")).toContainText("© www.education.gouv.fr - MEN");
+  await shot(page, "worksheet-france-cm1-maths", card);
+
+  await page.locator("[data-jo-generate]").click();
+  await expect.poll(() => sent.length, NAV).toBeGreaterThan(0);
+  const align = sent[0].curriculumAlign as { curriculumName: string; countryName: string; year: string; statements: { id: string; text: string }[] };
+  expect(align).toMatchObject({ curriculumName: "Programmes scolaires (Éducation nationale)", countryName: "France", year: "CM1" });
+  expect(align.statements).toEqual([{ id: "fr-prog-4072c389c7", text: "Savoir écrire une fraction supérieure à 1 comme la somme d’un entier et d’une fraction inférieure à 1" }]);
+});
+
 test("a Taiwan Grade 8 teacher aligns a worksheet to the Curriculum Guidelines, maths in Chinese with its code, English and science in official English", async ({ page }) => {
   const t = await teacherOn("taiwan", "StdTaiwan");
   await signIn(page, t);

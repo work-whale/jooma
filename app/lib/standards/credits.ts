@@ -43,6 +43,11 @@ const SE_LGR22_CREDIT =
 const SE_GY25_CREDIT =
   "Subject syllabuses for Swedish, mathematics, English, natural science, biology, physics and chemistry in upper secondary school (GY25), Swedish National Agency for Education (Skolverket), from Skolverket's Syllabus API under CC0 1.0. Statements are excerpts, edited by Jooma into a list.";
 
+/** France: the legal notice asks that the source be named, with the mention
+ *  "© www.education.gouv.fr - MEN". */
+const FR_PROG_CREDIT =
+  "Programmes d'enseignement of the Ministry of National Education (France), annexes to the arrêtés published in the Bulletin officiel (n° 41 of 31 October 2024, n° 16 of 17 April 2025, n° 10 of 5 March 2026, n° 12 of 19 March 2026, n° 19 of 7 May 2026 and n° 24 of 11 June 2026), https://www.education.gouv.fr/programmes-scolaires-41483. Statements are excerpts from the official French text, edited by Jooma into a list. © www.education.gouv.fr - MEN.";
+
 /** The credit each licence asks for, shown under the card whenever that
  *  framework's statements are listed. tests/unit/standards.spec.ts holds these
  *  equal to the credit stored with the data. */
@@ -68,6 +73,7 @@ export const FRAMEWORK_CREDIT: Record<FrameworkId, string> = {
   "no-lk20": NO_LK20_CREDIT,
   "se-lgr22": SE_LGR22_CREDIT,
   "se-gy25": SE_GY25_CREDIT,
+  "fr-prog": FR_PROG_CREDIT,
 };
 
 /** A line under the card for a framework whose statements are not in English:
@@ -79,5 +85,6 @@ export const FRAMEWORK_LANGUAGE_NOTE: Partial<Record<FrameworkId, string>> = {
     "Mandarin and mathematics statements are shown in Chinese, as Taiwan's Ministry of Education publishes them. Your resource is still written in the language you choose.",
   "se-lgr22": "Statements are shown in Swedish, as Skolverket publishes them. Your resource is still written in the language you choose.",
   "se-gy25": "Statements are shown in Swedish, as Skolverket publishes them. Your resource is still written in the language you choose.",
+  "fr-prog": "Statements are shown in French, as the Ministry of National Education publishes them. Your resource is still written in the language you choose.",
 };
 

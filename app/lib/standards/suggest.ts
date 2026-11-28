@@ -133,6 +133,13 @@ const CONCEPTS: Concept[] = [
   { typed: /\bmatematik\b/i, tiers: [/math/i] },
   { typed: /\b(naturkunskap|naturorienterande|biologi|fysik|kemi)\b/i, tiers: [/(?<!social )scien/i] },
   { typed: /\bengelska\b/i, tiers: [/\benglish\b/i] },
+  // France's français is listed as "French", its modern language programme
+  // as "English"; subjects typed in French. In England "French" finds no such
+  // subject and stays a modern language (above).
+  { typed: /\b(french|français|francais|lecture|écriture|grammaire|orthographe|conjugaison|dictée|vocabulaire)\b/i, tiers: [/^french$/i] },
+  { typed: /\bmath[ée]matiques?\b/i, tiers: [/math/i] },
+  { typed: /\b(svt|physique|chimie|questionner le monde|sciences et technologie)\b/i, tiers: [/(?<!social )scien/i] },
+  { typed: /\b(anglais|langues? vivantes?|lve|lver)\b/i, tiers: [/\benglish\b/i] },
 ];
 
 /** The curriculum subjects (from `subjects`, in its order) the typed text

@@ -61,8 +61,15 @@ export const FRAMEWORK_PERMITTED = {
   // checked 2026-11-28). In Skolverket's Swedish. Credited in credits.ts.
   "se-lgr22": true,
   "se-gy25": true,
+  // France's programmes (annexes to ministerial orders, published in the
+  // Bulletin officiel): education.gouv.fr's legal notice says official
+  // documents, "les circulaires, directives et autres documents
+  // règlementaires", are freely reusable with the source named
+  // (https://www.education.gouv.fr/mentions-legales-du-site-educationgouvfr-4526,
+  // checked 2026-11-28). In the Ministry's French. Credited in credits.ts.
+  "fr-prog": true,
 } as const satisfies Record<
-  "ccss-math" | "ccss-ela" | "ngss" | "ac9" | "cfe-early" | "cfe-first" | "cfe-second" | "cfe-third-fourth" | "nic-fs" | "nic-ks1" | "nic-ks2" | "nic-ks3" | "nic-ks4" | "jp-cos" | "tw-108-zh" | "tw-108-en" | "no-lk20" | "se-lgr22" | "se-gy25",
+  "ccss-math" | "ccss-ela" | "ngss" | "ac9" | "cfe-early" | "cfe-first" | "cfe-second" | "cfe-third-fourth" | "nic-fs" | "nic-ks1" | "nic-ks2" | "nic-ks3" | "nic-ks4" | "jp-cos" | "tw-108-zh" | "tw-108-en" | "no-lk20" | "se-lgr22" | "se-gy25" | "fr-prog",
   boolean
 >;
 
