@@ -184,6 +184,31 @@ test.describe("Stage 3 batch A prompts", () => {
     }
   });
 
+  // Terms read from official sources on 2026-11-29 (provenance notes name
+  // each); Saudi Arabia's and Bahrain's inspection terms were already in.
+  const OFFICIAL: Record<(typeof A_IDS)[number], { inspection: RegExp[]; send: RegExp[] }> = {
+    "saudi-arabia": { inspection: [/\bETEC\b/], send: [/inclusion in general schools/, /learning difficulties teacher/] },
+    qatar: { inspection: [/Department of School Evaluation/], send: [/Department of Special Education and Inclusive Education/, /multidisciplinary centre/] },
+    kuwait: { inspection: [/technical guidance/, /subject supervisors/], send: [/Public Authority for Disability Affairs \(PADA\)/, /integration programmes/] },
+    oman: { inspection: [/School Performance Development System/], send: [/learning difficulties programme/, /integration programme/] },
+    bahrain: { inspection: [/\bBQA\b/], send: [/regular classes/, /Special Educational Needs Centre/] },
+    jordan: { inspection: [/Education Quality and Accountability Unit/, /self-assessment/], send: [/10-Year Strategy for Inclusive Education/] },
+    egypt: { inspection: [/\bNAQAAE\b/, /Law No\. 82 of 2006/], send: [/educational integration/, /learning resource rooms/] },
+    israel: { inspection: [/general inspectors/, /subject inspectors/], send: [/Special Education Law \(1988\)/, /eligibility committee/] },
+    turkey: { inspection: [/education inspectors/, /inspection guides/], send: [/Special Education Services Regulation/, /\bBEP\b/, /support education rooms/] },
+  };
+  const SEND_UK = "SEND, the SEND Code of Practice, EHCPs and the SENCO";
+
+  test("each names its own inspection and special-needs terms, from official sources", () => {
+    for (const id of A_IDS) {
+      const text = curriculumInstruction(id);
+      const line = (uk: string) => text.split("\n").find((l) => l.startsWith(`- instead of ${uk}:`)) ?? "";
+      for (const re of OFFICIAL[id].inspection) expect(line("Ofsted"), `${id} ${re}`).toMatch(re);
+      for (const re of OFFICIAL[id].send) expect(line(SEND_UK), `${id} ${re}`).toMatch(re);
+      expect(PROVENANCE[id].notes, id).toMatch(/Terms \(2026-11-29\): /);
+    }
+  });
+
   test("Oman says its maths and science are Cambridge-based; Bahrain names the BQA for exams and reviews", () => {
     expect(curriculumInstruction("oman")).toMatch(/mathematics and science follow Cambridge-based programmes/);
     expect(getCurriculum("bahrain")!.terms!.inspection).toMatch(/Education and Training Quality Authority \(BQA\)/);
