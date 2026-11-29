@@ -499,6 +499,11 @@ Cycle 4 science is on the 2020 text in 5e too: the 2026 texts gave 5e new French
 
 **Brazil, the owner's look (2026-11-29).** The owner opened basenacionalcomum.mec.gov.br in a browser: the page has no footer and no termos de uso, only the gov.br bar and the menu (Início, A Base, Histórico, Implementação, Suporte). It says the BNCC "é um documento de caráter normativo". So the site grants nothing explicitly; the only routes left are MEC's own terms page (https://www.gov.br/mec/pt-br/acesso-a-informacao/termos-de-uso, a CAPTCHA for this machine, fine for a person) and the statute (Lei 9.610/1998, Art. 8, IV, with Art. 1 of Resolução CNE/CP nº 2/2017). A retry from here the same day: portal.mec.gov.br and normativasconselhos.mec.gov.br do not resolve, in.gov.br closes the connection, gov.br/mec/pt-br/cne/resolucoes answers with a bot check. Still nothing built.
 
+**Brazil, the last two checks (2026-11-29).**
+- MEC's terms page (https://www.gov.br/mec/pt-br/acesso-a-informacao/termos-de-uso): the owner opened it in a browser, HTTP 404. So MEC publishes no reuse terms of its own; nothing grants reuse explicitly.
+- Resolução CNE/CP nº 2 of 22 December 2017 (DOU 22-12-2017, Seção 1, pp. 41 to 44), read from the copy at abmes.org.br/public/arquivos/legislacoes/Res-CP-CNE-002-2017-12-22.pdf (sha256 c8f9bdb8fdaab36d0737e70daec6fb018ad80a7ca98bf7850f1c59a1d50882d0; a reproduction of the DOU text by an education association, not the official gazette itself). Art. 1º: "A presente Resolução e seu Anexo instituem a Base Nacional Comum Curricular (BNCC), como documento de caráter normativo que define o conjunto orgânico e progressivo de aprendizagens essenciais ...".
+- So the BNCC is the annex of an official act, and Lei 9.610/1998, Art. 8, IV leaves "os textos de ... leis, decretos, regulamentos, decisões judiciais e demais atos oficiais" out of copyright. This is the statute route (as for Finland and Vietnam), but stronger than Vietnam's: the act itself names its annex as part of it. Owner decides.
+
 ## 11. France phase 3: the lycée and English in 6e and 5e, same framework `fr-prog` (BUILT 2026-11-29)
 
 ### 11.1 Owner decisions (2026-11-29)
