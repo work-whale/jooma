@@ -43,6 +43,11 @@ const SE_LGR22_CREDIT =
 const SE_GY25_CREDIT =
   "Subject syllabuses for Swedish, mathematics, English, natural science, biology, physics and chemistry in upper secondary school (GY25), Swedish National Agency for Education (Skolverket), from Skolverket's Syllabus API under CC0 1.0. Statements are excerpts, edited by Jooma into a list.";
 
+/** Brazil: no terms ask for a credit; the source, the Resolution that makes
+ *  it an official act and the statute are named. */
+const BR_BNCC_CREDIT =
+  "Base Nacional Comum Curricular (BNCC), Educação Infantil and Ensino Fundamental, Ministry of Education (MEC), Brazil, instituted with its annex by Resolução CNE/CP nº 2 of 22 December 2017 (Diário Oficial da União, 22 December 2017, Seção 1), https://basenacionalcomum.mec.gov.br/. Statements are excerpts from the official Portuguese text, edited by Jooma into a list. Official acts are not protected by copyright in Brazil (Lei 9.610/1998, Art. 8, IV).";
+
 /** France: the legal notice asks that the source be named, with the mention
  *  "© www.education.gouv.fr - MEN". */
 const FR_PROG_CREDIT =
@@ -74,6 +79,7 @@ export const FRAMEWORK_CREDIT: Record<FrameworkId, string> = {
   "se-lgr22": SE_LGR22_CREDIT,
   "se-gy25": SE_GY25_CREDIT,
   "fr-prog": FR_PROG_CREDIT,
+  "br-bncc": BR_BNCC_CREDIT,
 };
 
 /** A line under the card for a framework whose statements are not in English:
@@ -86,5 +92,6 @@ export const FRAMEWORK_LANGUAGE_NOTE: Partial<Record<FrameworkId, string>> = {
   "se-lgr22": "Statements are shown in Swedish, as Skolverket publishes them. Your resource is still written in the language you choose.",
   "se-gy25": "Statements are shown in Swedish, as Skolverket publishes them. Your resource is still written in the language you choose.",
   "fr-prog": "Statements are shown in French, as the Ministry of National Education publishes them. Your resource is still written in the language you choose.",
+  "br-bncc": "Statements are shown in Portuguese, as Brazil's Ministry of Education publishes them. Your resource is still written in the language you choose.",
 };
 

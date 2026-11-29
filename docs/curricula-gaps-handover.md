@@ -13,7 +13,7 @@ Every country Jooma lists has a full profile (year names, local terms, exams, ve
 
 ## 2. Statement lists: permission asks (not sent)
 
-`docs/curricula-permissions.md` holds 76 asks (Stage 1 rows 1 to 10, Stage 2 rows 11 to 26, Stage 3 rows 27 to 76). Owner's rule: send them all together, now that the last stage is built. The draft email is in `docs/curricula-gaps-plan.md` section 7, with exceptions listed at the top of the register (Wales, NGSS, South Africa, the Philippines, British Columbia).
+`docs/curricula-permissions.md` holds 77 asks (row 77 is Brazil, a confirmation only) (Stage 1 rows 1 to 10, Stage 2 rows 11 to 26, Stage 3 rows 27 to 76). Owner's rule: send them all together, now that the last stage is built. The draft email is in `docs/curricula-gaps-plan.md` section 7, with exceptions listed at the top of the register (Wales, NGSS, South Africa, the Philippines, British Columbia).
 
 Largest teacher impact first, as a suggestion:
 
@@ -38,7 +38,7 @@ Licences that already allow commercial use. The owner decided (2026-11-27) to bu
 | Brazil (BNCC) | Not confirmed | Step 0 (2026-11-29): the BNCC PDF has no notice; basenacionalcomum.mec.gov.br and MEC's terms page sit behind bot checks (not bypassed). Waiting on the owner to paste the BNCC site footer, MEC's termos de uso and Art. 1 of Resolução CNE/CP nº 2/2017 from a browser. A Playwright retry (2026-11-29) hit a CAPTCHA on MEC's terms (left alone), a timeout on the BNCC site, and blocked archive copies. Build log sections 8 and 10. |
 | Vietnam | Open by statute only | Left out by the owner (no lawyer). |
 
-**Next batch (owner, 2026-11-29): Brazil then Argentina.** Step 0 finished (build log section 10): no footer or terms on basenacionalcomum.mec.gov.br, MEC's termos de uso page is a 404, and Art. 1 of Resolução CNE/CP nº 2/2017 says the Resolution "e seu Anexo" institute the BNCC as a normative document. So no explicit licence; the statute route (Lei 9.610 Art. 8, IV, official acts) applies. Owner decides whether to build on it. Step 0 confirms each licence (basenacionalcomum.mec.gov.br's own terms; one NAP booklet's own notice) and nothing is built until it is confirmed. Brazil `br-bncc`: Educação Infantil and Ensino Fundamental (1º to 9º ano), core four subjects, no ensino médio. Argentina `ar-nap` after it. Both go behind the existing batch D switch (`curricula_s3_d`), with no migration. Finland waits for its licence and for Finnish output. Meanwhile France phases 2 and 3 were built (2026-11-29).
+**Next batch (owner, 2026-11-29): Brazil then Argentina.** Step 0 finished (build log section 10): no footer or terms on basenacionalcomum.mec.gov.br, MEC's termos de uso page is a 404, and Art. 1 of Resolução CNE/CP nº 2/2017 says the Resolution "e seu Anexo" institute the BNCC as a normative document. So no explicit licence; the statute route (Lei 9.610 Art. 8, IV, official acts) applies. Owner (2026-11-29): build on it, credit the Resolution, and add Brazil to the permission emails too. **BUILT 2026-11-29** (`br-bncc`, 854 statements: Ensino Fundamental core four with codes, Pré-escola EI03 in two campos; build log section 12; permission register row 77). Argentina next. Step 0 confirms each licence (basenacionalcomum.mec.gov.br's own terms; one NAP booklet's own notice) and nothing is built until it is confirmed. Brazil `br-bncc`: Educação Infantil and Ensino Fundamental (1º to 9º ano), core four subjects, no ensino médio. Argentina `ar-nap` after it. Both go behind the existing batch D switch (`curricula_s3_d`), with no migration. Finland waits for its licence and for Finnish output. Meanwhile France phases 2 and 3 were built (2026-11-29).
 
 Build pattern: `docs/curricula-gaps-plan.md` section 4 (as for Scotland and Northern Ireland), sources and sha256 recorded in the build log. Open-licence builds log to `docs/curricula-open-statements-build.md` (owner rule 2026-11-28: official text only, never Jooma's translation; core four subjects). Taiwan's sources, licence, decisions and results are in its section 3.
 
@@ -50,6 +50,8 @@ Build pattern: `docs/curricula-gaps-plan.md` section 4 (as for Scotland and Nort
 - **Worksheet template labels** ("Learning objective", subject headings) stay English in every output language.
 
 ## 5. Facts left out of profiles
+
+Evidence rule (owner, 2026-11-29): a fact goes in when an official source confirms it, or when two independent press reports agree (marked as press-sourced in the provenance note). One press report alone is not enough.
 
 Each profile names only what a source confirmed, so some terms fall back to generic wording. To patch, check the provenance note in `app/lib/curricula/provenance.ts` (each says what is Reference or missing):
 

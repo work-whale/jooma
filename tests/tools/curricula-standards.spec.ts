@@ -396,6 +396,42 @@ test("a France terminale teacher aligns a worksheet to the lycée programme, the
   expect(align.statements).toEqual([{ id: "fr-prog-8b0ca21601", text: "Justifier le choix d’un capteur de suivi temporel de l’évolution d’un système." }]);
 });
 
+test("a Brazil 3º ano teacher aligns a worksheet to the BNCC, in MEC's Portuguese with its code, a language note and credit", async ({ page }) => {
+  const t = await teacherOn("brazil", "StdBrazil");
+  await signIn(page, t);
+  const sent = await capture(page, "/api/worksheet-generator");
+  await noSuggestions(page);
+
+  await page.goto("/tools/worksheet-generator", NAV);
+  await page.getByLabel("Year group", { exact: true }).selectOption("3º ano");
+  await page.getByLabel("Subject", { exact: true }).fill("Matemática");
+  await page.getByLabel("Learning objective", { exact: true }).fill("Números até 1000");
+
+  const card = page.getByTestId("curriculum-alignment");
+  await card.getByRole("button", { name: /Align to curriculum/ }).click();
+  await expect(card.getByTestId("curriculum-alignment-name")).toContainText("Brazil", NAV);
+  const subject = card.getByLabel("Subject");
+  // 3º ano: Portuguese, maths and science (English starts in the 6º ano).
+  await expect(subject.locator("option")).toHaveText(["Select subject", "Portuguese", "Mathematics", "Science"], NAV);
+  await subject.selectOption("Mathematics");
+  await expect(card.getByText("Statements (28)")).toBeVisible(NAV);
+  const item = card.getByRole("checkbox", { name: /Ler, escrever e comparar números naturais de até a ordem de unidade de milhar/ });
+  await expect(item).toContainText("EF03MA01");
+  await item.click();
+  await expect(item).toHaveAttribute("aria-checked", "true");
+  await expect(card.getByTestId("curriculum-language-note")).toContainText("Statements are shown in Portuguese");
+  await expect(card.getByTestId("curriculum-credits")).toContainText("Resolução CNE/CP nº 2 of 22 December 2017");
+  await shot(page, "worksheet-brazil-3ano-maths", card);
+
+  await page.locator("[data-jo-generate]").click();
+  await expect.poll(() => sent.length, NAV).toBeGreaterThan(0);
+  const align = sent[0].curriculumAlign as { curriculumName: string; countryName: string; year: string; statements: { id: string; text: string }[] };
+  expect(align).toMatchObject({ curriculumName: "Base Nacional Comum Curricular (MEC)", countryName: "Brazil", year: "3º ano" });
+  expect(align.statements).toEqual([
+    { id: "br-bncc-ef03ma01", text: "EF03MA01: Ler, escrever e comparar números naturais de até a ordem de unidade de milhar, estabelecendo relações entre os registros numéricos e em língua materna." },
+  ]);
+});
+
 test("a Taiwan Grade 8 teacher aligns a worksheet to the Curriculum Guidelines, maths in Chinese with its code, English and science in official English", async ({ page }) => {
   const t = await teacherOn("taiwan", "StdTaiwan");
   await signIn(page, t);

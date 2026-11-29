@@ -68,8 +68,15 @@ export const FRAMEWORK_PERMITTED = {
   // (https://www.education.gouv.fr/mentions-legales-du-site-educationgouvfr-4526,
   // checked 2026-11-28). In the Ministry's French. Credited in credits.ts.
   "fr-prog": true,
+  // Brazil's BNCC: no reuse terms are published (the BNCC site has none and
+  // MEC's terms page is a 404, checked 2026-11-29). Resolução CNE/CP nº
+  // 2/2017, Art. 1º, makes the BNCC the Resolution's annex, an official act;
+  // Lei 9.610/1998, Art. 8, IV leaves official acts out of copyright. Built
+  // on that route (owner, 2026-11-29). In MEC's Portuguese. Credited in
+  // credits.ts.
+  "br-bncc": true,
 } as const satisfies Record<
-  "ccss-math" | "ccss-ela" | "ngss" | "ac9" | "cfe-early" | "cfe-first" | "cfe-second" | "cfe-third-fourth" | "nic-fs" | "nic-ks1" | "nic-ks2" | "nic-ks3" | "nic-ks4" | "jp-cos" | "tw-108-zh" | "tw-108-en" | "no-lk20" | "se-lgr22" | "se-gy25" | "fr-prog",
+  "ccss-math" | "ccss-ela" | "ngss" | "ac9" | "cfe-early" | "cfe-first" | "cfe-second" | "cfe-third-fourth" | "nic-fs" | "nic-ks1" | "nic-ks2" | "nic-ks3" | "nic-ks4" | "jp-cos" | "tw-108-zh" | "tw-108-en" | "no-lk20" | "se-lgr22" | "se-gy25" | "fr-prog" | "br-bncc",
   boolean
 >;
 

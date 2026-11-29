@@ -77,6 +77,7 @@ export const LATIN_AMERICA_CURRICULA: Curriculum[] = [
     },
     context:
       "Each state and municipal school network writes its own curriculum from the BNCC; if the teacher names their state, follow it. Schools teach in Portuguese. Use Brazilian places, names and real amounts where a local example helps.",
+    alignment: { frameworks: ["br-bncc"], adapted: false },
     verifiedOn: "2026-11-28",
   },
   {

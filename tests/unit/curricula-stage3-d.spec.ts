@@ -99,7 +99,9 @@ test.describe("Stage 3 batch D entries", () => {
       expect(c.country, id).toBe(D[id].country);
       expect(c.place, id).toBe(D[id].place);
       expect(c.state, `${id} is one national entry`).toBeUndefined();
-      expect(c.alignment, `${id} has no statements yet`).toBeUndefined();
+      // Brazil's BNCC statements, built after the profiles (owner, 2026-11-29).
+      if (id === "brazil") expect(c.alignment).toEqual({ frameworks: ["br-bncc"], adapted: false });
+      else expect(c.alignment, `${id} has no statements yet`).toBeUndefined();
     }
   });
 

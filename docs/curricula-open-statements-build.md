@@ -503,6 +503,7 @@ Cycle 4 science is on the 2020 text in 5e too: the 2026 texts gave 5e new French
 - MEC's terms page (https://www.gov.br/mec/pt-br/acesso-a-informacao/termos-de-uso): the owner opened it in a browser, HTTP 404. So MEC publishes no reuse terms of its own; nothing grants reuse explicitly.
 - Resolução CNE/CP nº 2 of 22 December 2017 (DOU 22-12-2017, Seção 1, pp. 41 to 44), read from the copy at abmes.org.br/public/arquivos/legislacoes/Res-CP-CNE-002-2017-12-22.pdf (sha256 c8f9bdb8fdaab36d0737e70daec6fb018ad80a7ca98bf7850f1c59a1d50882d0; a reproduction of the DOU text by an education association, not the official gazette itself). Art. 1º: "A presente Resolução e seu Anexo instituem a Base Nacional Comum Curricular (BNCC), como documento de caráter normativo que define o conjunto orgânico e progressivo de aprendizagens essenciais ...".
 - So the BNCC is the annex of an official act, and Lei 9.610/1998, Art. 8, IV leaves "os textos de ... leis, decretos, regulamentos, decisões judiciais e demais atos oficiais" out of copyright. This is the statute route (as for Finland and Vietnam), but stronger than Vietnam's: the act itself names its annex as part of it. Owner decides.
+- **Owner decision (2026-11-29): build Brazil on this route**, crediting the Resolution and the statute on the terms page, behind the batch D switch; Brazil also goes into the permission email batch as a belt-and-braces ask.
 
 ## 11. France phase 3: the lycée and English in 6e and 5e, same framework `fr-prog` (BUILT 2026-11-29)
 
@@ -581,7 +582,58 @@ By source: seconde maths 61, première speciality 43 and enseignement scientifiq
 - Whole unit suite 2,828 passed; tsc clean; ESLint clean on changed files; language check passed.
 - E2E `tests/tools/curricula-standards.spec.ts` 11 of 11 on a staging production build. New France terminale case: subject typed "physique-chimie"; subjects Mathematics, Science, English (no French); 353 science statements; searched and ticked a physique-chimie capacité, sent as `fr-prog-8b0ca21601`. Screenshot `worksheet-france-terminale-pc` (gitignored).
 - No live model run: no prompt or schema changed.
-- **Upkeep:** at 2027-09-01 terminale maths moves to the 2026 text (MENE2602919A, BO n° 14 of 2026, not fetched yet) and 4e English to the 2025 collège text; 3e English in 2028. Change `FR_LYCEE_SOURCES` / `years` and rebuild.
+- **Upkeep (France):** at 2027-09-01 terminale maths moves to the 2026 text (MENE2602919A, BO n° 14 of 2026, not fetched yet) and 4e English to the 2025 collège text; 3e English in 2028. Change `FR_LYCEE_SOURCES` / `years` and rebuild.
+
+## 12. Brazil: Base Nacional Comum Curricular (MEC), framework `br-bncc` (BUILT 2026-11-29)
+
+### 12.1 Owner decisions (2026-11-29)
+
+- **Licence route:** build on the statute (section 10): Resolução CNE/CP nº 2/2017 Art. 1º makes the BNCC the Resolution's annex, and Lei 9.610/1998 Art. 8, IV excludes official acts. Credit the Resolution; Brazil also goes into the permission emails as a belt-and-braces ask.
+- **Scope:** Ensino Fundamental (1º to 9º ano), the core four: Língua Portuguesa, Matemática, Ciências, Língua Inglesa (6º to 9º ano only, as the BNCC sets it). No ensino médio.
+- **Educação Infantil:** Pré-escola only (the "crianças pequenas" objectives, code EI03, for Pré-escola 1 and 2), two campos de experiências: "Escuta, fala, pensamento e imaginação" listed as Portuguese, and "Espaços, tempos, quantidades, relações e transformações" listed under its own name as one subject ("Spaces, times, quantities"), since its objectives mix maths and science and splitting them would be Jooma's judgement.
+- A statement is one habilidade (or objetivo), word for word, in MEC's Portuguese, its code kept.
+
+### 12.2 Source
+
+`docs/standards/brazil/bncc-ei-ef.pdf`, the BNCC (Educação Infantil and Ensino Fundamental, final version, 600 pages), cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf, sha256 ad623d7b33986a4e87e1441a4e675064cd30db3650b86a75caefa476e802272b (the copy read in step 0). Beside it, `resolucao-cne-cp-2-2017.pdf` (the ABMES copy of the Resolution, sha256 c8f9bdb8fdaab36d0737e70daec6fb018ad80a7ca98bf7850f1c59a1d50882d0). poppler calls the BNCC PDF damaged (xref table); pdf.js reads it.
+
+### 12.3 What the PDF does, and what the builder does about it
+
+`scripts/build-brazil-standards.mjs`:
+- **Spreads:** each table is set across two pages: the even page has "UNIDADES TEMÁTICAS | OBJETOS DE CONHECIMENTO" (or "PRÁTICAS DE LINGUAGEM | ..."), the facing page "HABILIDADES", row for row. The strand is the unit (or prática) whose row starts level with or above the habilidade on the facing page, carried over from earlier spreads of the same component; for Portuguese and English, the campo de atuação or eixo row across the table ("TODOS OS CAMPOS DE ATUAÇÃO", "CAMPO JORNALÍSTICO-MIDIÁTICO", "EIXO ORALIDADE"), named up to its dash, comes first. Objetos de conhecimento are not in the strand: a row can hold several against several habilidades, so pairing them would be a guess. A new component's title resets the carried strand. A footnote under a table ("*Considerar ...") is not a unit.
+- **Habilidades:** a code "(EF01MA01)" starts one; its lines follow until the next code. Portuguese sets years side by side in some rows (8º | 9º; 3º | 4º | 5º): a line with codes at two or more x opens a row of columns, and its lines split at those x until every habilidade in it has ended; a full-width habilidade after it takes whole lines again. A habilidade cut by the page carries on at the top of the next.
+- **Ages from the code:** "01" is the 1º ano (age 6), a span "15" the 1º to 5º, "69" the 6º to 9º. EI03 is ages 4 and 5.
+- **Educação Infantil:** three columns per campo (bebês, crianças bem pequenas, crianças pequenas), a row of codes and the texts under them; the EI03 column is read.
+- **Text:** running headers (7 pt) and page numbers are dropped; a hyphen repeated on the next line when a compound breaks at it ("fonema-" / "-grafema", Portuguese typesetting) is one hyphen; a line break after "/" keeps no space; 160 en dashes became hyphens (brand rule). EF67LP27 is printed without a final full stop (checked on the page; listed in `NO_STOP`); EF69LP28 ends on a closing quote. A code printed twice must have the same text.
+
+### 12.4 Counts (pinned in `tests/unit/brazil-standards.spec.ts`)
+
+854 statements, every code of the core four the PDF prints: Língua Portuguesa 391, Matemática 247, Ciências 111, Língua Inglesa 88; EI03 9 (Escuta, fala ...) and 8 (Espaços, tempos ...).
+
+| Age (year) | 4 (Pré 1) | 5 (Pré 2) | 6 (1º) | 7 | 8 | 9 | 10 (5º) | 11 (6º) | 12 | 13 | 14 (9º) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Portuguese | 9 | 9 | 64 | 67 | 77 | 77 | 78 | 106 | 108 | 109 | 105 |
+| Spaces, times, quantities | 8 | 8 | | | | | | | | | |
+| Mathematics | | | 22 | 23 | 28 | 28 | 25 | 34 | 37 | 27 | 23 |
+| Science | | | 6 | 8 | 10 | 11 | 13 | 14 | 16 | 16 | 17 |
+| English | | | | | | | | 26 | 23 | 20 | 19 |
+
+(Portuguese counts are high because the BNCC sets many habilidades for spans of years: EF15LP, EF35LP, EF67LP, EF69LP, EF89LP.)
+
+### 12.5 App changes
+
+- `FrameworkId` + `br-bncc`. Name "Base Nacional Comum Curricular (MEC)", ages 4 to 14, loader (its own on-demand chunk).
+- `FRAMEWORK_PERMITTED` on, with the legal basis; `FRAMEWORK_CREDIT` (MEC, the Resolution, the statute, edited); `FRAMEWORK_LANGUAGE_NOTE` ("Statements are shown in Portuguese, as Brazil's Ministry of Education publishes them. Your resource is still written in the language you choose."); `/terms` section 13. The prompt's own-language line fires by framework id.
+- `alignment` on the brazil entry; provenance note. Batch D switch (`curricula_s3_d`) as before; no migration.
+- Matcher: português, língua portuguesa → Portuguese; matemática → Mathematics; ciências → Science; inglês, língua inglesa → English.
+
+### 12.6 Tests and results (2026-11-29)
+
+- Unit `tests/unit/brazil-standards.spec.ts`, 17 tests, run before the app wiring (9 failed: ids' framework, ages, permission, credit, card, note, terms, matcher, prompt), then green: the two sources by sha256; ids are the codes; clean text (no doubled hyphen, no slash space, no dash); every core-four code there and no other component or campo; ages from codes; pins (a maths, science and English habilidade; Portuguese across all campos; a full-width habilidade after an 8º | 9º row; the 9º column; the 5º column of a three-column row with its hyphen joined; the printed missing stop; two EI03 objectives); strands (no footnote, no Portuguese or English field in maths or science, English always under an eixo, no running header in a text); credit; every statement in the PDF read in pdf.js order (and a changed character is caught); curriculum wiring (Pré-escola 1 to 9º ano, not the ensino médio), subjects per year in order, the card, permission off, the note, terms; matcher; own-language prompt line.
+- `curricula-stage3-d.spec.ts` (Brazil now has statements) and `standards.spec.ts` (permitted list) updated for the expected change.
+- Whole unit suite 2,845 passed; tsc clean; ESLint clean on changed files; language check passed.
+- E2E `tests/tools/curricula-standards.spec.ts` on a staging production build: a 3º ano teacher sees Portuguese, Mathematics and Science; Mathematics lists 28 statements; EF03MA01 shows its code, the language note and the Resolution credit; the request carries "EF03MA01: Ler, escrever..." (the code goes first, as for Taiwan). 12 of 12 passed.
+- **Not tested, on purpose:** whether a strand's objeto de conhecimento would help teachers find a habilidade (left out as above); how well the matcher picks Portuguese statements for English topics across many topics (one live case would show it).
 
 ## 4. Not tested, on purpose
 

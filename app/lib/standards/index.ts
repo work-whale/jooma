@@ -96,6 +96,7 @@ export const FRAMEWORK_NAME: Record<FrameworkId, string> = {
   "se-lgr22": "Lgr22 syllabuses (Skolverket)",
   "se-gy25": "GY25 subject syllabuses (Skolverket)",
   "fr-prog": "Programmes scolaires (Éducation nationale)",
+  "br-bncc": "Base Nacional Comum Curricular (MEC)",
 };
 
 /** The ages each framework has statements for. */
@@ -142,6 +143,7 @@ export const FRAMEWORK_AGES: Record<FrameworkId, readonly number[]> = {
   // 6 and 9 (cycle 1, CP, CM1), English at 6 and 9 (CP, CM1). The 2020 and
   // 2019 texts still in force elsewhere are a later build.
   "fr-prog": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+  "br-bncc": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
 };
 
 /** Load one framework's statements. Each file is its own chunk, fetched
@@ -188,6 +190,8 @@ export async function loadFramework(id: FrameworkId): Promise<FrameworkData> {
       return (await import("./data/se-gy25.json")).default as unknown as FrameworkData;
     case "fr-prog":
       return (await import("./data/fr-prog.json")).default as unknown as FrameworkData;
+    case "br-bncc":
+      return (await import("./data/br-bncc.json")).default as unknown as FrameworkData;
   }
 }
 

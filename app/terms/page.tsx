@@ -122,6 +122,7 @@ export default function TermsPage() {
               {FRAMEWORK_PERMITTED["se-lgr22"] && <li>{FRAMEWORK_CREDIT["se-lgr22"]}</li>}
               {FRAMEWORK_PERMITTED["se-gy25"] && <li>{FRAMEWORK_CREDIT["se-gy25"]}</li>}
               {FRAMEWORK_PERMITTED["fr-prog"] && <li>{FRAMEWORK_CREDIT["fr-prog"]}</li>}
+              {FRAMEWORK_PERMITTED["br-bncc"] && <li>{FRAMEWORK_CREDIT["br-bncc"]}</li>}
             </ul>
             <p>
               The International Baccalaureate, Cambridge International and Pearson Edexcel programmes are named so that teachers can choose

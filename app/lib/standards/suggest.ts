@@ -138,6 +138,11 @@ const CONCEPTS: Concept[] = [
   // subject and stays a modern language (above).
   { typed: /\b(french|français|francais|lecture|écriture|grammaire|orthographe|conjugaison|dictée|vocabulaire)\b/i, tiers: [/^french$/i] },
   { typed: /\bmath[ée]matiques?\b/i, tiers: [/math/i] },
+  // Brazil: subjects typed in Portuguese.
+  { typed: /(?<![\p{L}])(portugu[êe]s|l[íi]ngua portuguesa)(?![\p{L}])/iu, tiers: [/^portuguese$/i] },
+  { typed: /(?<![\p{L}])matem[áa]tica(?![\p{L}])/iu, tiers: [/math/i] },
+  { typed: /(?<![\p{L}])ci[êe]ncias(?![\p{L}])/iu, tiers: [/(?<!social )scien/i] },
+  { typed: /(?<![\p{L}])(ingl[êe]s|l[íi]ngua inglesa)(?![\p{L}])/iu, tiers: [/\benglish\b/i] },
   { typed: /\b(svt|physique|chimie|questionner le monde|sciences et technologie|enseignement scientifique)\b/i, tiers: [/(?<!social )scien/i] },
   { typed: /\b(anglais|langues? vivantes?|lve|lver)\b/i, tiers: [/\benglish\b/i] },
 ];
