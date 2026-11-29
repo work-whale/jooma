@@ -220,6 +220,8 @@ test.describe("Stage 3 batch C prompts", () => {
     norway: { inspection: [/County Governor/, /guidance and inspection/], send: [/administrative decision/, /educational-psychological service/, /individual education plan \(IEP\)/] },
     portugal: { inspection: [/Inspectorate-General of Education and Science \(IGEC\)/], send: [/54\/2018/, /\bEMAEI\b/, /Inclusion Resource Centres \(CRI\)/] },
     romania: { inspection: [/\bARACIP\b/, /County School Inspectorates/, /\bCEAC\b/], send: [/support teachers/, /psycho-pedagogic specialists/] },
+    spain: { inspection: [/autonomous community/, /State Education Inspectorate/], send: [/specific educational support needs/, /guidance teams/] },
+    switzerland: { inspection: [/school supervisory authorities/, /external school evaluation/], send: [/enhanced measures/, /\bSAV\b/, /special needs teachers/] },
     serbia: { inspection: [/Institute for Education Quality and Evaluation/, /education inspectors/], send: [/Individual Education Plan \(IEP\)/, /pedagogical assistants/] },
     cyprus: { inspection: [/Inspectorates/, /major inspections/], send: [/Individual Educational Programme \(IEP\)/, /coordinators of special education/] },
     finland: { inspection: [/no school inspection/, /Finnish Education Evaluation Centre \(FINEEC\)/], send: [/administrative decision/, /pupil-specific support/] },

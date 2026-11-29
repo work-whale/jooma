@@ -703,6 +703,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the LOMLOE curriculum: the national minimum teaching (enseñanzas mínimas) completed by the teacher's autonomous community",
       stages: "primary education (Primary 1 to 6), compulsory secondary education (ESO 1 to 4) and the bachillerato (Bachillerato 1 and 2)",
       exams: "diagnostic assessments in Primary 4 and ESO 2, and the university entrance exam (PAU) after the bachillerato",
+      inspection: "the education inspectorate of the teacher's autonomous community, which monitors and evaluates schools and carries out their external evaluation, alongside the State Education Inspectorate",
+      send: "students with special educational needs, within the wider group with specific educational support needs (LOE Art. 71), identified as early as possible by specialist professionals under the education authority's rules, with curricular adaptations, specialist teachers and the guidance teams or services",
     },
     context:
       "Schools teach in Spanish, and in some autonomous communities also in Catalan, Basque, Galician or another co-official language; if the teacher names their community, follow it. Use Spanish places, names and euro amounts where a local example helps.",
@@ -746,6 +748,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the regional curriculum of the teacher's canton: Lehrplan 21 (German-speaking cantons), the Plan d'etudes romand (French-speaking cantons) or the Piano di studio (Ticino)",
       stages: "compulsory school in HarmoS years: kindergarten (HarmoS 1 and 2), primary (HarmoS 3 to 8) and lower secondary (HarmoS 9 to 11), then upper secondary (baccalaureate school or vocational education)",
       exams: "cantonal tests during compulsory school, and the Swiss Matura at the end of baccalaureate school",
+      inspection: "supervision by the canton's school supervisory authorities (for example a school inspectorate) and, in about half the cantons, external school evaluation",
+      send: "special needs education under the Special Needs Education Agreement: enhanced measures decided after the standardised evaluation procedure (SAV) carried out by assessment agencies such as the school psychological services, an individual support plan, and special needs teachers working with mainstream staff",
     },
     context:
       "Education is run by the 26 cantons; schools teach in German, French, Italian or Romansh depending on the region, and if the teacher names their canton, follow it. Use Swiss places, names and franc amounts where a local example helps.",
