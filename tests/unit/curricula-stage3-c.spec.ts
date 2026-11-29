@@ -211,9 +211,16 @@ test.describe("Stage 3 batch C prompts", () => {
     estonia: { inspection: [/state supervision by the Ministry of Education and Research/, /internal evaluation/] },
     poland: { inspection: [/nadzór pedagogiczny/, /kurator oświaty/] },
     ukraine: { inspection: [/institutional audits/, /State Service of Education Quality of Ukraine/] },
+    austria: { inspection: [/external evaluation of schools/, /school quality managers/], send: [/board of education/, /special pedagogical training/, /\bFIDS\b/] },
+    bulgaria: { inspection: [/National Inspectorate of Education/, /five years/], send: [/support team/, /support plan/, /Personal Development Support Centres/] },
+    croatia: { inspection: [/Education Inspectorate/, /National Centre for External Evaluation of Education/], send: [/expert committee/, /educational rehabilitators/] },
+    cyprus: { inspection: [/Inspectorates/, /major inspections/], send: [/Individual Educational Programme \(IEP\)/, /coordinators of special education/] },
+    finland: { inspection: [/no school inspection/, /Finnish Education Evaluation Centre \(FINEEC\)/], send: [/administrative decision/, /pupil-specific support/] },
+    greece: { inspection: [/4692\/2020/, /\bPESEP\b/], send: [/\bKEDASY\b/, /Personalized Education Programme/, /\bEDY\b/] },
+    hungary: { inspection: [/tanfelugyelet/, /Oktatasi Hivatal/, /five-year/], send: [/expert committee/, /individual development plan/, /\bISEMI\b/] },
   };
 
-  test("ten countries name their own inspection and, where read, special-needs terms (Eurydice)", () => {
+  test("each read country names its own inspection and, where read, special-needs terms (Eurydice)", () => {
     for (const [id, want] of Object.entries(EURYDICE)) {
       const text = curriculumInstruction(id);
       const line = (uk: string) => text.split("\n").find((l) => l.startsWith(`- instead of ${uk}:`)) ?? "";

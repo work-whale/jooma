@@ -96,6 +96,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the national curricula (Lehrpläne) of the Federal Ministry of Education",
       stages: "primary school (Volksschule, Grades 1 to 4), lower secondary (Mittelschule or AHS lower level, Grades 5 to 8) and upper secondary (Grades 9 to 12, or 13 at a BHS)",
       exams: "the iKMPLUS competence checks in Grades 3, 4, 7 and 8, and the standardised school-leaving exam (Matura or Reifeprüfung)",
+      inspection: "external evaluation of schools on a uniform quality framework, the responsibility of the Federal Ministry of Education, with school supervision by the board of education through its school quality managers",
+      send: "special educational needs (SEN), declared by the board of education on an application from the parents or ex officio, with team teaching by a teacher with special pedagogical training in integrative or inclusive classes, and the specialist areas for inclusion, diversity and special education (FIDS) in each education region",
     },
     context:
       "Schools teach in German. The school year starts in September and has two semesters. Use Austrian places, names and euro amounts where a local example helps.",
@@ -148,6 +150,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the state educational standards and curricula of the Ministry of Education and Science",
       stages: "primary (Grades 1 to 4), lower secondary (Grades 5 to 7) and upper secondary (Grades 8 to 12)",
       exams: "the national external assessments in Grades 4, 7 and 10, and the state matriculation exams at the end of Grade 12",
+      inspection: "inspection by the National Inspectorate of Education, at least once every five years for every school, with control by the Regional Directorates of Education",
+      send: "additional support after an assessment of the pupil's individual needs by the school's support team (with a psychologist, a speech therapist and a resource teacher), a support plan, a teacher's assistant where needed, and the Personal Development Support Centres",
     },
     context:
       "Schools teach in Bulgarian, with English or another foreign language from the early grades. Bulgaria adopted the euro in January 2026. Use Bulgarian places, names and euro amounts where a local example helps.",
@@ -168,6 +172,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the national subject curricula of the Ministry of Science, Education and Youth (the School for Life reform)",
       stages: "primary school (Grades 1 to 8) and secondary school (Secondary 1 to 4, in gymnasium, vocational or art schools)",
       exams: "the State Matura at the end of secondary school, with Croatian, mathematics and a foreign language compulsory",
+      inspection: "inspection supervision by the Education Inspectorate of the Ministry, external evaluation by the National Centre for External Evaluation of Education, and professional and pedagogical supervision by the Education and Teacher Training Agency, alongside the school's self-evaluation",
+      send: "an appropriate education programme and forms of support set by the school's expert committee (or the county or city office), with an individualised or special curriculum, educational rehabilitators, speech therapists, social pedagogues and teaching assistants",
     },
     context:
       "Schools teach in Croatian, with a foreign language from Grade 1. Use Croatian places, names and euro amounts where a local example helps.",
@@ -188,6 +194,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the national curriculum of the Ministry of Education, Sport and Youth",
       stages: "primary school (Primary 1 to 6), gymnasium (lower secondary, Gymnasium 1 to 3) and lyceum (upper secondary, Lyceum 1 to 3)",
       exams: "the Pancyprian examinations at the end of the lyceum",
+      inspection: "the Inspectorates of the Ministry of Education: inspectors supervise public and private schools, and teams of inspectors carry out major inspections of a school as a whole",
+      send: "special support under the special education laws: an Individual Educational Programme (IEP) drawn up by a multi-disciplinary group with the parents, special units and resource rooms in mainstream schools, pupil assistants, and the coordinators of special education",
     },
     context:
       "Public schools teach in Greek, with English taught as a subject; many private schools teach in English. Use Cypriot places, names and euro amounts where a local example helps.",
@@ -291,6 +299,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the national core curriculum of the Finnish National Agency for Education (EDUFI), from which each municipality writes its local curriculum",
       stages: "pre-primary education (age 6), basic education (Grades 1 to 9) and general upper secondary (Upper Secondary 1 to 3)",
       exams: "no national tests in basic education; the matriculation examination at the end of general upper secondary",
+      inspection: "no school inspection: national evaluations by the Finnish Education Evaluation Centre (FINEEC), the education provider's own self-evaluation, and monitoring by the Regional State Administrative Agencies",
+      send: "support in tiers: group-based support first, then pupil-specific support measures by an administrative decision of the education provider, with special education teachers, SEN teachers and teaching assistants",
     },
     context:
       "Schools teach in Finnish or Swedish. Education is compulsory until 18. Use Finnish places, names and euro amounts where a local example helps.",
@@ -370,6 +380,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the national curricula of the Ministry of Education and the Institute of Educational Policy",
       stages: "primary school (Primary 1 to 6), gymnasio (lower secondary, Gymnasio 1 to 3) and lykeio (upper secondary, Lykeio 1 to 3)",
       exams: "end-of-year school exams in gymnasio and lykeio, and the Panhellenic examinations for university entry (a national baccalaureate is under discussion, not law)",
+      inspection: "the external evaluation of schools under law 4692/2020 by the Regional Council of Supervisors of Quality in Education (PESEP), after the school's annual internal evaluation report, with the Authority for Quality Assurance in Primary and Secondary Education (ADIPPDE)",
+      send: "special education: assessment by a KEDASY (Centre for Interdisciplinary Assessment, Counseling and Support), which also decides the school placement, a Personalized Education Programme, the school's Committee of Interdisciplinary Support (EDY), integration classes and parallel-support teachers",
     },
     context:
       "Schools teach in Greek, with English from the early grades. Use Greek places, names and euro amounts where a local example helps.",
@@ -390,6 +402,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the National Core Curriculum (NAT 2020) and the framework curricula built on it",
       stages: "primary school (Grades 1 to 8, in lower and upper stages) and secondary school (to Grade 12, in gymnasium, technical or vocational schools)",
       exams: "the national competence measurements, and the school-leaving examination (erettsegi) at the end of secondary school",
+      inspection: "the national educational and professional inspection (tanfelugyelet) run by the Educational Authority (Oktatasi Hivatal) in five-year cycles, with the school's self-evaluation and a five-year action plan afterwards",
+      send: "special educational needs set by the expert opinion of the expert committee, an individual development plan where needed, and support from the Integrated Special Education Methodology Institutions (ISEMI) and mobile special educational professionals",
     },
     context:
       "Schools teach in Hungarian. Use Hungarian places, names and forint amounts where a local example helps.",
