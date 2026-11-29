@@ -424,6 +424,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the National Curriculum Guide of the Ministry of Education and Children",
       stages: "compulsory school (Grades 1 to 10) and upper secondary school (Upper Secondary 1 to 3)",
       exams: "the upper secondary graduation examination (studentsprof)",
+      inspection: "external evaluations organised by the Ministry of Education and Children (with the municipalities for pre-primary and compulsory schools), based on the school's internal evaluation report, a site visit, classroom observations and interviews",
+      send: "special needs education linked to the child's needs, with the parents' written approval, and an individual education plan (IEP) based on the advice of the educational-psychological service",
     },
     context:
       "Schools teach in Icelandic, with English and Danish taught as subjects. Use Icelandic places, names and krona amounts where a local example helps.",
@@ -472,6 +474,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the state standards and Skola2030 competence-based curriculum of the Ministry of Education and Science",
       stages: "basic education (Grades 1 to 9) and general secondary education (Grades 10 to 12)",
       exams: "the centralised examinations in Latvian and mathematics at the end of Grade 9 (natural sciences added from 2026-27, the foreign language as a monitoring test), and the centralised examinations at the end of Grade 12",
+      inspection: "accreditation of schools every six years: external evaluation by expert teams, organised by the State Service of Education Quality, with the decision made by the Ministry of Education and Science",
+      send: "a statement from the National or Municipal Pedagogical and Medical Commission, individual education programmes in integrated schools, assistants and speech therapists, and the inclusive education support centres",
     },
     context:
       "Schools teach in Latvian. Use Latvian places, names and euro amounts where a local example helps.",
@@ -520,6 +524,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the core objectives (kerndoelen) and attainment targets set by the Ministry of Education, Culture and Science",
       stages: "primary school (Groep 1 to 8) and secondary school in three tracks: VMBO (4 years), HAVO (5 years) and VWO (6 years)",
       exams: "the doorstroomtoets at the end of Groep 8, and the central final examinations at the end of VMBO, HAVO or VWO",
+      inspection: "the Education Inspectorate: a full inspection of every school at least once every four years, with a public inspection report",
+      send: "appropriate education under the Act on Appropriate Education: schools arrange educational support within a regional cooperation of school boards, with a special needs plan, remedial teachers and the school's internal counsellor",
     },
     context:
       "Schools teach in Dutch. Children start in Groep 1 at four. Use Dutch places, names and euro amounts where a local example helps.",
@@ -541,6 +547,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the LK20 curricula of the Norwegian Directorate for Education and Training (Udir)",
       stages: "primary school (Grades 1 to 7), lower secondary (Grades 8 to 10) and upper secondary (Vg1 to Vg3)",
       exams: "the national tests in Grades 5, 8 and 9, the Grade 10 exam, and upper secondary exams",
+      inspection: "inspections by the County Governor, combining guidance and inspection, with supervision by the municipality and the national Quality Assessment System of the Norwegian Directorate for Education and Training",
+      send: "special education by an individual administrative decision, after an assessment by the educational-psychological service with the parents' written approval, and an individual education plan (IEP) evaluated in an annual report",
     },
     context:
       "Schools teach in Norwegian (Bokmal or Nynorsk), with English from Grade 1; LK20 stresses deep learning and three interdisciplinary topics. Use Norwegian places, names and krone amounts where a local example helps.",
@@ -585,6 +593,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the Essential Learnings (Aprendizagens Essenciais) and the Students' Profile at the End of Compulsory Schooling",
       stages: "basic education in three cycles (1st cycle, Grades 1 to 4; 2nd cycle, Grades 5 and 6; 3rd cycle, Grades 7 to 9) and secondary education (Grades 10 to 12)",
       exams: "the ModA learning monitoring tests in Grades 4 and 6, the final tests (provas finais) in Grade 9, and the exames nacionais at the end of secondary education",
+      inspection: "the external evaluation of schools by the Inspectorate-General of Education and Science (IGEC), with teams of two inspectors and two outside experts, alongside the school's self-evaluation (Madeira and the Azores have their own regional inspectorates)",
+      send: "inclusive education under Decree-Law 54/2018: measures to support learning and inclusion in three levels, proposed by the school's Multidisciplinary Team for Inclusive Education (EMAEI), an individual educational programme and an individual transition plan where the curriculum is significantly adapted, special education teachers, and the Inclusion Resource Centres (CRI)",
     },
     context:
       "Schools teach in Portuguese. Use Portuguese places, names and euro amounts where a local example helps.",
@@ -605,6 +615,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the framework plans and school curricula of the Ministry of Education and Research",
       stages: "primary school (the preparatory class and Grades 1 to 4), lower secondary or gymnasium (Grades 5 to 8) and high school (Grades 9 to 12)",
       exams: "the national assessments in Grades 2, 4 and 6, the Evaluarea Nationala at the end of Grade 8, and the baccalaureate at the end of high school",
+      inspection: "external evaluation by the Romanian Agency for Quality Assurance in Pre-academic Education (ARACIP), which issues a quality certificate, and school inspection by the County School Inspectorates, with the school's Commission for Evaluation and Quality Assurance (CEAC)",
+      send: "children with special educational needs integrated into mainstream schools with support teachers and psycho-pedagogic specialists, and resource centres for integrated education",
     },
     context:
       "Schools teach in Romanian. Use Romanian places, names and leu amounts where a local example helps.",
@@ -625,6 +637,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the national curricula of the Ministry of Education",
       stages: "primary school (Grades 1 to 8, in two cycles of four years) and secondary school (Secondary 1 to 4, in gymnasium or vocational schools)",
       exams: "the final exam at the end of Grade 8 (Serbian or mother tongue, mathematics and one more subject), which with school grades decides entry to secondary school",
+      inspection: "external evaluation of schools at least once every five years by the Ministry, the school authorities and the Institute for Education Quality and Evaluation, marked 1 to 4 after the school's self-evaluation, and education inspectors who check compliance with the law",
+      send: "an Individual Education Plan (IEP), an adjusted, alternated or enriched programme built on the child's pedagogical profile, with the school's pedagogue and psychologist and pedagogical assistants where needed",
     },
     context:
       "Schools teach in Serbian, and in some areas in minority languages. Use Serbian places, names and dinar amounts where a local example helps.",
