@@ -1,0 +1,283 @@
+/* The Cyber Monday card on Today and the sidebar nudge (docs/cybermonday/21-…). */
+
+.card {
+  margin: 22px 0 0;
+  background: var(--j-chrome, #1e1138);
+  border-radius: 22px;
+  padding: 26px 28px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -70px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(91, 46, 214, 0.55), transparent 68%);
+  pointer-events: none;
+}
+.in {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.txt {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--j-lilac, #cdbcf7);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.tag svg {
+  width: 13px;
+  height: 13px;
+}
+.card h3 {
+  color: #fff;
+  font-size: 1.42rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 13px 0 0;
+  letter-spacing: -0.03em;
+  padding-right: 24px;
+}
+.sub {
+  color: var(--j-lilac, #cdbcf7);
+  font-size: 0.95rem;
+  margin: 9px 0 0;
+  max-width: 50ch;
+  line-height: 1.55;
+}
+.sub b {
+  color: #fff;
+  font-weight: 800;
+}
+.acts {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.go {
+  background: #fff;
+  color: var(--j-chrome, #1e1138);
+  font-weight: 800;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 0.93rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.go svg {
+  width: 15px;
+  height: 15px;
+}
+.later {
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #bfb2e4;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.later:hover {
+  color: #fff;
+}
+.shut {
+  position: absolute;
+  top: 13px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: #8b7fb5;
+  z-index: 2;
+}
+.shut:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.shut svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cd {
+  flex: none;
+  display: grid;
+  gap: 9px;
+  text-align: center;
+}
+.row {
+  display: flex;
+  gap: 6px;
+}
+.unit {
+  min-width: 56px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 11px;
+  padding: 9px 7px;
+}
+.unit b {
+  display: block;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.unit span {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #8b7fb5;
+  margin-top: 2px;
+}
+.ends {
+  font-size: 0.76rem;
+  color: #8b7fb5;
+  font-weight: 600;
+  margin: 0;
+}
+
+.card :focus-visible {
+  outline: 3px solid var(--j-lilac, #cdbcf7);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .card {
+    padding: 22px 20px;
+  }
+  .in {
+    gap: 18px;
+  }
+  .cd {
+    flex: 1 1 100%;
+  }
+  .row {
+    justify-content: space-between;
+  }
+  .unit {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* The already-yearly state. */
+.ok {
+  margin: 22px 0 0;
+  background: var(--j-card, #fff);
+  border: 1px solid var(--j-line-2, #ded8ee);
+  border-radius: 22px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.okIcon {
+  width: 22px;
+  height: 22px;
+  color: var(--j-ok, #0f8a63);
+  flex: none;
+}
+.okText {
+  flex: 1;
+  min-width: 0;
+}
+.okText b {
+  color: var(--j-ink, #1d1730);
+  font-weight: 800;
+}
+.okText p {
+  font-size: 0.93rem;
+  color: var(--j-muted, #5f5876);
+  margin: 2px 0 0;
+}
+.okShut {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: var(--j-faint, #8e87a4);
+}
+.okShut:hover {
+  background: var(--j-tint, #f1ecfc);
+}
+.okShut svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* The sidebar nudge. Deliberately NOT purple: the resources meter sits just
+   below it, and purple means resource cost there. */
+.nudge {
+  display: block;
+  margin: 0 4px 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 13px 14px;
+  text-decoration: none;
+}
+.nudge:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+.nudge b {
+  display: block;
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.nudge span {
+  display: block;
+  color: #bfb2e4;
+  font-size: 0.76rem;
+  margin-top: 3px;
+  line-height: 1.45;
+}
+.nudge .nudgeTick {
+  display: inline-block;
+  margin-top: 9px;
+  background: #fff;
+  color: var(--j-chrome, #1e1138);
+  font-weight: 800;
+  font-size: 0.76rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}

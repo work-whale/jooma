@@ -24,6 +24,7 @@ import {
   usableProrationDate,
   type IntervalSwitchKind,
 } from "@/app/lib/interval-switch";
+import { cyberMondaySwitchCoupon } from "@/app/lib/cyber-monday";
 
 // Moves an existing subscriber between monthly and yearly billing on the plan
 // they already have. Which way, and when, is decided by intervalSwitchKind in
@@ -189,12 +190,18 @@ function carriesAmbassadorDiscount(sub: Stripe.Subscription, ids: AmbassadorCode
  * keeps the value they were promised and never gets a first-month offer off a
  * whole year. Any OTHER code is a first-month discount that applies to monthly
  * billing only, so moving to yearly clears it, as before.
+ *
+ * CYBER MONDAY 2026 comes first: on the way to yearly before the deadline the
+ * first year gets 50% off (app/lib/cyber-monday.ts), which is worth more than
+ * any code it replaces, an ambassador's included.
  */
 function discountChange(
   sub: Stripe.Subscription,
   to: BillingInterval,
   ambassador: AmbassadorCodeIds | null,
 ): { discounts: ReturnType<typeof discountsForInterval> } | null {
+  const cyberMonday = cyberMondaySwitchCoupon(to);
+  if (cyberMonday) return { discounts: [{ coupon: cyberMonday }] };
   if (carriesAmbassadorDiscount(sub, ambassador)) {
     return { discounts: discountsForInterval(to, ambassador!) };
   }
@@ -210,6 +217,25 @@ function losesDiscount(
 ): boolean {
   const change = discountChange(sub, to, ambassador);
   return change !== null && change.discounts === "";
+}
+
+/**
+ * After a DECLINED Cyber Monday switch: take the Cyber Monday coupon back off
+ * the subscription, which is still monthly, so it cannot discount their next
+ * monthly bill. Other discounts are left as they are. A no-op when Stripe kept
+ * the coupon pending with the rest of the update.
+ */
+async function removeCyberMondayDiscount(subscriptionId: string, couponId: string): Promise<void> {
+  const now = await stripe.subscriptions.retrieve(subscriptionId, { expand: ["discounts"] });
+  const all = (now.discounts ?? []).filter((d): d is Stripe.Discount => typeof d === "object" && d !== null);
+  const couponOf = (d: Stripe.Discount) => {
+    const raw = d as unknown as { source?: { coupon?: string | { id: string } | null }; coupon?: string | { id: string } | null };
+    const c = raw.source?.coupon ?? raw.coupon;
+    return typeof c === "string" ? c : c?.id;
+  };
+  if (!all.some((d) => couponOf(d) === couponId)) return;
+  const keep = all.filter((d) => couponOf(d) !== couponId).map((d) => ({ discount: d.id }));
+  await stripe.subscriptions.update(subscriptionId, { discounts: keep.length ? keep : "" });
 }
 
 function errorMessage(err: unknown): string | null {
@@ -262,7 +288,11 @@ export async function GET(req: NextRequest) {
     // "now". The proration date is stamped here and sent back with the POST,
     // so the charge is calculated at the same second as this figure.
     const prorationDate = Math.floor(Date.now() / 1000);
+    // Cyber Monday: the preview carries the same coupon the switch will, so the
+    // confirmation quotes the discounted charge (sandbox: Pro, £28.00).
+    const cyberMonday = cyberMondaySwitchCoupon(to);
     const preview = await stripe.invoices.createPreview({
+      ...(cyberMonday ? { discounts: [{ coupon: cyberMonday }] } : {}),
       subscription: sub.id,
       subscription_details: {
         items: [{ id: item.id, price: nextPriceId, quantity: item.quantity ?? 1 }],
@@ -348,7 +378,13 @@ export async function POST(req: NextRequest) {
     const prorationDate =
       usableProrationDate(body?.prorationDate, Math.floor(Date.now() / 1000)) ?? undefined;
 
+    // Cyber Monday: half off the yearly line of the proration invoice, so the
+    // charge today is half the year less the unused month. The coupon, not the
+    // code: Stripe refuses a minimum-amount promotion code on an update. It is
+    // accepted alongside pending_if_incomplete (measured in the sandbox).
+    const cyberMonday = cyberMondaySwitchCoupon(to);
     const updated = await stripe.subscriptions.update(sub.id, {
+      ...(cyberMonday ? { discounts: [{ coupon: cyberMonday }] } : {}),
       items: [{ id: item.id, price: nextPriceId, quantity }],
       proration_behavior: "always_invoice",
       payment_behavior: "pending_if_incomplete",
@@ -366,6 +402,13 @@ export async function POST(req: NextRequest) {
       if (invoiceId && open) {
         await stripe.invoices.voidInvoice(invoiceId).catch((err) => {
           console.error("[stripe/switch-interval] could not void declined invoice", err);
+        });
+      }
+      // A coupon that stayed on the still-monthly subscription would take 50%
+      // off their next MONTHLY bill. Put the discounts back as they were.
+      if (cyberMonday) {
+        await removeCyberMondayDiscount(sub.id, cyberMonday).catch((err) => {
+          console.error("[stripe/switch-interval] could not remove the Cyber Monday coupon after a decline", err);
         });
       }
       return NextResponse.json(

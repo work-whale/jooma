@@ -34,6 +34,7 @@ import ToolSearch from "@/app/components/layout/ToolSearch";
 import { AccountLinks, type Account } from "@/app/components/v2/AccountLinks";
 import { ToolTile } from "@/app/components/v2/Squircle";
 import PlanCountdown from "./PlanCountdown";
+import { CyberMondayNudge } from "./CyberMondayCard";
 import styles from "./SideNavV2.module.css";
 
 /*
@@ -318,6 +319,8 @@ export default function SideNavV2({
         )}
 
         <div className={styles.foot}>
+          {/* Cyber Monday 2026: the quiet second ask, not on the collapsed rail. */}
+          {!mini && <CyberMondayNudge />}
           {credits.metered && (
             <div className={styles.meters}>
               <div className={`${styles.meter} ${styles[`meter_${state}`]}`} data-testid="sidebar-resources">

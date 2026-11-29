@@ -5,7 +5,9 @@
   position: fixed;
   left: 16px;
   right: 16px;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  /* --promo-bar-h: lifted above a promotion bar while one shows (the Cyber
+     Monday bar sets it), so the two never overlap. */
+  bottom: calc(16px + var(--promo-bar-h, 0px) + env(safe-area-inset-bottom, 0px));
   z-index: 70;
   max-width: 440px;
   padding: 14px 16px;

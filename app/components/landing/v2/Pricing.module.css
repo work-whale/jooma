@@ -97,6 +97,19 @@
   color: var(--j-lilac);
 }
 
+/* Cyber Monday: the normal yearly price, struck, above the offer price. */
+.was {
+  margin: 16px 0 -8px;
+  font-size: 0.9rem;
+  color: var(--j-faint);
+}
+.was s {
+  text-decoration-thickness: 1.5px;
+}
+.cardPro .was {
+  color: var(--j-lilac);
+}
+
 .note {
   font-size: 0.84rem;
   color: var(--j-faint);

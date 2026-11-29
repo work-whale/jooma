@@ -22,6 +22,7 @@ import UpgradeButton from "./UpgradeButton";
 import CancelDowngradeButton from "./CancelDowngradeButton";
 import BillingChangePanel from "./BillingChangePanel";
 import { pickerDiffLine } from "@/app/lib/pricing-view";
+import { CYBER_MONDAY, cyberMondayMaxSavingPercent } from "@/app/lib/cyber-monday";
 import type { AccountPlan } from "@/app/lib/plan-config";
 
 /*
@@ -95,6 +96,9 @@ export default function PlanPicker({
   initialInterval = null,
   /** Jooma 4.5 Step 7: the prompt that opened the picker (?from=). */
   sourcePrompt = null,
+  /** Cyber Monday 2026 is running (checked on the server): yearly cards that
+   *  checkout or the switch will discount show the half price first year. */
+  cyberMonday = false,
 }: {
   plans: PlanId[];
   current: PlanId;
@@ -113,6 +117,7 @@ export default function PlanPicker({
   initialPlan?: PlanId | null;
   initialInterval?: BillingInterval | null;
   sourcePrompt?: string | null;
+  cyberMonday?: boolean;
 }) {
   /*
    * Jooma 4.5 picker (spec Step 4): with no subscription to change, the cards
@@ -140,7 +145,9 @@ export default function PlanPicker({
    */
   const [interval, setIntervalChoice] = useState<BillingInterval>(
     hasSubscription
-      ? subscriptionInterval
+      ? // A link that names the interval wins (the Cyber Monday card sends a
+        // monthly subscriber to ?interval=year, the switch they came for).
+        (initialInterval ?? subscriptionInterval)
       : hasUnusedCode
         ? "month"
         : (initialInterval ?? DEFAULT_INTERVAL),
@@ -170,6 +177,25 @@ export default function PlanPicker({
     const fullPence = Math.round((PLANS[id].priceMonthly ?? 0) * 100);
     const pick = betterFirstMonthDiscount(fullPence, offer, code);
     return pick === "offer" ? TRIAL_OFFER_DISCOUNT : pick === "code" ? code : null;
+  };
+
+  /**
+   * Whether this card's yearly price gets Cyber Monday's 50% off.
+   *
+   * A purchase (checkout applies it) or a monthly subscriber's switch to
+   * yearly that happens NOW (the switch applies it). A switch to a cheaper
+   * plan waits for renewal, after the offer, and a move between yearly plans
+   * goes through the upgrade route, so neither shows it.
+   */
+  const cyberMondayFor = (id: PlanId): boolean => {
+    if (!cyberMonday || interval !== "year") return false;
+    const move = moveFor(id);
+    if (move === "buy") return true;
+    return (
+      move === "billing" &&
+      subscriptionInterval === "month" &&
+      (PLANS[id].priceMonthly ?? 0) >= (PLANS[current].priceMonthly ?? 0)
+    );
   };
 
   /** The card for the plan AND interval they already have. */
@@ -285,8 +311,31 @@ export default function PlanPicker({
       <BillingToggle
         value={interval}
         onChange={chooseInterval}
-        savePercent={maxYearlySavingPercent(plans)}
+        savePercent={cyberMonday ? cyberMondayMaxSavingPercent() : maxYearlySavingPercent(plans)}
       />
+
+      {cyberMonday && (!hasSubscription || subscriptionInterval === "month") && (
+        <p
+          role="status"
+          data-testid="cm-picker-note"
+          className="rounded-xl px-4 py-3 mb-3 text-sm font-medium"
+          style={{ backgroundColor: "var(--j-chrome)", color: "#fff" }}
+        >
+          <b>Cyber Monday: {CYBER_MONDAY.percentOff}% off your first year on yearly plans.</b>{" "}
+          {interval === "year" ? (
+            <span style={{ color: "var(--j-lilac)" }}>Applied for you, no code needed. Ends Sunday at midnight.</span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => chooseInterval("year")}
+              className="underline font-bold"
+              style={{ color: "var(--j-lilac)" }}
+            >
+              See yearly prices
+            </button>
+          )}
+        </p>
+      )}
 
       {onFreeTrial && (
         <p
@@ -349,14 +398,14 @@ export default function PlanPicker({
             ) : isCurrent && pendingPlan && pendingAt ? (
               <>Yours until {pendingAt}.</>
             ) : chargesToday && moveFor(id) === "buy" ? (
-              planChargeLine(id, interval, discountFor(id))
+              planChargeLine(id, interval, discountFor(id), { cyberMonday: cyberMondayFor(id) })
             ) : null;
 
           return (
             <PlanCard
               key={id}
               name={planCardName(id)}
-              {...planCardPricing(id, interval, discountFor(id))}
+              {...planCardPricing(id, interval, discountFor(id), { cyberMonday: cyberMondayFor(id) })}
               features={planFeatures(id)}
               featured={id === FEATURED}
               badge={id === FEATURED ? (accountPlan !== null ? "Recommended" : "Most popular") : undefined}

@@ -20,6 +20,7 @@ import type { BillingInterval, PlanId } from "./plans";
 import { supabaseAdmin } from "./supabase-admin";
 import { isTrialCheckout } from "./trial";
 import { isRetentionCouponId } from "./cancel-flow";
+import { CYBER_MONDAY } from "./cyber-monday";
 
 if (!process.env.STRIPE_SECRET_KEY) {
   // Fail loud at import time in any server context that needs Stripe, rather
@@ -496,4 +497,35 @@ export async function scheduleNextPhase(opts: {
     ],
     metadata: { userId },
   });
+}
+
+// ── Cyber Monday 2026 (app/lib/cyber-monday.ts) ──────────────────────────────
+
+let cyberMondayPromo: { id: string | null; at: number } | null = null;
+
+/**
+ * The Stripe id of the CYBERMONDAY promotion code, looked up by its code so the
+ * same build works against test and live keys. Cached for ten minutes per
+ * process (a miss for one minute), so a checkout does not cost an extra
+ * Stripe call each time.
+ *
+ * Null when the code does not exist, is inactive, or Stripe cannot be reached:
+ * the caller then sells at the normal price. Never block a sale over a discount.
+ */
+export async function cyberMondayPromotionCodeId(): Promise<string | null> {
+  const now = Date.now();
+  if (cyberMondayPromo && now - cyberMondayPromo.at < (cyberMondayPromo.id ? 10 : 1) * 60_000) {
+    return cyberMondayPromo.id;
+  }
+  try {
+    const list = await stripe.promotionCodes.list({ code: CYBER_MONDAY.code, active: true, limit: 1 });
+    const id = list.data[0]?.id ?? null;
+    if (!id) console.warn("[stripe] no active CYBERMONDAY promotion code");
+    cyberMondayPromo = { id, at: now };
+    return id;
+  } catch (err) {
+    console.error("[stripe] CYBERMONDAY promotion code lookup failed", err);
+    cyberMondayPromo = { id: null, at: now };
+    return null;
+  }
 }
