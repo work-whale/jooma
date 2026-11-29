@@ -182,6 +182,33 @@ test.describe("Stage 3 batch B prompts", () => {
     }
   });
 
+  // Terms read from official sources on 2026-11-29 (provenance notes name each).
+  // Nepal has no current official source for inspection: no line is invented.
+  const OFFICIAL: Record<BId, { inspection?: RegExp[]; send: RegExp[] }> = {
+    china: { inspection: [/education supervision/, /about five primary and secondary schools/], send: [/regular classes/, /special education schools/, /individualized education plan/] },
+    japan: { inspection: [/no school inspectorate/, /self-evaluation/, /school stakeholders/, /third-party/], send: [/resource rooms/, /special needs schools/] },
+    "south-korea": { inspection: [/superintendents of education/, /on-site evaluation/], send: [/Act on Special Education for Persons with Disabilities/, /special classes in regular schools/, /special education support centre/] },
+    taiwan: { inspection: [/unannounced visits/, /school inspectors/, /self-check/], send: [/Special Education Act/, /resource rooms/, /individualized education plan \(IEP\)/] },
+    vietnam: { inspection: [/accreditation/, /national standard school/], send: [/inclusive education/, /individual education plan/, /centres for the development of inclusive education/] },
+    thailand: { inspection: [/ONESQA/, /five years/, /self-assessment report \(SAR\)/], send: [/B\.E\. 2551/, /individualized education program \(IEP\)/] },
+    indonesia: { inspection: [/BAN-PDM/, /Rapor Pendidikan/], send: [/reasonable accommodation/, /Unit Layanan Disabilitas/, /\bSLB\b/] },
+    "sri-lanka": { inspection: [/internal \(self\) evaluation/, /zonal education office/, /\bSEQI\b/], send: [/special education units/, /Non-Formal and Special Education Branch/] },
+    nepal: { send: [/resource classes/, /special schools/] },
+  };
+  const SEND_UK = "SEND, the SEND Code of Practice, EHCPs and the SENCO";
+
+  test("each names its own inspection and special-needs terms, from official sources", () => {
+    for (const id of B_IDS) {
+      const want = OFFICIAL[id];
+      const text = curriculumInstruction(id);
+      const line = (uk: string) => text.split("\n").find((l) => l.startsWith(`- instead of ${uk}:`)) ?? "";
+      if (want.inspection) for (const re of want.inspection) expect(line("Ofsted"), `${id} ${re}`).toMatch(re);
+      else expect(line("Ofsted"), `${id} inspection`).toBe("");
+      for (const re of want.send) expect(line(SEND_UK), `${id} ${re}`).toMatch(re);
+      expect(PROVENANCE[id].notes, id).toMatch(/Terms \(2026-11-29\): /);
+    }
+  });
+
   test("Japan and South Korea say when their school year starts; Japan names the 2030 revision", () => {
     expect(getCurriculum("japan")!.context).toMatch(/April/);
     expect(getCurriculum("south-korea")!.context).toMatch(/March/);
