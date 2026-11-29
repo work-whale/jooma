@@ -23,6 +23,8 @@ Charged prices (measured in Stripe, which rounds the discount up): Standard **£
 | Coupon | `CYBERMONDAY-2026`: 50%, once, Standard/Pro/Max products, redeem by the deadline | same id and settings |
 | Promotion code | `CYBERMONDAY`: expires at the deadline, minimum £40 GBP | same |
 
+Both exist in **live** and test mode (live created 2026-11-30, promotion code `promo_1UhElPQzprauRkjW0W5CF1X3`, restriction to the three live products confirmed). The live code is harmless before the deploy: monthly refuses it (minimum £40), and yearly has no code box until the new code applies it.
+
 The app finds the code by name, so production needs **no new environment variables**.
 
 ## Tomorrow, in order
