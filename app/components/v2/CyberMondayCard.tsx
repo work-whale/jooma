@@ -95,7 +95,9 @@ export default function CyberMondayCard() {
           <span className={styles.tag}>
             <Lightning weight="fill" aria-hidden /> Cyber Monday
           </span>
-          <h3 data-testid="cm-card-head">{copy.head}</h3>
+          <h3 className={styles.head} data-testid="cm-card-head">
+            {copy.head}
+          </h3>
           <p className={styles.sub}>{copy.sub}</p>
           <div className={styles.acts}>
             <Link href={copy.href} className={styles.go} data-testid="cm-card-claim">
@@ -139,13 +141,15 @@ export function CyberMondayNudge() {
       className={styles.nudge}
       data-testid="cm-nudge"
     >
-      <b>50% off yearly</b>
-      <span>{line}</span>
-      {left !== null && (
-        <span className={styles.nudgeTick}>
-          {pad(Math.floor(s / 86400))}d {pad(Math.floor((s % 86400) / 3600))}h {pad(Math.floor((s % 3600) / 60))}m
-        </span>
-      )}
+      <span className={styles.nudgeTop}>
+        <b>50% off yearly</b>
+        {left !== null && (
+          <span className={styles.nudgeTick}>
+            {pad(Math.floor(s / 86400))}d {pad(Math.floor((s % 86400) / 3600))}h {pad(Math.floor((s % 3600) / 60))}m
+          </span>
+        )}
+      </span>
+      <span className={styles.nudgeLine}>{line}</span>
     </Link>
   );
 }

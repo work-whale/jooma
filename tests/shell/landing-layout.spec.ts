@@ -1,4 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
+import { cyberMondayActive } from "@/app/lib/cyber-monday";
+
+// Cyber Monday 2026: the cards open on Yearly with the offer until the deadline.
+const CM = cyberMondayActive();
 
 /*
  * The landing page's layout, signed out: the header that follows the page down,
@@ -103,6 +107,15 @@ test.describe("pricing", () => {
     // The table opens on monthly; the radio itself is visually hidden.
     await page.locator('#pricing label[data-option="year"]').click();
     const standard = card(page, "Standard");
+    if (CM) {
+      // Cyber Monday: the half price first year leads, the normal year struck.
+      await expect(standard.getByText("£23.99", { exact: true })).toBeVisible();
+      await expect(standard.getByText("for your first year", { exact: true })).toBeVisible();
+      await expect(standard.getByText("£1.99 a month. Then £47.99 a year")).toBeVisible();
+      await expect(card(page, "Pro").getByText("£35.99", { exact: true })).toBeVisible();
+      await expect(card(page, "Max").getByText("£71.99", { exact: true })).toBeVisible();
+      return;
+    }
     await expect(standard.getByText("£3.99", { exact: true })).toBeVisible();
     await expect(standard.getByText("a month", { exact: true })).toBeVisible();
     await expect(standard.getByText("£47.99 billed yearly")).toBeVisible();
@@ -112,7 +125,9 @@ test.describe("pricing", () => {
   });
 
   test("monthly shows the monthly price, with the yearly option under it (Step 4.5)", async ({ page }) => {
-    // The table opens on monthly, so no click is needed.
+    // The table opens on monthly, so no click is needed (on yearly while Cyber
+    // Monday runs, so then it is one click back).
+    if (CM) await page.locator('#pricing label[data-option="month"]').click();
     const standard = card(page, "Standard");
     await expect(standard.getByText("£4.99", { exact: true })).toBeVisible();
     await expect(standard.getByText(/billed yearly/)).toHaveCount(0);

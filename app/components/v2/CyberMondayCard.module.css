@@ -49,7 +49,9 @@
   width: 13px;
   height: 13px;
 }
-.card h3 {
+/* Two classes, so Today's own heading rules (.today h3 and the like) cannot
+   paint this dark-on-dark. */
+.card .head {
   color: #fff;
   font-size: 1.42rem;
   font-weight: 800;
@@ -243,41 +245,53 @@
 }
 
 /* The sidebar nudge. Deliberately NOT purple: the resources meter sits just
-   below it, and purple means resource cost there. */
+   below it, and purple means resource cost there. Small on purpose (the second
+   ask, not the first), and gone on short screens, where the sidebar has no
+   room to spare and it would squeeze the plan block onto the meter. */
 .nudge {
   display: block;
-  margin: 0 4px 12px;
+  margin: 0 4px 10px;
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 14px;
-  padding: 13px 14px;
+  border-radius: 12px;
+  padding: 9px 12px;
   text-decoration: none;
+  flex: none;
 }
 .nudge:hover {
   background: rgba(255, 255, 255, 0.11);
 }
+.nudgeTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
 .nudge b {
-  display: block;
   color: #fff;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
-.nudge span {
+.nudgeLine {
   display: block;
   color: #bfb2e4;
-  font-size: 0.76rem;
-  margin-top: 3px;
-  line-height: 1.45;
+  font-size: 0.74rem;
+  margin-top: 2px;
+  line-height: 1.4;
 }
-.nudge .nudgeTick {
-  display: inline-block;
-  margin-top: 9px;
+.nudgeTick {
+  flex: none;
   background: #fff;
   color: var(--j-chrome, #1e1138);
   font-weight: 800;
-  font-size: 0.76rem;
-  padding: 6px 12px;
+  font-size: 0.7rem;
+  padding: 3px 8px;
   border-radius: 999px;
   font-variant-numeric: tabular-nums;
+}
+@media (max-height: 800px) {
+  .nudge {
+    display: none;
+  }
 }

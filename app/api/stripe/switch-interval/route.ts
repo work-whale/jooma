@@ -24,7 +24,7 @@ import {
   usableProrationDate,
   type IntervalSwitchKind,
 } from "@/app/lib/interval-switch";
-import { cyberMondaySwitchCoupon } from "@/app/lib/cyber-monday";
+import { CYBER_MONDAY, cyberMondaySwitchCoupon } from "@/app/lib/cyber-monday";
 
 // Moves an existing subscriber between monthly and yearly billing on the plan
 // they already have. Which way, and when, is decided by intervalSwitchKind in
@@ -199,9 +199,19 @@ function discountChange(
   sub: Stripe.Subscription,
   to: BillingInterval,
   ambassador: AmbassadorCodeIds | null,
-): { discounts: ReturnType<typeof discountsForInterval> } | null {
+): { discounts: ReturnType<typeof discountsForInterval> | { discount: string }[] } | null {
   const cyberMonday = cyberMondaySwitchCoupon(to);
   if (cyberMonday) return { discounts: [{ coupon: cyberMonday }] };
+  // Back to monthly during the trial after taking the offer on yearly: the
+  // coupon must not come with them, or it would halve their first MONTHLY
+  // charge. Any other discount on the subscription is kept.
+  if (to === "month" && carriesCyberMondayCoupon(sub)) {
+    const keep = (sub.discounts ?? [])
+      .filter((d): d is Stripe.Discount => typeof d === "object" && d !== null)
+      .filter((d) => couponIdOf(d) !== CYBER_MONDAY.couponId)
+      .map((d) => ({ discount: d.id }));
+    return { discounts: keep.length ? keep : "" };
+  }
   if (carriesAmbassadorDiscount(sub, ambassador)) {
     return { discounts: discountsForInterval(to, ambassador!) };
   }
@@ -219,22 +229,31 @@ function losesDiscount(
   return change !== null && change.discounts === "";
 }
 
+/** The coupon behind a subscription discount, however Stripe shapes it. */
+function couponIdOf(d: Stripe.Discount): string | undefined {
+  const raw = d as unknown as { source?: { coupon?: string | { id: string } | null }; coupon?: string | { id: string } | null };
+  const c = raw.source?.coupon ?? raw.coupon;
+  return typeof c === "string" ? c : c?.id;
+}
+
+function carriesCyberMondayCoupon(sub: Stripe.Subscription): boolean {
+  return (sub.discounts ?? []).some(
+    (d) => typeof d === "object" && d !== null && couponIdOf(d) === CYBER_MONDAY.couponId,
+  );
+}
+
 /**
  * After a DECLINED Cyber Monday switch: take the Cyber Monday coupon back off
  * the subscription, which is still monthly, so it cannot discount their next
- * monthly bill. Other discounts are left as they are. A no-op when Stripe kept
- * the coupon pending with the rest of the update.
+ * monthly bill. Other discounts are left as they are. Measured in the sandbox
+ * (2026-11-30): Stripe holds the discount inside pending_update on a decline,
+ * so this is normally a no-op; it stays as a backstop.
  */
 async function removeCyberMondayDiscount(subscriptionId: string, couponId: string): Promise<void> {
   const now = await stripe.subscriptions.retrieve(subscriptionId, { expand: ["discounts"] });
   const all = (now.discounts ?? []).filter((d): d is Stripe.Discount => typeof d === "object" && d !== null);
-  const couponOf = (d: Stripe.Discount) => {
-    const raw = d as unknown as { source?: { coupon?: string | { id: string } | null }; coupon?: string | { id: string } | null };
-    const c = raw.source?.coupon ?? raw.coupon;
-    return typeof c === "string" ? c : c?.id;
-  };
-  if (!all.some((d) => couponOf(d) === couponId)) return;
-  const keep = all.filter((d) => couponOf(d) !== couponId).map((d) => ({ discount: d.id }));
+  if (!all.some((d) => couponIdOf(d) === couponId)) return;
+  const keep = all.filter((d) => couponIdOf(d) !== couponId).map((d) => ({ discount: d.id }));
   await stripe.subscriptions.update(subscriptionId, { discounts: keep.length ? keep : "" });
 }
 

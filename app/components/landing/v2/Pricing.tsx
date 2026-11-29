@@ -41,6 +41,7 @@ export default function Pricing({ cyberMonday = false }: { cyberMonday?: boolean
   const [interval, setInterval] = useState<Interval>(cyberMonday ? "year" : "month");
   const [pending, setPending] = useState<string | null>(null);
   const cards = pricingCards(interval, { cyberMonday });
+  const anyWas = cards.some((c) => c.was);
 
   async function choose(card: PricingCard) {
     setPending(card.id);
@@ -95,15 +96,26 @@ export default function Pricing({ cyberMonday = false }: { cyberMonday?: boolean
                 {card.badge && <span className={styles.badge}>{card.badge}</span>}
                 <h3 className={styles.name}>{card.name}</h3>
                 <p className={styles.tagline}>{card.tagline}</p>
-                {card.was && (
+                {card.was ? (
                   <p className={styles.was} data-testid={`pricing-${card.id}-was`}>
                     Normally <s>{card.was}</s> a year
                   </p>
+                ) : (
+                  // Free has nothing struck; an empty row the same height keeps
+                  // its button in line with Standard's and Max's.
+                  anyWas && (
+                    <p className={styles.was} aria-hidden="true">
+                      &nbsp;
+                    </p>
+                  )
                 )}
-                <p className={styles.price} data-testid={`pricing-${card.id}-price`}>
+                <p
+                  className={`${styles.price} ${anyWas ? styles.priceStack : ""}`}
+                  data-testid={`pricing-${card.id}-price`}
+                >
                   <span key={card.price}>{card.price}</span> <small>{card.per}</small>
                 </p>
-                <p className={styles.note}>{card.note}</p>
+                <p className={`${styles.note} ${anyWas ? styles.noteTall : ""}`}>{card.note}</p>
                 <button
                   type="button"
                   className={`${styles.cta} ${card.id === "free" ? styles.ctaGhost : ""} ${
