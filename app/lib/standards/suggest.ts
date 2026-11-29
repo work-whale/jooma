@@ -143,6 +143,12 @@ const CONCEPTS: Concept[] = [
   { typed: /(?<![\p{L}])matem[áa]tica(?![\p{L}])/iu, tiers: [/math/i] },
   { typed: /(?<![\p{L}])ci[êe]ncias(?![\p{L}])/iu, tiers: [/(?<!social )scien/i] },
   { typed: /(?<![\p{L}])(ingl[êe]s|l[íi]ngua inglesa)(?![\p{L}])/iu, tiers: [/\benglish\b/i] },
+  // Finland's äidinkieli ja kirjallisuus (Finnish) is listed as "Finnish";
+  // subjects typed in Finnish. In England "Finnish" finds no such subject.
+  { typed: /(?<![\p{L}])(finnish|suomi|suomen kieli|äidinkieli)(?![\p{L}])/iu, tiers: [/^finnish$/i] },
+  { typed: /(?<![\p{L}])matematiikka(?![\p{L}])/iu, tiers: [/math/i] },
+  { typed: /(?<![\p{L}])(ympäristöoppi|biologia|fysiikka|kemia|luonnontieteet?)(?![\p{L}])/iu, tiers: [/(?<!social )scien/i] },
+  { typed: /(?<![\p{L}])englanti(?![\p{L}])/iu, tiers: [/\benglish\b/i] },
   // Not "éducation physique": that is PE.
   { typed: /\b(svt|(?<!éducation )physique|chimie|questionner le monde|sciences et technologie|enseignement scientifique)\b/i, tiers: [/(?<!social )scien/i] },
   { typed: /\b(anglais|langues? vivantes?|lve|lver)\b/i, tiers: [/\benglish\b/i] },
@@ -171,13 +177,14 @@ export function matchingSubjects(typed: string | null | undefined, subjects: str
  * A science discipline a teacher might type, and the strands that hold it
  * where one Science subject holds several: France from 5e (Physique-chimie,
  * SVT, and in the lycée "Spécialité physique-chimie", "Spécialité SVT") and
- * Sweden from grade 4 (Fysik, Kemi, Biologi). Live run 2026-11-29: "Physics"
+ * Sweden from grade 4 (Fysik, Kemi, Biologi), Finland from grade 7
+ * ("Fysiikka: ...", "Kemia: ...", "Biologia: ..."). Live run 2026-11-29: "Physics"
  * in terminale got SVT rock-dating objectives without this.
  */
 const DISCIPLINES: { typed: RegExp; strand: RegExp }[] = [
-  { typed: /\b(physics|fysik)\b|(?<!éducation )physique/i, strand: /^(spécialité )?physique-chimie\b|^fysik\b/i },
-  { typed: /\b(chemistry|chimie|kemi)\b/i, strand: /^(spécialité )?physique-chimie\b|^kemi\b/i },
-  { typed: /\b(biology|biologi|geology|svt)\b|\b(life|earth) sciences?\b/i, strand: /^(spécialité )?svt\b|^biologi\b/i },
+  { typed: /\b(physics|fysik|fysiikka)\b|(?<!éducation )physique/i, strand: /^(spécialité )?physique-chimie\b|^fysik\b|^fysiikka:/i },
+  { typed: /\b(chemistry|chimie|kemi|kemia)\b/i, strand: /^(spécialité )?physique-chimie\b|^kemi\b|^kemia:/i },
+  { typed: /\b(biology|biologi|biologia|geology|svt)\b|\b(life|earth) sciences?\b/i, strand: /^(spécialité )?svt\b|^biologi\b|^biologia:/i },
 ];
 
 /** The statements of the typed discipline's strands; all of them when the

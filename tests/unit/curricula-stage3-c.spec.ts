@@ -97,7 +97,7 @@ const YEARS: Record<CId, { label: string; age: number }[]> = {
 const ENGLISH_DEFAULT = C_IDS.filter((id) => C[id].lang === "en-GB");
 const ownText = (text: string) => text.split("\n").map((l) => (l.startsWith("- instead of ") ? l.slice(l.indexOf(": ") + 2) : l)).join("\n");
 
-const WITH_STATEMENTS = new Set<string>(["norway", "sweden", "france"]);
+const WITH_STATEMENTS = new Set<string>(["norway", "sweden", "france", "finland"]);
 
 test.describe("Stage 3 batch C entries", () => {
   test("the twenty-nine exist, verified, in batch C, under Europe", () => {
@@ -159,7 +159,7 @@ test.describe("Stage 3 batch C entries", () => {
       expect(p.notes, id).toMatch(/Stage 3 batch C \(2026-11-27\)/);
       expect(p.notes, id).toMatch(/Confirmed|workbook, checked/);
       expect(p.notes, id).toMatch(/licen[cs]e/i);
-      expect(p.notes, id).toMatch(WITH_STATEMENTS.has(id) ? /Statements \(2026-11-28/ : /Profile only/);
+      expect(p.notes, id).toMatch(WITH_STATEMENTS.has(id) ? /Statements \(2026-11-2[89]/ : /Profile only/);
       expect(p.notes, id).not.toMatch(/[–—]/);
     }
   });

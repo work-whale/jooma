@@ -1,0 +1,2431 @@
+{
+ "source": {
+  "title": "National core curriculum for basic education 2014 (OPH), ePerusteet snapshot of 2026-11-29",
+  "file": "docs/standards/finland/eperusteet-snapshot.json",
+  "url": "https://eperusteet.opintopolku.fi/#/fi/perusopetus/419550",
+  "licence": "https://finlex.fi/fi/lainsaadanto/1961/404",
+  "credit": "Perusopetuksen opetussuunnitelman perusteet 2014 (National core curriculum for basic education 2014), Finnish National Agency for Education (OPH/EDUFI), regulation 104/011/2014 as amended, from ePerusteet, https://eperusteet.opintopolku.fi/. Statements are the objectives of instruction for Finnish language and literature, mathematics, environmental studies, biology, physics, chemistry and English (A1), quoted from the official Finnish text and edited by Jooma into a list. Regulations issued by authorities are not protected by copyright in Finland (Tekijänoikeuslaki 404/1961, 9 §)."
+ },
+ "statements": [
+  {
+   "id": "fi-pops-712828",
+   "code": "T1",
+   "subject": "Finnish",
+   "strand": "Vuorovaikutustilanteissa toimiminen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "opastaa oppilasta vahvistamaan taitoaan toimia rakentavasti erilaisissa viestintäympäristöissä ja ilmaisemaan mielipiteensä"
+  },
+  {
+   "id": "fi-pops-712829",
+   "code": "T2",
+   "subject": "Finnish",
+   "strand": "Vuorovaikutustilanteissa toimiminen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta huomaamaan omien kielellisten ja viestinnällisten valintojensa vaikutuksia ja huomioimaan toisten tarpeita ryhmäviestintätilanteissa"
+  },
+  {
+   "id": "fi-pops-715230",
+   "code": "T3",
+   "subject": "Finnish",
+   "strand": "Vuorovaikutustilanteissa toimiminen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta käyttämään luovuuttaan ja ilmaisemaan itseään monipuolisesti erilaisissa viestintä- ja esitystilanteissa, myös draaman avulla"
+  },
+  {
+   "id": "fi-pops-715231",
+   "code": "T4",
+   "subject": "Finnish",
+   "strand": "Vuorovaikutustilanteissa toimiminen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "kannustaa oppilasta kehittämään myönteistä viestijäkuvaa sekä halua ja kykyä toimia erilaisissa, myös monimediaisissa vuorovaikutustilanteissa"
+  },
+  {
+   "id": "fi-pops-715232",
+   "code": "T5",
+   "subject": "Finnish",
+   "strand": "Tekstien tulkitseminen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta sujuvoittamaan lukutaitoaan ja käyttämään tekstin ymmärtämisen strategioita sekä tarkkailemaan ja arvioimaan omaa lukemistaan"
+  },
+  {
+   "id": "fi-pops-715233",
+   "code": "T6",
+   "subject": "Finnish",
+   "strand": "Tekstien tulkitseminen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "opastaa oppilasta kehittämään monimuotoisten tekstien erittelyn, arvioinnin ja tulkitsemisen taitoja ja laajentamaan sana- ja käsitevarantoaan sekä edistämään ajattelutaitojaan"
+  },
+  {
+   "id": "fi-pops-715234",
+   "code": "T7",
+   "subject": "Finnish",
+   "strand": "Tekstien tulkitseminen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta tiedonhankintaan, monipuolisten tiedonlähteiden käyttöön ja tiedon luotettavuuden arviointiin"
+  },
+  {
+   "id": "fi-pops-715235",
+   "code": "T8",
+   "subject": "Finnish",
+   "strand": "Tekstien tulkitseminen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "kannustaa oppilasta kehittämään kirjallisuudentuntemusta ja kiinnostustaan lapsille ja nuorille tarkoitettua kirjallisuutta, media- ja muita tekstejä kohtaan, luomalla mahdollisuuksia myönteisiin lukukokemuksiin ja -elämyksiin, tiedonhalun tyydyttämiseen sekä lukukokemusten jakamiseen, myös monimediaisissa ympäristöissä"
+  },
+  {
+   "id": "fi-pops-715236",
+   "code": "T9",
+   "subject": "Finnish",
+   "strand": "Tekstien tuottaminen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "rohkaista oppilasta ilmaisemaan kokemuksiaan, ajatuksiaan ja mielipiteitään ja vahvistamaan myönteistä kuvaa itsestään tekstien tuottajana"
+  },
+  {
+   "id": "fi-pops-715237",
+   "code": "T10",
+   "subject": "Finnish",
+   "strand": "Tekstien tuottaminen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "kannustaa ja ohjata oppilasta kielentämään ajatuksiaan ja harjoittelemaan kertovien, kuvaavien, ohjaavien ja yksinkertaisten kantaa ottavien tekstien tuottamista, myös monimediaisissa ympäristöissä"
+  },
+  {
+   "id": "fi-pops-715238",
+   "code": "T11",
+   "subject": "Finnish",
+   "strand": "Tekstien tuottaminen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta edistämään käsinkirjoittamisen ja näppäintaitojen sujuvoitumista ja vahvistamaan kirjoitetun kielen, ja tekstien rakenteiden ja oikeinkirjoituksen hallintaa"
+  },
+  {
+   "id": "fi-pops-715239",
+   "code": "T12",
+   "subject": "Finnish",
+   "strand": "Tekstien tuottaminen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "kannustaa oppilasta kehittämään tekstin tuottamisen prosesseja ja taitoa arvioida omia tekstejä, tarjota mahdollisuuksia tekstien tuottamiseen yhdessä, rakentavan palautteen antamiseen ja saamiseen, ohjata ottamaan huomioon tekstin vastaanottaja sekä toimimaan eettisesti verkossa yksityisyyttä ja tekijänoikeuksia kunnioittaen"
+  },
+  {
+   "id": "fi-pops-715510",
+   "code": "T13",
+   "subject": "Finnish",
+   "strand": "Kielen, kirjallisuuden ja kulttuurin ymmärtäminen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta vahvistamaan kielitietoisuuttaan, innostaa häntä tutkimaan ja tarkkailemaan kieltä ja sen eri variantteja ja harjaannuttaa käyttämään käsitteitä, joiden avulla kielestä ja sen rakenteista puhutaan ja auttaa ymmärtämään kielellisten valintojen vaikutuksia"
+  },
+  {
+   "id": "fi-pops-715511",
+   "code": "T14",
+   "subject": "Finnish",
+   "strand": "Kielen, kirjallisuuden ja kulttuurin ymmärtäminen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "kannustaa oppilasta laajentamaan tekstivalikoimaansa ja lukemaan lapsille ja nuorille suunnattua kirjallisuutta sekä rohkaista lukuharrastukseen ja lukuelämysten jakamiseen ja kirjaston aktiiviseen käyttöön"
+  },
+  {
+   "id": "fi-pops-715512",
+   "code": "T15",
+   "subject": "Finnish",
+   "strand": "Kielen, kirjallisuuden ja kulttuurin ymmärtäminen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "tukea oppilasta kielellisen ja kulttuurisen identiteetin rakentamisessa ja ohjata arvostamaan eri kulttuureja ja kieliä sekä luoda oppilaalle mahdollisuuksia media- ja kulttuuritarjontaan tutustumiseen sekä oman kulttuurin tuottamiseen"
+  },
+  {
+   "id": "fi-pops-721290",
+   "code": "T1",
+   "subject": "Finnish",
+   "strand": "Vuorovaikutustilanteissa toimiminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta laajentamaan taitoaan toimia tavoitteellisesti, motivoituneesti, eettisesti ja rakentavasti erilaisissa viestintäympäristöissä"
+  },
+  {
+   "id": "fi-pops-721291",
+   "code": "T2",
+   "subject": "Finnish",
+   "strand": "Vuorovaikutustilanteissa toimiminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "kannustaa oppilasta monipuolistamaan ryhmäviestintätaitojaan ja kehittämään taitojaan perustella näkemyksiään sekä kielellisiä ja viestinnällisiä valintojaan"
+  },
+  {
+   "id": "fi-pops-721292",
+   "code": "T3",
+   "subject": "Finnish",
+   "strand": "Vuorovaikutustilanteissa toimiminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta monipuolistamaan taitojaan ilmaista itseään erilaisissa viestintä- ja esitystilanteissa, myös draaman keinoin."
+  },
+  {
+   "id": "fi-pops-721293",
+   "code": "T4",
+   "subject": "Finnish",
+   "strand": "Vuorovaikutustilanteissa toimiminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "kannustaa oppilasta syventämään viestijäkuvaansa niin, että hän oppii havainnoimaan omaa viestintäänsä, tunnistamaan vahvuuksiaan sekä kehittämisalueitaan erilaisissa, myös monimediaisissa viestintäympäristöissä"
+  },
+  {
+   "id": "fi-pops-721294",
+   "code": "T5",
+   "subject": "Finnish",
+   "strand": "Tekstien tulkitseminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta kehittämään tekstien ymmärtämisessä, tulkinnassa ja analysoimisessa tarvittavia strategioita ja metakognitiivisia taitoja sekä taitoa arvioida oman lukemisensa kehittämistarpeita"
+  },
+  {
+   "id": "fi-pops-721295",
+   "code": "T6",
+   "subject": "Finnish",
+   "strand": "Tekstien tulkitseminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "tarjota oppilaalle monipuolisia mahdollisuuksia valita, käyttää, tulkita ja arvioida monimuotoisia kaunokirjallisia, asia- ja mediatekstejä"
+  },
+  {
+   "id": "fi-pops-721296",
+   "code": "T7",
+   "subject": "Finnish",
+   "strand": "Tekstien tulkitseminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta kehittämään erittelevää ja kriittistä lukutaitoa, harjaannuttaa oppilasta tekemään havaintoja teksteistä ja tulkitsemaan niitä tarkoituksenmukaisia käsitteitä käyttäen sekä vakiinnuttamaan ja laajentamaan sana- ja käsitevarantoa"
+  },
+  {
+   "id": "fi-pops-721297",
+   "code": "T8",
+   "subject": "Finnish",
+   "strand": "Tekstien tulkitseminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "kannustaa oppilasta kehittämään taitoaan arvioida erilaisista lähteistä hankkimaansa tietoa ja käyttämään sitä tarkoituksenmukaisella tavalla"
+  },
+  {
+   "id": "fi-pops-721298",
+   "code": "T9",
+   "subject": "Finnish",
+   "strand": "Tekstien tulkitseminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "kannustaa oppilasta laajentamaan kiinnostusta itselle uudenlaisia fiktiivisiä kirjallisuus- ja tekstilajityyppejä kohtaan ja monipuolistamaan luku-, kuuntelu- ja katselukokemuksiaan ja niiden jakamisen keinoja sekä syventämään ymmärrystä fiktion keinoista"
+  },
+  {
+   "id": "fi-pops-721299",
+   "code": "T10",
+   "subject": "Finnish",
+   "strand": "Tekstien tuottaminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "rohkaista oppilasta ilmaisemaan ajatuksiaan kirjoittamalla ja tuottamalla monimuotoisia tekstejä sekä auttaa oppilasta tunnistamaan omia vahvuuksiaan ja kehittämiskohteitaan tekstin tuottajana"
+  },
+  {
+   "id": "fi-pops-721370",
+   "code": "T11",
+   "subject": "Finnish",
+   "strand": "Tekstien tuottaminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "tarjota oppilaalle tilaisuuksia tuottaa kertovia, kuvaavia, ohjaavia ja erityisesti kantaa ottavia ja pohtivia tekstejä, myös monimediaisissa ympäristöissä, ja auttaa oppilasta valitsemaan kuhunkin tekstilajiin ja tilanteeseen sopivia ilmaisutapoja"
+  },
+  {
+   "id": "fi-pops-721371",
+   "code": "T12",
+   "subject": "Finnish",
+   "strand": "Tekstien tuottaminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta vahvistamaan tekstin tuottamisen prosesseja, tarjota oppilaalle tilaisuuksia tuottaa tekstiä yhdessä muiden kanssa sekä rohkaista oppilasta vahvistamaan taitoa antaa ja ottaa vastaan palautetta sekä arvioida itseään tekstin tuottajana"
+  },
+  {
+   "id": "fi-pops-1364100",
+   "code": "T13",
+   "subject": "Finnish",
+   "strand": "Tekstien tuottaminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta edistämään kirjoittamisen sujuvoittamista ja vahvistamaan tieto- ja viestintäteknologian käyttötaitoa tekstien tuottamisessa, syventämään ymmärrystään kirjoittamisesta viestintänä ja vahvistamaan yleiskielen hallintaa antamalla tietoa kirjoitetun kielen konventioista"
+  },
+  {
+   "id": "fi-pops-721372",
+   "code": "T14",
+   "subject": "Finnish",
+   "strand": "Tekstien tuottaminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "harjaannuttaa oppilasta vahvistamaan tiedon hallinnan ja käyttämisen taitoja ja monipuolistamaan lähteiden käyttöä ja viittaustapojen hallintaa omassa tekstissä sekä opastaa oppilasta toimimaan eettisesti verkossa yksityisyyttä ja tekijänoikeuksia kunnioittaen"
+  },
+  {
+   "id": "fi-pops-721373",
+   "code": "T15",
+   "subject": "Finnish",
+   "strand": "Kielen, kirjallisuuden ja kulttuurin ymmärtäminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta syventämään kielitietoisuuttaan ja kiinnostumaan kielen ilmiöistä, auttaa oppilasta tunnistamaan kielen rakenteita, eri rekistereitä, tyylipiirteitä ja sävyjä ja ymmärtämään kielellisten valintojen merkityksiä ja seurauksia"
+  },
+  {
+   "id": "fi-pops-721374",
+   "code": "T16",
+   "subject": "Finnish",
+   "strand": "Kielen, kirjallisuuden ja kulttuurin ymmärtäminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "kannustaa oppilasta avartamaan kirjallisuus- ja kulttuurinäkemystään, tutustuttaa häntä kirjallisuuden historiaan ja nykykirjallisuuteen, kirjallisuuden eri lajeihin sekä auttaa häntä pohtimaan kirjallisuuden ja kulttuurin merkitystä omassa elämässään, tarjota oppilaalle mahdollisuuksia luku- ja muiden kulttuurielämysten hankkimiseen ja jakamiseen"
+  },
+  {
+   "id": "fi-pops-721375",
+   "code": "T17",
+   "subject": "Finnish",
+   "strand": "Kielen, kirjallisuuden ja kulttuurin ymmärtäminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilas tutustumaan Suomen kielelliseen ja kulttuuriseen monimuotoisuuteen, suomen kielen taustaan ja piirteisiin ja auttaa oppilasta pohtimaan äidinkielen merkitystä sekä tiedostumaan omasta kielellisestä ja kulttuurisesta identiteetistään sekä innostaa oppilasta aktiiviseksi kulttuuritarjonnan käyttäjäksi ja tekijäksi"
+  },
+  {
+   "id": "fi-pops-466660",
+   "code": "T1",
+   "subject": "Finnish",
+   "strand": "Vuorovaikutustilanteissa toimiminen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta vahvistamaan taitoaan toimia erilaisissa vuorovaikutustilanteissa"
+  },
+  {
+   "id": "fi-pops-466661",
+   "code": "T2",
+   "subject": "Finnish",
+   "strand": "Vuorovaikutustilanteissa toimiminen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "opastaa oppilasta kehittämään kieltään ja mielikuvitustaan sekä vuorovaikutus- ja yhteistyötaitojaan tarjoamalla mahdollisuuksia osallistua erilaisiin ryhmäviestintätilanteisiin ja tutustua niiden käytänteisiin"
+  },
+  {
+   "id": "fi-pops-592950",
+   "code": "T3",
+   "subject": "Finnish",
+   "strand": "Vuorovaikutustilanteissa toimiminen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "tukea oppilasta vahvistamaan ilmaisurohkeuttaan ja ohjata häntä ilmaisemaan itseään kokonaisvaltaisesti, myös draaman avulla"
+  },
+  {
+   "id": "fi-pops-592951",
+   "code": "T4",
+   "subject": "Finnish",
+   "strand": "Vuorovaikutustilanteissa toimiminen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta rakentamaan viestijäkuvaansa ja ymmärtämään, että ihmiset viestivät eri tavoin"
+  },
+  {
+   "id": "fi-pops-592952",
+   "code": "T5",
+   "subject": "Finnish",
+   "strand": "Tekstien tulkitseminen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata ja innostaa oppilasta lukutaidon oppimisessa ja tekstien ymmärtämisen taitojen harjoittelussa sekä auttaa häntä tarkkailemaan omaa lukemistaan"
+  },
+  {
+   "id": "fi-pops-592953",
+   "code": "T6",
+   "subject": "Finnish",
+   "strand": "Tekstien tulkitseminen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta tarkastelemaan monimuotoisten tekstien merkityksiä ja rakenteita sekä laajentamaan sana- ja käsitevarantoaan tekstien tarkastelun yhteydessä"
+  },
+  {
+   "id": "fi-pops-592954",
+   "code": "T7",
+   "subject": "Finnish",
+   "strand": "Tekstien tulkitseminen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta hakemaan tietoa eri tavoin"
+  },
+  {
+   "id": "fi-pops-592955",
+   "code": "T8",
+   "subject": "Finnish",
+   "strand": "Tekstien tulkitseminen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "kannustaa oppilasta kiinnostumaan lastenkirjallisuudesta, mediateksteistä ja muista teksteistä luomalla myönteisiä lukukokemuksia ja elämyksiä sekä tarjoamalla mahdollisuuksia tiedonhalun tyydyttämiseen sekä lukukokemusten jakamiseen"
+  },
+  {
+   "id": "fi-pops-592956",
+   "code": "T9",
+   "subject": "Finnish",
+   "strand": "Tekstien tuottaminen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "rohkaista ja innostaa oppilasta kertomaan tarinoita ja mielipiteitä sekä kuvaamaan kokemuksiaan puhumalla, kirjoittamalla ja kuvien avulla"
+  },
+  {
+   "id": "fi-pops-592957",
+   "code": "T10",
+   "subject": "Finnish",
+   "strand": "Tekstien tuottaminen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta tuottamaan yksinkertaisia kertovia, kuvaavia ja muita tekstejä, myös monimediaisissa ympäristöissä"
+  },
+  {
+   "id": "fi-pops-592958",
+   "code": "T11",
+   "subject": "Finnish",
+   "strand": "Tekstien tuottaminen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "opastaa oppilasta harjaannuttamaan käsinkirjoittamisen taitoa ja näppäintaitoja sekä ohjata oppilasta vähitellen tekstien suunnitteluun ja rakentamiseen sekä tuntemaan oikeinkirjoituksen perusasioita ja kirjoitettua kieltä koskevia sopimuksia"
+  },
+  {
+   "id": "fi-pops-592959",
+   "code": "T12",
+   "subject": "Finnish",
+   "strand": "Kielen, kirjallisuuden ja kulttuurin ymmärtäminen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "kannustaa oppilasta kehittämään kielitietoisuuttaan ja kielen peruskäsitteiden tuntemusta sekä ohjata tekemään havaintoja puhutusta ja kirjoitetusta kielestä sekä auttaa huomaamaan, että omalla kielenkäytöllä on vaikutusta toisten käyttäytymiseen"
+  },
+  {
+   "id": "fi-pops-592970",
+   "code": "T13",
+   "subject": "Finnish",
+   "strand": "Kielen, kirjallisuuden ja kulttuurin ymmärtäminen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "innostaa oppilasta kuuntelemaan ja lukemaan lapsille suunnattua kirjallisuutta ja valitsemaan itseään kiinnostavaa luettavaa, kehittämään lukuharrastustaan sekä ohjata oppilasta kirjaston käyttöön"
+  },
+  {
+   "id": "fi-pops-592971",
+   "code": "T14",
+   "subject": "Finnish",
+   "strand": "Kielen, kirjallisuuden ja kulttuurin ymmärtäminen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta arvostamaan omaa kieltään ja kulttuuriaan sekä kulttuurista moninaisuutta, tutustuttaa joihinkin lastenkulttuurin muotoihin ja innostaa niiden käyttäjäksi sekä kannustaa tuottamaan omaa kulttuuria yhdessä muiden kanssa"
+  },
+  {
+   "id": "fi-pops-469440",
+   "code": "T1",
+   "subject": "Mathematics",
+   "strand": "Merkitys, arvot, asenteet",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "tukea oppilaan innostusta ja kiinnostusta matematiikkaa kohtaan sekä myönteisen minäkuvan ja itseluottamuksen kehittymistä"
+  },
+  {
+   "id": "fi-pops-469441",
+   "code": "T2",
+   "subject": "Mathematics",
+   "strand": "Työskentelyn taidot",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta kehittämään taitoaan tehdä havaintoja matematiikan näkökulmasta sekä tulkita ja hyödyntää niitä eri tilanteissa"
+  },
+  {
+   "id": "fi-pops-469442",
+   "code": "T3",
+   "subject": "Mathematics",
+   "strand": "Työskentelyn taidot",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "kannustaa oppilasta esittämään ratkaisujaan ja päätelmiään konkreettisin välinein, piirroksin, suullisesti ja kirjallisesti myös tieto- ja viestintäteknologiaa hyödyntäen"
+  },
+  {
+   "id": "fi-pops-469443",
+   "code": "T4",
+   "subject": "Mathematics",
+   "strand": "Työskentelyn taidot",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta kehittämään päättely- ja ongelmanratkaisutaitojaan"
+  },
+  {
+   "id": "fi-pops-469444",
+   "code": "T5",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta ymmärtämään matemaattisia käsitteitä ja merkintätapoja"
+  },
+  {
+   "id": "fi-pops-469445",
+   "code": "T6",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "tukea oppilasta lukukäsitteen kehittymisessä ja kymmenjärjestelmän periaatteen ymmärtämisessä"
+  },
+  {
+   "id": "fi-pops-469446",
+   "code": "T7",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "perehdyttää oppilasta peruslaskutoimitusten periaatteisiin ja tutustuttaa niiden ominaisuuksiin"
+  },
+  {
+   "id": "fi-pops-469447",
+   "code": "T8",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta kehittämään sujuvaa peruslaskutaitoa luonnollisilla luvuilla ja käyttämään erilaisia päässälaskustrategioita"
+  },
+  {
+   "id": "fi-pops-469448",
+   "code": "T9",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "tutustuttaa oppilas geometrisiin muotoihin ja ohjata havainnoimaan niiden ominaisuuksia"
+  },
+  {
+   "id": "fi-pops-469449",
+   "code": "T10",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta ymmärtämään mittaamisen periaate"
+  },
+  {
+   "id": "fi-pops-469460",
+   "code": "T11",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "tutustuttaa oppilas taulukoihin ja diagrammeihin"
+  },
+  {
+   "id": "fi-pops-469461",
+   "code": "T12",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "harjaannuttaa oppilasta laatimaan vaiheittaisia toimintaohjeita ja toimimaan ohjeen mukaan"
+  },
+  {
+   "id": "fi-pops-469462",
+   "code": "T1",
+   "subject": "Mathematics",
+   "strand": "Merkitys, arvot, asenteet",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "pitää yllä oppilaan innostusta ja kiinnostusta matematiikkaa kohtaan sekä tukea myönteistä minäkuvaa ja itseluottamusta"
+  },
+  {
+   "id": "fi-pops-469463",
+   "code": "T2",
+   "subject": "Mathematics",
+   "strand": "Työskentelyn taidot",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta havaitsemaan yhteyksiä oppimiensa asioiden välillä"
+  },
+  {
+   "id": "fi-pops-469464",
+   "code": "T3",
+   "subject": "Mathematics",
+   "strand": "Työskentelyn taidot",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta kehittämään taitoaan esittää kysymyksiä ja tehdä perusteltuja päätelmiä havaintojensa pohjalta"
+  },
+  {
+   "id": "fi-pops-469465",
+   "code": "T4",
+   "subject": "Mathematics",
+   "strand": "Työskentelyn taidot",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "kannustaa oppilasta esittämään päättelyään ja ratkaisujaan muille konkreettisin välinein, piirroksin, suullisesti ja kirjallisesti myös tieto- ja viestintäteknologiaa hyödyntäen"
+  },
+  {
+   "id": "fi-pops-469467",
+   "code": "T5",
+   "subject": "Mathematics",
+   "strand": "Työskentelyn taidot",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata ja tukea oppilasta ongelmanratkaisutaitojen kehittämisessä"
+  },
+  {
+   "id": "fi-pops-469468",
+   "code": "T6",
+   "subject": "Mathematics",
+   "strand": "Työskentelyn taidot",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta kehittämään taitoaan arvioida ratkaisun järkevyyttä ja tuloksen mielekkyyttä"
+  },
+  {
+   "id": "fi-pops-469469",
+   "code": "T7",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta käyttämään ja ymmärtämään matemaattisia käsitteitä ja merkintöjä"
+  },
+  {
+   "id": "fi-pops-469600",
+   "code": "T8",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "tukea ja ohjata oppilasta vahvistamaan ja laajentamaan ymmärrystään kymmenjärjestelmästä"
+  },
+  {
+   "id": "fi-pops-469601",
+   "code": "T9",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "tukea oppilasta lukukäsitteen kehittymisessä positiivisiin rationaalilukuihin ja negatiivisiin kokonaislukuihin"
+  },
+  {
+   "id": "fi-pops-469602",
+   "code": "T10",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "opastaa oppilasta saavuttamaan sujuva laskutaito päässä ja kirjallisesti hyödyntäen laskutoimitusten ominaisuuksia"
+  },
+  {
+   "id": "fi-pops-469603",
+   "code": "T11",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta havainnoimaan ja kuvailemaan kappaleiden ja kuvioiden geometrisia ominaisuuksia sekä tutustuttaa oppilas geometrisiin käsitteisiin"
+  },
+  {
+   "id": "fi-pops-469604",
+   "code": "T12",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta arvioimaan mittauskohteen suuruutta ja valitsemaan mittaamiseen sopivan välineen ja mittayksikön sekä pohtimaan mittaustuloksen järkevyyttä"
+  },
+  {
+   "id": "fi-pops-469605",
+   "code": "T13",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta laatimaan ja tulkitsemaan taulukoita ja diagrammeja sekä käyttämään tilastollisia tunnuslukuja sekä tarjota kokemuksia todennäköisyydestä"
+  },
+  {
+   "id": "fi-pops-469606",
+   "code": "T14",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "innostaa oppilasta laatimaan toimintaohjeita tietokoneohjelmina graafisessa ohjelmointiympäristössä"
+  },
+  {
+   "id": "fi-pops-469608",
+   "code": "T1",
+   "subject": "Mathematics",
+   "strand": "Merkitys, arvot, asenteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "vahvistaa oppilaan motivaatiota, myönteistä minäkuvaa ja itseluottamusta matematiikan oppijana"
+  },
+  {
+   "id": "fi-pops-469609",
+   "code": "T2",
+   "subject": "Mathematics",
+   "strand": "Merkitys, arvot, asenteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "kannustaa oppilasta ottamaan vastuuta matematiikan oppimisesta sekä yksin että yhdessä toimien"
+  },
+  {
+   "id": "fi-pops-472250",
+   "code": "T3",
+   "subject": "Mathematics",
+   "strand": "Työskentelyn taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta havaitsemaan ja ymmärtämään oppimiensa asioiden välisiä yhteyksiä"
+  },
+  {
+   "id": "fi-pops-472251",
+   "code": "T4",
+   "subject": "Mathematics",
+   "strand": "Työskentelyn taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "kannustaa oppilasta harjaantumaan täsmälliseen matemaattiseen ilmaisuun suullisesti ja kirjallisesti"
+  },
+  {
+   "id": "fi-pops-472252",
+   "code": "T5",
+   "subject": "Mathematics",
+   "strand": "Työskentelyn taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "tukea oppilasta loogista ja luovaa ajattelua vaativien matemaattisten tehtävien ratkaisemisessa ja siinä tarvittavien taitojen kehittämisessä"
+  },
+  {
+   "id": "fi-pops-472253",
+   "code": "T6",
+   "subject": "Mathematics",
+   "strand": "Työskentelyn taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta arvioimaan ja kehittämään matemaattisia ratkaisujaan sekä tarkastelemaan kriittisesti tuloksen mielekkyyttä"
+  },
+  {
+   "id": "fi-pops-472254",
+   "code": "T7",
+   "subject": "Mathematics",
+   "strand": "Työskentelyn taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "rohkaista oppilasta soveltamaan matematiikkaa muissakin oppiaineissa ja ympäröivässä yhteiskunnassa"
+  },
+  {
+   "id": "fi-pops-472255",
+   "code": "T8",
+   "subject": "Mathematics",
+   "strand": "Työskentelyn taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta kehittämään tiedonhallinta- ja analysointitaitojaan sekä opastaa tiedon kriittiseen tarkasteluun"
+  },
+  {
+   "id": "fi-pops-748119",
+   "code": "T9",
+   "subject": "Mathematics",
+   "strand": "Työskentelyn taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "opastaa oppilasta soveltamaan tieto- ja viestintäteknologiaa matematiikan opiskelussa sekä ongelmien ratkaisemisessa"
+  },
+  {
+   "id": "fi-pops-748720",
+   "code": "T10",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta vahvistamaan päättely- ja päässälaskutaitoa ja kannustaa oppilasta käyttämään laskutaitoaan eri tilanteissa"
+  },
+  {
+   "id": "fi-pops-748721",
+   "code": "T11",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta kehittämään kykyään laskea peruslaskutoimituksia rationaaliluvuilla"
+  },
+  {
+   "id": "fi-pops-748722",
+   "code": "T12",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "tukea oppilasta laajentamaan lukukäsitteen ymmärtämistä reaalilukuihin"
+  },
+  {
+   "id": "fi-pops-748723",
+   "code": "T13",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "tukea oppilasta laajentamaan ymmärrystään prosenttilaskennasta"
+  },
+  {
+   "id": "fi-pops-748724",
+   "code": "T14",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta ymmärtämään tuntemattoman käsite ja kehittämään yhtälönratkaisutaitojaan"
+  },
+  {
+   "id": "fi-pops-748725",
+   "code": "T15",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta ymmärtämään muuttujan käsite ja tutustuttaa funktion käsitteeseen. Ohjata oppilasta harjoittelemaan funktion kuvaajan tulkitsemista ja tuottamista"
+  },
+  {
+   "id": "fi-pops-748726",
+   "code": "T16",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "tukea oppilasta ymmärtämään geometrian käsitteitä ja niiden välisiä yhteyksiä"
+  },
+  {
+   "id": "fi-pops-748727",
+   "code": "T17",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta ymmärtämään ja hyödyntämään suorakulmaiseen kolmioon ja ympyrään liittyviä ominaisuuksia"
+  },
+  {
+   "id": "fi-pops-748728",
+   "code": "T18",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "kannustaa oppilasta kehittämään taitoaan laskea pinta-aloja ja tilavuuksia"
+  },
+  {
+   "id": "fi-pops-748729",
+   "code": "T19",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta määrittämään tilastollisia tunnuslukuja ja laskemaan todennäköisyyksiä"
+  },
+  {
+   "id": "fi-pops-748930",
+   "code": "T20",
+   "subject": "Mathematics",
+   "strand": "Käsitteelliset ja tiedonalakohtaiset tavoitteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta kehittämään algoritmista ajatteluaan sekä taitojaan soveltaa matematiikkaa ja ohjelmointia ongelmien ratkaisemiseen"
+  },
+  {
+   "id": "fi-pops-466665",
+   "code": "T1",
+   "subject": "Science",
+   "strand": "Merkitys, arvot ja asenteet",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "tarjota oppilaalle mahdollisuuksia toteuttaa luontaista uteliaisuuttaan ja auttaa oppilasta kokemaan ympäristöopin asiat merkitykselliseksi itselleen"
+  },
+  {
+   "id": "fi-pops-466666",
+   "code": "T2",
+   "subject": "Science",
+   "strand": "Merkitys, arvot ja asenteet",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "kannustaa oppilasta iloitsemaan ympäristöopin oppimisesta, omasta osaamisesta ja uusista haasteista sekä harjoittelemaan pitkäjänteistä työskentelyä"
+  },
+  {
+   "id": "fi-pops-466667",
+   "code": "T3",
+   "subject": "Science",
+   "strand": "Merkitys, arvot ja asenteet",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "tukea oppilaan ympäristöherkkyyden kehittymistä ja ohjata oppilasta toimimaan kestävällä tavalla lähiympäristössä ja kouluyhteisössä"
+  },
+  {
+   "id": "fi-pops-466668",
+   "code": "T4",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta tutkimaan ja toimimaan sekä liikkumaan ja retkeilemään lähiympäristössään"
+  },
+  {
+   "id": "fi-pops-466669",
+   "code": "T5",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "kannustaa oppilasta ihmettelemään ja kyselemään sekä käyttämään yhteisiä pohdintoja pienten tutkimusten ja muun toiminnan lähtökohtana"
+  },
+  {
+   "id": "fi-pops-469290",
+   "code": "T6",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta tekemään havaintoja ja kokeiluja koulussa ja lähiympäristössä eri aisteja ja yksinkertaisia tutkimusvälineitä käyttäen sekä esittelemään tuloksiaan eri tavoin"
+  },
+  {
+   "id": "fi-pops-469291",
+   "code": "T7",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta kuvailemaan, vertailemaan ja luokittelemaan monipuolisesti eliöitä, elinympäristöjä, ilmiöitä, materiaaleja ja tilanteita sekä nimeämään niitä"
+  },
+  {
+   "id": "fi-pops-469292",
+   "code": "T8",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "opastaa oppilasta toimimaan turvallisesti, noudattamaan annettuja ohjeita ja hahmottamaan niiden perusteluita"
+  },
+  {
+   "id": "fi-pops-469293",
+   "code": "T9",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta tutustumaan monipuolisesti arjen teknologiaan sekä innostaa oppilaita kokeilemaan, keksimään, rakentamaan ja luomaan uutta yhdessä toimien"
+  },
+  {
+   "id": "fi-pops-469294",
+   "code": "T10",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta harjoittelemaan ryhmässä toimimisen taitoja ja tunnetaitoja sekä vahvistamaan itsensä ja muiden arvostamista"
+  },
+  {
+   "id": "fi-pops-469295",
+   "code": "T11",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta käyttämään tieto- ja viestintäteknologiaa tiedon hankkimisessa sekä havaintojen taltioimisessa ja esittämisessä"
+  },
+  {
+   "id": "fi-pops-469296",
+   "code": "T12",
+   "subject": "Science",
+   "strand": "Tiedot ja ymmärrys",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta jäsentämään ympäristöä, ihmisten toimintaa ja niihin liittyviä ilmiöitä ympäristöopin eri tiedonalojen käsitteiden avulla"
+  },
+  {
+   "id": "fi-pops-469297",
+   "code": "T13",
+   "subject": "Science",
+   "strand": "Tiedot ja ymmärrys",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta ymmärtämään yksinkertaisia kuvia, malleja ja karttoja ympäristön kuvaajina"
+  },
+  {
+   "id": "fi-pops-469298",
+   "code": "T14",
+   "subject": "Science",
+   "strand": "Tiedot ja ymmärrys",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "rohkaista oppilasta ilmaisemaan itseään ja harjoittelemaan näkemystensä perustelemista"
+  },
+  {
+   "id": "fi-pops-469299",
+   "code": "T15",
+   "subject": "Science",
+   "strand": "Tiedot ja ymmärrys",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta pohtimaan kasvua ja kehitystä, terveyttä ja hyvinvointia tukevia tekijöitä sekä elämän perusedellytyksiä"
+  },
+  {
+   "id": "fi-pops-472942",
+   "code": "T1",
+   "subject": "Science",
+   "strand": "Merkitys, arvot ja asenteet",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "synnyttää ja ylläpitää oppilaan kiinnostusta ympäristöön ja ympäristöopin opiskeluun sekä auttaa oppilasta kokemaan kaikki ympäristöopin tiedonalat merkityksellisiksi itselleen"
+  },
+  {
+   "id": "fi-pops-472943",
+   "code": "T2",
+   "subject": "Science",
+   "strand": "Merkitys, arvot ja asenteet",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata ja kannustaa oppilasta asettamaan omia opiskelutavoitteita ja työskentelemään pitkäjänteisesti niiden saavuttamiseksi sekä tunnistamaan omaa ympäristöopin osaamistaan"
+  },
+  {
+   "id": "fi-pops-472944",
+   "code": "T3",
+   "subject": "Science",
+   "strand": "Merkitys, arvot ja asenteet",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "tukea oppilaan ympäristötietoisuuden kehittymistä sekä ohjata oppilasta toimimaan ja vaikuttamaan lähiympäristössään ja -yhteisöissään kestävän kehityksen edistämiseksi ja arvostamaan kestävän kehityksen merkitystä itselle ja maailmalle"
+  },
+  {
+   "id": "fi-pops-472945",
+   "code": "T4",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "rohkaista oppilasta muodostamaan kysymyksiä eri aihepiireistä sekä käyttämään niitä tutkimusten ja muun toiminnan lähtökohtana"
+  },
+  {
+   "id": "fi-pops-472946",
+   "code": "T5",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta suunnittelemaan ja toteuttamaan pieniä tutkimuksia, tekemään havaintoja ja mittauksia monipuolisissa oppimisympäristöissä eri aisteja ja tutkimus- ja mittausvälineitä käyttäen"
+  },
+  {
+   "id": "fi-pops-472947",
+   "code": "T6",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta tunnistamaan syy-seuraussuhteita, tekemään johtopäätöksiä tuloksistaan sekä esittämään tuloksiaan ja tutkimuksiaan eri tavoin"
+  },
+  {
+   "id": "fi-pops-472948",
+   "code": "T7",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta ymmärtämään arjen teknologisten sovellusten käyttöä, merkitystä ja toimintaperiaatteita sekä innostaa oppilaita kokeilemaan, keksimään ja luomaan uutta yhdessä toimien"
+  },
+  {
+   "id": "fi-pops-472949",
+   "code": "T8",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "kannustaa oppilasta edistämään hyvinvointia ja turvallisuutta toiminnassaan ja lähiympäristössään ja ohjata oppilasta toimimaan turvallisesti, tarkoituksenmukaisesti, vastuullisesti ja itseään suojellen"
+  },
+  {
+   "id": "fi-pops-474970",
+   "code": "T9",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta tutkimaan ja toimimaan sekä liikkumaan ja retkeilemään luonnossa ja rakennetussa ympäristössä"
+  },
+  {
+   "id": "fi-pops-474971",
+   "code": "T10",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "tarjota oppilaalle mahdollisuuksia harjoitella ryhmässä toimimista erilaisissa rooleissa ja vuorovaikutustilanteissa, innostaa oppilasta ilmaisemaan itseään ja kuuntelemaan muita sekä tukea oppilaan valmiuksia tunnistaa, ilmaista ja säädellä tunteitaan."
+  },
+  {
+   "id": "fi-pops-474972",
+   "code": "T11",
+   "subject": "Science",
+   "strand": "Tutkimisen ja toimimisen taidot",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta käyttämään tieto- ja viestintäteknologiaa tiedon hankinnassa, käsittelyssä ja esittämisessä sekä vuorovaikutuksen välineenä vastuullisesti, turvallisesti ja ergonomisesti"
+  },
+  {
+   "id": "fi-pops-474973",
+   "code": "T12",
+   "subject": "Science",
+   "strand": "Tiedot ja ymmärrys",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta hahmottamaan ympäristöä, ihmisten toimintaa ja niihin liittyviä ilmiöitä ympäristöopin käsitteiden avulla sekä kehittämään käsiterakenteitaan ennakkokäsityksistä kohti käsitteiden täsmällistä käyttöä"
+  },
+  {
+   "id": "fi-pops-474974",
+   "code": "T13",
+   "subject": "Science",
+   "strand": "Tiedot ja ymmärrys",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta ymmärtämään, käyttämään ja tekemään erilaisia malleja, joiden avulla voidaan tulkita ja selittää ihmistä, ympäristöä ja niiden ilmiöitä"
+  },
+  {
+   "id": "fi-pops-478880",
+   "code": "T14",
+   "subject": "Science",
+   "strand": "Tiedot ja ymmärrys",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta hankkimaan luotettavaa tietoa, ilmaisemaan perustellen erilaisia näkemyksiä sekä tulkitsemaan ja arvioimaan kriittisesti tietolähteitä ja näkökulmia"
+  },
+  {
+   "id": "fi-pops-478881",
+   "code": "T15",
+   "subject": "Science",
+   "strand": "Tiedot ja ymmärrys",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta luonnon tutkimiseen, eliöiden ja elinympäristöjen tunnistamiseen ja ekologiseen ajatteluun sekä ohjata oppilasta ihmisen rakenteen, elintoimintojen ja kehityksen ymmärtämiseen"
+  },
+  {
+   "id": "fi-pops-478882",
+   "code": "T16",
+   "subject": "Science",
+   "strand": "Tiedot ja ymmärrys",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta maantieteelliseen ajatteluun, hahmottamaan omaa ympäristöä ja koko maailmaa sekä harjaannuttamaan kartankäyttö- ja muita geomediataitoja"
+  },
+  {
+   "id": "fi-pops-478883",
+   "code": "T17",
+   "subject": "Science",
+   "strand": "Tiedot ja ymmärrys",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta tutkimaan, kuvaamaan ja selittämään fysikaalisia ilmiöitä arjessa, luonnossa ja teknologiassa sekä rakentamaan perustaa energian säilymisen periaatteen ymmärtämiselle"
+  },
+  {
+   "id": "fi-pops-478884",
+   "code": "T18",
+   "subject": "Science",
+   "strand": "Tiedot ja ymmärrys",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta tutkimaan, kuvaamaan ja selittämään kemiallisia ilmiöitä, aineiden ominaisuuksia ja muutoksia sekä rakentamaan perustaa aineen säilymisen periaatteen ymmärtämiselle"
+  },
+  {
+   "id": "fi-pops-478885",
+   "code": "T19",
+   "subject": "Science",
+   "strand": "Tiedot ja ymmärrys",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta ymmärtämään terveyden osa-alueita, arjen terveystottumusten merkitystä sekä elämänkulkua, lapsuuden ja nuoruuden yksilöllistä kasvua ja kehitystä sekä rohkaista oppilasta harjoittelemaan ja soveltamaan terveysosaamistaan arjessa"
+  },
+  {
+   "id": "fi-pops-478886",
+   "code": "T1",
+   "subject": "Science",
+   "strand": "Biologia: Biologinen tieto ja ymmärrys",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta ymmärtämään ekosysteemin perusrakennetta ja toimintaa sekä vertailemaan erilaisia ekosysteemejä ja tunnistamaan lajeja"
+  },
+  {
+   "id": "fi-pops-478887",
+   "code": "T2",
+   "subject": "Science",
+   "strand": "Biologia: Biologinen tieto ja ymmärrys",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "auttaa oppilasta kuvailemaan eliöiden rakenteita ja elintoimintoja sekä ymmärtämään eliökunnan rakennetta"
+  },
+  {
+   "id": "fi-pops-495013",
+   "code": "T3",
+   "subject": "Science",
+   "strand": "Biologia: Biologinen tieto ja ymmärrys",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta tutkimaan eliöiden sopeutumista eri elinympäristöihin ja ymmärtämään erilaisten elinympäristöjen merkitys luonnon monimuotoisuudelle"
+  },
+  {
+   "id": "fi-pops-495014",
+   "code": "T4",
+   "subject": "Science",
+   "strand": "Biologia: Biologinen tieto ja ymmärrys",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta ymmärtämään perinnöllisyyden ja evoluution perusperiaatteita"
+  },
+  {
+   "id": "fi-pops-495015",
+   "code": "T5",
+   "subject": "Science",
+   "strand": "Biologia: Biologinen tieto ja ymmärrys",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta ymmärtämään ihmisen kehitystä ja elimistön perustoimintoja"
+  },
+  {
+   "id": "fi-pops-495016",
+   "code": "T6",
+   "subject": "Science",
+   "strand": "Biologia: Biologinen tieto ja ymmärrys",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta arvioimaan luonnonympäristössä tapahtuvia muutoksia ja ihmisen vaikutusta ympäristöön sekä ymmärtämään ekosysteemipalveluiden merkitys"
+  },
+  {
+   "id": "fi-pops-495017",
+   "code": "T7",
+   "subject": "Science",
+   "strand": "Biologia: Biologiset taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta kehittämään luonnontieteellistä ajattelutaitoa sekä syy- ja seuraussuhteiden ymmärtämistä"
+  },
+  {
+   "id": "fi-pops-495018",
+   "code": "T8",
+   "subject": "Science",
+   "strand": "Biologia: Biologiset taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "opastaa oppilasta käyttämään biologian tutkimusvälineistöä ja tieto- ja viestintäteknologiaa"
+  },
+  {
+   "id": "fi-pops-495019",
+   "code": "T9",
+   "subject": "Science",
+   "strand": "Biologia: Biologiset taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta koostamaan eliökokoelma ja kasvattamaan kasveja biologisten ilmiöiden ymmärtämiseksi"
+  },
+  {
+   "id": "fi-pops-495690",
+   "code": "T10",
+   "subject": "Science",
+   "strand": "Biologia: Biologiset taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta tekemään tutkimuksia sekä koulussa että koulun ulkopuolella"
+  },
+  {
+   "id": "fi-pops-495691",
+   "code": "T11",
+   "subject": "Science",
+   "strand": "Biologia: Biologiset taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "kannustaa oppilasta soveltamaan biologian tietoja ja taitoja omassa elämässä sekä yhteiskunnallisessa keskustelussa ja päätöksenteossa"
+  },
+  {
+   "id": "fi-pops-495692",
+   "code": "T12",
+   "subject": "Science",
+   "strand": "Biologia: Biologian asenne- ja arvotavoitteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "innostaa oppilasta syventämään kiinnostusta luontoa ja sen ilmiöitä kohtaan sekä vahvistamaan luontosuhdetta ja ympäristötietoisuutta"
+  },
+  {
+   "id": "fi-pops-495693",
+   "code": "T13",
+   "subject": "Science",
+   "strand": "Biologia: Biologian asenne- ja arvotavoitteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta tekemään eettisesti perusteltuja valintoja"
+  },
+  {
+   "id": "fi-pops-495694",
+   "code": "T14",
+   "subject": "Science",
+   "strand": "Biologia: Biologian asenne- ja arvotavoitteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "innostaa oppilasta vaikuttamaan ja toimimaan kestävän tulevaisuuden rakentamiseksi"
+  },
+  {
+   "id": "fi-pops-472457",
+   "code": "T1",
+   "subject": "Science",
+   "strand": "Fysiikka: Merkitys, arvot ja asenteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "kannustaa ja innostaa oppilasta fysiikan opiskeluun"
+  },
+  {
+   "id": "fi-pops-472458",
+   "code": "T2",
+   "subject": "Science",
+   "strand": "Fysiikka: Merkitys, arvot ja asenteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata ja kannustaa oppilasta tunnistamaan omaa fysiikan osaamistaan, asettamaan tavoitteita omalle työskentelylleen sekä työskentelemään pitkäjänteisesti"
+  },
+  {
+   "id": "fi-pops-472459",
+   "code": "T3",
+   "subject": "Science",
+   "strand": "Fysiikka: Merkitys, arvot ja asenteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta ymmärtämään fysiikan osaamisen merkitystä omassa elämässä, elinympäristössä ja yhteiskunnassa"
+  },
+  {
+   "id": "fi-pops-472920",
+   "code": "T4",
+   "subject": "Science",
+   "strand": "Fysiikka: Merkitys, arvot ja asenteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta käyttämään fysiikan osaamistaan kestävän tulevaisuuden rakentamisessa sekä arvioimaan omia valintojaan energiavarojen kestävän käytön kannalta"
+  },
+  {
+   "id": "fi-pops-472921",
+   "code": "T5",
+   "subject": "Science",
+   "strand": "Fysiikka: Tutkimisen taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "kannustaa oppilasta muodostamaan kysymyksiä tarkasteltavista ilmiöistä sekä kehittämään kysymyksiä edelleen tutkimusten ja muun toiminnan lähtökohdiksi"
+  },
+  {
+   "id": "fi-pops-472922",
+   "code": "T6",
+   "subject": "Science",
+   "strand": "Fysiikka: Tutkimisen taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta toteuttamaan kokeellisia tutkimuksia yhteistyössä muiden kanssa sekä työskentelemään turvallisesti ja johdonmukaisesti"
+  },
+  {
+   "id": "fi-pops-472923",
+   "code": "T7",
+   "subject": "Science",
+   "strand": "Fysiikka: Tutkimisen taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta käsittelemään, tulkitsemaan ja esittämään omien tutkimustensa tuloksia sekä arvioimaan niitä ja koko tutkimusprosessia"
+  },
+  {
+   "id": "fi-pops-472924",
+   "code": "T8",
+   "subject": "Science",
+   "strand": "Fysiikka: Tutkimisen taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta ymmärtämään teknologisten sovellusten toimintaperiaatteita ja merkitystä sekä innostaa osallistumaan yksinkertaisten teknologisten ratkaisujen ideointiin, suunnitteluun, kehittämiseen ja soveltamiseen yhteistyössä muiden kanssa"
+  },
+  {
+   "id": "fi-pops-472925",
+   "code": "T9",
+   "subject": "Science",
+   "strand": "Fysiikka: Tutkimisen taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "opastaa oppilasta käyttämään tieto- ja viestintäteknologiaa tiedon ja mittaustulosten hankkimiseen, käsittelemiseen ja esittämiseen sekä tukea oppilaan oppimista havainnollistavien simulaatioiden avulla"
+  },
+  {
+   "id": "fi-pops-472926",
+   "code": "T10",
+   "subject": "Science",
+   "strand": "Fysiikka: Fysiikan tiedot ja niiden käyttäminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta käyttämään fysiikan käsitteitä täsmällisesti sekä jäsentämään omia käsiterakenteitaan kohti luonnontieteellisten teorioiden mukaisia käsityksiä"
+  },
+  {
+   "id": "fi-pops-472927",
+   "code": "T11",
+   "subject": "Science",
+   "strand": "Fysiikka: Fysiikan tiedot ja niiden käyttäminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta käyttämään erilaisia malleja ilmiöiden kuvaamisessa ja selittämisessä sekä ennusteiden tekemisessä"
+  },
+  {
+   "id": "fi-pops-472928",
+   "code": "T12",
+   "subject": "Science",
+   "strand": "Fysiikka: Fysiikan tiedot ja niiden käyttäminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta käyttämään ja arvioimaan kriittisesti eri tietolähteitä sekä ilmaisemaan ja perustelemaan erilaisia näkemyksiä fysiikalle ominaisella tavalla"
+  },
+  {
+   "id": "fi-pops-472929",
+   "code": "T13",
+   "subject": "Science",
+   "strand": "Fysiikka: Fysiikan tiedot ja niiden käyttäminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta hahmottamaan luonnontieteellisen tiedon luonnetta ja kehittymistä sekä tieteellisiä tapoja tuottaa tietoa"
+  },
+  {
+   "id": "fi-pops-472940",
+   "code": "T14",
+   "subject": "Science",
+   "strand": "Fysiikka: Fysiikan tiedot ja niiden käyttäminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta saavuttamaan riittävät tiedolliset valmiudet jatko-opintoja varten vuorovaikutuksesta ja liikkeestä sekä sähköstä"
+  },
+  {
+   "id": "fi-pops-472941",
+   "code": "T15",
+   "subject": "Science",
+   "strand": "Fysiikka: Fysiikan tiedot ja niiden käyttäminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta soveltamaan fysiikan tietojaan ja taitojaan monialaisissa oppimiskokonaisuuksissa sekä tarjota mahdollisuuksia tutustua fysiikan soveltamiseen erilaisissa tilanteissa kuten luonnossa, elinkeinoelämässä, järjestöissä tai tiedeyhteisöissä"
+  },
+  {
+   "id": "fi-pops-474975",
+   "code": "T1",
+   "subject": "Science",
+   "strand": "Kemia: Merkitys, arvot ja asenteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "kannustaa ja innostaa oppilasta kemian opiskeluun"
+  },
+  {
+   "id": "fi-pops-474976",
+   "code": "T2",
+   "subject": "Science",
+   "strand": "Kemia: Merkitys, arvot ja asenteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata ja kannustaa oppilasta tunnistamaan omaa kemian osaamistaan, asettamaan tavoitteita omalle työskentelylleen sekä työskentelemään pitkäjänteisesti"
+  },
+  {
+   "id": "fi-pops-474977",
+   "code": "T3",
+   "subject": "Science",
+   "strand": "Kemia: Merkitys, arvot ja asenteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta ymmärtämään kemian osaamisen merkitystä omassa elämässä, elinympäristössä ja yhteiskunnassa"
+  },
+  {
+   "id": "fi-pops-474978",
+   "code": "T4",
+   "subject": "Science",
+   "strand": "Kemia: Merkitys, arvot ja asenteet",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta käyttämään kemian osaamistaan kestävän tulevaisuuden rakentamisessa sekä arvioimaan omia valintojaan luonnonvarojen kestävän käytön ja tuotteen elinkaaren kannalta"
+  },
+  {
+   "id": "fi-pops-474979",
+   "code": "T5",
+   "subject": "Science",
+   "strand": "Kemia: Tutkimisen taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "kannustaa oppilasta muodostamaan kysymyksiä tarkasteltavista ilmiöistä sekä kehittämään kysymyksiä edelleen tutkimusten ja muun toiminnan lähtökohdiksi"
+  },
+  {
+   "id": "fi-pops-476830",
+   "code": "T6",
+   "subject": "Science",
+   "strand": "Kemia: Tutkimisen taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta toteuttamaan kokeellisia tutkimuksia yhteistyössä muiden kanssa sekä työskentelemään turvallisesti ja johdonmukaisesti"
+  },
+  {
+   "id": "fi-pops-476831",
+   "code": "T7",
+   "subject": "Science",
+   "strand": "Kemia: Tutkimisen taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta käsittelemään, tulkitsemaan ja esittämään omien tutkimustensa tuloksia sekä arvioimaan niitä ja koko tutkimusprosessia"
+  },
+  {
+   "id": "fi-pops-476832",
+   "code": "T8",
+   "subject": "Science",
+   "strand": "Kemia: Tutkimisen taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta hahmottamaan kemian soveltamista teknologiassa sekä osallistumaan kemiaa soveltavien ratkaisujen ideointiin, suunnitteluun, kehittämiseen ja soveltamiseen yhteistyössä muiden kanssa"
+  },
+  {
+   "id": "fi-pops-476833",
+   "code": "T9",
+   "subject": "Science",
+   "strand": "Kemia: Tutkimisen taidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta käyttämään tieto- ja viestintäteknologiaa tiedon ja tutkimustulosten hankkimiseen, käsittelemiseen ja esittämiseen sekä tukea oppilaan oppimista havainnollistavien simulaatioiden avulla"
+  },
+  {
+   "id": "fi-pops-476834",
+   "code": "T10",
+   "subject": "Science",
+   "strand": "Kemia: Kemian tiedot ja niiden käyttäminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta käyttämään kemian käsitteitä täsmällisesti sekä jäsentämään omia käsiterakenteitaan kohti luonnontieteellisten teorioiden mukaisia käsityksiä"
+  },
+  {
+   "id": "fi-pops-476835",
+   "code": "T11",
+   "subject": "Science",
+   "strand": "Kemia: Kemian tiedot ja niiden käyttäminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta käyttämään erilaisia malleja kuvaamaan ja selittämään aineen rakennetta ja kemiallisia ilmiöitä"
+  },
+  {
+   "id": "fi-pops-476836",
+   "code": "T12",
+   "subject": "Science",
+   "strand": "Kemia: Kemian tiedot ja niiden käyttäminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta käyttämään ja arvioimaan kriittisesti eri tietolähteitä sekä ilmaisemaan ja perustelemaan erilaisia näkemyksiä kemialle ominaisella tavalla"
+  },
+  {
+   "id": "fi-pops-476837",
+   "code": "T13",
+   "subject": "Science",
+   "strand": "Kemia: Kemian tiedot ja niiden käyttäminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta hahmottamaan luonnontieteellisen tiedon luonnetta ja kehittymistä sekä tieteellisiä tapoja tuottaa tietoa"
+  },
+  {
+   "id": "fi-pops-476838",
+   "code": "T14",
+   "subject": "Science",
+   "strand": "Kemia: Kemian tiedot ja niiden käyttäminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta ymmärtämään perusperiaatteita aineen ominaisuuksista, rakenteesta ja aineiden muutoksista"
+  },
+  {
+   "id": "fi-pops-476839",
+   "code": "T15",
+   "subject": "Science",
+   "strand": "Kemia: Kemian tiedot ja niiden käyttäminen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta soveltamaan kemian tietojaan ja taitojaan monialaisissa oppimiskokonaisuuksissa sekä tarjota mahdollisuuksia tutustua kemian soveltamiseen erilaisissa tilanteissa kuten luonnossa, elinkeinoelämässä, järjestöissä tai tiedeyhteisöissä"
+  },
+  {
+   "id": "fi-pops-6801090",
+   "code": "T1",
+   "subject": "English",
+   "strand": "Kasvu kulttuuriseen moninaisuuteen ja kielitietoisuuteen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "tutustutaan, mitä kieliä ja kulttuureita koulussa, lähiympäristössä ja Suomessa on. Ohjata oppilasta tunnistamaan kohdekieli muista kielistä."
+  },
+  {
+   "id": "fi-pops-6801091",
+   "code": "T2",
+   "subject": "English",
+   "strand": "Kasvu kulttuuriseen moninaisuuteen ja kielitietoisuuteen",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta arvostamaan omaa kielitaustaansa sekä kielellistä ja kulttuurista moninaisuutta"
+  },
+  {
+   "id": "fi-pops-6801092",
+   "code": "T3",
+   "subject": "English",
+   "strand": "Kielenopiskelutaidot",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "tarjota oppilaalle mahdollisuuksia tehdä yhteistyötä muiden kanssa ja toimia ryhmässä"
+  },
+  {
+   "id": "fi-pops-6801093",
+   "code": "T4",
+   "subject": "English",
+   "strand": "Kielenopiskelutaidot",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta tekemään havaintoja kielestä ja kielenkäytöstä sekä kehittämään kielellistä päättelykykyä"
+  },
+  {
+   "id": "fi-pops-6801094",
+   "code": "T5",
+   "subject": "English",
+   "strand": "Kielenopiskelutaidot",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "tutustutaan yhdessä erilaisiin tapoihin oppia kieliä ja kokeillaan, millaiset tavat oppia kieliä sopivat oppilaalle parhaiten. Harjoitellaan yhdessä asettamaan tavoitteita kielten opiskelulle."
+  },
+  {
+   "id": "fi-pops-6801095",
+   "code": "T6",
+   "subject": "English",
+   "strand": "Kehittyvä kielitaito, taito toimia vuorovaikutuksessa",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "rohkaista oppilasta käyttämään kieltä monipuolisesti erilaisissa vuorovaikutustilanteissa"
+  },
+  {
+   "id": "fi-pops-6801096",
+   "code": "T7",
+   "subject": "English",
+   "strand": "Kehittyvä kielitaito, taito toimia vuorovaikutuksessa",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta hyödyntämään non-verbaalisia keinoja ja käyttämään erilaisia keinoja päätellä sanojen merkityksiä. Rohkaista oppilasta ilmaisemaan omia oivalluksiaan sekä viestin ymmärtämiseen liittyviä vaikeuksia."
+  },
+  {
+   "id": "fi-pops-6801097",
+   "code": "T8",
+   "subject": "English",
+   "strand": "Kehittyvä kielitaito, taito toimia vuorovaikutuksessa",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "rohkaista oppilasta käyttämään kieltä viestintätilanteeseen ja kulttuuriin sopivalla tavalla"
+  },
+  {
+   "id": "fi-pops-6801098",
+   "code": "T9",
+   "subject": "English",
+   "strand": "Kehittyvä kielitaito, taito tulkita tekstejä",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta ymmärtämään kohdekielen tavallisimpia sanoja ja ilmauksia oppilaille tutuissa tilanteissa."
+  },
+  {
+   "id": "fi-pops-6801099",
+   "code": "T10",
+   "subject": "English",
+   "strand": "Kehittyvä kielitaito, taito tuottaa tekstejä",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "ohjata oppilasta käyttämään kohdekielen tavallisimpia sanoja ja ilmauksia oppilaille tutuissa tilanteissa erityisesti puheessa ja harjoittelemaan ääntämistä"
+  },
+  {
+   "id": "fi-pops-636766",
+   "code": "T1",
+   "subject": "English",
+   "strand": "Kasvu kulttuuriseen moninaisuuteen ja kielitietoisuuteen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "edistää oppilaan taitoa pohtia englannin asemaan ja variantteihin liittyviä ilmiöitä ja arvoja antaa oppilaalle valmiuksia kehittää kulttuurienvälistä toimintakykyä"
+  },
+  {
+   "id": "fi-pops-656743",
+   "code": "T2",
+   "subject": "English",
+   "strand": "Kasvu kulttuuriseen moninaisuuteen ja kielitietoisuuteen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "kannustaa löytämään kiinnostavia englanninkielisiä sisältöjä ja toimintaympäristöjä, jotka laajentavat käsitystä globalisoituvasta maailmasta ja siinä toimimisen mahdollisuuksista"
+  },
+  {
+   "id": "fi-pops-656744",
+   "code": "T3",
+   "subject": "English",
+   "strand": "Kasvu kulttuuriseen moninaisuuteen ja kielitietoisuuteen",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta havaitsemaan, millaisia säännönmukaisuuksia englannin kielessä on, miten samoja asioita ilmaistaan muissa kielissä sekä käyttämään kielitiedon käsitteitä oppimisensa tukena"
+  },
+  {
+   "id": "fi-pops-656745",
+   "code": "T4",
+   "subject": "English",
+   "strand": "Kielenopiskelutaidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "rohkaista oppilasta asettamaan tavoitteita, hyödyntämään monipuolisia tapoja oppia englantia ja arvioimaan oppimistaan itsenäisesti ja yhteistyössä sekä ohjata oppilasta myönteiseen vuorovaikutukseen, jossa tärkeintä on viestin välittyminen"
+  },
+  {
+   "id": "fi-pops-660936",
+   "code": "T5",
+   "subject": "English",
+   "strand": "Kielenopiskelutaidot",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "kehittää oppilaan itsenäisyyttä soveltaa luovasti kielitaitoaan sekä jatkuvan kieltenopiskelun valmiuksia"
+  },
+  {
+   "id": "fi-pops-660937",
+   "code": "T6",
+   "subject": "English",
+   "strand": "Kehittyvä kielitaito, taito toimia vuorovaikutuksessa",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "rohkaista oppilasta osallistumaan keskusteluihin monenlaisista oppilaiden ikätasolle ja elämänkokemukseen sopivista aiheista, joissa käsitellään myös mielipiteitä"
+  },
+  {
+   "id": "fi-pops-660938",
+   "code": "T7",
+   "subject": "English",
+   "strand": "Kehittyvä kielitaito, taito toimia vuorovaikutuksessa",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "tukea oppilaan aloitteellisuutta viestinnässä, kompensaatiokeinojen käytössä ja merkitysneuvottelun käymisessä"
+  },
+  {
+   "id": "fi-pops-660939",
+   "code": "T8",
+   "subject": "English",
+   "strand": "Kehittyvä kielitaito, taito toimia vuorovaikutuksessa",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "auttaa oppilasta tunnistamaan viestinnän kulttuurisia piirteitä ja tukea oppilaiden rakentavaa kulttuurienvälistä viestintää"
+  },
+  {
+   "id": "fi-pops-662000",
+   "code": "T9",
+   "subject": "English",
+   "strand": "Kehittyvä kielitaito, taito tulkita tekstejä",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "tarjota oppilaalle mahdollisuuksia kuulla ja lukea monenlaisia itselleen merkityksellisiä yleiskielisiä ja yleistajuisia tekstejä erilaisista lähteistä sekä tulkita niitä käyttäen erilaisia strategioita"
+  },
+  {
+   "id": "fi-pops-662001",
+   "code": "T10",
+   "subject": "English",
+   "strand": "Kehittyvä kielitaito, taito tuottaa tekstejä",
+   "ages": [
+    13,
+    14,
+    15
+   ],
+   "text": "ohjata oppilasta tuottamaan sekä puhuttua että kirjoitettua tekstiä erilaisiin tarkoituksiin yleisistä ja itselleen merkityksellisistä aiheista kiinnittäen huomiota rakenteiden monipuolisuuteen ja ohjaten hyvään ääntämiseen"
+  },
+  {
+   "id": "fi-pops-592972",
+   "code": "T1",
+   "subject": "English",
+   "strand": "Kasvu kulttuuriseen moninaisuuteen ja kielitietoisuuteen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta havaitsemaan lähiympäristön ja maailman kielellinen ja kulttuurinen runsaus sekä englannin asema globaalin viestinnän kielenä"
+  },
+  {
+   "id": "fi-pops-606592",
+   "code": "T2",
+   "subject": "English",
+   "strand": "Kasvu kulttuuriseen moninaisuuteen ja kielitietoisuuteen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "motivoida oppilasta arvostamaan omaa kieli- ja kulttuuritaustaansa sekä maailman kielellistä ja kulttuurista moninaisuutta ja kohtaamaan ihmisiä ilman arvottavia ennakko-oletuksia"
+  },
+  {
+   "id": "fi-pops-606594",
+   "code": "T3",
+   "subject": "English",
+   "strand": "Kasvu kulttuuriseen moninaisuuteen ja kielitietoisuuteen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta havaitsemaan kieliä yhdistäviä ja erottavia ilmiöitä sekä tukea oppilaan kielellisen päättelykyvyn kehittymistä"
+  },
+  {
+   "id": "fi-pops-606595",
+   "code": "T4",
+   "subject": "English",
+   "strand": "Kasvu kulttuuriseen moninaisuuteen ja kielitietoisuuteen",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta ymmärtämään, että englanniksi on saatavilla runsaasti aineistoa ja valitsemaan niistä omaa oppimistaan edistävää, sisällöltään ja vaikeustasoltaan sopivaa aineistoa"
+  },
+  {
+   "id": "fi-pops-606598",
+   "code": "T5",
+   "subject": "English",
+   "strand": "Kielenopiskelutaidot",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "tutustua yhdessä opetuksen tavoitteisiin ja luoda salliva opiskeluilmapiiri, jossa tärkeintä on viestin välittyminen sekä kannustava yhdessä oppiminen"
+  },
+  {
+   "id": "fi-pops-606599",
+   "code": "T6",
+   "subject": "English",
+   "strand": "Kielenopiskelutaidot",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta ottamaan vastuuta omasta kielenopiskelustaan ja kannustaa harjaannuttamaan kielitaitoaan rohkeasti ja myös tieto- ja viestintäteknologiaa käyttäen sekä kokeilemaan, millaiset tavat oppia kieliä sopivat hänelle parhaiten"
+  },
+  {
+   "id": "fi-pops-636760",
+   "code": "T7",
+   "subject": "English",
+   "strand": "Kehittyvä kielitaito, taito toimia vuorovaikutuksessa",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta harjoittelemaan vuorovaikutusta aihepiiriltään monenlaisissa tilanteissa rohkaisten viestinnän jatkumiseen mahdollisista katkoksista huolimatta"
+  },
+  {
+   "id": "fi-pops-636761",
+   "code": "T8",
+   "subject": "English",
+   "strand": "Kehittyvä kielitaito, taito toimia vuorovaikutuksessa",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "rohkaista oppilasta pitämään yllä viestintätilannetta käyttäen monenlaisia viestinnän jatkamisen keinoja"
+  },
+  {
+   "id": "fi-pops-636762",
+   "code": "T9",
+   "subject": "English",
+   "strand": "Kehittyvä kielitaito, taito toimia vuorovaikutuksessa",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "tukea oppilaan viestinnän kulttuurista sopivuutta tarjoamalla mahdollisuuksia harjoitella monipuolisia sosiaalisia tilanteita"
+  },
+  {
+   "id": "fi-pops-636763",
+   "code": "T10",
+   "subject": "English",
+   "strand": "Kehittyvä kielitaito, taito tulkita tekstejä",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "ohjata oppilasta työskentelemään vaativuudeltaan monentasoisten puhuttujen ja kirjoitettujen tekstien parissa käyttäen erilaisia ymmärtämisstrategioita"
+  },
+  {
+   "id": "fi-pops-636764",
+   "code": "T11",
+   "subject": "English",
+   "strand": "Kehittyvä kielitaito, taito tuottaa tekstejä",
+   "ages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "tarjota oppilaalle mahdollisuuksia tuottaa puhetta ja kirjoitusta aihepiirejä laajentaen sekä kiinnittäen huomiota myös keskeisiin rakenteisiin ja ääntämisen perussääntöihin"
+  }
+ ]
+}

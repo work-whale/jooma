@@ -665,6 +665,53 @@ Owner: treat both like Brazil. Build on the statute route (Finland: Tekijänoike
 - **Vietnam (`vn-` framework):** grades 1 to 12, core four: Vietnamese (grades 1 to 9) and Literature (10 to 12); maths; science (Nature and Society 1 to 3, Science 4 to 5, Natural Sciences 6 to 9, physics, chemistry and biology 10 to 12); English. Statements are the "Yêu cầu cần đạt" per grade, verbatim Vietnamese with a card note (the English copies online are a private law library's, not MOET's). Step 0 checks for an official MOET English text and for later amendments (e.g. Circular 13/2022).
 - Order: Finland first (open ePerusteet API), then Vietnam.
 
+## 16. Finland: core curriculum for basic education (OPH), framework `fi-pops` (BUILT 2026-11-29)
+
+Owner decisions in section 15. Built by Opus.
+
+### 16.1 Source and licence
+
+- **Data:** ePerusteet's open external API, https://eperusteet.opintopolku.fi/eperusteet-service/api/external/peruste/419550 (no key). `scripts/fetch-finland-eperusteet.mjs` saves the curriculum's metadata, its three grade bands and the eight syllabuses in one snapshot; the builder (`scripts/build-asia-standards.mjs --country=finland`) reads only the snapshot.
+  - Snapshot: `docs/standards/finland/eperusteet-snapshot.json`, fetched 2026-11-29, 1.2 MB, sha256 287559d59e5795d79f47ddba365f6ccb72c4ffde9badc32a0a71d05423ad2c81.
+  - Curriculum: Perusopetuksen opetussuunnitelman perusteet 2014, diaarinumero 104/011/2014, in force from 2015-01-01, no end date, last published 2026-09-15 (the text as amended). It is the only basic education core curriculum in ePerusteet's list (koulutustyyppi_16), next to the before and after school activities one.
+  - Syllabuses: Suomen kieli ja kirjallisuus (AI1, 466341), Matematiikka (466344), Ympäristöoppi (428820), Biologia (478970), Fysiikka (466346), Kemia (466347), Englanti, A-oppimäärä (600171, Grades 3 to 9), Vieras kieli, A1-oppimäärä (6800072, Grades 1 and 2, the 2019 A1 text every A1 language uses).
+- **Licence:** none published (section 10). Statute route: the curriculum is "Opetushallituksen antama valtakunnallinen määräys"; Tekijänoikeuslaki 404/1961, 9 § leaves regulations and decisions of authorities out of copyright. The credit names OPH, the regulation, ePerusteet and the statute. Confirmation ask: permission register row 79.
+- **Language:** ePerusteet holds Finnish and Swedish only (`kielet`). OPH's English is a paid book of the 2014 text (OPH FAQ: the English version "can be purchased"), not the amended text in force, so under section 15 the statements are Finnish, with a card language note. Swedish was not built (owner: Finnish fallback).
+
+### 16.2 What a statement is, ages and strands
+
+- One objective of instruction (opetuksen tavoite) of a grade band, OPH's Finnish word for word: "T6" is the code, the rest is the text. Not statements: content areas (sisältöalueet, long paragraphs), assessment criteria, the derived learning objectives for final assessment, and the subject's task and working-method texts.
+- **Ages:** from each band's grades (vuosiluokka_N) in the snapshot, Grade N at age N + 6 (Grade 1 is 7 on the profile): Grades 1 and 2 = 7 and 8, 3 to 6 = 9 to 12, 7 to 9 = 13 to 15. No pre-primary or upper secondary (owner).
+- **Strand:** the objective's area (kohdealue, e.g. "Käsitteelliset ja tiedonalakohtaiset tavoitteet"), exactly one per objective or the build stops. The Grades 1 and 2 A1 syllabus names no areas, so its strand is the content area each objective links to (one each), the same five areas as Grades 3 to 9 English. Biology, physics and chemistry put the subject first ("Fysiikka: Fysiikan tiedot ja niiden käyttäminen"); environmental studies (Grades 1 to 6) holds them together.
+- **Grades 1 and 2 English:** the A1 text is written for any A1 language; listed as English (most Finnish pupils' A1 is English), as France's CP and CM1 language programme is. **For the owner:** one line to drop.
+- Subject order in the card: Finnish, Mathematics, Science, English (the builder walks a fixed list; number keys would sort Science first).
+
+### 16.3 Counts (pinned in `tests/unit/finland-standards.spec.ts`)
+
+201 statements, their own on-demand chunk.
+
+| Grades | 1 and 2 | 3 to 6 | 7 to 9 |
+|---|---|---|---|
+| Finnish | 14 | 15 | 17 |
+| Mathematics | 12 | 14 | 20 |
+| Science | 15 | 19 | 44 (biology 14, physics 15, chemistry 15) |
+| English | 10 | 11 | 10 |
+
+### 16.4 App changes
+
+- `FrameworkId` + `fi-pops`. Name "National core curriculum for basic education (EDUFI)", ages 7 to 15, loader.
+- `FRAMEWORK_PERMITTED` on, with the statute note. `FRAMEWORK_CREDIT`, `FRAMEWORK_LANGUAGE_NOTE` ("Statements are shown in Finnish, as the Finnish National Agency for Education publishes them. ..."). `/terms` section 13.
+- `alignment` on the finland entry (behind the batch C switch, no migration); provenance.
+- Matcher: Finnish, suomi, suomen kieli, äidinkieli to Finnish; matematiikka to Mathematics; ympäristöoppi, biologia, fysiikka, kemia, luonnontieteet to Science; englanti to English. Discipline filter: Physics/fysiikka, Chemistry/kemia, Biology/biologia keep their "Fysiikka:", "Kemia:", "Biologia:" strands in Grades 7 to 9.
+
+### 16.5 Tests and results (2026-11-29)
+
+- `tests/unit/finland-standards.spec.ts`, 18 tests: ids; the snapshot is 104/011/2014, no end date, the eight syllabuses; **every objective of every band is a statement, code and text word for word, and nothing else is**; subjects, T codes, tidy text, ages; ages by grade and a shifted-band check; pinned counts; strands; credit; curriculum wiring (Grades 1 to 9 only), all four subjects at every grade, the card, permission off, language note and terms; matcher; disciplines; capped English-topic list; own-language prompt line by framework id. Mutation-checked: dropping a statement (4 fail), editing a text (1) and shifting the 3 to 6 band (3).
+- Existing tests updated for the expected change: `standards.spec.ts` (permitted list), `curricula-stage3-c.spec.ts` (Finland now has statements).
+- Whole unit suite: 2,868 passed, 3 failed before those two updates (all three the expected change); the two files then 56 of 56. tsc clean; ESLint clean on changed files; language check passed.
+- E2E `tests/tools/curricula-standards.spec.ts` 13 of 13 on a fresh staging production build. New Finland Grade 4 case: subject typed "matematiikka"; subjects Finnish, Mathematics, Science, English; T11 (geometric properties) ticked and sent as `fi-pops-469603`; language note and statute credit shown.
+- Live (`LIVE_MODEL=1`; worksheet settings staging = production, gpt-5.6-luna, low, medium): Finland Grade 4, English output, T11: "Shape Detectives: Exploring Geometric Properties", 5,618 characters, 0 Finnish function words. 1 of 1. A first run made an equally English sheet (5,359 characters) but failed on the spec's word-boundary regex, broken by a Python edit (fixed with the Edit tool; one extra generation). Switches confirmed back to false.
+
 ## 4. Not tested, on purpose
 
 - How well the topic matcher picks Japanese or Chinese statements for English topics across many topics: needs many live runs (one live case per country).

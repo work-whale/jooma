@@ -308,6 +308,7 @@ export const EUROPE_CURRICULA: Curriculum[] = [
     },
     context:
       "Schools teach in Finnish or Swedish. Education is compulsory until 18. Use Finnish places, names and euro amounts where a local example helps.",
+    alignment: { frameworks: ["fi-pops"], adapted: false },
     verifiedOn: "2026-11-27",
   },
   {
