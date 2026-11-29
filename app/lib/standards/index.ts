@@ -17,6 +17,24 @@
  *   - data/nic-*.json      Northern Ireland: the statutory requirements of the
  *                          Education (Curriculum Minimum Content) Order 2007 for
  *                          the Foundation Stage and Key Stages 1 to 4
+ *   - data/jp-cos.json     Japan: the Course of Study (MEXT), in Japanese as
+ *                          published, built by scripts/build-asia-standards.mjs
+ *   - data/tw-108-zh.json  Taiwan: the Curriculum Guidelines of 12-Year Basic
+ *                          Education for Mandarin and mathematics, in Chinese
+ *   - data/tw-108-en.json  Taiwan: the same for English and science, in NAER's
+ *                          official English translation (same builder)
+ *   - data/no-lk20.json    Norway: the LK20 competence aims (Udir), in Udir's
+ *                          English text, from the Grep snapshot (same builder)
+ *   - data/se-lgr22.json   Sweden: the compulsory school syllabuses (Lgr22),
+ *                          central content in Skolverket's Swedish, from the
+ *                          Syllabus API snapshot (same builder)
+ *   - data/se-gy25.json    Sweden: the upper secondary subject syllabuses (GY25),
+ *                          the same way
+ *   - data/fr-prog.json    France: the Ministry's 2024 to 2026 programmes (the
+ *                          learning objectives) and, for the years still on
+ *                          them, the 2020 programmes (attendus and
+ *                          compétences), in French, PS to 3e, built by
+ *                          scripts/build-france-standards.mjs
  *
  * Statements carry the AGES they apply to, not a grade name, so one file
  * serves "Grade 3" in Texas and "Year 3" in Queensland alike: a year's age
@@ -36,7 +54,7 @@ import { getCurriculum, type Curriculum, type FrameworkId, type YearOption } fro
 export type { FrameworkId } from "@/app/lib/curricula";
 import { FRAMEWORK_PERMITTED } from "./permissions";
 
-export { FRAMEWORK_CREDIT } from "./credits";
+export { FRAMEWORK_CREDIT, FRAMEWORK_LANGUAGE_NOTE } from "./credits";
 export { FRAMEWORK_PERMITTED } from "./permissions";
 
 export interface Statement {
@@ -71,6 +89,14 @@ export const FRAMEWORK_NAME: Record<FrameworkId, string> = {
   "nic-ks2": "Northern Ireland Curriculum statutory requirements",
   "nic-ks3": "Northern Ireland Curriculum statutory requirements",
   "nic-ks4": "Northern Ireland Curriculum statutory requirements",
+  "jp-cos": "Course of Study (MEXT)",
+  "tw-108-zh": "Curriculum Guidelines of 12-Year Basic Education",
+  "tw-108-en": "Curriculum Guidelines of 12-Year Basic Education",
+  "no-lk20": "LK20 curricula (Udir)",
+  "se-lgr22": "Lgr22 syllabuses (Skolverket)",
+  "se-gy25": "GY25 subject syllabuses (Skolverket)",
+  "fr-prog": "Programmes scolaires (Éducation nationale)",
+  "br-bncc": "Base Nacional Comum Curricular (MEC)",
 };
 
 /** The ages each framework has statements for. */
@@ -95,6 +121,29 @@ export const FRAMEWORK_AGES: Record<FrameworkId, readonly number[]> = {
   "nic-ks2": [8, 9, 10],
   "nic-ks3": [11, 12, 13],
   "nic-ks4": [14, 15],
+  // Japan: Elementary 1 to 6 (ages 6 to 11), Junior High 1 to 3, Senior High
+  // 1 to 3 (the compulsory first courses, at every senior high age).
+  "jp-cos": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+  // Taiwan: Grade 1 to 12 (ages 6 to 17), by learning stage (I = Grades 1
+  // and 2 ... V = Grades 10 to 12); mathematics content by grade. English and
+  // science start at Grade 3 (stage II).
+  "tw-108-zh": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+  "tw-108-en": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+  // Norway: Grade 1 to 10 (ages 6 to 15), Vg1 to Vg3 (16 to 18). Competence
+  // aims are set after Years 2, 4, 7 and 10 (maths every year), each set
+  // covering the years since the one before.
+  "no-lk20": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+  // Sweden: Grades 1 to 9 (ages 7 to 15), central content for Years 1 to 3,
+  // 4 to 6 and 7 to 9; none for the preschool class. Upper secondary (16 to
+  // 18) by level, not by year.
+  "se-lgr22": [7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "se-gy25": [16, 17, 18],
+  // France: PS to 5e (ages 3 to 12), the new programmes only (owner,
+  // 2026-11-28). French and maths at every one of these ages; science at 3 to
+  // 6 and 9 (cycle 1, CP, CM1), English at 6 and 9 (CP, CM1). The 2020 and
+  // 2019 texts still in force elsewhere are a later build.
+  "fr-prog": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+  "br-bncc": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
 };
 
 /** Load one framework's statements. Each file is its own chunk, fetched
@@ -127,6 +176,22 @@ export async function loadFramework(id: FrameworkId): Promise<FrameworkData> {
       return (await import("./data/nic-ks3.json")).default as unknown as FrameworkData;
     case "nic-ks4":
       return (await import("./data/nic-ks4.json")).default as unknown as FrameworkData;
+    case "jp-cos":
+      return (await import("./data/jp-cos.json")).default as unknown as FrameworkData;
+    case "tw-108-zh":
+      return (await import("./data/tw-108-zh.json")).default as unknown as FrameworkData;
+    case "tw-108-en":
+      return (await import("./data/tw-108-en.json")).default as unknown as FrameworkData;
+    case "no-lk20":
+      return (await import("./data/no-lk20.json")).default as unknown as FrameworkData;
+    case "se-lgr22":
+      return (await import("./data/se-lgr22.json")).default as unknown as FrameworkData;
+    case "se-gy25":
+      return (await import("./data/se-gy25.json")).default as unknown as FrameworkData;
+    case "fr-prog":
+      return (await import("./data/fr-prog.json")).default as unknown as FrameworkData;
+    case "br-bncc":
+      return (await import("./data/br-bncc.json")).default as unknown as FrameworkData;
   }
 }
 

@@ -115,6 +115,14 @@ export default function TermsPage() {
               <li>{FRAMEWORK_CREDIT.ac9}</li>
               {FRAMEWORK_PERMITTED["cfe-early"] && <li>{FRAMEWORK_CREDIT["cfe-early"]}</li>}
               {FRAMEWORK_PERMITTED["nic-fs"] && <li>{FRAMEWORK_CREDIT["nic-fs"]}</li>}
+              {FRAMEWORK_PERMITTED["jp-cos"] && <li>{FRAMEWORK_CREDIT["jp-cos"]}</li>}
+              {FRAMEWORK_PERMITTED["tw-108-zh"] && <li>{FRAMEWORK_CREDIT["tw-108-zh"]}</li>}
+              {FRAMEWORK_PERMITTED["tw-108-en"] && <li>{FRAMEWORK_CREDIT["tw-108-en"]}</li>}
+              {FRAMEWORK_PERMITTED["no-lk20"] && <li>{FRAMEWORK_CREDIT["no-lk20"]}</li>}
+              {FRAMEWORK_PERMITTED["se-lgr22"] && <li>{FRAMEWORK_CREDIT["se-lgr22"]}</li>}
+              {FRAMEWORK_PERMITTED["se-gy25"] && <li>{FRAMEWORK_CREDIT["se-gy25"]}</li>}
+              {FRAMEWORK_PERMITTED["fr-prog"] && <li>{FRAMEWORK_CREDIT["fr-prog"]}</li>}
+              {FRAMEWORK_PERMITTED["br-bncc"] && <li>{FRAMEWORK_CREDIT["br-bncc"]}</li>}
             </ul>
             <p>
               The International Baccalaureate, Cambridge International and Pearson Edexcel programmes are named so that teachers can choose

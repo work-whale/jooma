@@ -66,7 +66,7 @@ const CONCEPTS: Concept[] = [
     tiers: [/\benglish\b|literacy|language arts|communication and language/i],
   },
   {
-    typed: /\b(sciences?|scientific|biology|chemistry|physics)\b/i,
+    typed: /\b(sciences?|scientific|biology|chemistry|physics|geology)\b/i,
     // Typing "Humanities and Social Sciences" does not mean Science.
     tiers: [/(?<!social )scien/i, WIDER_WORLD],
     skip: (typed) => HASS.test(typed),
@@ -109,6 +109,43 @@ const CONCEPTS: Concept[] = [
   },
   { typed: /\b(latin|greek|classics|classical)\b/i, tiers: [/classical/i] },
   { typed: /\bgaelic\b/i, tiers: [/gaelic/i] },
+  // A national language taught as the school's own: Japan's 国語 is listed as
+  // "Japanese". In England "Japanese" finds no such subject and stays a modern
+  // language (above).
+  { typed: /\b(japanese|kokugo)\b|国語/i, tiers: [/^japanese$/i] },
+  // Subjects typed in Japanese or Chinese, which have no word boundaries.
+  { typed: /算数|数学|數學/, tiers: [/math/i] },
+  { typed: /理科|自然科学|自然科學/, tiers: [/(?<!social )scien/i] },
+  { typed: /英語|英文/, tiers: [/\benglish\b/i] },
+  // Taiwan's 國語文 is listed as "Mandarin". In England "Mandarin" or
+  // "Chinese" finds no such subject and stays a modern language (above).
+  { typed: /\b(mandarin|chinese)\b|國語|國文|国语|中文/i, tiers: [/^mandarin$/i] },
+  { typed: /自然/, tiers: [/(?<!social )scien/i] },
+  // Norway's norsk is listed as "Norwegian"; subjects typed in Norwegian.
+  // In England "Norwegian" finds no such subject.
+  { typed: /\b(norwegian|norsk)\b/i, tiers: [/^norwegian$/i] },
+  { typed: /\bmatematikk\b/i, tiers: [/math/i] },
+  { typed: /\bnaturfag\b/i, tiers: [/(?<!social )scien/i] },
+  { typed: /\bengelsk\b/i, tiers: [/\benglish\b/i] },
+  // Sweden's svenska is listed as "Swedish"; subjects typed in Swedish. In
+  // England "Swedish" finds no such subject.
+  { typed: /\b(swedish|svenska)\b/i, tiers: [/^swedish$/i] },
+  { typed: /\bmatematik\b/i, tiers: [/math/i] },
+  { typed: /\b(naturkunskap|naturorienterande|biologi|fysik|kemi)\b/i, tiers: [/(?<!social )scien/i] },
+  { typed: /\bengelska\b/i, tiers: [/\benglish\b/i] },
+  // France's français is listed as "French", its modern language programme
+  // as "English"; subjects typed in French. In England "French" finds no such
+  // subject and stays a modern language (above).
+  { typed: /\b(french|français|francais|lecture|écriture|grammaire|orthographe|conjugaison|dictée|vocabulaire)\b/i, tiers: [/^french$/i] },
+  { typed: /\bmath[ée]matiques?\b/i, tiers: [/math/i] },
+  // Brazil: subjects typed in Portuguese.
+  { typed: /(?<![\p{L}])(portugu[êe]s|l[íi]ngua portuguesa)(?![\p{L}])/iu, tiers: [/^portuguese$/i] },
+  { typed: /(?<![\p{L}])matem[áa]tica(?![\p{L}])/iu, tiers: [/math/i] },
+  { typed: /(?<![\p{L}])ci[êe]ncias(?![\p{L}])/iu, tiers: [/(?<!social )scien/i] },
+  { typed: /(?<![\p{L}])(ingl[êe]s|l[íi]ngua inglesa)(?![\p{L}])/iu, tiers: [/\benglish\b/i] },
+  // Not "éducation physique": that is PE.
+  { typed: /\b(svt|(?<!éducation )physique|chimie|questionner le monde|sciences et technologie|enseignement scientifique)\b/i, tiers: [/(?<!social )scien/i] },
+  { typed: /\b(anglais|langues? vivantes?|lve|lver)\b/i, tiers: [/\benglish\b/i] },
 ];
 
 /** The curriculum subjects (from `subjects`, in its order) the typed text
@@ -130,14 +167,38 @@ export function matchingSubjects(typed: string | null | undefined, subjects: str
   return subjects.filter((s) => hit.has(s));
 }
 
-/** The statements of the subject the teacher typed, or failing that the
- *  subject the topic names; every statement when neither names one. */
+/**
+ * A science discipline a teacher might type, and the strands that hold it
+ * where one Science subject holds several: France from 5e (Physique-chimie,
+ * SVT, and in the lycée "Spécialité physique-chimie", "Spécialité SVT") and
+ * Sweden from grade 4 (Fysik, Kemi, Biologi). Live run 2026-11-29: "Physics"
+ * in terminale got SVT rock-dating objectives without this.
+ */
+const DISCIPLINES: { typed: RegExp; strand: RegExp }[] = [
+  { typed: /\b(physics|fysik)\b|(?<!éducation )physique/i, strand: /^(spécialité )?physique-chimie\b|^fysik\b/i },
+  { typed: /\b(chemistry|chimie|kemi)\b/i, strand: /^(spécialité )?physique-chimie\b|^kemi\b/i },
+  { typed: /\b(biology|biologi|geology|svt)\b|\b(life|earth) sciences?\b/i, strand: /^(spécialité )?svt\b|^biologi\b/i },
+];
+
+/** The statements of the typed discipline's strands; all of them when the
+ *  text names no discipline, or none of the strands holds it. */
+function byDiscipline<T extends Candidate>(statements: T[], typed: string): T[] {
+  const strands = DISCIPLINES.filter((d) => d.typed.test(typed)).map((d) => d.strand);
+  if (!strands.length) return statements;
+  const kept = statements.filter((s) => strands.some((re) => re.test(s.strand)));
+  return kept.length ? kept : statements;
+}
+
+/** The statements of the subject the teacher typed (narrowed to the typed
+ *  discipline's strands, if any hold it), or failing that the subject the
+ *  topic names; every statement when neither names one. */
 export function filterBySubject<T extends Candidate>(statements: T[], subject: string | null | undefined, topic?: string | null): T[] {
   const subjects = [...new Set(statements.map((s) => s.subject))];
-  for (const hint of [subject, topic]) {
-    const wanted = new Set(matchingSubjects(hint, subjects));
-    if (wanted.size) return statements.filter((s) => wanted.has(s.subject));
-  }
+  const typed = (subject ?? "").trim();
+  const wanted = new Set(matchingSubjects(typed, subjects));
+  if (wanted.size) return byDiscipline(statements.filter((s) => wanted.has(s.subject)), typed);
+  const named = new Set(matchingSubjects(topic, subjects));
+  if (named.size) return statements.filter((s) => named.has(s.subject));
   return statements;
 }
 

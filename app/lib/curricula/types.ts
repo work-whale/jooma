@@ -6,7 +6,18 @@
 
 /** A group of curricula switched on together (app_settings.curriculum_regions).
  *  "uk" is the five curricula Jooma has always had and is never switched off. */
-export type RegionId = "uk" | "british-isles" | "ireland" | "international" | "australia-nz" | "usa" | "canada" | "africa" | "asia" | "caribbean" | "europe" | "middle-east";
+export type RegionId = "uk" | "british-isles" | "ireland" | "international" | "australia-nz" | "usa" | "canada" | "africa" | "asia" | "caribbean" | "europe" | "middle-east" | "latin-america";
+
+/** A Stage 3 batch, switched on as one (docs/curricula-stage3-build.md A.8).
+ *  Separate from the region so picker headings stay geographic: Turkey sits
+ *  under Europe but ships with batch A. */
+export type ReleaseId = "s3-a" | "s3-b" | "s3-c" | "s3-d" | "s3-e";
+
+export interface Release {
+  id: ReleaseId;
+  /** What the admin console calls it. */
+  label: string;
+}
 
 export interface Region {
   id: RegionId;
@@ -57,7 +68,7 @@ export interface LocalTerms {
 }
 
 /** A set of statement data in app/lib/standards/data. */
-export type FrameworkId = "ccss-math" | "ccss-ela" | "ngss" | "ac9" | "cfe-early" | "cfe-first" | "cfe-second" | "cfe-third-fourth" | "nic-fs" | "nic-ks1" | "nic-ks2" | "nic-ks3" | "nic-ks4";
+export type FrameworkId = "ccss-math" | "ccss-ela" | "ngss" | "ac9" | "cfe-early" | "cfe-first" | "cfe-second" | "cfe-third-fourth" | "nic-fs" | "nic-ks1" | "nic-ks2" | "nic-ks3" | "nic-ks4" | "jp-cos" | "tw-108-zh" | "tw-108-en" | "no-lk20" | "se-lgr22" | "se-gy25" | "fr-prog" | "br-bncc";
 
 export type SheetTab = "Countries" | "USA by state" | "Canada" | "Australia" | "Other split systems" | "International";
 
@@ -65,6 +76,9 @@ export interface Curriculum {
   /** Stable id, stored on the profile and sent as `curriculumId`. Never renamed. */
   id: string;
   region: RegionId;
+  /** A Stage 3 batch. Set, a teacher sees the entry only when this release is
+   *  on as well as the region. Dropped once the batch is released and settled. */
+  release?: ReleaseId;
   /** ISO 3166-1 alpha-2 (GB, US, AU), or INT for an international programme. */
   country: string;
   /** State, province or board, where the country is split. */
@@ -86,6 +100,12 @@ export interface Curriculum {
   terms?: LocalTerms;
   /** A line of context the model should know, in plain words. */
   context?: string;
+  /** Extra lines for one output language only, keyed by language code (for
+   *  example `es`: use Latin American Spanish). Added to that language's
+   *  instruction, never to the curriculum message, which every output
+   *  language gets: a Spanish usage note there pulled an English worksheet
+   *  into Spanish (docs/curricula-stage3-build.md, batch D live run). */
+  languageNotes?: Readonly<Record<string, string>>;
   /** ISO date someone opened the official source (provenance.ts) and
    *  confirmed the version and names.
    *  An entry outside the UK is never offered to teachers without it. */

@@ -44,5 +44,57 @@ Use the draft in `docs/curricula-gaps-plan.md` section 7, filling in the curricu
 | 24 | Malta: Learning Outcomes Framework | 2 | Permission | Ministry for Education | Not sent |
 | 25 | Jamaica: National Standards Curriculum | 2 | Permission | Ministry of Education, Skills, Youth and Information | Not sent |
 | 26 | Trinidad and Tobago: national curriculum | 2 | Permission | Ministry of Education | Not sent |
+| 27 | Saudi Arabia: Ministry of Education curriculum | 3 | Permission | Ministry of Education | Not sent |
+| 28 | Qatar: National Curriculum Standards | 3 | Permission | Ministry of Education and Higher Education | Not sent |
+| 29 | Kuwait: national curriculum | 3 | Permission | Ministry of Education | Not sent |
+| 30 | Oman: Ministry curriculum (its own subjects; maths and science are Cambridge's) | 3 | Permission | Ministry of Education | Not sent |
+| 31 | Bahrain: Ministry curriculum | 3 | Permission | Ministry of Education | Not sent |
+| 32 | Jordan: NCCD curricula | 3 | Permission | National Center for Curriculum Development | Not sent |
+| 33 | Egypt: Education 2.0 and secondary curricula | 3 | Permission | Ministry of Education and Technical Education | Not sent |
+| 34 | Israel: Ministry curricula | 3 | Prior written agreement (Ministry terms of use) | Ministry of Education | Not sent |
+| 35 | Turkey: Türkiye Century Education Model programmes | 3 | Permission | MEB, Board of Education (Talim ve Terbiye Kurulu) | Not sent |
+| 36 | South Korea: 2022 Revised National Curriculum | 3 | Commercial use (NCIC marks it KOGL Type 2, non-commercial) | Ministry of Education; NCIC (KICE) | Not sent |
+| 37 | China: curriculum standards (2022 compulsory, 2017/2020 senior high) | 3 | Confirm Article 5 covers them, or permission | Ministry of Education | Not sent |
+| 38 | Indonesia: Kurikulum Merdeka learning outcomes | 3 | Confirm Article 42 covers the BSKAP decision, or permission | Kemendikdasmen, BSKAP | Not sent |
+| 39 | Thailand: Basic Education Core Curriculum | 3 | Permission | OBEC | Not sent |
+| 40 | Sri Lanka: NIE curriculum | 3 | Permission | National Institute of Education | Not sent |
+| 41 | Nepal: National Curriculum Framework | 3 | Permission | Curriculum Development Centre | Not sent |
+| 42 | Bangladesh: NCTB curriculum (entry held) | 3 | Permission | NCTB | Not sent |
+| 43 | Austria: Lehrpläne | 3 | Permission | Federal Ministry of Education | Not sent |
+| 44 | Belgium: community goals (three communities) | 3 | Permission | Flemish, French and German-speaking Community education departments | Not sent |
+| 45 | Bulgaria: state educational standards | 3 | Permission | Ministry of Education and Science | Not sent |
+| 46 | Croatia: national subject curricula | 3 | Permission | Ministry of Science, Education and Youth | Not sent |
+| 47 | Cyprus: national curriculum | 3 | Permission | Ministry of Education, Sport and Youth | Not sent |
+| 48 | Czech Republic: RVP | 3 | Permission | Ministry of Education, Youth and Sports | Not sent |
+| 49 | Denmark: Common Objectives | 3 | Permission | Ministry of Children and Education | Not sent |
+| 50 | Estonia: national curricula | 3 | Permission | Ministry of Education and Research | Not sent |
+| 51 | Germany: KMK educational standards and Land curricula | 3 | Permission | KMK; Land ministries | Not sent |
+| 52 | Greece: national curricula | 3 | Permission | Ministry of Education; Institute of Educational Policy | Not sent |
+| 53 | Hungary: NAT 2020 | 3 | Permission | Ministry responsible for education | Not sent |
+| 54 | Iceland: National Curriculum Guide | 3 | Permission | Ministry of Education and Children | Not sent |
+| 55 | Italy: Indicazioni nazionali | 3 | Permission | Ministry of Education and Merit | Not sent |
+| 56 | Latvia: Skola2030 standards | 3 | Permission | Ministry of Education and Science | Not sent |
+| 57 | Lithuania: general curricula | 3 | Permission | Ministry of Education, Science and Sport | Not sent |
+| 58 | Netherlands: kerndoelen | 3 | Permission | Ministry of Education, Culture and Science; SLO | Not sent |
+| 59 | Poland: podstawa programowa | 3 | Permission | Ministry of National Education | Not sent |
+| 60 | Portugal: Aprendizagens Essenciais | 3 | Permission | Directorate-General for Education | Not sent |
+| 61 | Romania: framework plans and curricula | 3 | Permission | Ministry of Education and Research | Not sent |
+| 62 | Serbia: national curricula | 3 | Permission | Ministry of Education | Not sent |
+| 63 | Slovakia: State Educational Programme | 3 | Permission | Ministry of Education | Not sent |
+| 64 | Slovenia: national curricula | 3 | Permission | Ministry of Education | Not sent |
+| 65 | Spain: LOMLOE minimum teaching | 3 | Permission | Ministry of Education, Vocational Training and Sports | Not sent |
+| 66 | Switzerland: Lehrplan 21, PER, Piano di studio | 3 | Permission | D-EDK, CIIP, Canton of Ticino | Not sent |
+| 67 | Ukraine: New Ukrainian School standards | 3 | Permission | Ministry of Education and Science | Not sent |
+| 68 | Mexico: Plan de Estudio 2022 and MCCEMS | 3 | Permission | SEP | Not sent |
+| 69 | Chile: Bases Curriculares | 3 | Permission | Mineduc, Unidad de Curriculum y Evaluacion | Not sent |
+| 70 | Colombia: Estandares Basicos and DBA | 3 | Commercial use (portal allows personal, non-commercial use) | Ministerio de Educacion Nacional | Not sent |
+| 71 | Peru: CNEB | 3 | Permission | Minedu | Not sent |
+| 72 | Ethiopia: General Education Curriculum | 3 | Permission | Ministry of Education | Not sent |
+| 73 | Rwanda: Competence-Based Curriculum | 3 | Permission | Rwanda Basic Education Board (REB) | Not sent |
+| 74 | Tanzania: improved curriculum syllabuses | 3 | Permission (copyright of the Ministry and TIE) | Tanzania Institute of Education | Not sent |
+| 75 | Zambia: Competence-Based Curriculum | 3 | Permission | Curriculum Development Centre, Ministry of Education | Not sent |
+| 76 | Zimbabwe: Heritage-Based Curriculum | 3 | Permission | Ministry of Primary and Secondary Education | Not sent |
+| 77 | Brazil: Base Nacional Comum Curricular (already built on the statute route, 2026-11-29) | 3 | Confirmation only: that reproducing BNCC habilidades word for word, credited, in a commercial teaching tool is fine (Resolução CNE/CP nº 2/2017 Art. 1º; Lei 9.610/1998 Art. 8, IV) | Ministério da Educação (MEC), Secretaria de Educação Básica | Not sent |
+| 78 | Argentina: Núcleos de Aprendizajes Prioritarios (NAP), the Consejo Federal de Educación resolutions and their annexes (not built: no open licence found, 2026-11-29) | 3 | Permission: to reproduce NAP statements word for word, credited, in a commercial teaching tool | Ministerio de Capital Humano, Secretaría de Educación (Consejo Federal de Educación) | Not sent |
 
-Sources for each Stage 2 finding: `docs/curricula-stage2-build.md` section 0.3. Stage 1 findings: `docs/curricula-gaps-plan.md` section 1.
+Sources for each Stage 2 finding: `docs/curricula-stage2-build.md` section 0.3. Stage 1 findings: `docs/curricula-gaps-plan.md` section 1. Stage 3 findings: `docs/curricula-stage3-build.md` (batch A: A.1; batch B: B.1; batch C: C.1; batch D: D.1; batch E: E.1). Japan, Taiwan, Norway, Sweden and France (open licences), Finland, Argentina and Brazil (probably open) and Vietnam (open by statute) are not on this list: statements for them come after the Stage 3 profiles (owner, 2026-11-27).

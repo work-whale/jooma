@@ -34,8 +34,49 @@ export const FRAMEWORK_PERMITTED = {
   "nic-ks2": true,
   "nic-ks3": true,
   "nic-ks4": true,
+  // Japan's Course of Study: MEXT's website follows the Government of Japan
+  // Standard Terms of Use (Ver. 2.0), which allow commercial use with the
+  // source named and, for an edited work, a note that it was edited
+  // (https://www.mext.go.jp/en/other/title01/detail01/1375290.htm, checked
+  // 2026-11-28). Excerpts in the original Japanese, credited in credits.ts.
+  "jp-cos": true,
+  // Taiwan's Curriculum Guidelines of 12-Year Basic Education, on NAER's
+  // site: NAER's open data declaration grants all its site material free,
+  // non-exclusive and irrevocable, for any use including adaptation, with the
+  // source credited (https://www.naer.edu.tw/PageDoc?fid=324, checked
+  // 2026-11-28). Mandarin and mathematics in the original Chinese; English and
+  // science in NAER's official English translation. Credited in credits.ts.
+  "tw-108-zh": true,
+  "tw-108-en": true,
+  // Norway's LK20 curricula from Udir's Grep: published under the Norwegian
+  // Licence for Open Government Data (NLOD), which allows commercial use and
+  // changes with the credit "Contains data under NLOD, made available on
+  // data.udir.no" (https://www.udir.no/om-udir/data/ and
+  // https://www.udir.no/om-udir/data/vilkar-for-bruk/, checked 2026-11-28).
+  // Udir's English text. Credited in credits.ts.
+  "no-lk20": true,
+  // Sweden's syllabuses from Skolverket's Syllabus API: its terms of use are
+  // "Villkoren i Skolverkets källicens (Creative Commons)", linking CC0 1.0
+  // (https://www.skolverket.se/om-skolverket/oppna-data/api-for-laroplaner-kurs--och-amnesplaner,
+  // checked 2026-11-28). In Skolverket's Swedish. Credited in credits.ts.
+  "se-lgr22": true,
+  "se-gy25": true,
+  // France's programmes (annexes to ministerial orders, published in the
+  // Bulletin officiel): education.gouv.fr's legal notice says official
+  // documents, "les circulaires, directives et autres documents
+  // règlementaires", are freely reusable with the source named
+  // (https://www.education.gouv.fr/mentions-legales-du-site-educationgouvfr-4526,
+  // checked 2026-11-28). In the Ministry's French. Credited in credits.ts.
+  "fr-prog": true,
+  // Brazil's BNCC: no reuse terms are published (the BNCC site has none and
+  // MEC's terms page is a 404, checked 2026-11-29). Resolução CNE/CP nº
+  // 2/2017, Art. 1º, makes the BNCC the Resolution's annex, an official act;
+  // Lei 9.610/1998, Art. 8, IV leaves official acts out of copyright. Built
+  // on that route (owner, 2026-11-29). In MEC's Portuguese. Credited in
+  // credits.ts.
+  "br-bncc": true,
 } as const satisfies Record<
-  "ccss-math" | "ccss-ela" | "ngss" | "ac9" | "cfe-early" | "cfe-first" | "cfe-second" | "cfe-third-fourth" | "nic-fs" | "nic-ks1" | "nic-ks2" | "nic-ks3" | "nic-ks4",
+  "ccss-math" | "ccss-ela" | "ngss" | "ac9" | "cfe-early" | "cfe-first" | "cfe-second" | "cfe-third-fourth" | "nic-fs" | "nic-ks1" | "nic-ks2" | "nic-ks3" | "nic-ks4" | "jp-cos" | "tw-108-zh" | "tw-108-en" | "no-lk20" | "se-lgr22" | "se-gy25" | "fr-prog" | "br-bncc",
   boolean
 >;
 

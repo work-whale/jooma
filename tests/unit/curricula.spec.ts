@@ -159,13 +159,19 @@ test.describe("the Stage 2 regions", () => {
     }
     const ids = REGIONS.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.slice(ids.indexOf("canada") + 1)).toEqual(NEW.map(([id]) => id));
+    // Stage 3 batch D adds Latin America after them.
+    expect(ids.slice(ids.indexOf("canada") + 1)).toEqual([...NEW.map(([id]) => id), "latin-america"]);
   });
 
   test("every region's setting key is unique and has a migration (so a region cannot be added in code alone)", async () => {
-    const { readFile } = await import("node:fs/promises");
-    const sql = await readFile("supabase/migrations/20261124000000_curricula_stage2_regions.sql", "utf8");
+    const { readFile, readdir } = await import("node:fs/promises");
+    const dir = "supabase/migrations";
+    const files = (await readdir(dir)).filter((f) => f.endsWith(".sql")).sort();
+    const texts = await Promise.all(files.map((f) => readFile(`${dir}/${f}`, "utf8")));
+    // The newest public_settings() definition is the one in force.
+    const sql = texts.filter((t) => /create or replace function (public\.)?public_settings\(/i.test(t)).pop()!;
     const base = await readFile("supabase/migrations/20261114000000_curricula.sql", "utf8");
+    const allSql = texts.join("\n");
     const keys = REGIONS.map((r) => regionSettingKey(r.id)).filter((k): k is string => k !== null);
     expect(new Set(keys).size).toBe(keys.length);
     const whitelist = (text: string) => {
@@ -178,10 +184,13 @@ test.describe("the Stage 2 regions", () => {
     for (const k of keys) expect(latest, k).toContain(k);
     for (const k of whitelist(base)) expect(latest, `kept ${k}`).toContain(k);
     expect(new Set(latest).size, "no duplicates").toBe(latest.length);
-    // Every key is seeded in one of the two migrations, off.
+    // Every key is seeded by a migration: off, except Latin America, which
+    // starts on because its entries are gated by the batch D switch (owner,
+    // 2026-11-28).
     for (const k of keys) {
-      const seeded = new RegExp(`\\('${k}',\\s*'(?:[^']|'')*',\\s*'(?:[^']|'')*',\\s*'curricula',\\s*'false'::jsonb,\\s*\\d+\\)`).test(sql + base);
-      expect(seeded, `${k} seeded false`).toBe(true);
+      const value = k === "curricula_latin_america" ? "true" : "false";
+      const seeded = new RegExp(`\\('${k}',\\s*'(?:[^']|'')*',\\s*'(?:[^']|'')*',\\s*'curricula',\\s*'${value}'::jsonb,\\s*\\d+\\)`).test(allSql);
+      expect(seeded, `${k} seeded ${value}`).toBe(true);
     }
   });
 
@@ -461,8 +470,9 @@ const PLACE: Record<AfricaId, { country: string; place: string }> = {
 };
 
 test.describe("the Africa curricula", () => {
-  test("the five exist in the Africa region, in this order, and nothing else is in it", () => {
-    expect(CURRICULA_REGISTRY.filter((c) => c.region === "africa").map((c) => c.id)).toEqual([...AFRICA_IDS]);
+  test("the five exist in the Africa region, in this order, and nothing else is in it but Stage 3 batch E", () => {
+    // Batch E (tests/unit/curricula-stage3-e.spec.ts) follows them behind its own switch.
+    expect(CURRICULA_REGISTRY.filter((c) => c.region === "africa" && c.release !== "s3-e").map((c) => c.id)).toEqual([...AFRICA_IDS]);
     for (const id of AFRICA_IDS) {
       const c = getCurriculum(id)!;
       expect(c, id).toBeDefined();
@@ -706,8 +716,9 @@ const AFRICA_PLACES = ["South Africa", "Kenya", "Nigeria", "Ghana", "Uganda"];
 const ownText = (text: string) => text.split("\n").map((l) => (l.startsWith("- instead of ") ? l.slice(l.indexOf(": ") + 2) : l)).join("\n");
 
 test.describe("the Asia curricula", () => {
-  test("the six exist in the Asia region, in this order, and nothing else is in it", () => {
-    expect(CURRICULA_REGISTRY.filter((c) => c.region === "asia").map((c) => c.id)).toEqual([...ASIA_IDS]);
+  test("the six exist in the Asia region, in this order, and nothing else from Stage 2 is in it", () => {
+    // Stage 3 batch B shares the region behind its own release switch (curricula-stage3-b.spec.ts).
+    expect(CURRICULA_REGISTRY.filter((c) => c.region === "asia" && !c.release).map((c) => c.id)).toEqual([...ASIA_IDS]);
     for (const id of ASIA_IDS) {
       const c = getCurriculum(id)!;
       expect(c, id).toBeDefined();
@@ -1049,9 +1060,10 @@ const CE_YEARS: Record<CeId, { label: string; age: number }[]> = {
 const ASIA_PLACES = ["India", "Pakistan", "Philippines", "Malaysia", "Singapore", "Hong Kong"];
 
 test.describe("the Caribbean and Malta curricula", () => {
-  test("Jamaica and Trinidad and Tobago are the Caribbean, Malta is Europe, and nothing else is in either", () => {
-    expect(CURRICULA_REGISTRY.filter((c) => c.region === "caribbean").map((c) => c.id)).toEqual([...CARIBBEAN_IDS]);
-    expect(CURRICULA_REGISTRY.filter((c) => c.region === "europe").map((c) => c.id)).toEqual([...EUROPE_IDS]);
+  test("Jamaica and Trinidad and Tobago are the Caribbean, Malta is Europe, and nothing else from Stage 2 is in either", () => {
+    // Stage 3 entries (with a release) may share a region; they have their own spec.
+    expect(CURRICULA_REGISTRY.filter((c) => c.region === "caribbean" && !c.release).map((c) => c.id)).toEqual([...CARIBBEAN_IDS]);
+    expect(CURRICULA_REGISTRY.filter((c) => c.region === "europe" && !c.release).map((c) => c.id)).toEqual([...EUROPE_IDS]);
     for (const id of CE_IDS) {
       const c = getCurriculum(id)!;
       expect(c, id).toBeDefined();
@@ -1064,7 +1076,7 @@ test.describe("the Caribbean and Malta curricula", () => {
       expect(c.alignment, `${id} has no statements (licence closed or unclear)`).toBeUndefined();
     }
     // They sit after Asia in the registry, Caribbean before Europe (the Middle East follows).
-    const order = CURRICULA_REGISTRY.map((c) => c.id);
+    const order = CURRICULA_REGISTRY.filter((c) => !c.release).map((c) => c.id);
     expect(order.slice(order.indexOf("hong-kong") + 1, order.indexOf("malta") + 1)).toEqual([...CE_IDS]);
   });
 
@@ -1326,8 +1338,9 @@ const UAE_VERSION_LABEL =
   "Ministry of Education national curriculum, Kindergarten to Grade 12, with Artificial Intelligence compulsory from 2025-26 and merged with Design, Innovation and Computer Science into one Artificial Intelligence and Technology subject from 2026-27";
 
 test.describe("the United Arab Emirates curriculum", () => {
-  test("uae-moe is the only entry in the middle-east region, with the right identity", () => {
-    expect(CURRICULA_REGISTRY.filter((c) => c.region === "middle-east").map((c) => c.id)).toEqual(["uae-moe"]);
+  test("uae-moe is the only Stage 2 entry in the middle-east region, with the right identity", () => {
+    // Stage 3 batch A shares the region behind its own release switch (curricula-stage3-a.spec.ts).
+    expect(CURRICULA_REGISTRY.filter((c) => c.region === "middle-east" && !c.release).map((c) => c.id)).toEqual(["uae-moe"]);
     const c = getCurriculum("uae-moe")!;
     expect(c).toBeDefined();
     expect(c.region).toBe("middle-east");
@@ -1344,9 +1357,10 @@ test.describe("the United Arab Emirates curriculum", () => {
     // One version: the label never changes, whatever the date.
     expect(currentVersion(c, new Date("2030-01-01T12:00:00Z")).label).toBe(UAE_VERSION_LABEL);
     expect(currentVersion(c, new Date("2026-11-25T12:00:00Z")).label).toBe(UAE_VERSION_LABEL);
-    // It sits after Malta, at the end of the registry.
-    expect(CURRICULA_REGISTRY.at(-1)!.id).toBe("uae-moe");
-    expect(CURRICULA_REGISTRY.at(-2)!.id).toBe("malta");
+    // It sits after Malta, at the end of the Stage 2 registry (Stage 3 entries follow it).
+    const stage12 = CURRICULA_REGISTRY.filter((e) => !e.release);
+    expect(stage12.at(-1)!.id).toBe("uae-moe");
+    expect(stage12.at(-2)!.id).toBe("malta");
   });
 
   test("the year list runs KG1 (4) to Grade 12 (17), exactly", () => {
@@ -1470,7 +1484,8 @@ test.describe("Stage 2 as a whole", () => {
     for (const region of stage2) {
       expect(CURRICULA_REGISTRY.some((c) => c.region === region && c.verifiedOn), region).toBe(true);
     }
-    const ids = CURRICULA_REGISTRY.filter((c) => stage2.includes(c.region)).map((c) => c.id);
+    // Stage 2 entries carry no release; Stage 3 ones in the same regions do.
+    const ids = CURRICULA_REGISTRY.filter((c) => stage2.includes(c.region) && !c.release).map((c) => c.id);
     expect([...ids].sort()).toEqual(
       [
         "south-africa", "kenya", "nigeria", "ghana", "uganda", "india-cbse", "pakistan", "philippines", "malaysia", "singapore", "hong-kong", "jamaica", "trinidad-and-tobago", "malta", "uae-moe",

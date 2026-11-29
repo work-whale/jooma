@@ -178,3 +178,308 @@ test("a Queensland Year 4 teacher aligns a worksheet to a Humanities and Social 
   expect(align.statements.map((s) => s.id)).toEqual(["ac9-ac9hs4k02"]);
   expect(align.statements[0].text).toMatch(/^AC9HS4K02: The causes of the establishment of the first British colony/);
 });
+
+test("a Japan Elementary 4 teacher aligns a worksheet to the Course of Study, in Japanese as MEXT publishes it, credited", async ({ page }) => {
+  const t = await teacherOn("japan", "StdJapan");
+  await signIn(page, t);
+  const sent = await capture(page, "/api/worksheet-generator");
+  const asked = await noSuggestions(page);
+
+  await page.goto("/tools/worksheet-generator", NAV);
+  await expect(page.getByLabel("Curriculum", { exact: true })).toHaveValue("Japanese Course of Study (MEXT)", NAV);
+  await page.getByLabel("Year group", { exact: true }).selectOption("Elementary 4");
+  await page.getByLabel("Subject", { exact: true }).fill("Maths");
+  await page.getByLabel("Learning objective", { exact: true }).fill("Units of area: square centimetres and square metres");
+
+  const card = page.getByTestId("curriculum-alignment");
+  await card.getByRole("button", { name: /Align to curriculum/ }).click();
+  await expect(card.getByTestId("curriculum-alignment-name")).toContainText("Japan", NAV);
+  await expect.poll(() => asked.length, NAV).toBeGreaterThan(0);
+  expect(asked[0]).toMatchObject({ year: "Elementary 4", curriculumId: "japan" });
+
+  // Elementary 4 has the four core subjects, named in English for the menu.
+  const subject = card.getByLabel("Subject");
+  await expect(subject.locator("option")).toHaveText(["Select subject", "Japanese", "Mathematics", "Science", "English"], NAV);
+  await subject.selectOption("Mathematics");
+
+  // The statement is the Course of Study's own Japanese, superscripts written in.
+  const area = card.getByRole("checkbox", { name: /面積の単位（平方センチメートル（cm²）/ });
+  await area.click();
+  await expect(area).toHaveAttribute("aria-checked", "true");
+
+  // A note says why it is in Japanese, and MEXT is credited under the licence.
+  await expect(card.getByTestId("curriculum-language-note")).toContainText("Statements are shown in Japanese, as MEXT publishes them.");
+  await expect(card.getByTestId("curriculum-credits")).toContainText("Government of Japan Standard Terms of Use (Ver. 2.0)");
+  await shot(page, "worksheet-japan-elementary4-maths", card);
+
+  await page.locator("[data-jo-generate]").click();
+  await expect.poll(() => sent.length, NAV).toBeGreaterThan(0);
+  const align = sent[0].curriculumAlign as { curriculumName: string; countryName: string; year: string; statements: { id: string; text: string }[] };
+  expect(align).toMatchObject({ curriculumName: "Course of Study (MEXT)", countryName: "Japan", year: "Elementary 4" });
+  expect(align.statements).toEqual([
+    { id: "jp-cos-10e5f805c0", text: "面積の単位（平方センチメートル（cm²），平方メートル（m²），平方キロメートル（km²））について知ること。" },
+  ]);
+});
+
+test("a Norway Grade 5 teacher aligns a worksheet to an LK20 competence aim, in Udir's English, credited under NLOD", async ({ page }) => {
+  const t = await teacherOn("norway", "StdNorway");
+  await signIn(page, t);
+  const sent = await capture(page, "/api/worksheet-generator");
+  const asked = await noSuggestions(page);
+
+  await page.goto("/tools/worksheet-generator", NAV);
+  await expect(page.getByLabel("Curriculum", { exact: true })).toHaveValue("Norwegian Curriculum (LK20)", NAV);
+  await page.getByLabel("Year group", { exact: true }).selectOption("Grade 5");
+  await page.getByLabel("Subject", { exact: true }).fill("matematikk");
+  await page.getByLabel("Learning objective", { exact: true }).fill("Fractions, decimals and percentages");
+
+  const card = page.getByTestId("curriculum-alignment");
+  await card.getByRole("button", { name: /Align to curriculum/ }).click();
+  await expect(card.getByTestId("curriculum-alignment-name")).toContainText("Norway", NAV);
+  await expect.poll(() => asked.length, NAV).toBeGreaterThan(0);
+  expect(asked[0]).toMatchObject({ year: "Grade 5", curriculumId: "norway" });
+
+  const subject = card.getByLabel("Subject");
+  await expect(subject.locator("option")).toHaveText(["Select subject", "Norwegian", "Mathematics", "Science", "English"], NAV);
+  await subject.selectOption("Mathematics");
+  const aim = card.getByRole("checkbox", { name: /use numbers, drawings, and tangible objects to describe and explore the relationships between fractions, decimals, and percentages/ });
+  await aim.click();
+  await expect(aim).toHaveAttribute("aria-checked", "true");
+
+  // In English, so no language note; NLOD's credit is shown.
+  await expect(card.getByTestId("curriculum-language-note")).toHaveCount(0);
+  await expect(card.getByTestId("curriculum-credits")).toContainText("Contains data under NLOD (https://data.norge.no/nlod/en), made available on data.udir.no.");
+  await shot(page, "worksheet-norway-grade5-maths", card);
+
+  await page.locator("[data-jo-generate]").click();
+  await expect.poll(() => sent.length, NAV).toBeGreaterThan(0);
+  const align = sent[0].curriculumAlign as { curriculumName: string; countryName: string; year: string; statements: { id: string; text: string }[] };
+  expect(align).toMatchObject({ curriculumName: "LK20 curricula (Udir)", countryName: "Norway", year: "Grade 5" });
+  expect(align.statements).toEqual([
+    { id: "no-lk20-km13265", text: "use numbers, drawings, and tangible objects to describe and explore the relationships between fractions, decimals, and percentages" },
+  ]);
+});
+
+test("a Sweden Grade 4 teacher aligns a worksheet to Lgr22 central content, in Skolverket's Swedish, with a language note and credit", async ({ page }) => {
+  const t = await teacherOn("sweden", "StdSweden");
+  await signIn(page, t);
+  const sent = await capture(page, "/api/worksheet-generator");
+  const asked = await noSuggestions(page);
+
+  await page.goto("/tools/worksheet-generator", NAV);
+  await expect(page.getByLabel("Curriculum", { exact: true })).toHaveValue("Swedish Curriculum (Lgr22 and Gy11)", NAV);
+  await page.getByLabel("Year group", { exact: true }).selectOption("Grade 4");
+  await page.getByLabel("Subject", { exact: true }).fill("matematik");
+  await page.getByLabel("Learning objective", { exact: true }).fill("Percentages, fractions and decimals");
+
+  const card = page.getByTestId("curriculum-alignment");
+  await card.getByRole("button", { name: /Align to curriculum/ }).click();
+  await expect(card.getByTestId("curriculum-alignment-name")).toContainText("Sweden", NAV);
+  await expect.poll(() => asked.length, NAV).toBeGreaterThan(0);
+  expect(asked[0]).toMatchObject({ year: "Grade 4", curriculumId: "sweden" });
+
+  const subject = card.getByLabel("Subject");
+  await expect(subject.locator("option")).toHaveText(["Select subject", "Swedish", "Mathematics", "English", "Science"], NAV);
+  await subject.selectOption("Mathematics");
+  const item = card.getByRole("checkbox", { name: /Tal i procentform och deras samband med tal i bråk- och decimalform/ });
+  await item.click();
+  await expect(item).toHaveAttribute("aria-checked", "true");
+
+  await expect(card.getByTestId("curriculum-language-note")).toContainText("Statements are shown in Swedish, as Skolverket publishes them.");
+  await expect(card.getByTestId("curriculum-credits")).toContainText("Skolverket's Syllabus API under CC0 1.0");
+  await shot(page, "worksheet-sweden-grade4-maths", card);
+
+  await page.locator("[data-jo-generate]").click();
+  await expect.poll(() => sent.length, NAV).toBeGreaterThan(0);
+  const align = sent[0].curriculumAlign as { curriculumName: string; countryName: string; year: string; statements: { id: string; text: string }[] };
+  expect(align).toMatchObject({ curriculumName: "Lgr22 syllabuses (Skolverket)", countryName: "Sweden", year: "Grade 4" });
+  expect(align.statements).toEqual([{ id: "se-lgr22-0f4fde44a3", text: "Tal i procentform och deras samband med tal i bråk- och decimalform." }]);
+});
+
+test("a France CM1 teacher aligns a worksheet to the programmes, in the Ministry's French, with a language note and credit", async ({ page }) => {
+  const t = await teacherOn("france", "StdFrance");
+  await signIn(page, t);
+  const sent = await capture(page, "/api/worksheet-generator");
+  const asked = await noSuggestions(page);
+
+  await page.goto("/tools/worksheet-generator", NAV);
+  await expect(page.getByLabel("Curriculum", { exact: true })).toHaveValue("French National Curriculum (programmes scolaires)", NAV);
+  await page.getByLabel("Year group", { exact: true }).selectOption("CM1");
+  await page.getByLabel("Subject", { exact: true }).fill("mathématiques");
+  await page.getByLabel("Learning objective", { exact: true }).fill("Fractions greater than 1");
+
+  const card = page.getByTestId("curriculum-alignment");
+  await card.getByRole("button", { name: /Align to curriculum/ }).click();
+  await expect(card.getByTestId("curriculum-alignment-name")).toContainText("France", NAV);
+  await expect.poll(() => asked.length, NAV).toBeGreaterThan(0);
+  expect(asked[0]).toMatchObject({ year: "CM1", curriculumId: "france" });
+
+  const subject = card.getByLabel("Subject");
+  await expect(subject.locator("option")).toHaveText(["Select subject", "French", "Mathematics", "Science", "English"], NAV);
+  await subject.selectOption("Mathematics");
+  const item = card.getByRole("checkbox", { name: /Savoir écrire une fraction supérieure à 1 comme la somme d’un entier et d’une fraction inférieure à 1/ });
+  await item.click();
+  await expect(item).toHaveAttribute("aria-checked", "true");
+
+  await expect(card.getByTestId("curriculum-language-note")).toContainText("Statements are shown in French, as the Ministry of National Education publishes them.");
+  await expect(card.getByTestId("curriculum-credits")).toContainText("© www.education.gouv.fr - MEN");
+  await shot(page, "worksheet-france-cm1-maths", card);
+
+  await page.locator("[data-jo-generate]").click();
+  await expect.poll(() => sent.length, NAV).toBeGreaterThan(0);
+  const align = sent[0].curriculumAlign as { curriculumName: string; countryName: string; year: string; statements: { id: string; text: string }[] };
+  expect(align).toMatchObject({ curriculumName: "Programmes scolaires (Éducation nationale)", countryName: "France", year: "CM1" });
+  expect(align.statements).toEqual([{ id: "fr-prog-4072c389c7", text: "Savoir écrire une fraction supérieure à 1 comme la somme d’un entier et d’une fraction inférieure à 1" }]);
+});
+
+test("a France 3e teacher aligns a worksheet to the 2020 cycle 4 programme, SVT named in the strand", async ({ page }) => {
+  const t = await teacherOn("france", "StdFrance3e");
+  await signIn(page, t);
+  const sent = await capture(page, "/api/worksheet-generator");
+  await noSuggestions(page);
+
+  await page.goto("/tools/worksheet-generator", NAV);
+  await page.getByLabel("Year group", { exact: true }).selectOption("3e");
+  await page.getByLabel("Subject", { exact: true }).fill("SVT");
+  await page.getByLabel("Learning objective", { exact: true }).fill("Météo et climat");
+
+  const card = page.getByTestId("curriculum-alignment");
+  await card.getByRole("button", { name: /Align to curriculum/ }).click();
+  const subject = card.getByLabel("Subject");
+  // 3e now has all four subjects (before phase 2 the card had nothing for 3e).
+  await expect(subject.locator("option")).toHaveText(["Select subject", "French", "Mathematics", "Science", "English"], NAV);
+  await subject.selectOption("Science");
+  // 119 science statements in 3e (physique-chimie, SVT, technologie): the teacher searches.
+  await expect(card.getByText("Statements (119)")).toBeVisible(NAV);
+  await card.getByPlaceholder("Search").fill("météorologiques");
+  const item = card.getByRole("checkbox", { name: /Expliquer quelques phénomènes météorologiques et climatiques\./ });
+  await item.click();
+  await expect(item).toHaveAttribute("aria-checked", "true");
+  await shot(page, "worksheet-france-3e-svt", card);
+
+  await page.locator("[data-jo-generate]").click();
+  await expect.poll(() => sent.length, NAV).toBeGreaterThan(0);
+  const align = sent[0].curriculumAlign as { year: string; statements: { id: string; text: string }[] };
+  expect(align.year).toBe("3e");
+  expect(align.statements).toEqual([{ id: "fr-prog-2218b9281b", text: "Expliquer quelques phénomènes météorologiques et climatiques." }]);
+});
+
+test("a France terminale teacher aligns a worksheet to the lycée programme, the speciality named, no French in terminale", async ({ page }) => {
+  const t = await teacherOn("france", "StdFranceTle");
+  await signIn(page, t);
+  const sent = await capture(page, "/api/worksheet-generator");
+  await noSuggestions(page);
+
+  await page.goto("/tools/worksheet-generator", NAV);
+  await page.getByLabel("Year group", { exact: true }).selectOption("Terminale");
+  await page.getByLabel("Subject", { exact: true }).fill("physique-chimie");
+  await page.getByLabel("Learning objective", { exact: true }).fill("Suivi cinétique");
+
+  const card = page.getByTestId("curriculum-alignment");
+  await card.getByRole("button", { name: /Align to curriculum/ }).click();
+  const subject = card.getByLabel("Subject");
+  // Terminale has no French (philosophy instead); before phase 3 it had no statements at all.
+  await expect(subject.locator("option")).toHaveText(["Select subject", "Mathematics", "Science", "English"], NAV);
+  await subject.selectOption("Science");
+  // 353 science statements: enseignement scientifique and the SVT and physique-chimie specialities.
+  await expect(card.getByText("Statements (353)")).toBeVisible(NAV);
+  await card.getByPlaceholder("Search").fill("capteur de suivi");
+  const item = card.getByRole("checkbox", { name: /Justifier le choix d’un capteur de suivi temporel de l’évolution d’un système\./ });
+  await item.click();
+  await expect(item).toHaveAttribute("aria-checked", "true");
+  await shot(page, "worksheet-france-terminale-pc", card);
+
+  await page.locator("[data-jo-generate]").click();
+  await expect.poll(() => sent.length, NAV).toBeGreaterThan(0);
+  const align = sent[0].curriculumAlign as { year: string; statements: { id: string; text: string }[] };
+  expect(align.year).toBe("Terminale");
+  expect(align.statements).toEqual([{ id: "fr-prog-8b0ca21601", text: "Justifier le choix d’un capteur de suivi temporel de l’évolution d’un système." }]);
+});
+
+test("a Brazil 3º ano teacher aligns a worksheet to the BNCC, in MEC's Portuguese with its code, a language note and credit", async ({ page }) => {
+  const t = await teacherOn("brazil", "StdBrazil");
+  await signIn(page, t);
+  const sent = await capture(page, "/api/worksheet-generator");
+  await noSuggestions(page);
+
+  await page.goto("/tools/worksheet-generator", NAV);
+  await page.getByLabel("Year group", { exact: true }).selectOption("3º ano");
+  await page.getByLabel("Subject", { exact: true }).fill("Matemática");
+  await page.getByLabel("Learning objective", { exact: true }).fill("Números até 1000");
+
+  const card = page.getByTestId("curriculum-alignment");
+  await card.getByRole("button", { name: /Align to curriculum/ }).click();
+  await expect(card.getByTestId("curriculum-alignment-name")).toContainText("Brazil", NAV);
+  const subject = card.getByLabel("Subject");
+  // 3º ano: Portuguese, maths and science (English starts in the 6º ano).
+  await expect(subject.locator("option")).toHaveText(["Select subject", "Portuguese", "Mathematics", "Science"], NAV);
+  await subject.selectOption("Mathematics");
+  await expect(card.getByText("Statements (28)")).toBeVisible(NAV);
+  const item = card.getByRole("checkbox", { name: /Ler, escrever e comparar números naturais de até a ordem de unidade de milhar/ });
+  await expect(item).toContainText("EF03MA01");
+  await item.click();
+  await expect(item).toHaveAttribute("aria-checked", "true");
+  await expect(card.getByTestId("curriculum-language-note")).toContainText("Statements are shown in Portuguese");
+  await expect(card.getByTestId("curriculum-credits")).toContainText("Resolução CNE/CP nº 2 of 22 December 2017");
+  await shot(page, "worksheet-brazil-3ano-maths", card);
+
+  await page.locator("[data-jo-generate]").click();
+  await expect.poll(() => sent.length, NAV).toBeGreaterThan(0);
+  const align = sent[0].curriculumAlign as { curriculumName: string; countryName: string; year: string; statements: { id: string; text: string }[] };
+  expect(align).toMatchObject({ curriculumName: "Base Nacional Comum Curricular (MEC)", countryName: "Brazil", year: "3º ano" });
+  expect(align.statements).toEqual([
+    { id: "br-bncc-ef03ma01", text: "EF03MA01: Ler, escrever e comparar números naturais de até a ordem de unidade de milhar, estabelecendo relações entre os registros numéricos e em língua materna." },
+  ]);
+});
+
+test("a Taiwan Grade 8 teacher aligns a worksheet to the Curriculum Guidelines, maths in Chinese with its code, English and science in official English", async ({ page }) => {
+  const t = await teacherOn("taiwan", "StdTaiwan");
+  await signIn(page, t);
+  const sent = await capture(page, "/api/worksheet-generator");
+  const asked = await noSuggestions(page);
+
+  await page.goto("/tools/worksheet-generator", NAV);
+  await expect(page.getByLabel("Curriculum", { exact: true })).toHaveValue("Taiwan 12-Year Basic Education Curriculum (108 curriculum)", NAV);
+  await page.getByLabel("Year group", { exact: true }).selectOption("Grade 8");
+  await page.getByLabel("Subject", { exact: true }).fill("Maths");
+  await page.getByLabel("Learning objective", { exact: true }).fill("Pythagoras' theorem");
+
+  const card = page.getByTestId("curriculum-alignment");
+  await card.getByRole("button", { name: /Align to curriculum/ }).click();
+  await expect(card.getByTestId("curriculum-alignment-name")).toContainText("Taiwan", NAV);
+  await expect.poll(() => asked.length, NAV).toBeGreaterThan(0);
+  expect(asked[0]).toMatchObject({ year: "Grade 8", curriculumId: "taiwan" });
+
+  // Grade 8 has the four core subjects from both frameworks, named in English for the menu.
+  const subject = card.getByLabel("Subject");
+  await expect(subject.locator("option")).toHaveText(["Select subject", "Mandarin", "Mathematics", "English", "Science"], NAV);
+
+  // English is the official English translation.
+  await subject.selectOption("English");
+  await expect(card.getByRole("checkbox", { name: /Can say the words learned in class\./ }).first()).toBeVisible();
+
+  // Maths is the Chinese text as published, with its code.
+  await subject.selectOption("Mathematics");
+  const pythagoras = card.getByRole("checkbox", { name: /畢氏定理：畢氏定理（勾股弦定理、商高定理）的意義及其數學史/ });
+  await expect(pythagoras).toContainText("S-8-6");
+  await pythagoras.click();
+  await expect(pythagoras).toHaveAttribute("aria-checked", "true");
+
+  // A note says which are in Chinese; both credits name NAER's declaration.
+  await expect(card.getByTestId("curriculum-language-note")).toContainText("Mandarin and mathematics statements are shown in Chinese");
+  const credits = card.getByTestId("curriculum-credits");
+  await expect(credits).toContainText("Statements are excerpts from the official Chinese text");
+  await expect(credits).toContainText("https://www.naer.edu.tw/PageDoc?fid=324");
+  await shot(page, "worksheet-taiwan-grade8-maths", card);
+
+  await page.locator("[data-jo-generate]").click();
+  await expect.poll(() => sent.length, NAV).toBeGreaterThan(0);
+  const align = sent[0].curriculumAlign as { curriculumName: string; countryName: string; year: string; statements: { id: string; text: string }[] };
+  expect(align).toMatchObject({ curriculumName: "Curriculum Guidelines of 12-Year Basic Education", countryName: "Taiwan", year: "Grade 8" });
+  expect(align.statements).toEqual([
+    {
+      id: "tw-108-zh-ce31a3ca1d",
+      text: "S-8-6: 畢氏定理：畢氏定理（勾股弦定理、商高定理）的意義及其數學史；畢氏定理在生活上的應用；三邊長滿足畢氏定理的三角形必定是直角三角形。",
+    },
+  ]);
+});

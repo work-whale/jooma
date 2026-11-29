@@ -15,7 +15,7 @@
  * Shared by client and server: no server-only imports.
  */
 
-import type { Curriculum, CurriculumVersion, Region, RegionId, YearOption } from "./types";
+import type { Curriculum, CurriculumVersion, Region, RegionId, Release, ReleaseId, YearOption } from "./types";
 import { AFRICA_CURRICULA } from "./africa";
 import { ASIA_CURRICULA } from "./asia";
 import { AUSTRALIA_NZ_CURRICULA } from "./australia-nz";
@@ -25,13 +25,14 @@ import { CARIBBEAN_CURRICULA } from "./caribbean";
 import { EUROPE_CURRICULA } from "./europe";
 import { INTERNATIONAL_CURRICULA } from "./international";
 import { IRELAND_CURRICULA } from "./ireland";
+import { LATIN_AMERICA_CURRICULA } from "./latin-america";
 import { MIDDLE_EAST_CURRICULA } from "./middle-east";
 import { UK_CURRICULA, UK_YEARS } from "./uk";
 import { USA_CURRICULA } from "./usa";
 // Relative, so scripts/curricula-status.mjs can load the registry in plain Node.
 import { NGSS_NAME_BLOCKED } from "../standards/permissions";
 
-export type { Curriculum, CurriculumVersion, FrameworkId, LocalTerms, Region, RegionId, YearOption } from "./types";
+export type { Curriculum, CurriculumVersion, FrameworkId, LocalTerms, Region, RegionId, Release, ReleaseId, YearOption } from "./types";
 
 export const REGIONS: readonly Region[] = [
   { id: "uk", label: "United Kingdom" },
@@ -46,9 +47,19 @@ export const REGIONS: readonly Region[] = [
   { id: "caribbean", label: "Caribbean" },
   { id: "europe", label: "Europe" },
   { id: "middle-east", label: "Middle East" },
+  { id: "latin-america", label: "Latin America" },
 ];
 
-export const CURRICULA_REGISTRY: readonly Curriculum[] = [...UK_CURRICULA, ...BRITISH_ISLES_CURRICULA, ...IRELAND_CURRICULA, ...INTERNATIONAL_CURRICULA, ...AUSTRALIA_NZ_CURRICULA, ...USA_CURRICULA, ...CANADA_CURRICULA, ...AFRICA_CURRICULA, ...ASIA_CURRICULA, ...CARIBBEAN_CURRICULA, ...EUROPE_CURRICULA, ...MIDDLE_EAST_CURRICULA];
+/** The Stage 3 batches, each with its own switch (curricula_s3_a and on). */
+export const RELEASES: readonly Release[] = [
+  { id: "s3-a", label: "Stage 3 batch A: Gulf, Middle East and Türkiye" },
+  { id: "s3-b", label: "Stage 3 batch B: Asia" },
+  { id: "s3-c", label: "Stage 3 batch C: Europe" },
+  { id: "s3-d", label: "Stage 3 batch D: Latin America" },
+  { id: "s3-e", label: "Stage 3 batch E: Africa" },
+];
+
+export const CURRICULA_REGISTRY: readonly Curriculum[] = [...UK_CURRICULA, ...BRITISH_ISLES_CURRICULA, ...IRELAND_CURRICULA, ...INTERNATIONAL_CURRICULA, ...AUSTRALIA_NZ_CURRICULA, ...USA_CURRICULA, ...CANADA_CURRICULA, ...AFRICA_CURRICULA, ...ASIA_CURRICULA, ...CARIBBEAN_CURRICULA, ...EUROPE_CURRICULA, ...MIDDLE_EAST_CURRICULA, ...LATIN_AMERICA_CURRICULA];
 
 export const UK_CURRICULUM_IDS = ["england", "england-eyfs", "scotland", "wales", "northern-ireland"] as const;
 
@@ -59,6 +70,7 @@ for (const c of CURRICULA_REGISTRY) {
 }
 const UK_IDS = new Set<string>(UK_CURRICULUM_IDS);
 const REGION_IDS = new Set<string>(REGIONS.map((r) => r.id));
+const RELEASE_IDS = new Set<string>(RELEASES.map((r) => r.id));
 
 /** True when the slides wizard offers England's year list (Nursery to Year 13,
  *  plus Adult learners): every curriculum on that list, and a guest or an
@@ -125,17 +137,23 @@ export function curriculumFormState(value: unknown): { curriculumId?: string } {
 }
 
 /**
- * The curricula a teacher may pick. UK ones always; any other only when its
- * region is switched on (or the viewer is an admin) AND it has been checked
- * against its official source.
+ * Whether a teacher may pick `c`. UK ones always; any other only when it has
+ * been checked against its official source AND (for an admin, always) its
+ * region is switched on, plus its release when it belongs to a Stage 3 batch.
  */
-export function visibleCurricula(regionsOn: readonly string[], isAdmin: boolean): Curriculum[] {
-  const on = new Set(regionsOn.filter((r) => REGION_IDS.has(r)));
-  return CURRICULA_REGISTRY.filter((c) => {
-    if (c.region === "uk") return true;
-    if (!c.verifiedOn) return false;
-    return isAdmin || on.has(c.region);
-  });
+export function isOffered(c: Curriculum, regionsOn: readonly string[], releasesOn: readonly string[], isAdmin: boolean): boolean {
+  if (c.region === "uk") return true;
+  if (!c.verifiedOn) return false;
+  if (isAdmin) return true;
+  if (!regionsOn.includes(c.region)) return false;
+  return !c.release || releasesOn.includes(c.release);
+}
+
+/** The curricula a teacher may pick, in registry order (see isOffered). */
+export function visibleCurricula(regionsOn: readonly string[], isAdmin: boolean, releasesOn: readonly string[] = []): Curriculum[] {
+  const regions = regionsOn.filter((r) => REGION_IDS.has(r));
+  const releases = releasesOn.filter((r) => RELEASE_IDS.has(r));
+  return CURRICULA_REGISTRY.filter((c) => isOffered(c, regions, releases, isAdmin));
 }
 
 const TERM_LINES: [keyof NonNullable<Curriculum["terms"]>, string][] = [
@@ -165,6 +183,13 @@ export function curriculumInstruction(value: unknown, now: Date = new Date()): s
     `This teacher works ${where ? `in ${where} ` : ""}under the ${c.name}. Write for that system: use its year or grade names, its standards and its assessments exactly as its teachers and pupils know them. This overrides any earlier instruction that assumes a school in England or the UK.`,
   ];
   if (c.context) lines.push(c.context);
+  // This message comes after the language one (and UK English adds none), so a
+  // context line like "Schools teach in Turkish" was read as an order to write
+  // in Turkish. The output language is a separate setting; naming English
+  // outright held where "the language above" alone did not.
+  lines.push(
+    "This describes the school system only and does not change the output language. Write in the language the instructions above ask for; if they name no language other than English, write in English, even though schools here may teach in another language.",
+  );
   // NGSS is a trademark Jooma has no permission to use yet (see
   // app/lib/standards/permissions.ts), so the output must not name it.
   if (NGSS_NAME_BLOCKED && (c.alignment?.frameworks.includes("ngss") || /NGSS|Next Generation Science/i.test(c.context ?? ""))) {
@@ -219,6 +244,24 @@ export function regionsFromSettings(rows: unknown): RegionId[] {
   }).map((r) => r.id);
 }
 
+/** The app_settings key that switches a Stage 3 batch on. */
+export function releaseSettingKey(release: ReleaseId): string {
+  return `curricula_${release.replace(/-/g, "_")}`;
+}
+
+/** The Stage 3 batches switched on, from public_settings() rows. Exactly
+ *  `true` only, as for regions. */
+export function releasesFromSettings(rows: unknown): ReleaseId[] {
+  if (!Array.isArray(rows)) return [];
+  const on = new Set(
+    rows
+      .filter((r): r is { key: string; value: unknown } => !!r && typeof r === "object" && typeof (r as { key?: unknown }).key === "string")
+      .filter((r) => r.value === true)
+      .map((r) => r.key),
+  );
+  return RELEASES.filter((r) => on.has(releaseSettingKey(r.id))).map((r) => r.id);
+}
+
 // ── A teacher's starting curriculum ────────────────────────────────────────
 
 /** Countries whose own curriculum is the obvious default. */
@@ -243,6 +286,70 @@ const COUNTRY_DEFAULT: Record<string, string> = {
   TT: "trinidad-and-tobago",
   MT: "malta",
   AE: "uae-moe",
+  // Stage 3 batch A: picked only once the batch is offered (inferCurriculum
+  // returns an offered id or England).
+  SA: "saudi-arabia",
+  QA: "qatar",
+  KW: "kuwait",
+  OM: "oman",
+  BH: "bahrain",
+  JO: "jordan",
+  EG: "egypt",
+  IL: "israel",
+  TR: "turkey",
+  // Stage 3 batch B.
+  CN: "china",
+  JP: "japan",
+  KR: "south-korea",
+  TW: "taiwan",
+  VN: "vietnam",
+  TH: "thailand",
+  ID: "indonesia",
+  LK: "sri-lanka",
+  NP: "nepal",
+  // Stage 3 batch C.
+  AT: "austria",
+  BE: "belgium",
+  BG: "bulgaria",
+  HR: "croatia",
+  CY: "cyprus",
+  CZ: "czech-republic",
+  DK: "denmark",
+  EE: "estonia",
+  FI: "finland",
+  FR: "france",
+  DE: "germany",
+  GR: "greece",
+  HU: "hungary",
+  IS: "iceland",
+  IT: "italy",
+  LV: "latvia",
+  LT: "lithuania",
+  NL: "netherlands",
+  NO: "norway",
+  PL: "poland",
+  PT: "portugal",
+  RO: "romania",
+  RS: "serbia",
+  SK: "slovakia",
+  SI: "slovenia",
+  ES: "spain",
+  SE: "sweden",
+  CH: "switzerland",
+  UA: "ukraine",
+  // Stage 3 batch D.
+  MX: "mexico",
+  BR: "brazil",
+  AR: "argentina",
+  CL: "chile",
+  CO: "colombia",
+  PE: "peru",
+  // Stage 3 batch E.
+  ET: "ethiopia",
+  RW: "rwanda",
+  TZ: "tanzania",
+  ZM: "zambia",
+  ZW: "zimbabwe",
 };
 
 /**

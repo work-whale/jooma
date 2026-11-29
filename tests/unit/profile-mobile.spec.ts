@@ -127,3 +127,146 @@ test.describe("the United Arab Emirates", () => {
     expect(profileMobile("AE", "50 123 4567")).toBe("+971501234567");
   });
 });
+
+test.describe("Stage 3 batch A: the Gulf, the Middle East and Türkiye", () => {
+  const A = [
+    ["Saudi Arabia", "SA", "+966"],
+    ["Qatar", "QA", "+974"],
+    ["Kuwait", "KW", "+965"],
+    ["Oman", "OM", "+968"],
+    ["Bahrain", "BH", "+973"],
+    ["Jordan", "JO", "+962"],
+    ["Egypt", "EG", "+20"],
+    ["Israel", "IL", "+972"],
+    ["Türkiye", "TR", "+90"],
+  ] as const;
+
+  test("are offered once each, with their own dial code", () => {
+    for (const [name, code, dial] of A) {
+      expect(COUNTRIES.filter((c) => c.code === code), code).toEqual([{ name, code, dial }]);
+      expect(dialPrefix(code), code).toBe(dial);
+    }
+    const codes = COUNTRIES.map((c) => c.code);
+    expect(new Set(codes).size).toBe(codes.length);
+  });
+
+  test("a local number drops its trunk 0 behind the country prefix", () => {
+    expect(profileMobile("SA", "050 123 4567")).toBe("+966501234567");
+    expect(profileMobile("EG", "010 1234 5678")).toBe("+201012345678");
+    expect(profileMobile("TR", "0532 123 45 67")).toBe("+905321234567");
+    // Gulf numbers have no trunk 0 and are kept whole.
+    expect(profileMobile("QA", "3312 3456")).toBe("+97433123456");
+  });
+});
+
+test.describe("Stage 3 batch B: Asia", () => {
+  const B = [
+    ["China", "CN", "+86"],
+    ["Japan", "JP", "+81"],
+    ["South Korea", "KR", "+82"],
+    ["Taiwan", "TW", "+886"],
+    ["Vietnam", "VN", "+84"],
+    ["Thailand", "TH", "+66"],
+    ["Indonesia", "ID", "+62"],
+    ["Sri Lanka", "LK", "+94"],
+    ["Nepal", "NP", "+977"],
+  ] as const;
+
+  test("are offered once each, with their own dial code", () => {
+    for (const [name, code, dial] of B) {
+      expect(COUNTRIES.filter((c) => c.code === code), code).toEqual([{ name, code, dial }]);
+      expect(dialPrefix(code), code).toBe(dial);
+    }
+    const codes = COUNTRIES.map((c) => c.code);
+    expect(new Set(codes).size).toBe(codes.length);
+  });
+
+  test("a local number drops its trunk 0 behind the country prefix", () => {
+    expect(profileMobile("JP", "090 1234 5678")).toBe("+819012345678");
+    expect(profileMobile("KR", "010-1234-5678")).toBe("+821012345678");
+    expect(profileMobile("ID", "0812 3456 7890")).toBe("+6281234567890");
+  });
+});
+
+test.describe("Stage 3 batch C: the European countries not yet offered", () => {
+  const C = [
+    ["Bulgaria", "BG", "+359"],
+    ["Croatia", "HR", "+385"],
+    ["Cyprus", "CY", "+357"],
+    ["Czech Republic", "CZ", "+420"],
+    ["Estonia", "EE", "+372"],
+    ["Greece", "GR", "+30"],
+    ["Hungary", "HU", "+36"],
+    ["Iceland", "IS", "+354"],
+    ["Latvia", "LV", "+371"],
+    ["Lithuania", "LT", "+370"],
+    ["Romania", "RO", "+40"],
+    ["Serbia", "RS", "+381"],
+    ["Slovakia", "SK", "+421"],
+    ["Slovenia", "SI", "+386"],
+    ["Ukraine", "UA", "+380"],
+  ] as const;
+
+  test("are offered once each, with their own dial code", () => {
+    for (const [name, code, dial] of C) {
+      expect(COUNTRIES.filter((c) => c.code === code), code).toEqual([{ name, code, dial }]);
+      expect(dialPrefix(code), code).toBe(dial);
+    }
+    const codes = COUNTRIES.map((c) => c.code);
+    expect(new Set(codes).size).toBe(codes.length);
+  });
+
+  test("a local number drops its trunk 0 behind the country prefix", () => {
+    expect(profileMobile("UA", "067 123 4567")).toBe("+380671234567");
+    expect(profileMobile("RO", "0722 123 456")).toBe("+40722123456");
+  });
+});
+
+test.describe("Stage 3 batch D: Latin America", () => {
+  const D = [
+    ["Mexico", "MX", "+52"],
+    ["Brazil", "BR", "+55"],
+    ["Argentina", "AR", "+54"],
+    ["Chile", "CL", "+56"],
+    ["Colombia", "CO", "+57"],
+    ["Peru", "PE", "+51"],
+  ] as const;
+
+  test("are offered once each, with their own dial code", () => {
+    for (const [name, code, dial] of D) {
+      expect(COUNTRIES.filter((c) => c.code === code), code).toEqual([{ name, code, dial }]);
+      expect(dialPrefix(code), code).toBe(dial);
+    }
+    const codes = COUNTRIES.map((c) => c.code);
+    expect(new Set(codes).size).toBe(codes.length);
+  });
+
+  test("a local number goes behind the country prefix", () => {
+    expect(profileMobile("CO", "300 123 4567")).toBe("+573001234567");
+    expect(profileMobile("MX", "55 1234 5678")).toBe("+525512345678");
+  });
+});
+
+test.describe("Stage 3 batch E: the rest of Africa", () => {
+  const E = [
+    ["Ethiopia", "ET", "+251"],
+    ["Rwanda", "RW", "+250"],
+    ["Tanzania", "TZ", "+255"],
+    ["Zambia", "ZM", "+260"],
+    ["Zimbabwe", "ZW", "+263"],
+  ] as const;
+
+  test("are offered once each, with their own dial code", () => {
+    for (const [name, code, dial] of E) {
+      expect(COUNTRIES.filter((c) => c.code === code), code).toEqual([{ name, code, dial }]);
+      expect(dialPrefix(code), code).toBe(dial);
+    }
+    const codes = COUNTRIES.map((c) => c.code);
+    expect(new Set(codes).size).toBe(codes.length);
+  });
+
+  test("a local number drops its trunk 0 behind the country prefix", () => {
+    expect(profileMobile("TZ", "0712 345 678")).toBe("+255712345678");
+    expect(profileMobile("ZW", "077 123 4567")).toBe("+263771234567");
+  });
+});
