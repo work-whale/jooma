@@ -197,6 +197,33 @@ test.describe("Stage 3 batch C prompts", () => {
     expect(text).not.toMatch(/\bPAP\b/);
   });
 
+  // From each country's Eurydice chapters (European Commission, written by the
+  // national units), read 2026-11-29; URLs in provenance.ts.
+  const SEND = "SEND, the SEND Code of Practice, EHCPs and the SENCO";
+  const EURYDICE: Record<string, { inspection: RegExp[]; send?: RegExp[] }> = {
+    germany: { inspection: [/school supervisory authorities/, /Schulinspektion/], send: [/school supervisory authorities/, /special education teachers/] },
+    sweden: { inspection: [/Swedish Schools Inspectorate \(Skolinspektionen\)/], send: [/action plan/, /Specialpedagogiska skolmyndigheten/] },
+    italy: { inspection: [/Sistema nazionale di valutazione/, /\bRAV\b/, /\bNEV\b/], send: [/Piano educativo individualizzato/, /\bGLO\b/, /\bPDP\b/, /insegnanti di sostegno/] },
+    lithuania: { inspection: [/National Agency for Education/], send: [/Child Welfare Committee/, /Educational Psychology Service/, /teaching assistant/] },
+    slovenia: { inspection: [/Education Inspectorate/, /systemic reviews/], send: [/placement decision/, /individualised programme \(IP\)/, /additional professional assistance/] },
+    "czech-republic": { inspection: [/Czech School Inspectorate/, /inspection report/], send: [/five levels/, /individual educational plan \(IEP\)/, /asistent pedagoga/] },
+    denmark: { inspection: [/quality report/, /National Agency for Quality and Supervision/, /Danish Evaluation Institute \(EVA\)/] },
+    estonia: { inspection: [/state supervision by the Ministry of Education and Research/, /internal evaluation/] },
+    poland: { inspection: [/nadzór pedagogiczny/, /kurator oświaty/] },
+    ukraine: { inspection: [/institutional audits/, /State Service of Education Quality of Ukraine/] },
+  };
+
+  test("ten countries name their own inspection and, where read, special-needs terms (Eurydice)", () => {
+    for (const [id, want] of Object.entries(EURYDICE)) {
+      const text = curriculumInstruction(id);
+      const line = (uk: string) => text.split("\n").find((l) => l.startsWith(`- instead of ${uk}:`)) ?? "";
+      for (const re of want.inspection) expect(line("Ofsted"), `${id} ${re}`).toMatch(re);
+      if (want.send) for (const re of want.send) expect(line(SEND), `${id} ${re}`).toMatch(re);
+      // Not read yet: no special-needs line is invented.
+      else expect(line(SEND), `${id} send`).toBe("");
+    }
+  });
+
   test("no prompt names another batch C country's exam", () => {
     for (const id of C_IDS) {
       const text = curriculumInstruction(id);

@@ -211,6 +211,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the Framework Educational Programmes (RVP) of the Ministry of Education, Youth and Sports, from which each school writes its own school educational programme",
       stages: "basic school (Grades 1 to 9, first stage 1 to 5 and second stage 6 to 9) and upper secondary (Secondary 1 to 4)",
       exams: "the single entrance exam for upper secondary at the end of Grade 9, and the maturita at the end of upper secondary",
+      inspection: "the Czech School Inspectorate: inspection activities and a public inspection report",
+      send: "support measures in five levels (levels 2 to 5 on the recommendation of a school guidance and counselling facility, such as the pedagogical and psychological counselling centre or the special education centre), an individual educational plan (IEP) approved by the school head, a plan of pedagogical support, and a teacher's assistant (asistent pedagoga)",
     },
     context:
       "Schools teach in Czech; the revised programme makes English the first foreign language from Grade 1. Use Czech places, names and koruna amounts where a local example helps.",
@@ -237,6 +239,7 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the Common Objectives of the Ministry of Children and Education: binding competence goals, with advisory knowledge and skills objectives",
       stages: "the folkeskole (Grade 0, the reception class, then Grades 1 to 9) and upper secondary (Upper Secondary 1 to 3)",
       exams: "the folkeskole leaving examinations at the end of Grade 9, and the upper secondary leaving exams",
+      inspection: "the municipality's quality report every two years, the annual screening of public schools by the National Agency for Quality and Supervision, and evaluations by the Danish Evaluation Institute (EVA)",
     },
     context:
       "Schools teach in Danish, with English from Grade 1. The school year runs from August to June. Use Danish places, names and krone amounts where a local example helps.",
@@ -262,6 +265,7 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the national curricula for basic schools and upper secondary schools",
       stages: "basic school (Grades 1 to 9, in three stages) and upper secondary school (gymnasium, Grades 10 to 12)",
       exams: "the basic school final examinations at the end of Grade 9, and the state examinations at the end of upper secondary (some electronic from 2027)",
+      inspection: "state supervision by the Ministry of Education and Research and supervisory control by the school owner, with the school's own internal evaluation",
     },
     context:
       "Schools teach in Estonian; former Russian-language schools are moving to Estonian by 2030. Use Estonian places, names and euro amounts where a local example helps.",
@@ -344,6 +348,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       stages:
         "primary school (Grundschule, Grades 1 to 4, or 1 to 6 in Berlin and Brandenburg), lower secondary (Sekundarstufe I, to Grade 9 or 10) and upper secondary (Sekundarstufe II, to Grade 12 or 13)",
       exams: "the VERA comparison tests in Grades 3 and 8, the lower secondary leaving certificates, and the Abitur",
+      inspection: "the Land's school supervisory authorities and, in most Länder, external evaluation of schools by a quality or evaluation agency (called Schulinspektion or Schulvisitation in some Länder)",
+      send: "special educational needs support, decided in a procedure that in most Länder the school supervisory authorities run, which establishes the pupil's need for support and the course of education; special education teachers work alongside mainstream teachers",
     },
     context:
       "Schools teach in German. Education is run by the 16 Länder, so curricula, school types and holidays differ by Land; if the teacher names their Land, follow it. Use German places, names and euro amounts where a local example helps.",
@@ -430,6 +436,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the Indicazioni nazionali of the Ministry of Education and Merit",
       stages: "the first cycle (scuola primaria, Primary 1 to 5, and scuola secondaria di primo grado, Lower Secondary 1 to 3) and the second cycle (scuola secondaria di secondo grado, Upper Secondary 1 to 5)",
       exams: "the INVALSI tests (Primary 2 and 5, Lower Secondary 3, Upper Secondary 2 and 5), the state exam at the end of the first cycle and the state exam (maturità) at the end of upper secondary",
+      inspection: "the Sistema nazionale di valutazione (SNV), co-ordinated by Invalsi: the school's self-evaluation report (RAV) and visits by the external evaluation teams (NEV)",
+      send: "inclusion: for a pupil with a certified disability, the Profilo di funzionamento and the PEI (Piano educativo individualizzato) drawn up by the GLO, with support teachers (insegnanti di sostegno); for specific learning disorders, a PDP (Piano didattico personalizzato) decided by the class council",
     },
     context:
       "Schools teach in Italian. The school year runs from September to June. Use Italian places, names and euro amounts where a local example helps.",
@@ -470,6 +478,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the updated general curricula of the Ministry of Education, Science and Sport",
       stages: "primary (Grades 1 to 4), basic (Grades 5 to 10) and secondary (Grades 11 and 12; gymnasium classes I to IV are Grades 9 to 12)",
       exams: "the national achievement tests, the PUPP basic education achievement test in Grade 10, and the matura examinations at the end of Grade 12",
+      inspection: "external evaluation of schools by the National Agency for Education, after the school's own self-evaluation",
+      send: "special educational needs (minor, moderate, major or severe), first identified by the school's Child Welfare Committee and assessed by the Educational Psychology Service, with special pedagogues, speech therapists, psychologists, social pedagogues and teaching assistants",
     },
     context:
       "Schools teach in Lithuanian. Use Lithuanian places, names and euro amounts where a local example helps.",
@@ -540,6 +550,7 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the core curriculum (podstawa programowa) of the Ministry of National Education",
       stages: "primary school (szkoła podstawowa, Grades 1 to 8) and post-primary school (liceum 4 years, technikum 5 years)",
       exams: "the egzamin ósmoklasisty at the end of Grade 8, and the matura at the end of post-primary school",
+      inspection: "pedagogical supervision (nadzór pedagogiczny) by the head of the Regional Education Authority (kurator oświaty), including inspections",
     },
     context:
       "Schools teach in Polish. The school year runs from September to June. Use Polish places, names and zloty amounts where a local example helps.",
@@ -642,6 +653,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the national curricula (subject syllabuses) approved by the Ministry of Education",
       stages: "basic school (Grades 1 to 9, in three three-year cycles) and upper secondary (Secondary 1 to 4)",
       exams: "the NPZ national assessment of knowledge in Grades 6 and 9, and the general matura at the end of gymnasium",
+      inspection: "the Education Inspectorate: inspections and systemic reviews",
+      send: "children with special educational needs, placed by a placement decision through the National Education Institute Slovenia, with an individualised programme (IP) and additional professional assistance",
     },
     context:
       "Schools teach in Slovenian. Use Slovenian places, names and euro amounts where a local example helps.",
@@ -682,6 +695,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the curricula and syllabuses of the Swedish National Agency for Education (Skolverket): Lgr22 and Gy11",
       stages: "the preschool class, the compulsory school (Grades 1 to 9) and upper secondary school (gymnasieskolan, Upper Secondary 1 to 3)",
       exams: "the national tests in Grades 3, 6 and 9 and in some upper secondary courses; grades A to F from Grade 6",
+      inspection: "the Swedish Schools Inspectorate (Skolinspektionen): regular supervision and quality assessments",
+      send: "extra support: an action plan that the school head is responsible for (a support programme in upper secondary), special needs teachers and pedagogues, and support from the National Agency for Special Needs Education and Schools (Specialpedagogiska skolmyndigheten)",
     },
     context:
       "Schools teach in Swedish. Use Swedish places, names and krona amounts where a local example helps.",
@@ -728,6 +743,7 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the state standards of the New Ukrainian School, set by the Ministry of Education and Science",
       stages: "primary school (Grades 1 to 4), basic secondary (gymnasium, Grades 5 to 9) and profile secondary (lyceum, Grades 10 and 11, becoming 10 to 12)",
       exams: "the state final attestation, and the NMT (National Multisubject Test) for university entry",
+      inspection: "institutional audits by the State Service of Education Quality of Ukraine (SSEQU)",
     },
     context:
       "Schools teach in Ukrainian; many schools mix classroom and distance learning because of the war. Use Ukrainian places, names and hryvnia amounts where a local example helps.",
