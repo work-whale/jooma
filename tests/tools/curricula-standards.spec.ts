@@ -364,6 +364,38 @@ test("a France 3e teacher aligns a worksheet to the 2020 cycle 4 programme, SVT 
   expect(align.statements).toEqual([{ id: "fr-prog-2218b9281b", text: "Expliquer quelques phénomènes météorologiques et climatiques." }]);
 });
 
+test("a France terminale teacher aligns a worksheet to the lycée programme, the speciality named, no French in terminale", async ({ page }) => {
+  const t = await teacherOn("france", "StdFranceTle");
+  await signIn(page, t);
+  const sent = await capture(page, "/api/worksheet-generator");
+  await noSuggestions(page);
+
+  await page.goto("/tools/worksheet-generator", NAV);
+  await page.getByLabel("Year group", { exact: true }).selectOption("Terminale");
+  await page.getByLabel("Subject", { exact: true }).fill("physique-chimie");
+  await page.getByLabel("Learning objective", { exact: true }).fill("Suivi cinétique");
+
+  const card = page.getByTestId("curriculum-alignment");
+  await card.getByRole("button", { name: /Align to curriculum/ }).click();
+  const subject = card.getByLabel("Subject");
+  // Terminale has no French (philosophy instead); before phase 3 it had no statements at all.
+  await expect(subject.locator("option")).toHaveText(["Select subject", "Mathematics", "Science", "English"], NAV);
+  await subject.selectOption("Science");
+  // 353 science statements: enseignement scientifique and the SVT and physique-chimie specialities.
+  await expect(card.getByText("Statements (353)")).toBeVisible(NAV);
+  await card.getByPlaceholder("Search").fill("capteur de suivi");
+  const item = card.getByRole("checkbox", { name: /Justifier le choix d’un capteur de suivi temporel de l’évolution d’un système\./ });
+  await item.click();
+  await expect(item).toHaveAttribute("aria-checked", "true");
+  await shot(page, "worksheet-france-terminale-pc", card);
+
+  await page.locator("[data-jo-generate]").click();
+  await expect.poll(() => sent.length, NAV).toBeGreaterThan(0);
+  const align = sent[0].curriculumAlign as { year: string; statements: { id: string; text: string }[] };
+  expect(align.year).toBe("Terminale");
+  expect(align.statements).toEqual([{ id: "fr-prog-8b0ca21601", text: "Justifier le choix d’un capteur de suivi temporel de l’évolution d’un système." }]);
+});
+
 test("a Taiwan Grade 8 teacher aligns a worksheet to the Curriculum Guidelines, maths in Chinese with its code, English and science in official English", async ({ page }) => {
   const t = await teacherOn("taiwan", "StdTaiwan");
   await signIn(page, t);

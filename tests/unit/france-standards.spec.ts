@@ -42,6 +42,15 @@ const ALL = FR.statements;
 const DASHES = new RegExp(`[${String.fromCharCode(0x2013)}${String.fromCharCode(0x2014)}]`, "g");
 const byText = (t: string) => ALL.filter((s) => s.text === t);
 
+// Statements per subject and age, pinned (phases 1 to 3).
+const COUNT_TOTAL = 3043;
+const COUNTS = {
+  French: { 3: 27, 4: 37, 5: 39, 6: 59, 7: 56, 8: 52, 9: 94, 10: 83, 11: 85, 12: 83, 13: 89, 14: 89, 15: 9, 16: 12 },
+  Mathematics: { 3: 17, 4: 28, 5: 35, 6: 66, 7: 65, 8: 51, 9: 129, 10: 115, 11: 101, 12: 104, 13: 70, 14: 70, 15: 61, 16: 62, 17: 52 },
+  Science: { 3: 14, 4: 15, 5: 18, 6: 18, 7: 23, 8: 23, 9: 38, 10: 49, 11: 49, 12: 119, 13: 119, 14: 119, 15: 187, 16: 280, 17: 353 },
+  English: { 6: 35, 7: 18, 8: 18, 9: 69, 10: 35, 11: 40, 12: 40, 13: 37, 14: 37, 15: 45, 16: 45, 17: 50 },
+};
+
 const SHA256: Record<string, string> = {
   "men-c1-full.pdf": "d4ef177c83542c287cd61b1be35b8cec2416b4a21e9396361623482e42905237",
   "men-c1-lang.pdf": "83321493e74b07cc4827aba17a1cd213e2de09fa3955ebea87148b7ae8aafa09",
@@ -60,10 +69,27 @@ const SHA256: Record<string, string> = {
   "men2020-c2.pdf": "a4c0900b4d9127391f2c096bfc3c2d6460d9432b8f0cdce87b2bae16bcd5f881",
   "men2020-c3.pdf": "c6d88055f924c65d5d2efcdaff2a3c65b4bfaa4d885b00f6c34bf6d8c3ed32a3",
   "men2020-c4.pdf": "16efa795f59f25f726e3f443934198e22c01fad04e1ba78a01ed10a11a3a14eb",
+  // Phase 3: the lycée général, and English (2025) in 6e and 5e.
+  "men2019-l1-fr.pdf": "b88b5c685ec05d44b0c22d64f491443759fc0f544fe9ad33e626fb6cc29bf65a",
+  "men2019-l1-pc.pdf": "db43d342edf55e162d0153028b43287e4ece0ce81b4dc75f0730bf368b98c0f0",
+  "men2019-l1-svt.pdf": "8eb0e41f95bf4aca37e6231c06109579faf6bf410d6bd2bc210574e66e2762fa",
+  "men2019-l2-fr.pdf": "b54b6422d0eb2fb906e6ad6c79a2e95e6cae00e3fa113da5f7499eee4cc53ae7",
+  "men2019-l2-pc.pdf": "ce6d1618110659c87b3ea33d4915295856b5724ced7997f69e34ac88f58f9e0c",
+  "men2019-l2-svt.pdf": "ed2784baa49214dea462e177c23132c78866b8d5615e0dcd8cf1a9df7f49a9c5",
+  "men2019-lt-es.pdf": "e127df061fa4d41dd9423eb4e00ee63584eb6aa62f86952b5730d1cdc8d1a0c6",
+  "men2019-lt-maths-spe.pdf": "eb8369e7c1611e90f51491fecc5a7c2081a9c57f9c7fbb08d0414677b56ce16f",
+  "men2019-lt-pc.pdf": "c07f8b2db9d22a6c2b9ab8386cf7ba323bc2c56abacb3f560dd97d02b383de18",
+  "men2019-lt-svt.pdf": "d2cbd06f2e8099d9080f17f3abb5b0fc90460b86b3c11f808b99daa01f77f897",
+  "men2023-l1-es.pdf": "93c1cec42600166c14634b3714f4298dbd6f5805f1fee1753f33e6631cfa616a",
+  "men2025-lv-college.pdf": "2484ed439d3dc22aeba62f266f6de69f84d0ae563e64054e4bba2bb2c4735a6f",
+  "men2025-lv-lycee.pdf": "eb42345a501efd6f7ace66b71b28f4a48918a7327c61da6d0fca8929008275d7",
+  "men2026-l1-maths-es.pdf": "7e48c40413ca57a5dcf66230648ea69eaef55d40e620736f0c7eff7bbc82069f",
+  "men2026-l1-maths-spe.pdf": "5303df0fcf6335f06d00c969a61dcd82cc3fdfd105271ae5c2ef580ff49b6c08",
+  "men2026-l2-maths.pdf": "05c5403d45bfc3631fa13b5c334822de09bcd68d850d0611044045cddba270de",
 };
 
 test.describe("France: the sources", () => {
-  test("the data names the 16 PDFs, and each is the copy that was read", () => {
+  test("the data names the 32 PDFs, and each is the copy that was read", () => {
     expect(FR.source.files.map((f) => f.replace("docs/standards/france/", "")).sort()).toEqual(Object.keys(SHA256).sort());
     for (const f of FR.source.files) {
       const sum = createHash("sha256").update(readFileSync(f)).digest("hex");
@@ -158,7 +184,9 @@ test.describe("France: the data", () => {
 
   test("never a statement: the examples column, rubrics, end-of-year expectations, other domains, years not in force", () => {
     for (const s of ALL) {
-      // The examples column always speaks of the pupil.
+      // The examples column always speaks of the pupil. (The 2025 English
+      // programmes' "Ce que sait faire l'élève" paragraphs do too, by design.)
+      if (s.strand.includes("Ce que sait faire l’élève")) continue;
       expect(s.text, s.id).not.toMatch(/^(L’élève|Il |Elle |Par exemple)/);
       expect(s.text, s.id).not.toMatch(/^l’élève peut/);
     }
@@ -182,13 +210,13 @@ test.describe("France: the data", () => {
     for (const s of ALL) expect(s.strand, s.id).not.toMatch(/Objectifs d|Exemples de réussite|Automatismes|Connaissances et capacités attendues|^Programme d|^Annexe/);
   });
 
-  test("ages: PS = 3 to 3e = 14; English everywhere but 6e and 5e (the 2025 collège text, not built)", () => {
-    expect(FRAMEWORK_AGES["fr-prog"]).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+  test("ages: PS = 3 to terminale = 17; French ends in première (terminale takes philosophy); English from CP", () => {
+    expect(FRAMEWORK_AGES["fr-prog"]).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]);
     const agesOf = (subject: string) => [...new Set(ALL.filter((s) => s.subject === subject).flatMap((s) => s.ages))].sort((a, b) => a - b);
-    expect(agesOf("French")).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
-    expect(agesOf("Mathematics")).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
-    expect(agesOf("Science")).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
-    expect(agesOf("English")).toEqual([6, 7, 8, 9, 10, 13, 14]);
+    expect(agesOf("French")).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
+    expect(agesOf("Mathematics")).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]);
+    expect(agesOf("Science")).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]);
+    expect(agesOf("English")).toEqual([6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]);
     // A shifted band would move these.
     expect(byText("Comparer les masses de différents objets.")[0]?.ages).toEqual([6]);
   });
@@ -196,14 +224,10 @@ test.describe("France: the data", () => {
   test("counts are pinned", () => {
     const count: Record<string, Record<number, number>> = {};
     for (const s of ALL) for (const a of s.ages) (count[s.subject] ??= {})[a] = (count[s.subject][a] ?? 0) + 1;
-    // Phase 1: 1,410 (the 2024 to 2026 texts); phase 2: 440 (the 2020 texts).
-    expect(ALL.length).toBe(1850);
-    expect(count).toEqual({
-      French: { 3: 27, 4: 37, 5: 39, 6: 59, 7: 56, 8: 52, 9: 94, 10: 83, 11: 85, 12: 83, 13: 89, 14: 89 },
-      Mathematics: { 3: 17, 4: 28, 5: 35, 6: 66, 7: 65, 8: 51, 9: 129, 10: 115, 11: 101, 12: 104, 13: 70, 14: 70 },
-      Science: { 3: 14, 4: 15, 5: 18, 6: 18, 7: 23, 8: 23, 9: 38, 10: 49, 11: 49, 12: 119, 13: 119, 14: 119 },
-      English: { 6: 35, 7: 18, 8: 18, 9: 69, 10: 35, 13: 37, 14: 37 },
-    });
+    // Phase 1: 1,410 (the 2024 to 2026 texts); phase 2: 440 (the 2020
+    // texts); phase 3: 1,193 (the lycée, and English in 6e and 5e).
+    expect(ALL.length).toBe(COUNT_TOTAL);
+    expect(count).toEqual(COUNTS);
   });
 
   test("the file carries the credit, which names the Ministry, the BO and the mention, and says the items are edited", () => {
@@ -322,6 +346,193 @@ test.describe("France phase 2: the 2020 programmes", () => {
   });
 });
 
+test.describe("France phase 3: the lycée, and English in 6e and 5e", () => {
+  /*
+   * Owner, 2026-11-29: the lycée général (seconde, then the general track's
+   * common courses and the maths, SVT and physique-chimie specialities) and
+   * the 2025 English programmes (6e and 5e, seconde to terminale). A
+   * statement is a "Capacité attendue" (maths), "Capacité" (SVT), "Capacité
+   * exigible" (physique-chimie), "Savoir-faire" (enseignement scientifique) or
+   * "Capacité, attitude" (terminale SVT); in English, the LVA column only
+   * (each "Ce que sait faire l'élève" paragraph at the LVA level and each
+   * strategy or language act, without the English examples); in French, the
+   * points of "Étude de la langue" and the objets d'étude. The strand names
+   * the course.
+   */
+  const pin = (text: string, subject: string, strand: string, ages: number[]) => {
+    const found = byText(text);
+    expect(found, text).toHaveLength(1);
+    expect(found[0]).toMatchObject({ subject, strand, ages });
+  };
+
+  test("the lycée and English annexes are sources", () => {
+    const files = FR.source.files.filter((f) => /men20(19|23|25|26)-/.test(f)).map((f) => f.replace("docs/standards/france/", ""));
+    expect(files).toHaveLength(16);
+    expect(files).toContain("men2025-lv-college.pdf");
+    expect(files).toContain("men2026-l2-maths.pdf");
+    // Terminale maths stays on the 2019 text in 2026-27 (the 2026 one starts in 2027-28).
+    expect(files).toContain("men2019-lt-maths-spe.pdf");
+  });
+
+  test("maths: capacités attendues, under domain and topic, the course named", () => {
+    pin("Choisir ou déterminer le type d’une variable (entier, flottant ou chaine de caractères).", "Mathematics", "Algorithmique et programmation : Variables et instructions élémentaires", [15]);
+    // Parts under an item ending ":" join it.
+    pin(
+      "Pour une série statistique regroupée en classes : calculer la moyenne à partir de la moyenne et des effectifs de chaque classe (moyenne pondérée) ; cas particulier où la répartition est uniforme dans chaque classe (donc égale au centre de la classe) ; déterminer la classe médiane à partir des effectifs des classes ; estimation de la médiane dans le cas de répartition uniforme dans la classe médiane.",
+      "Mathematics",
+      "Statistiques et probabilités : Information chiffrée et statistique descriptive",
+      [15],
+    );
+    pin(
+      "Dans le cadre de l’étude d’une suite, utiliser le registre de la langue naturelle, le registre algébrique, le registre graphique, et passer de l’un à l’autre.",
+      "Mathematics",
+      "Spécialité mathématiques : Algèbre : Suites numériques, modèles discrets",
+      [16],
+    );
+    pin("Utiliser un tableur pour représenter des données sous forme de tableau ou de diagramme.", "Mathematics", "Mathématiques de l’enseignement scientifique : Probabilités : Analyse de l'information chiffrée", [16]);
+    // Terminale (2019): headings led by a Symbol glyph, part titles in 15 pt.
+    pin(
+      "Dans le cadre d’un problème de dénombrement, utiliser une représentation adaptée (ensembles, arbres, tableaux, diagrammes) et reconnaître les objets à dénombrer.",
+      "Mathematics",
+      "Spécialité mathématiques : Algèbre et géométrie : Combinatoire et dénombrement",
+      [17],
+    );
+  });
+
+  test("science: the four layouts, one statement each", () => {
+    // SVT list, the centred sub-topic in the strand.
+    pin(
+      "Observer et analyser des images de microscopie électronique.",
+      "Science",
+      "SVT : La Terre, la vie et l’organisation du vivant : L’organisation fonctionnelle du vivant : L’organisme pluricellulaire, un ensemble de cellules spécialisées",
+      [15],
+    );
+    pin(
+      "Réaliser et observer des préparations au microscope de cellules eucaryotes en cours de division, colorées de manière à faire apparaître les chromosomes.",
+      "Science",
+      "Spécialité SVT : La Terre, la vie et l’organisation du vivant : Transmission, variation et expression du patrimoine génétique : Les divisions cellulaires des eucaryotes",
+      [16],
+    );
+    // Physique-chimie table: a row "A)" set across the table heads the strand.
+    pin(
+      "Citer des exemples courants de corps purs et de mélanges homogènes et hétérogènes.",
+      "Science",
+      "Physique-chimie : Constitution et transformations de la matière : 1. Constitution de la matière de l’échelle macroscopique à l’échelle microscopique : A) Description et caractérisation de la matière à l’échelle macroscopique",
+      [15],
+    );
+    // A wrapped line pushed down by a vector arrow still joins.
+    pin(
+      "Approcher le vecteur vitesse d'un point à l’aide du vecteur déplacement MM', où M et M’ sont les positions successives à des instants voisins séparés de Δt ; le représenter.",
+      "Science",
+      "Physique-chimie : Mouvement et interactions : 1. Décrire un mouvement",
+      [15],
+    );
+    pin(
+      "Justifier le choix d’un capteur de suivi temporel de l’évolution d’un système.",
+      "Science",
+      "Spécialité physique-chimie : Constitution et transformations de la matière : 2. Modéliser l’évolution temporelle d’un système, siège d’une transformation",
+      [17],
+    );
+    // Enseignement scientifique: savoir-faire (8.5 pt in première).
+    pin("Utiliser une représentation en trois dimensions (3D) informatisée du cristal de chlorure de sodium.", "Science", "Enseignement scientifique : 1.2 - Des édifices ordonnés : les cristaux", [16]);
+    pin(
+      "Mettre en évidence le rôle des différents paramètres de l’évolution climatique, en exploitant un logiciel de simulation de celle-ci, ou par la lecture de graphiques.",
+      "Science",
+      "Enseignement scientifique : Thème 1 : Science, climat et société : 1.3 Le climat du futur",
+      [17],
+    );
+    // Terminale SVT: tables under headings with no header row; "- " parts joined.
+    pin(
+      "Questionner la notion d’espèce en s’appuyant sur les apports modernes du séquençage de l’ADN.",
+      "Science",
+      "Spécialité SVT : La Terre, la vie et l’organisation du vivant : L’inéluctable évolution des génomes au sein des populations",
+      [17],
+    );
+    pin(
+      "Extraire, organiser et exploiter des informations pour : appréhender la notion de phénotype étendu ; appréhender la notion d’évolution culturelle et ses liens avec celle d’évolution biologique.",
+      "Science",
+      "Spécialité SVT : La Terre, la vie et l’organisation du vivant : D’autres mécanismes contribuent à la diversité du vivant",
+      [17],
+    );
+    // Greek letters set in the Symbol font are written in.
+    expect(ALL.some((s) => s.text.includes("λ = c / ν et ΔE = hν"))).toBe(true);
+    expect(ALL.some((s) => s.text.includes("β-thalassémie"))).toBe(true);
+  });
+
+  test("English: the LVA level and column, without examples", () => {
+    pin(
+      "S’appuyer sur la source et les éléments périphériques (titre, auteur, date) et sur les images pour identifier la nature du document audio ou vidéo par exemple",
+      "English",
+      "Compréhension de l’oral et de l’écrit : A1+ : Des stratégies",
+      [11],
+    );
+    pin(
+      "Il peut décrire brièvement des personnes ou des personnages, des lieux et des objets de son environnement familier en coordonnant des éléments simples ou en commençant à les organiser en suivant un modèle ou une trame connus.",
+      "English",
+      "Expression orale et écrite : Ce que sait faire l’élève (A1+)",
+      [11],
+    );
+    // An item ending ":" stops there; its English examples are left out.
+    pin("Exprimer simplement ses gouts et préférences :", "English", "Expression orale et écrite : A1+ : Des actes langagiers", [11]);
+    pin("Reconnaitre des modes ou temps complexes (passif, subjonctif, etc.).", "English", "Compréhension de l’oral et de l’écrit : B1+ : Des stratégies", [15]);
+    // "À l'écrit" heads its sub-bulleted strategies; seconde and première share this one.
+    pin("Travailler l’étendue : mobiliser une variété de connecteurs connus à bon escient.", "English", "Expression orale et écrite : B1+ : Des stratégies : À l’écrit", [15, 16]);
+    // The LVA level per year: A1+ (6e), A2 (5e), B1+ (seconde, première), B2 (terminale).
+    const levels = (age: number) => [...new Set(ALL.filter((s) => s.subject === "English" && s.ages.includes(age)).map((s) => /\b(A1\+?|A2\+?|B1\+?|B2)(?=[ )]|$)/.exec(s.strand)?.[1]))];
+    expect(levels(11)).toEqual(["A1+"]);
+    expect(levels(12)).toEqual(["A2"]);
+    expect(levels(15)).toEqual(["B1+"]);
+    expect(levels(16)).toEqual(["B1+"]);
+    expect(levels(17)).toEqual(["B2"]);
+  });
+
+  test("never a statement: the LVB column, LVC, examples, contenus, notions, savoirs, automatismes", () => {
+    const never = [
+      // LVB column and level (6e A1).
+      "S’aider de l’émotion portée par la voix et des gestes pour identifier l’humeur des interlocuteurs (tristesse, joie, colère, contrition).",
+      "Il peut comprendre des expressions isolées dans des histoires, des conversations et des énoncés très simples, courts et concrets à propos de sujets familiers et quotidiens, ainsi que suivre des consignes et des instructions habituelles, à condition, en compréhension de l’oral, que le débit soit lent et que l’information soit claire.",
+      // English examples (a sentence; a Wingdings list under an item).
+      "Harry Potter is a famous British wizard. He is eleven years old.",
+      "connecteurs simples : and, or, but ;",
+      // Maths contenus and automatismes.
+      "Variables informatiques de type entier, booléen, flottant, chaine de caractères.",
+      "Comparer deux nombres directement ou par calcul :",
+      // Physique-chimie notions et contenus; enseignement scientifique savoirs; a header.
+      "Espèce chimique, corps pur, mélanges d’espèces chimiques, mélanges homogènes et hétérogènes.",
+      "Dans le cas des solides amorphes, l’empilement d’entités se fait sans ordre géométrique. C’est le cas du verre.",
+      "Activités expérimentales support de la formation",
+    ];
+    for (const t of never) expect(byText(t), t).toHaveLength(0);
+    for (const s of ALL.filter((x) => x.subject === "English")) {
+      expect(s.strand, s.id).not.toMatch(/LVC|Outils linguistiques|Lexique|Grammaire|Phonologie/);
+      // No English example sentence.
+      expect(s.text, s.id).not.toMatch(/\b(the|is|you|are|my)\b/);
+    }
+    for (const s of ALL) {
+      expect(s.strand, s.id).not.toMatch(/Notions (étudiées|abordées)|Prérequis et limites|Histoire, enjeux|Compétences travaillées|^(SVT|Spécialité SVT) : (responsable|scientifiques)/);
+      expect(s.text, s.id).not.toMatch(/[-]/);
+    }
+  });
+
+  test("French: the language points with their years, and the objets d'étude", () => {
+    pin("Les relations au sein de la phrase complexe", "French", "Étude de la langue", [15, 16]);
+    pin("L’interrogation : syntaxe, sémantique et pragmatique", "French", "Étude de la langue", [16]);
+    pin("La poésie du Moyen Âge au XVIIIe siècle", "French", "Littérature : Les objets d’étude", [15]);
+    pin("La poésie du XIXe siècle au XXIe siècle", "French", "Littérature : Les objets d’étude", [16]);
+    // No French in terminale (philosophy instead).
+    expect(ALL.some((s) => s.subject === "French" && s.ages.includes(17))).toBe(false);
+    // The class tag is left off.
+    for (const s of ALL.filter((x) => x.subject === "French")) expect(s.text, s.id).not.toMatch(/\(classe/);
+  });
+
+  test("lycée science and maths name their course", () => {
+    const course = /^(SVT|Physique-chimie|Spécialité SVT|Spécialité physique-chimie|Enseignement scientifique) : /;
+    const lycee = (x: { ages: number[] }) => x.ages.some((a) => a >= 15);
+    for (const s of ALL.filter((x) => x.subject === "Science" && lycee(x))) expect(s.strand, s.id).toMatch(course);
+    for (const s of ALL.filter((x) => x.subject === "Mathematics" && x.ages.some((a) => a >= 16))) expect(s.strand, s.id).toMatch(/^(Spécialité mathématiques|Mathématiques de l’enseignement scientifique) : /);
+  });
+});
+
 test.describe("France: every statement is in its PDF", () => {
   // Read a second way: pdf.js reading order, whitespace dropped. A two-column
   // table puts the other column's text between the lines of an objective, so
@@ -330,7 +541,14 @@ test.describe("France: every statement is in its PDF", () => {
   // more. Stacked fractions are
   // read apart in this order, so they are left out of the comparison; the
   // fraction statements are pinned word for word above.
-  const norm = (s: string) => s.normalize("NFC").replace(DASHES, "-").replace(/[\s­]/g, "");
+  // The Symbol font's Greek letters are private-use code points in pdf.js.
+  const GREEK: Record<string, string> = { a: "α", b: "β", d: "δ", D: "Δ", e: "ε", g: "γ", l: "λ", m: "μ", n: "ν", p: "π", q: "θ", r: "ρ", s: "σ", t: "τ", w: "ω" };
+  const norm = (s: string) =>
+    s
+      .normalize("NFC")
+      .replace(DASHES, "-")
+      .replace(/[\uf000-\uf0ff]/g, (c) => GREEK[String.fromCharCode(c.codePointAt(0)! - 0xf000)] ?? c)
+      .replace(/[\s­]/g, "");
   function missing(t: string, page: string): string | null {
     let rest = t;
     let pos = 0;
@@ -352,9 +570,9 @@ test.describe("France: every statement is in its PDF", () => {
   }
   let pages: string[] = [];
   test.beforeAll(async () => {
-    // 16 PDFs (the three 2020 annexes are 64 to 138 pages): past the unit
+    // 32 PDFs (the three 2020 annexes are 64 to 138 pages): past the unit
     // default of 10 s when the whole suite runs in parallel.
-    test.setTimeout(60_000);
+    test.setTimeout(180_000);
     const { getDocumentProxy, extractText } = await import("unpdf");
     pages = [];
     for (const f of FR.source.files) {
@@ -374,6 +592,33 @@ test.describe("France: every statement is in its PDF", () => {
     "Relier les besoins des cellules d’une plante chlorophyllienne (CO₂, eau, sels minéraux et énergie lumineuse), les lieux de production ou de prélèvement de matière et de stockage et les systèmes de transport au sein de la plante.",
     "Associer le caractère acide ou basique à la présence d’ions H⁺ et OH⁻.",
     "Savoir utiliser les ressources de la voix, de la respiration, du regard, de la gestuelle, pour : lire ; dire de mémoire ; interpréter une scène de théâtre, un poème, etc. ; donner du relief à sa propre parole lors d’une prestation orale.",
+    // Phase 3: pdf.js reads the prime of "MM'" before the "MM" it follows
+    // (checked on the page: x 325 after x 308).
+    "Approcher le vecteur vitesse d'un point à l’aide du vecteur déplacement MM', où M et M’ sont les positions successives à des instants voisins séparés de Δt ; le représenter.",
+    // Phase 3: indices, exponents, subscripts and chemical formulas, read off
+    // the rendered pages (FR_FIX).
+    "Analyser la variation au cours du temps de certaines grandeurs telles que l’augmentation de la teneur atmosphérique en CO₂, la variation de température moyenne, des indicateurs de l’activité économique mondiale.",
+    "Analyser l’impact de l’augmentation du CO₂ sur le développement de la végétation.",
+    "Associer K_A et K_e aux équations de réactions correspondantes.",
+    "Capacité numérique : Tracer, à l’aide d’un langage de programmation, le diagramme de distribution des espèces d’un couple acide-base de pK_A donné.",
+    "Citer des solutions aqueuses d’acides et de bases courantes et les formules des espèces dissoutes associées : acide chlorhydrique (H₃O⁺(aq), Cl⁻(aq)), acide nitrique (H₃O⁺(aq), NO₃⁻(aq)), acide éthanoïque (CH₃COOH(aq)), soude ou hydroxyde de sodium (Na⁺(aq), HO⁻(aq)), ammoniac (NH₃(aq)).",
+    "Comparer, le cas échéant, le résultat d’une mesure m_mes à une valeur de référence m_ref en utilisant le quotient |m_mes−m_ref|/u(m) où u(m) est l’incertitude-type associée au résultat.",
+    "Comprendre et utiliser le concept de thermomètre isotopique (δ¹⁸O dans les glaces arctiques et antarctiques, δ¹⁸O dans les carbonates des sédiments océaniques) pour reconstituer indirectement des variations de températures.",
+    "Dans le cas d’un fluide incompressible au repos, utiliser la relation fournie exprimant la loi fondamentale de la statique des fluides : P₂-P₁ = ρg(z₁-z₂). Tester la loi fondamentale de la statique des fluides.",
+    "Déterminer, à partir de la valeur de la concentration en ion oxonium H₃O⁺, la valeur du pH de la solution et inversement.",
+    "Exploiter les équations chimiques associées aux transformations d’origines géologiques pour modéliser les modifications de la concentration en CO₂ atmosphérique.",
+    "Mesurer le pH de solutions d’acide chlorhydrique (H₃O⁺, Cl⁻) obtenues par dilutions successives d’un facteur 10 pour tester la relation entre le pH et la concentration en ion oxonium H₃O⁺ apporté.",
+    "Mettre en relation la production de O₂ dans l’atmosphère avec des indices géologiques (oxydes de fer rubanés, stromatolithes ...).",
+    "Nommer les ions : H⁺, Na⁺, K⁺, Ca²⁺, Mg²⁺, Cl⁻, F⁻ ; écrire leur formule à partir de leur nom.",
+    "Recenser et organiser les informations chronologiques sur les formations magmatiques et métamorphiques, figurant sur une carte de France au 1/10⁶.",
+    "Utiliser l’expression du travail W_AB(F⃗) = F⃗.AB⃗ dans le cas de forces constantes.",
+    "Établir le schéma de Lewis de molécules et d’ions mono ou polyatomiques, à partir du tableau périodique : O₂, H₂, N₂, H₂O, CO₂, NH₃, CH₄, HCl, H⁺, H₃O⁺, Na⁺, NH₄⁺, Cl⁻, OH⁻, O²⁻.",
+    "Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme : 𝑥 ↦ a𝑥², 𝑥 ↦ a𝑥² + c, 𝑥 ↦ a (𝑥 - 𝑥₁) (𝑥 - 𝑥₂).",
+    "Pour a réel, dérivée de la fonction t ↦ eᵃᵗ.",
+    "Pour une valeur numérique strictement positive de k, représenter graphiquement les fonctions t ↦ e⁻ᵏᵗ et t ↦ eᵏᵗ.",
+    "Étudier l’interaction enzyme-substrat en comparant les vitesses initiales des réactions et faisant varier soit la concentration en substrat ; soit en enzyme. Utiliser des tangentes à t₀ pour calculer la vitesse initiale.",
+    "Distinguer en situation P_A(B) et P_B(A), par exemple dans des situations de type « faux positifs.",
+    "Pour une fonction continue ƒ d’un intervalle dans lui-même, étudier une suite définie par une relation de récurrence uₙ₊₁ = ƒ(uₙ).",
   ];
 
   test("word for word", () => {
@@ -402,27 +647,28 @@ test.describe("France: every statement is in its PDF", () => {
 });
 
 test.describe("France: the curriculum uses it", () => {
-  test("France aligns to it, permitted, from PS to 3e", () => {
+  test("France aligns to it, permitted, from PS to terminale", () => {
     const c = getCurriculum("france")!;
     expect(c.alignment).toEqual({ frameworks: ["fr-prog"], adapted: false });
     expect(FRAMEWORK_PERMITTED["fr-prog"]).toBe(true);
     expect(alignmentMode("france")).toBe("standards");
-    expect(alignmentYears(c).map((y) => y.label)).toEqual(["PS", "MS", "GS", "CP", "CE1", "CE2", "CM1", "CM2", "6e", "5e", "4e", "3e"]);
+    expect(alignmentYears(c).map((y) => y.label)).toEqual(["PS", "MS", "GS", "CP", "CE1", "CE2", "CM1", "CM2", "6e", "5e", "4e", "3e", "2de", "1re", "Terminale"]);
     expect(frameworksForYear(c, "PS")).toEqual(["fr-prog"]);
     expect(frameworksForYear(c, "3e")).toEqual(["fr-prog"]);
-    expect(frameworksForYear(c, "2de")).toEqual([]);
-    expect(frameworksForYear(c, "Terminale")).toEqual([]);
+    expect(frameworksForYear(c, "2de")).toEqual(["fr-prog"]);
+    expect(frameworksForYear(c, "Terminale")).toEqual(["fr-prog"]);
   });
 
   test("the subjects each year has", () => {
     const c = getCurriculum("france")!;
     const subjects = (label: string) => [...new Set(statementsForAge([FR], c.years.find((y) => y.label === label)!.age).map((s) => s.subject))].sort();
     for (const y of ["PS", "MS", "GS"]) expect(subjects(y), y).toEqual(["French", "Mathematics", "Science"]);
-    for (const y of ["CP", "CE1", "CE2", "CM1", "CM2", "4e", "3e"]) expect(subjects(y), y).toEqual(["English", "French", "Mathematics", "Science"]);
-    for (const y of ["6e", "5e"]) expect(subjects(y), y).toEqual(["French", "Mathematics", "Science"]);
+    for (const y of ["CP", "CE1", "CE2", "CM1", "CM2", "6e", "5e", "4e", "3e", "2de", "1re"]) expect(subjects(y), y).toEqual(["English", "French", "Mathematics", "Science"]);
+    // Terminale: no French (philosophy).
+    expect(subjects("Terminale")).toEqual(["English", "Mathematics", "Science"]);
     // The card lists them as the data first names them: French, maths, science, English, every year.
     const order = ["French", "Mathematics", "Science", "English"];
-    for (const y of c.years.filter((x) => x.age <= 14)) {
+    for (const y of c.years) {
       const seen = [...new Set(statementsForAge([FR], y.age).map((s) => s.subject))];
       expect(seen, y.label).toEqual(order.filter((s) => seen.includes(s)));
     }

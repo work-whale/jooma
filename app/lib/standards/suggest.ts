@@ -138,7 +138,7 @@ const CONCEPTS: Concept[] = [
   // subject and stays a modern language (above).
   { typed: /\b(french|français|francais|lecture|écriture|grammaire|orthographe|conjugaison|dictée|vocabulaire)\b/i, tiers: [/^french$/i] },
   { typed: /\bmath[ée]matiques?\b/i, tiers: [/math/i] },
-  { typed: /\b(svt|physique|chimie|questionner le monde|sciences et technologie)\b/i, tiers: [/(?<!social )scien/i] },
+  { typed: /\b(svt|physique|chimie|questionner le monde|sciences et technologie|enseignement scientifique)\b/i, tiers: [/(?<!social )scien/i] },
   { typed: /\b(anglais|langues? vivantes?|lve|lver)\b/i, tiers: [/\benglish\b/i] },
 ];
 

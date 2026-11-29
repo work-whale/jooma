@@ -46,7 +46,7 @@ const SE_GY25_CREDIT =
 /** France: the legal notice asks that the source be named, with the mention
  *  "© www.education.gouv.fr - MEN". */
 const FR_PROG_CREDIT =
-  "Programmes d'enseignement of the Ministry of National Education (France), annexes to the arrêtés published in the Bulletin officiel (n° 41 of 31 October 2024, n° 16 of 17 April 2025, n° 10 of 5 March 2026, n° 12 of 19 March 2026, n° 19 of 7 May 2026 and n° 24 of 11 June 2026; and, for the years still on them, the 2020 cycle 2, 3 and 4 programmes in n° 31 of 30 July 2020), https://www.education.gouv.fr/programmes-scolaires-41483. Statements are excerpts from the official French text, edited by Jooma into a list. © www.education.gouv.fr - MEN.";
+  "Programmes d'enseignement of the Ministry of National Education (France), annexes to the arrêtés published in the Bulletin officiel (n° 41 of 31 October 2024, n° 16 of 17 April 2025, n° 10 of 5 March 2026, n° 12 of 19 March 2026, n° 19 of 7 May 2026 and n° 24 of 11 June 2026; and, for the years still on them, the 2020 cycle 2, 3 and 4 programmes in n° 31 of 30 July 2020; for the lycée, the 2019 programmes in special issues n° 1 of 22 January 2019 and n° 8 of 25 July 2019, n° 25 of 22 June 2023 and n° 14 of 2 April 2026; for English in 6e, 5e and the lycée, n° 22 of 29 May 2025), https://www.education.gouv.fr/programmes-scolaires-41483. The seconde and première French texts are the consolidated versions on Eduscol (Licence Ouverte 2.0). Statements are excerpts from the official French text, edited by Jooma into a list. © www.education.gouv.fr - MEN.";
 
 /** The credit each licence asks for, shown under the card whenever that
  *  framework's statements are listed. tests/unit/standards.spec.ts holds these

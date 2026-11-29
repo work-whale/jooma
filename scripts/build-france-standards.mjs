@@ -15,11 +15,12 @@
  * French words, never a translation by Jooma. `subject` is an English label
  * (the matcher reads it); `strand` is the programme's own headings.
  *
- * Scope (owner, 2026-11-28): the NEW programmes (2024 to 2026), for the years
- * where each is in force in 2026-27. The 2020 and 2019 programmes still in
- * force elsewhere (CE1, CE2 and CM2 languages and science, 6e science, 4e,
- * 3e, the lycee) are a later build. A statement is one learning objective
- * (Objectifs d'apprentissage), word for word, without its examples.
+ * Scope: phase 1 (owner, 2026-11-28), the NEW programmes (2024 to 2026), for
+ * the years where each is in force in 2026-27; a statement is one learning
+ * objective (Objectifs d'apprentissage), word for word, without its
+ * examples. Phase 2 (2026-11-29), the 2020 programmes still in force
+ * (FR2020_SOURCES). Phase 3 (2026-11-29), the lycée général and English in
+ * 6e and 5e (FR_LYCEE_SOURCES).
  *
  * Licence: education.gouv.fr's legal notice says official documents,
  * "les circulaires, directives et autres documents règlementaires", are
@@ -52,7 +53,7 @@ const sha1 = (s) => createHash("sha1").update(s).digest("hex");
 const DASHES = new RegExp(`[${String.fromCharCode(0x2013)}${String.fromCharCode(0x2014)}]`, "g");
 
 export const FR_CREDIT =
-  "Programmes d'enseignement of the Ministry of National Education (France), annexes to the arrêtés published in the Bulletin officiel (n° 41 of 31 October 2024, n° 16 of 17 April 2025, n° 10 of 5 March 2026, n° 12 of 19 March 2026, n° 19 of 7 May 2026 and n° 24 of 11 June 2026; and, for the years still on them, the 2020 cycle 2, 3 and 4 programmes in n° 31 of 30 July 2020), https://www.education.gouv.fr/programmes-scolaires-41483. Statements are excerpts from the official French text, edited by Jooma into a list. © www.education.gouv.fr - MEN.";
+  "Programmes d'enseignement of the Ministry of National Education (France), annexes to the arrêtés published in the Bulletin officiel (n° 41 of 31 October 2024, n° 16 of 17 April 2025, n° 10 of 5 March 2026, n° 12 of 19 March 2026, n° 19 of 7 May 2026 and n° 24 of 11 June 2026; and, for the years still on them, the 2020 cycle 2, 3 and 4 programmes in n° 31 of 30 July 2020; for the lycée, the 2019 programmes in special issues n° 1 of 22 January 2019 and n° 8 of 25 July 2019, n° 25 of 22 June 2023 and n° 14 of 2 April 2026; for English in 6e, 5e and the lycée, n° 22 of 29 May 2025), https://www.education.gouv.fr/programmes-scolaires-41483. The seconde and première French texts are the consolidated versions on Eduscol (Licence Ouverte 2.0). Statements are excerpts from the official French text, edited by Jooma into a list. © www.education.gouv.fr - MEN.";
 const FR_LICENCE =
   "education.gouv.fr legal notice (https://www.education.gouv.fr/mentions-legales-du-site-educationgouvfr-4526, checked 2026-11-28): official documents, including regulatory documents, are freely reusable with the source named.";
 
@@ -138,6 +139,32 @@ export const FR_FIX = new Map([
     "Relier les besoins des cellules d’une plante chlorophyllienne (CO₂, eau, sels minéraux et énergie lumineuse), les lieux de production ou de prélèvement de matière et de stockage et les systèmes de transport au sein de la plante.",
   ],
   ["Associer le caractère acide ou basique à la présence d’ions H[?] et OH[?].", "Associer le caractère acide ou basique à la présence d’ions H⁺ et OH⁻."],
+  // Phase 3 (lycée), read off the rendered pages: indices, exponents and
+  // subscripts. P_A(B) keeps the underscore (no subscript capital exists),
+  // as do m_mes, m_ref, K_A and W_AB. In physique-chimie the Symbol glyph
+  // 0x72 before "g" is the letter rho, and 0x3d is "=".
+  ["Analyser la variation au cours du temps de certaines grandeurs telles que l’augmentation de la teneur atmosphérique en CO[?], la variation de température moyenne, des indicateurs de l’activité é conomique mondiale.", "Analyser la variation au cours du temps de certaines grandeurs telles que l’augmentation de la teneur atmosphérique en CO₂, la variation de température moyenne, des indicateurs de l’activité économique mondiale."],
+  ["Analyser l’impact de l’augmentation du CO[?] sur le développement de la végétation.", "Analyser l’impact de l’augmentation du CO₂ sur le développement de la végétation."],
+  ["Associer K[?] et K[?] aux équations de réactions correspondantes.", "Associer K_A et K_e aux équations de réactions correspondantes."],
+  ["Capacité numérique : Tracer, à l’aide d’un langage de programmation, le diagramme de distribution des espèces d’un couple acide-base de pK[?] donné.", "Capacité numérique : Tracer, à l’aide d’un langage de programmation, le diagramme de distribution des espèces d’un couple acide-base de pK_A donné."],
+  ["Citer des solutions aqueuses d’acides et de bases courantes et les formules des espèces dissoutes associées : acide chlorhydrique (H[?]O[?](aq), Cl[?](aq)), acide nitrique (H[?]O[?](aq), NO[?][?](aq)), acide éthanoïque (CH[?]COOH(aq)), soude ou hydroxyde de sodium (Na[?](aq), HO[?](aq)), ammoniac (NH[?](aq)).", "Citer des solutions aqueuses d’acides et de bases courantes et les formules des espèces dissoutes associées : acide chlorhydrique (H₃O⁺(aq), Cl⁻(aq)), acide nitrique (H₃O⁺(aq), NO₃⁻(aq)), acide éthanoïque (CH₃COOH(aq)), soude ou hydroxyde de sodium (Na⁺(aq), HO⁻(aq)), ammoniac (NH₃(aq))."],
+  ["Comparer, le cas échéant, le résultat d’une mesure m[?] à |m[?]−m[?]| une valeur de référence m[?] en utilisant le quotient u(m) où u(m) est l’incertitude-type associée au résultat.", "Comparer, le cas échéant, le résultat d’une mesure m_mes à une valeur de référence m_ref en utilisant le quotient |m_mes−m_ref|/u(m) où u(m) est l’incertitude-type associée au résultat."],
+  ["Comprendre et utiliser le concept de thermomètre isotopique (δ[?]O dans les glaces arctiques et antarctiques, δ[?]O dans les carbonates des sédiments océaniques) pour reconstituer indirectement des variations de températures.", "Comprendre et utiliser le concept de thermomètre isotopique (δ¹⁸O dans les glaces arctiques et antarctiques, δ¹⁸O dans les carbonates des sédiments océaniques) pour reconstituer indirectement des variations de températures."],
+  ["Dans le cas d’un fluide incompressible au repos, utiliser la relation fournie exprimant la loi fondamentale de la statique des fluides : P[?]-P[?] = ρg(z[?]-z[?]). Tester la loi fondamentale de la statique des fluides.", "Dans le cas d’un fluide incompressible au repos, utiliser la relation fournie exprimant la loi fondamentale de la statique des fluides : P₂-P₁ = ρg(z₁-z₂). Tester la loi fondamentale de la statique des fluides."],
+  ["Déterminer, à partir de la valeur de la concentration en ion oxonium H[?]O[?], la valeur du pH de la solution et inversement.", "Déterminer, à partir de la valeur de la concentration en ion oxonium H₃O⁺, la valeur du pH de la solution et inversement."],
+  ["Exploiter les équations chimiques associées aux transformations d’origines géologiques pour modéliser les modifications de la concentration en CO[?] atmosphérique.", "Exploiter les équations chimiques associées aux transformations d’origines géologiques pour modéliser les modifications de la concentration en CO₂ atmosphérique."],
+  ["Mesurer le pH de solutions d’acide chlorhydrique (H[?]O[?], Cl[?]) obtenues par dilutions successives d’un facteur 10 pour tester la relation entre le pH et la concentration en ion oxonium H[?]O[?] apporté.", "Mesurer le pH de solutions d’acide chlorhydrique (H₃O⁺, Cl⁻) obtenues par dilutions successives d’un facteur 10 pour tester la relation entre le pH et la concentration en ion oxonium H₃O⁺ apporté."],
+  ["Mettre en relation la production de O[?] dans l’atmosphère avec des indices géologiques (oxydes de fer rubanés, stromatolithes ...).", "Mettre en relation la production de O₂ dans l’atmosphère avec des indices géologiques (oxydes de fer rubanés, stromatolithes ...)."],
+  ["Nommer les ions : H[?], Na[?], K[?], Ca[?], Mg[?], Cl[?], F[?] ; écrire leur formule à partir de leur nom.", "Nommer les ions : H⁺, Na⁺, K⁺, Ca²⁺, Mg²⁺, Cl⁻, F⁻ ; écrire leur formule à partir de leur nom."],
+  ["Recenser et organiser les informations chronologiques sur les formations magmatiques et métamorphiques, figurant sur une carte de France au 10[?].", "Recenser et organiser les informations chronologiques sur les formations magmatiques et métamorphiques, figurant sur une carte de France au 1/10⁶."],
+  ["Utiliser l’expression du travail W[?](F)  F.AB dans le cas de forces constantes.", "Utiliser l’expression du travail W_AB(F⃗) = F⃗.AB⃗ dans le cas de forces constantes."],
+  ["Établir le schéma de Lewis de molécules et d’ions mono ou polyatomiques, à partir du tableau périodique : O[?], H[?], N[?], H[?]O, CO[?], NH[?], CH[?], HCl, H[?], H[?]O[?], Na [?], NH[?], Cl [?], OH[?], O[?][?].", "Établir le schéma de Lewis de molécules et d’ions mono ou polyatomiques, à partir du tableau périodique : O₂, H₂, N₂, H₂O, CO₂, NH₃, CH₄, HCl, H⁺, H₃O⁺, Na⁺, NH₄⁺, Cl⁻, OH⁻, O²⁻."],
+  ["Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme : 𝑥 ↦ a𝑥², 𝑥 ↦ a𝑥² + c, 𝑥 ↦ a (𝑥 - 𝑥[?]) (𝑥 - 𝑥[?]).", "Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme : 𝑥 ↦ a𝑥², 𝑥 ↦ a𝑥² + c, 𝑥 ↦ a (𝑥 - 𝑥₁) (𝑥 - 𝑥₂)."],
+  ["Pour a réel, dérivée de la fonction t ↦ e[?].", "Pour a réel, dérivée de la fonction t ↦ eᵃᵗ."],
+  ["Pour une valeur numérique strictement positive de k, représenter graphiquement les fonctions t ↦ e[?][?] et t ↦ e[?].", "Pour une valeur numérique strictement positive de k, représenter graphiquement les fonctions t ↦ e⁻ᵏᵗ et t ↦ eᵏᵗ."],
+  ["Étudier l’interaction enzyme-substrat en comparant les vitesses initiales des réactions et faisant varier soit la concentration en substrat ; soit en enzyme. Utiliser des tangentes à t[?] pour calculer la vitesse initiale.", "Étudier l’interaction enzyme-substrat en comparant les vitesses initiales des réactions et faisant varier soit la concentration en substrat ; soit en enzyme. Utiliser des tangentes à t₀ pour calculer la vitesse initiale."],
+  ["Distinguer en situation P[?](B) et P[?](A), par exemple dans des situations de type « faux positifs.", "Distinguer en situation P_A(B) et P_B(A), par exemple dans des situations de type « faux positifs."],
+  ["Pour une fonction continue ƒ d’un intervalle dans lui-même, étudier une suite définie par une relation de récurrence u[?] = ƒ(u[?]).", "Pour une fonction continue ƒ d’un intervalle dans lui-même, étudier une suite définie par une relation de récurrence uₙ₊₁ = ƒ(uₙ)."],
 ]);
 
 // ── Reading a page ──────────────────────────────────────────────────────────
@@ -817,6 +844,575 @@ async function readSource2020(src, problems) {
   return out;
 }
 
+// ── Phase 3: the lycée, and English in 6e and 5e ────────────────────────────
+
+/**
+ * Phase 3 (owner, 2026-11-29). The lycée général: seconde for everyone, then
+ * the general track's French (seconde and première), maths (seconde, the
+ * première and terminale speciality, and the maths part of première's
+ * enseignement scientifique), science (seconde SVT and physique-chimie; the
+ * SVT and physique-chimie specialities; enseignement scientifique) and
+ * English. English also in 6e and 5e (the 2025 collège text).
+ *   - Maths and science: a statement is one "Capacité attendue" (maths), one
+ *     "Capacité" (SVT), one "Capacité exigible" (physique-chimie), one
+ *     "Savoir-faire" (enseignement scientifique) or, in terminale SVT, one
+ *     "Capacité, attitude" (which that text calls suggestions; owner to
+ *     confirm), word for word. Contenus, connaissances, savoirs,
+ *     démonstrations, algorithm examples, précisions and automatismes are not.
+ *   - English: the LVA column only (English since primary): each "Ce que sait
+ *     faire l'élève" paragraph at the LVA level and each strategy or language
+ *     act it can mobilise, without the English examples. Vocabulary and
+ *     grammar lists are not statements; nor is the LVC (third language).
+ *   - French (a programme of set texts, little itemised): each point of
+ *     "Étude de la langue" and each objet d'étude, the class tag left off
+ *     (it gives the ages).
+ * `ages` is the year the text is in force for in 2026-27; `prefix` starts
+ * every strand and names the course.
+ */
+const BO2019S1 = "BO spécial n° 1, 22-1-2019";
+const BO2019S8 = "BO spécial n° 8, 25-7-2019";
+export const FR_LYCEE_SOURCES = [
+  { id: "l2-fr", file: "men2019-l2-fr.pdf", mode: "fr", subject: "French", ages: [15], bo: `${BO2019S1}, annexe 1 (as amended, JORF 8-10-2020; Eduscol consolidated text)`, langue: false },
+  { id: "l1-fr", file: "men2019-l1-fr.pdf", mode: "fr", subject: "French", ages: [16], bo: `${BO2019S1}, annexe 2 (as amended, BO spécial n° 6, 31-7-2020 and n° 40, 22-10-2020; Eduscol consolidated text)`, langue: true },
+  { id: "l2-maths", file: "men2026-l2-maths.pdf", mode: "list", subject: "Mathematics", ages: [15], bo: "BO n° 14, 2-4-2026 (MENE2602914A)" },
+  { id: "l1-maths-spe", file: "men2026-l1-maths-spe.pdf", mode: "list", subject: "Mathematics", ages: [16], bo: "BO n° 14, 2-4-2026 (MENE2602917A)", prefix: "Spécialité mathématiques" },
+  { id: "l1-maths-es", file: "men2026-l1-maths-es.pdf", mode: "list", subject: "Mathematics", ages: [16], bo: "BO n° 14, 2-4-2026 (MENE2602916A)", prefix: "Mathématiques de l’enseignement scientifique" },
+  { id: "lt-maths-spe", file: "men2019-lt-maths-spe.pdf", mode: "list", subject: "Mathematics", ages: [17], bo: `${BO2019S8} (MENE1921246A)`, prefix: "Spécialité mathématiques" },
+  { id: "l2-svt", file: "men2019-l2-svt.pdf", mode: "list", subject: "Science", ages: [15], bo: BO2019S1, prefix: "SVT" },
+  { id: "l2-pc", file: "men2019-l2-pc.pdf", mode: "cols", subject: "Science", ages: [15], bo: BO2019S1, prefix: "Physique-chimie", header: /^Capacités exigibles/ },
+  { id: "l1-es", file: "men2023-l1-es.pdf", mode: "cols", subject: "Science", ages: [16], bo: "BO n° 25, 22-6-2023", prefix: "Enseignement scientifique", header: /^Savoir-faire/ },
+  { id: "l1-svt", file: "men2019-l1-svt.pdf", mode: "list", subject: "Science", ages: [16], bo: BO2019S1, prefix: "Spécialité SVT" },
+  { id: "l1-pc", file: "men2019-l1-pc.pdf", mode: "cols", subject: "Science", ages: [16], bo: BO2019S1, prefix: "Spécialité physique-chimie", header: /^Capacités exigibles/ },
+  { id: "lt-es", file: "men2019-lt-es.pdf", mode: "cols", subject: "Science", ages: [17], bo: `${BO2019S8} (MENE1921241A)`, prefix: "Enseignement scientifique", header: /^Savoir-faire/ },
+  { id: "lt-svt", file: "men2019-lt-svt.pdf", mode: "cols", subject: "Science", ages: [17], bo: `${BO2019S8} (MENE1921252A)`, prefix: "Spécialité SVT", header: /^Capacités, attitudes/, boldRows: true },
+  { id: "lt-pc", file: "men2019-lt-pc.pdf", mode: "cols", subject: "Science", ages: [17], bo: `${BO2019S8} (MENE1921249A)`, prefix: "Spécialité physique-chimie", header: /^Capacités exigibles/ },
+  // English, 2025 (BO n° 22, 29-5-2025, MENE2504621A): 6e and seconde from
+  // 2025-26, 5e, première and terminale from 2026-27 (4e 2027, 3e 2028).
+  { id: "lv-college", file: "men2025-lv-college.pdf", mode: "en", subject: "English", bo: "BO n° 22, 29-5-2025 (MENE2504621A), annexe 3", years: { sixième: [11, "A1+"], cinquième: [12, "A2"] } },
+  { id: "lv-lycee", file: "men2025-lv-lycee.pdf", mode: "en", subject: "English", bo: "BO n° 22, 29-5-2025 (MENE2504621A), annexe 4", years: { seconde: [15, "B1+"], première: [16, "B1+"], terminale: [17, "B2"] } },
+];
+
+/** Labels inside a maths or SVT topic. Only the capacités are statements. */
+const LYCEE_LABEL = /^(Contenus|Capacités attendues|Capacités|Démonstrations?|Exemples? d.algorithmes?|Approfondissements? possibles?|Connaissances|Précisions|Notions fondamentales|Objectifs|Commentaires?|Histoire des mathématiques|Automatismes|Notions et contenus)\b/;
+const LYCEE_KEEP = /^(Capacités attendues|Capacités)$/;
+const BULLET = /^[−\-••▪]/;
+
+async function readLines(src) {
+  const pdf = await getDocumentProxy(new Uint8Array(readFileSync(`${DIR}/${src.file}`)));
+  const all = [];
+  for (let p = 1; p <= pdf.numPages; p++) for (const l of toLines(await pageItems(pdf, p))) all.push({ ...l, page: p });
+  return all.filter((l) => {
+    const t = plain(l);
+    return !/^©/.test(t) && !/^\d{1,3}$/.test(t) && !/^(Bulletin officiel|Français, enseignement commun|Programme de .* (seconde|première|terminale)\s*$)/.test(t);
+  });
+}
+
+function lineKit(all) {
+  const starts = new Map();
+  for (const l of all) starts.set(Math.round(l.items[0].x), (starts.get(Math.round(l.items[0].x)) ?? 0) + 1);
+  const margin = Math.min(...[...starts].filter(([, n]) => n >= Math.max(10, all.length * 0.05)).map(([x]) => x));
+  const wordsOf = (items) => items.filter((i) => /[\p{L}\p{N}]/u.test(i.str));
+  const allBold = (items) => wordsOf(items).length > 0 && wordsOf(items).every((i) => i.bold);
+  const height = (l) => Math.max(0, ...wordsOf(l.items).map((i) => i.h));
+  const smallFor = (l, items) => l.small.filter((s) => items.some((it) => s.x >= it.x - 10 && s.x <= it.x + it.w + 10));
+  const textOf = (l, items = l.items) => tidy(joinRuns(items, smallFor(l, items), l.y));
+  const isBullet = (items) => BULLET.test(items[0].str.trimStart());
+  const afterBullet = (l, items = l.items) => textOf(l, items).replace(/^[−\-••▪]\s*/, "");
+  return { margin, wordsOf, allBold, height, textOf, isBullet, afterBullet };
+}
+
+/**
+ * Maths and SVT in seconde and première: a topic heading (bold, at the
+ * margin), its labels ("Contenus", "Capacités attendues" ...) and, under the
+ * capacités label, bulleted items whose wrapped lines are indented. A bold
+ * heading with no label before the next one is a domain heading, set before
+ * the topic in the strand. In SVT a centred line right above "Connaissances"
+ * names the sub-topic.
+ */
+function readList(src, all) {
+  const { margin, allBold, height, textOf, isBullet, afterBullet } = lineKit(all);
+  const bare = (l) => plain(l).replace(/^[^\p{L}\p{N}(«]+/u, "");
+  const isLabel = (l) => LYCEE_LABEL.test(bare(l)) && (bare(l).length < 40 || /^(Précisions|Notions fondamentales|Objectifs|Commentaires?)\s*:/.test(bare(l)));
+  const isHeading = (l) => allBold(l.items) && Math.abs(l.items[0].x - margin) < 6 && height(l) >= 9.5 && height(l) < 14 && !isLabel(l);
+  // The programme proper starts at its title ("Programme", "Thématiques
+  // étudiées"), after the preamble and its table of competences.
+  const programmeAt = all.findIndex((l, i) => i > 5 && /^(Programme|Thématiques étudiées)$/.test(plain(l)) && height(l) >= 11);
+  const out = [];
+  let domain = null;
+  let topic = null;
+  let centre = null;
+  let keep = false;
+  let cur = null;
+  let bulletX = null;
+  const flush = () => {
+    if (cur) out.push(cur);
+    cur = null;
+  };
+  for (let i = Math.max(0, programmeAt); i < all.length; i++) {
+    const l = all[i];
+    const t = plain(l);
+    if (height(l) >= 14) {
+      // A part title (terminale: "Algèbre et géométrie", "Analyse" ...).
+      flush();
+      keep = false;
+      domain = /^(Programme|Thématiques étudiées)$/.test(t) ? null : textOf(l);
+      topic = centre = null;
+      continue;
+    }
+    if (isHeading(l)) {
+      flush();
+      keep = false;
+      // A heading set on two lines joins.
+      const prev = all[i - 1];
+      const text = textOf(l).replace(/^[^\p{L}\p{N}(«]+/u, "");
+      const joined = prev && isHeading(prev) && prev.page === l.page && prev.y - l.y < height(l) * 1.6;
+      let next = i + 1;
+      let isTopic = false;
+      while (next < all.length && !isHeading(all[next])) {
+        if (/^(Contenus|Capacités attendues|Capacités|Connaissances)$/.test(plain(all[next]))) isTopic = true;
+        next++;
+      }
+      if (joined) {
+        if (topic !== null) topic = tidy(`${topic} ${text}`);
+        else domain = tidy(`${domain} ${text}`);
+      } else if (isTopic) topic = text;
+      else {
+        domain = text;
+        topic = null;
+      }
+      centre = null;
+      continue;
+    }
+    if (isLabel(l)) {
+      flush();
+      keep = LYCEE_KEEP.test(t);
+      bulletX = null;
+      continue;
+    }
+    // A bold line ends a list (a sub-topic heading follows it).
+    if (keep && allBold(l.items) && !isBullet(l.items)) {
+      flush();
+      keep = false;
+    }
+    // SVT: a centred title right above "Connaissances".
+    // (Set on two lines, it joins.) A bold line just right of the margin is
+    // a sub-topic too ("Les zones de subduction").
+    if (!keep && l.items[0].x > margin + 40 && all[i + 1] && /^Connaissances$/.test(plain(all[i + 1]))) {
+      const prev = all[i - 1];
+      const twoLines = prev && prev.page === l.page && prev.items[0].x > margin + 15 && prev.y - l.y < height(l) * 1.6 && !/[.:]$/.test(plain(prev));
+      centre = twoLines ? tidy(`${textOf(prev)} ${textOf(l)}`) : textOf(l);
+      continue;
+    }
+    if (!keep && allBold(l.items) && l.items[0].x > margin + 6 && l.items[0].x < margin + 40 && !isLabel(l)) {
+      centre = textOf(l).replace(/^[^\p{L}\p{N}(«]+/u, "");
+      continue;
+    }
+    if (!keep) continue;
+    if (isBullet(l.items)) {
+      // A part of an item ending in ":" (lower case, often a second-level
+      // bullet) joins it.
+      const part = afterBullet(l);
+      if (cur && (cur.parts || /:$/.test(cur.text)) && /^[\p{Ll}]/u.test(part)) {
+        cur.text = tidy(`${cur.text} ${part}`);
+        cur.parts = true;
+        continue;
+      }
+      flush();
+      bulletX ??= l.items[0].x;
+      const strand = [src.prefix, domain, topic, centre].filter(Boolean).join(" : ");
+      cur = { strand, text: afterBullet(l), where: `${src.id} p${l.page} y${Math.round(l.y)}` };
+      continue;
+    }
+    if (cur && bulletX !== null && l.items[0].x > bulletX + 2) {
+      cur.text = tidy(`${cur.text} ${textOf(l)}`);
+      continue;
+    }
+    // Unbulleted text at the margin ends the list.
+    flush();
+    keep = false;
+  }
+  flush();
+  return out.map((s) => ({ ...s, ages: src.ages }));
+}
+
+/**
+ * Physique-chimie, enseignement scientifique and terminale SVT: tables whose
+ * right-hand column (the header `src.header`) holds the statements, one
+ * paragraph each, set apart by a wider gap than a wrapped line (a line that
+ * carries on a sentence in lower case joins it whatever the gap). Prose
+ * across the page ends a table. Headings (on lines with no right-hand text):
+ *   - theme: a 14 pt line ("Constitution et transformations de la matière"),
+ *     or "Thème 1: ..." (enseignement scientifique);
+ *   - sub: a numbered bold line ("1.Décrire un mouvement", "1.2 — ...");
+ *     in terminale SVT (`boldRows`) also a bold line at the margin;
+ *   - row: "A) ..." across the table; in terminale SVT a bold line just
+ *     right of the margin, inside the left column.
+ * Boxes that are not the programme proper ("Notions abordées en seconde",
+ * "Prérequis et limites", "Histoire, enjeux et débats") are skipped.
+ */
+const COLS_SKIP = /^(Notions (étudiées|abordées)|Prérequis et limites|Histoire, enjeux|Pistes de mise en œuvre|Repères pour|Compétences|Une place|Un usage|Objectifs|Contenus disciplinaires|Thématiques étudiées|Préambule|Annexe|Programme d|Enseignement de spécialité)/;
+function readCols(src, all) {
+  const { margin, allBold, height, textOf } = lineKit(all);
+  const out = [];
+  let theme = null;
+  let sub = null;
+  let row = null;
+  let col = null;
+  let cur = null;
+  let last = null;
+  let lastHead = null;
+  let lastCol = null;
+  let arrow = false;
+  const flush = () => {
+    if (cur) out.push(cur);
+    cur = null;
+  };
+  const strip = (x) => x.replace(/^(\d+(?:\.\d+)?)\.?\s*(?=\p{L})/u, (m, n) => `${n}. `).replace(/^(\d+\.\d+)\. /, "$1 ");
+  /** What a line with no right-hand text heads, if anything. */
+  const kind = (l, items) => {
+    const t = plain({ items });
+    const h = height({ items });
+    if (h >= 13.5 && h < 15.5 && !COLS_SKIP.test(t)) return "theme";
+    if (!allBold(items)) return /^[A-Z]\)\s?/.test(t) ? "row" : null;
+    if (COLS_SKIP.test(t) || src.header.test(t) || /^(Notions et contenus|Activités expérimentales|Savoirs|Connaissances)/.test(t)) return "skip";
+    if (/^Thème\s*\d/.test(t)) return "theme";
+    if (/^\d+(\.\d+)?\s?[.—\-]?\s?\p{L}/u.test(t) && items[0].x < margin + 10) return "sub";
+    if (src.boldRows && Math.abs(items[0].x - margin) < 2) return "sub";
+    if (src.boldRows && items[0].x >= margin + 2 && items[0].x < margin + 20) return "row";
+    return null;
+  };
+  for (let i = 0; i < all.length; i++) {
+    const l = all[i];
+    const t = plain(l);
+    const headerItem = l.items.find((it) => src.header.test(it.str.trim()));
+    // (The 2023 première text sets its header in regular type.)
+    if (headerItem && (allBold([headerItem]) || /^Savoirs/.test(t))) {
+      flush();
+      // The column starts at the commonest run start between the left column
+      // and the header, in the lines that follow.
+      const at = new Map();
+      for (let j = i + 1; j < Math.min(all.length, i + 30); j++) {
+        all[j].items.forEach((it, k, its) => {
+          const apart = k === 0 || it.x - (its[k - 1].x + its[k - 1].w) > 3;
+          if (apart && it.x > margin + 100 && it.x <= headerItem.x + 2) at.set(Math.round(it.x), (at.get(Math.round(it.x)) ?? 0) + 1);
+        });
+      }
+      col = [...at].sort((a, b) => b[1] - a[1])[0]?.[0] ?? headerItem.x;
+      lastCol = col;
+      row = null;
+      last = null;
+      continue;
+    }
+    // A heading or row across the table is read before anything else: it can
+    // run past the column edge without ending the table.
+    const whole = kind(l, l.items);
+    const right = col === null || (whole && whole !== "skip") ? [] : l.items.filter((it) => it.x >= col - 3);
+    const left = col === null || (whole && whole !== "skip") ? l.items : l.items.filter((it) => it.x < col - 3);
+    // Prose across the page: one run from the left past the column edge.
+    if (col !== null && !whole && left.some((it) => it.x + it.w > col + 12)) {
+      flush();
+      col = null;
+    }
+    if (!right.length || col === null) {
+      const k = whole ?? kind(l, left);
+      if (k && k !== "skip") {
+        if (!cur || /[.!?]$/.test(cur.text)) flush();
+        const text = strip(textOf(l, whole ? l.items : left)).replace(/^[^\p{L}\p{N}(«]+/u, "");
+        const joins = lastHead && lastHead.k === k && lastHead.l.page === l.page && lastHead.l.y - l.y < height(l) * 1.6;
+        if (k === "theme") {
+          theme = joins ? tidy(`${theme} ${text}`) : text;
+          sub = row = null;
+        } else if (k === "sub") {
+          sub = joins ? tidy(`${sub} ${text}`) : text;
+          row = null;
+        } else row = joins ? tidy(`${row} ${text}`) : text;
+        lastHead = { k, l };
+        last = null;
+        // Terminale SVT starts a table under a heading without repeating its
+        // header row: the column edge is the last one.
+        if (src.boldRows && col === null && k !== "theme") col = lastCol;
+        // Elsewhere a theme or sub-theme heading ends the table (its
+        // introduction follows at full width; the next table has a header).
+        // A sub-theme heading inside a table keeps it; one followed by its
+        // own table (a header before the next heading) ends it.
+        if (!src.boldRows && k === "theme") col = null;
+        if (!src.boldRows && k === "sub") {
+          for (let j = i + 1; j < all.length; j++) {
+            const kj = kind(all[j], all[j].items);
+            if (kj === "sub" || kj === "theme") break;
+            if (all[j].items.some((it) => src.header.test(it.str.trim()))) {
+              col = null;
+              break;
+            }
+          }
+        }
+      }
+      continue;
+    }
+    if (/^Activités expérimentales support/.test(textOf(l, right))) continue;
+    // Terminale SVT: a row heading in the left column, beside the right
+    // column's text (a heading set on two lines, the second beside text).
+    if (src.boldRows && left.length && allBold(left)) {
+      const k = kind(l, left);
+      if (k === "row" || k === "sub") {
+        const htext = textOf(l, left);
+        const joins = lastHead && lastHead.k === k && lastHead.l.page === l.page && lastHead.l.y - l.y < height(l) * 1.6;
+        if (k === "sub") sub = joins ? tidy(`${sub} ${htext}`) : htext;
+        else row = joins ? tidy(`${row} ${htext}`) : htext;
+        // (A statement whose sentence carries on past the heading is kept.)
+        if (cur && !joins && /[.!?]$/.test(cur.text)) flush();
+        lastHead = { k, l };
+      }
+    }
+    const text = textOf(l, right);
+    // A cross-reference ("↔ Grandeurs et mesures.") and its wrapped lines.
+    if (/^↔/.test(text) || (arrow && /^[\p{Ll}(]/u.test(text)) || !/[\p{L}\p{N}]/u.test(text)) {
+      flush();
+      arrow = /^↔/.test(text) || (arrow && /^[\p{Ll}(]/u.test(text));
+      last = null;
+      continue;
+    }
+    arrow = false;
+    const gap = last && last.page === l.page ? last.y - l.y : Infinity;
+    // (8.5 pt text is set 12 pt apart.)
+    const lineGap = Math.max(height(l) * 1.3, 12.5);
+    if (cur && /^[-−]\s/.test(text) && (cur.parts || /:$/.test(cur.text))) {
+      cur.text = tidy(`${cur.text} ${text.replace(/^[-−]\s*/, "")}`);
+      cur.parts = true;
+      last = l;
+      continue;
+    }
+    const open = cur && !/[.!?]$/.test(cur.text);
+    if (cur && gap <= lineGap && !(cur.text.endsWith(".") && /^[\p{Lu}]/u.test(text) && gap > height(l) * 1.2)) cur.text = tidy(`${cur.text} ${text}`);
+    // A sentence carried on in lower case (or after a comma) joins, however
+    // far down the column: the left column can run longer.
+    else if (open && (/^[\p{Ll}(]/u.test(text) || /,$/.test(cur.text))) cur.text = tidy(`${cur.text} ${text}`);
+    else if (open && gap === Infinity) cur.text = tidy(`${cur.text} ${text}`);
+    else {
+      flush();
+      cur = { strand: [src.prefix, theme, sub, row].filter(Boolean).join(" : "), text, where: `${src.id} p${l.page} y${Math.round(l.y)}` };
+    }
+    last = l;
+  }
+  flush();
+  return out.map((s) => ({ ...s, ages: src.ages }));
+}
+
+/**
+ * English (2025): per year ("Classe de sixième" ...), the parts for LVA and
+ * LVB (not LVC); in each activity, the "Ce que sait faire l'élève" paragraph
+ * at the LVA level, then two columns of items (LVB left, LVA right; the
+ * right one is kept). An item is a "-" line and its wrapped lines, up to the
+ * line ending in ".", ":" or ";"; what follows it (English examples, "Autres
+ * exemples") is left out. "Outils linguistiques" ends a year's part.
+ */
+function readEnglish(src, all, problems) {
+  const { margin, allBold, height, textOf } = lineKit(all);
+  const out = [];
+  let year = null;
+  let lvc = true;
+  let activity = null;
+  let section = null; // "can" | "items"
+  let levelLabel = null;
+  let group = null;
+  let subgroup = null;
+  let split = null;
+  let single = false;
+  let cur = null;
+  let open = false;
+  const flush = () => {
+    if (cur) out.push(cur);
+    cur = null;
+    open = false;
+  };
+  const strandOf = (...x) => [activity, ...x].filter(Boolean).join(" : ");
+  for (let i = 0; i < all.length; i++) {
+    const l = all[i];
+    const t = plain(l);
+    const h = height(l);
+    const ym = /^Classe (?:de )?(sixième|cinquième|quatrième|troisième|seconde|première|terminale)$/.exec(t.replace(/\s+/g, " "));
+    if (ym && h >= 13) {
+      flush();
+      year = src.years[ym[1]] ?? null;
+      lvc = false;
+      activity = section = null;
+      continue;
+    }
+    if (!year) continue;
+    if (/^Repères linguistiques/.test(t) && allBold(l.items)) {
+      flush();
+      lvc = /LVC/.test(t) && !/LVA/.test(t);
+      activity = section = null;
+      continue;
+    }
+    if (/^(Outils linguistiques|Repères culturels)/.test(t) && allBold(l.items)) {
+      flush();
+      activity = section = null;
+      if (/^Outils/.test(t)) lvc = true; // nothing until the next part
+      continue;
+    }
+    if (lvc) continue;
+    if (/^Activités langagières/.test(t)) continue;
+    if (allBold(l.items) && h >= 9.5 && Math.abs(l.items[0].x - margin) < 6 && /^(Compréhension|Expression|Interaction|Réception|Production|Médiation)/.test(t)) {
+      flush();
+      activity = textOf(l);
+      section = null;
+      continue;
+    }
+    if (!activity) continue;
+    if (/^Ce que sait faire l.élève/.test(t)) {
+      flush();
+      section = "can";
+      levelLabel = null;
+      continue;
+    }
+    if (/^Ce que l.élève peut mobiliser/.test(t)) {
+      flush();
+      section = "pre";
+      group = null;
+      split = null;
+      continue;
+    }
+    if (section === "can") {
+      // A level label alone on its line (bold): "A1+", "B1+".
+      if (/^(A1|A2|B1|B2|C1)\+?$/.test(t)) {
+        flush();
+        levelLabel = t;
+        continue;
+      }
+      if (levelLabel !== year[1]) continue;
+      if (Math.abs(l.items[0].x - margin) > 6) continue;
+      const text = textOf(l);
+      // A paragraph starts with "Il peut" (or "S'agissant ..."); its wrapped
+      // lines follow.
+      if (cur && !/^(Il peut|S’agissant|Il est capable)/.test(text)) cur.text = tidy(`${cur.text} ${text}`);
+      else {
+        flush();
+        cur = { strand: strandOf(`Ce que sait faire l’élève (${levelLabel})`), text, where: `${src.id} p${l.page} y${Math.round(l.y)}`, ages: [year[0]] };
+      }
+      continue;
+    }
+    if (section === "pre" || section === "items") {
+      // The columns' level labels ("A1 | A1+"): the right one is LVA.
+      const labels = l.items.filter((it) => /^(A1|A2|B1|B2|C1)\+?$/.test(it.str.trim()));
+      if (labels.length && labels.length === wordsOf2(l.items).length) {
+        flush();
+        section = "items";
+        if (labels.length >= 2) {
+          split = (labels[0].x + labels[0].w + labels[labels.length - 1].x) / 2;
+          single = false;
+          if (labels[labels.length - 1].str.trim() !== year[1]) problems.push(`${src.id} p${l.page}: right column is ${labels[labels.length - 1].str.trim()}, expected ${year[1]}`);
+        } else {
+          single = true;
+          split = null;
+          if (labels[0].str.trim() !== year[1]) section = "skip";
+        }
+        continue;
+      }
+      if (section !== "items") continue;
+      // (A right-hand item's dash can sit a few points left of the split.)
+      const right = single ? l.items : l.items.filter((it, k, its) => it.x >= split || (/^[-−]$/.test(it.str.trim()) && it.x >= split - 15 && its[k + 1]?.x >= split - 2));
+      if (!right.length) continue;
+      const rt = textOf(l, right);
+      // A group heading in the column ("Des stratégies", "Des actes langagiers").
+      if (!(cur && open) && allBold(right) && /^(Des? |Stratégies|Actes langagiers)/.test(rt) && rt.length < 60) {
+        flush();
+        subgroup = null;
+        group = rt.replace(/\s*:$/, "");
+        continue;
+      }
+      if (/^[-−]\s?/.test(rt)) {
+        flush();
+        subgroup = null;
+        cur = { strand: strandOf(year[1], group), text: rt.replace(/^[-−]\s*/, ""), where: `${src.id} p${l.page} y${Math.round(l.y)}`, ages: [year[0]] };
+        open = !/[.:;]$/.test(cur.text);
+        continue;
+      }
+      // A Wingdings sub-bullet: "- À l'écrit" (no full stop) heads the
+      // strategies under it, each its own statement.
+      // (Elsewhere these bullets list examples under an item ending ":";
+      // they are left out with the other examples.)
+      if (/^[-]/.test(rt)) {
+        if (cur && !subgroup && cur.text.length < 30 && !/[.:;]$/.test(cur.text)) {
+          subgroup = cur.text;
+          cur = null;
+        }
+        if (!subgroup) continue;
+        flush();
+        cur = { strand: strandOf(year[1], group, subgroup), text: rt.replace(/^[-]\s*/, ""), where: `${src.id} p${l.page} y${Math.round(l.y)}`, ages: [year[0]] };
+        open = !/[.:;]$/.test(cur.text);
+        continue;
+      }
+      if (cur && open) {
+        cur.text = tidy(`${cur.text} ${rt}`);
+        open = !/[.:;]$/.test(cur.text);
+        continue;
+      }
+      // An example under an item: left out.
+      continue;
+    }
+  }
+  flush();
+  return out;
+}
+const wordsOf2 = (items) => items.filter((i) => /[\p{L}\p{N}]/u.test(i.str));
+
+/**
+ * French (2019, as amended): the "Étude de la langue" points (bold, after a
+ * bullet glyph, ending with their class tag; read from the première text,
+ * which holds the shared part as amended) and the four objets d'étude of the
+ * year (bold headings under "Les objets d'étude").
+ */
+function readFrench(src, all) {
+  const { margin, allBold, textOf } = lineKit(all);
+  const out = [];
+  let inLangue = false;
+  let inObjets = false;
+  let pending = null;
+  for (let i = 0; i < all.length; i++) {
+    const l = all[i];
+    const t = plain(l).replace(/^[^\p{L}\p{N}(«]+/u, "");
+    if (/^II – Étude de la langue : objets d’étude$/.test(t.replace(DASHES, "–"))) inLangue = src.langue;
+    if (/^III – Étude de la langue/.test(t.replace(DASHES, "–"))) inLangue = false;
+    if (/^Les objets d’étude$/.test(t) && allBold(l.items)) inObjets = true;
+    if (/^III – Remédiation/.test(t.replace(DASHES, "–"))) inObjets = false;
+    if (!allBold(l.items) || l.items[0].x < margin + 6) {
+      pending = null;
+      continue;
+    }
+    const text = textOf(l).replace(/^[^\p{L}\p{N}(«]+/u, "");
+    if (inLangue) {
+      const joined = pending ? tidy(`${pending.text} ${text}`) : text;
+      const tag = /\s*\((dès la classe de seconde|classe de seconde|classe de première|classes de seconde et première)\)$/.exec(joined);
+      if (!tag) {
+        pending = { text: joined, l: pending?.l ?? l };
+        continue;
+      }
+      const ages = /première$/.test(tag[1]) && !/seconde/.test(tag[1]) ? [16] : [15, 16];
+      out.push({ strand: "Étude de la langue", text: joined.slice(0, tag.index), where: `${src.id} p${(pending?.l ?? l).page}`, ages });
+      pending = null;
+      continue;
+    }
+    if (inObjets && /siècle$/.test(text)) out.push({ strand: "Littérature : Les objets d’étude", text, where: `${src.id} p${l.page}`, ages: src.ages });
+  }
+  return out;
+}
+
+/** The Symbol font's Greek letters come through as private-use code points
+ *  (0xf000 plus the Latin letter in its place). Any other private-use glyph
+ *  stops the build. */
+const SYMBOL_GREEK = { a: "α", b: "β", d: "δ", D: "Δ", e: "ε", g: "γ", l: "λ", m: "μ", n: "ν", p: "π", q: "θ", r: "ρ", s: "σ", t: "τ", w: "ω" };
+function greek(s) {
+  const text = s.text.replace(/[-]/g, (c) => SYMBOL_GREEK[String.fromCharCode(c.codePointAt(0) - 0xf000)] ?? c);
+  return { ...s, text };
+}
+
+async function readLycee(src, problems) {
+  const all = await readLines(src);
+  const read = src.mode === "list" ? readList : src.mode === "cols" ? readCols : src.mode === "en" ? readEnglish : readFrench;
+  return read(src, all, problems).map((s) => greek(s));
+}
+
 // ── Building ────────────────────────────────────────────────────────────────
 
 function fillHoles(text, where, problems) {
@@ -874,6 +1470,31 @@ async function main() {
       byKey.set(key, { id: `fr-prog-${sha1(key).slice(0, 10)}`, code: "", subject: src.subject, strand: s.strand, ages: [...s.ages], text });
     }
   }
+  for (const src of FR_LYCEE_SOURCES) {
+    if (debug && debug !== src.id) continue;
+    const found = await readLycee(src, problems);
+    if (debug) {
+      for (const s of found) console.log(`${s.where}\t${s.ages.join(",")}\t${s.strand}\t${s.text}`);
+      const open = found.filter((s) => !/[.!?»)]$/.test(s.text));
+      if (open.length) console.log(`no full stop (${open.length})`);
+      console.log(problems.join("\n"));
+      console.log(`${found.length} statements`);
+      return;
+    }
+    for (const s of found) {
+      const text = fillHoles(s.text, s.where, problems);
+      if (!/^[\p{Lu}À-Ý(«]/u.test(text)) problems.push(`${s.where}: does not start with a capital: ${text}`);
+      if (text.length < 6) problems.push(`${s.where}: too short: ${text}`);
+      if (/[-]/.test(text)) problems.push(`${s.where}: a private-use glyph is left: ${text}`);
+      const key = `${src.id}|${s.strand}|${text}`;
+      const known = byKey.get(key);
+      if (known) {
+        for (const a of s.ages) if (!known.ages.includes(a)) known.ages.push(a);
+        continue;
+      }
+      byKey.set(key, { id: `fr-prog-${sha1(key).slice(0, 10)}`, code: "", subject: src.subject, strand: s.strand, ages: [...s.ages], text });
+    }
+  }
   const statements = [...byKey.values()];
   for (const s of statements) s.ages.sort((a, b) => a - b);
   if (new Set(statements.map((s) => s.id)).size !== statements.length) problems.push("duplicate ids");
@@ -886,10 +1507,10 @@ async function main() {
     JSON.stringify(
       {
         source: {
-          title: "Programmes d'enseignement (Ministère de l'Éducation nationale): the 2024 to 2026 programmes, and the 2020 programmes for the years still on them, as in force in 2026-27",
+          title: "Programmes d'enseignement (Ministère de l'Éducation nationale): the 2024 to 2026 programmes, the 2020 programmes for the years still on them, the lycée général programmes and the 2025 English programmes, as in force in 2026-27",
           file: DIR,
-          files: [...new Set([...FR_SOURCES, ...FR2020_SOURCES].map((s) => `${DIR}/${s.file}`))],
-          bo: Object.fromEntries([...FR_SOURCES.map((s) => [s.file, s.bo]), ...FR2020_SOURCES.map((s) => [s.file, `${BO2020}, annexe ${s.annexe}`])]),
+          files: [...new Set([...FR_SOURCES, ...FR2020_SOURCES, ...FR_LYCEE_SOURCES].map((s) => `${DIR}/${s.file}`))],
+          bo: Object.fromEntries([...FR_SOURCES.map((s) => [s.file, s.bo]), ...FR2020_SOURCES.map((s) => [s.file, `${BO2020}, annexe ${s.annexe}`]), ...FR_LYCEE_SOURCES.map((s) => [s.file, s.bo])]),
           url: "https://www.education.gouv.fr/programmes-scolaires-41483",
           licence: FR_LICENCE,
           credit: FR_CREDIT,

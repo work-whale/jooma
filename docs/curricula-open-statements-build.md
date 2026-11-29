@@ -497,6 +497,87 @@ Cycle 4 science is on the 2020 text in 5e too: the 2026 texts gave 5e new French
 - That is the statute route, as for Vietnam, which the owner left out without a lawyer. Owner decides.
 - Technically open: the external API (eperusteet-service/api/external/perusteet, /peruste/{id}) answered without a key; peruste 419550 is 9.2 MB of JSON. A build would still need Finnish (and Swedish) output, which Jooma cannot write yet.
 
+**Brazil, the owner's look (2026-11-29).** The owner opened basenacionalcomum.mec.gov.br in a browser: the page has no footer and no termos de uso, only the gov.br bar and the menu (Início, A Base, Histórico, Implementação, Suporte). It says the BNCC "é um documento de caráter normativo". So the site grants nothing explicitly; the only routes left are MEC's own terms page (https://www.gov.br/mec/pt-br/acesso-a-informacao/termos-de-uso, a CAPTCHA for this machine, fine for a person) and the statute (Lei 9.610/1998, Art. 8, IV, with Art. 1 of Resolução CNE/CP nº 2/2017). A retry from here the same day: portal.mec.gov.br and normativasconselhos.mec.gov.br do not resolve, in.gov.br closes the connection, gov.br/mec/pt-br/cne/resolucoes answers with a bot check. Still nothing built.
+
+## 11. France phase 3: the lycée and English in 6e and 5e, same framework `fr-prog` (BUILT 2026-11-29)
+
+### 11.1 Owner decisions (2026-11-29)
+
+- **Lycée tracks:** the general track. Seconde (common to everyone), then première and terminale voie générale: French (seconde, première; terminale takes philosophy), the maths speciality, science as enseignement scientifique plus the SVT and physique-chimie specialities, English. The strand names the course ("Spécialité SVT : ...", "Enseignement scientifique : ..."). The technological track is not built.
+- **English (2025 programmes):** the LVA column only (English learned since primary, nearly every pupil): each "Ce que sait faire l'élève" paragraph at the LVA level, and each strategy or language act listed under "Ce que l'élève peut mobiliser", word for word, without the English examples. Vocabulary, grammar and phonology lists ("Outils linguistiques") and the LVC (third language) are not statements.
+- **Maths and science:** a statement is one "Capacité attendue" (maths), "Capacité" (SVT seconde and première), "Capacité exigible" (physique-chimie), "Savoir-faire" (enseignement scientifique), word for word. Contenus, connaissances, savoirs, notions et contenus, démonstrations, algorithm examples, approfondissements, précisions and automatismes are not.
+- **French lycée:** "build what it lists": each point of "Étude de la langue" and each objet d'étude.
+
+### 11.2 Decisions taken in the build (for the owner)
+
+- **Terminale SVT** has no required capacités: its right-hand column, "Capacités, attitudes", is called "pistes" (suggestions to teachers) by the text itself. Built as statements (115) because it is the only itemised list; dropping it is one line in `FR_LYCEE_SOURCES`. Some of these items carry the text's own commentary ("La mucoviscidose est suggérée ... le professeur pourra préférer d'autres exemples").
+- **Première maths:** the maths part of enseignement scientifique (MENE2602916A, for pupils without the maths speciality) is built too, under "Mathématiques de l'enseignement scientifique".
+- **French:** the class tag ("(classe de première)", "(dès la classe de seconde)") is left off the statement; it gives the ages. Grammar points are read from the première text (the shared "Étude de la langue" part, as amended in 2020): "dès la classe de seconde" and "classes de seconde et première" give 2de and 1re. The four expression axes ("l'expression de la condition ;" ...) are left out: they start in lower case inside a sentence.
+- **English seconde and première** share most B1+ items word for word (both years target B1+ for LVA): a shared item is one statement with both ages.
+- **The English LVA column lists mainly what is new at that level** ("La colonne de droite liste principalement les nouveaux apports"), so an LVA teacher's full set is a little wider than what is built. Noted, not changed.
+
+### 11.3 Sources
+
+All fetched 2026-11-29 (browser user agent). Licence as in section 7.2 (education.gouv.fr legal notice); the two French texts are Eduscol's consolidated copies (Eduscol content under etalab-2.0). Saved in `docs/standards/france/`.
+
+| File | Programme | Bulletin officiel | In force 2026-27 for | sha256 |
+|---|---|---|---|---|
+| `men2025-lv-college.pdf` | Anglais, collège (annexe 3) | n° 22, 29-5-2025 (MENE2504621A) | 6e (since 2025), 5e (4e 2027, 3e 2028) | 2484ed439d3dc22aeba62f266f6de69f84d0ae563e64054e4bba2bb2c4735a6f |
+| `men2025-lv-lycee.pdf` | Anglais, lycée GT (annexe 4) | same | 2de (since 2025), 1re, Tle | eb42345a501efd6f7ace66b71b28f4a48918a7327c61da6d0fca8929008275d7 |
+| `men2026-l2-maths.pdf` | Mathématiques, seconde | n° 14, 2-4-2026 (MENE2602914A) | 2de | 05c5403d45bfc3631fa13b5c334822de09bcd68d850d0611044045cddba270de |
+| `men2026-l1-maths-spe.pdf` | Spécialité mathématiques, première | n° 14, 2026 (MENE2602917A) | 1re | 5303df0fcf6335f06d00c969a61dcd82cc3fdfd105271ae5c2ef580ff49b6c08 |
+| `men2026-l1-maths-es.pdf` | Mathématiques de l'enseignement scientifique, première | n° 14, 2026 (MENE2602916A) | 1re | 7e48c40413ca57a5dcf66230648ea69eaef55d40e620736f0c7eff7bbc82069f |
+| `men2019-lt-maths-spe.pdf` | Spécialité mathématiques, terminale | spécial n° 8, 25-7-2019 (MENE1921246A) | Tle (the 2026 text, MENE2602919A, starts 2027-28) | eb8369e7c1611e90f51491fecc5a7c2081a9c57f9c7fbb08d0414677b56ce16f |
+| `men2019-l2-svt.pdf` | SVT, seconde | spécial n° 1, 22-1-2019 | 2de | ed2784baa49214dea462e177c23132c78866b8d5615e0dcd8cf1a9df7f49a9c5 |
+| `men2019-l2-pc.pdf` | Physique-chimie, seconde | spécial n° 1, 2019 | 2de | ce6d1618110659c87b3ea33d4915295856b5724ced7997f69e34ac88f58f9e0c |
+| `men2019-l1-svt.pdf` | Spécialité SVT, première | spécial n° 1, 2019 | 1re | 8eb0e41f95bf4aca37e6231c06109579faf6bf410d6bd2bc210574e66e2762fa |
+| `men2019-l1-pc.pdf` | Spécialité physique-chimie, première | spécial n° 1, 2019 | 1re | db43d342edf55e162d0153028b43287e4ece0ce81b4dc75f0730bf368b98c0f0 |
+| `men2023-l1-es.pdf` | Enseignement scientifique, première | n° 25, 22-6-2023 | 1re | 93c1cec42600166c14634b3714f4298dbd6f5805f1fee1753f33e6631cfa616a |
+| `men2019-lt-svt.pdf` | Spécialité SVT, terminale | spécial n° 8, 2019 (MENE1921252A) | Tle | d2cbd06f2e8099d9080f17f3abb5b0fc90460b86b3c11f808b99daa01f77f897 |
+| `men2019-lt-pc.pdf` | Spécialité physique-chimie, terminale | spécial n° 8, 2019 (MENE1921249A) | Tle | c07f8b2db9d22a6c2b9ab8386cf7ba323bc2c56abacb3f560dd97d02b383de18 |
+| `men2019-lt-es.pdf` | Enseignement scientifique, terminale | spécial n° 8, 2019 (MENE1921241A) | Tle | e127df061fa4d41dd9423eb4e00ee63584eb6aa62f86952b5730d1cdc8d1a0c6 |
+| `men2019-l2-fr.pdf` | Français, seconde (annexe 1), Eduscol consolidated (with the JORF of 8-10-2020) | spécial n° 1, 2019 | 2de | b54b6422d0eb2fb906e6ad6c79a2e95e6cae00e3fa113da5f7499eee4cc53ae7 |
+| `men2019-l1-fr.pdf` | Français, première (annexe 2), Eduscol consolidated (with spécial n° 6, 31-7-2020 and n° 40, 22-10-2020) | spécial n° 1, 2019 | 1re | b88b5c685ec05d44b0c22d64f491443759fc0f544fe9ad33e626fb6cc29bf65a |
+
+The lycée page on education.gouv.fr (/reussir-au-lycee/les-programmes-du-lycee-general-et-technologique-9812) still links the 2019 seconde maths text; the 2026 one (BO n° 14) replaces it from 2026-27, so the BO copy was used.
+
+### 11.4 What the PDFs do, and what the builder does about it
+
+`readLycee` in `scripts/build-france-standards.mjs`, four readers (phases 1 and 2 unchanged; their 1,850 ids are unchanged):
+- **`list` (maths, SVT seconde and première):** from the programme's title ("Programme", "Thématiques étudiées"; the preamble's table of competences is skipped). A bold heading at the margin is a topic if "Contenus", "Capacités" or "Connaissances" follows before the next heading, else a domain; a 14 to 15 pt title sets the part (terminale: "Algèbre et géométrie", "Analyse"). Headings and labels can start with a Symbol glyph. Under "Capacités (attendues)", each bulleted item (−, -, or a Symbol bullet) with its indented lines is a statement; a lower-case part under an item ending ":" joins it. SVT: a centred title right above "Connaissances" (on one or two lines), or a bold line just right of the margin, is the sub-topic.
+- **`cols` (physique-chimie, enseignement scientifique, terminale SVT):** the statements are the column under the header (`Capacités exigibles`, `Savoir-faire`, `Capacités, attitudes`); its edge is the commonest run start between the left column and the header. A paragraph ends at a gap wider than a wrapped line (1.3 x the font size, at least 12.5 pt: the 2023 text is 8.5 pt on 12 pt); a sentence carried on in lower case or after a comma joins however far down; a heading in the way does not cut it. Headings: a 14 pt line is the theme ("Constitution et transformations de la matière", "Mesure et incertitudes"), "Thème 1: ..." too; a numbered bold line is a sub-theme ("1.Décrire un mouvement" written "1. Décrire ..."); "A) ..." across the table is a row. A row or heading can run past the column edge without ending the table; prose past the edge ends it. A sub-theme heading ends the table only if its own table (a header) follows. Terminale SVT (`boldRows`) has bold unnumbered headings and starts tables under them without repeating the header row (the last edge is kept). Cross-references ("↔ Grandeurs et mesures." and their wrapped lines), the "Activités expérimentales support de la formation" header, "Notions abordées en seconde" boxes and "Prérequis et limites" are left out. "- " parts after an item ending ":" join it.
+- **`en` (English):** year by "Classe de ..." (14 pt); "Repères linguistiques – LVC" and "Outils linguistiques" skip until the next part. Under each activity, "Ce que sait faire l'élève": the paragraphs under the LVA level label, one per "Il peut ..." (or "S'agissant ..."). "Ce que l'élève peut mobiliser": the level labels ("A1 | A1+") set the split; the right column is kept, checked to be the LVA level each time. A "-" item (its dash can sit up to 15 pt left of the split) runs until a line ends in ".", ":" or ";"; what follows is an example. Bold words inside items are not group headings: only "Des stratégies", "Des actes langagiers" and the like are. A Wingdings sub-bullet under a short "- À l'oral" or "- À l'écrit" is its own strategy, that label in the strand; elsewhere such bullets list examples and are left out.
+- **`fr` (French):** the bold points between "II – Étude de la langue : objets d'étude" and "III – Étude de la langue" (the première text only), joined over two lines up to the class tag; the bold "... siècle" headings under "Les objets d'étude".
+- **Glyphs:** the Symbol font's Greek letters come through as private-use code points (0xf000 plus the letter's place) and are written in (β, ν, δ, λ, ρ); any other private-use glyph left after the hand fixes stops the build.
+- **Small print:** 22 hand fixes in `FR_FIX` (indices, exponents, ions, chemical formulas, the measurement quotient, W_AB(F⃗) = F⃗.AB⃗, 1/10⁶), read off the rendered pages and the text layer. Capital subscripts are written with an underscore (P_A(B), K_A, m_mes, m_ref), for which Unicode has no subscript letter. The Lewis list was checked item by item against the page's runs.
+
+### 11.5 Counts (pinned in `tests/unit/france-standards.spec.ts`)
+
+1,193 new statements, 3,043 in all (one on-demand chunk as before).
+
+| Age | 11 6e | 12 5e | 15 2de | 16 1re | 17 Tle |
+|---|---|---|---|---|---|
+| French | | | 9 | 12 | |
+| Mathematics | | | 61 | 62 | 52 |
+| Science | | | 187 | 280 | 353 |
+| English | 40 | 40 | 45 | 45 | 50 |
+
+By source: seconde maths 61, première speciality 43 and enseignement scientifique maths 19, terminale maths 52; SVT 68, 111, 115; physique-chimie 119, 104, 167; enseignement scientifique 65 (1re), 71 (Tle); English collège 80, lycée 140 before merging shared items; French 4 + 12.
+
+### 11.6 App changes
+
+- `FRAMEWORK_AGES["fr-prog"]` now 3 to 17, so the card covers PS to terminale. The credit (`credits.ts` and the JSON) adds the lycée BOs, BO n° 22 of 2025 and the Eduscol consolidated French texts. No migration, no new switch (still batch C).
+- Matcher: "enseignement scientifique" typed picks Science (SVT, physique and chimie already did).
+- Provenance note for France updated.
+
+### 11.7 Tests and results (2026-11-29)
+
+- Unit: the new tests were run against the phase 2 data and failed (8 of 11; the 3 that pass are guards that hold trivially there), then green on the new data. New: the 16 sources by sha256; maths pins (a domain and topic strand, parts after ":", première speciality and enseignement scientifique maths, terminale's glyph-led headings); science pins, one per layout (SVT list and centred sub-topic, a physique-chimie "A)" row, a wrap pushed down by a vector arrow, enseignement scientifique 8.5 pt, terminale SVT headings without header rows and "- " parts), the Greek letters; English pins (LVA descriptor and item, an item ending ":" without its examples, the À l'écrit sub-bullets shared by 2de and 1re, the LVA level per year); never statements (LVB column and level, examples, Wingdings example lists, contenus, automatismes, notions et contenus, savoirs, the header, LVC, outils linguistiques, no English sentence, no private-use glyph); French pins (ages from the tags, no French in terminale, no class tag); every lycée strand names its course; ages, subjects per year (terminale without French) and counts; every statement in its PDF (23 hand-checked: the 22 FR_FIX texts, and "MM'" whose prime pdf.js reads before the letters). The PDF read's beforeAll now has 180 s (32 PDFs).
+- Whole unit suite 2,828 passed; tsc clean; ESLint clean on changed files; language check passed.
+- E2E `tests/tools/curricula-standards.spec.ts` 11 of 11 on a staging production build. New France terminale case: subject typed "physique-chimie"; subjects Mathematics, Science, English (no French); 353 science statements; searched and ticked a physique-chimie capacité, sent as `fr-prog-8b0ca21601`. Screenshot `worksheet-france-terminale-pc` (gitignored).
+- No live model run: no prompt or schema changed.
+- **Upkeep:** at 2027-09-01 terminale maths moves to the 2026 text (MENE2602919A, BO n° 14 of 2026, not fetched yet) and 4e English to the 2025 collège text; 3e English in 2028. Change `FR_LYCEE_SOURCES` / `years` and rebuild.
+
 ## 4. Not tested, on purpose
 
 - How well the topic matcher picks Japanese or Chinese statements for English topics across many topics: needs many live runs (one live case per country).
