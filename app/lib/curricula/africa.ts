@@ -224,7 +224,7 @@ export const AFRICA_CURRICULA: Curriculum[] = [
       exams: "the national examinations of the National Examinations Council of Tanzania (NECTA): the primary leaving examination, Form 2 and Form 4 (CSEE) and Form 6 (ACSEE)",
     },
     context:
-      "Primary schools mostly teach in Kiswahili and secondary schools in English. Zanzibar runs its own education system; if the teacher names it, follow it. Use Tanzanian places, names and shilling amounts where a local example helps.",
+      "Primary schools mostly teach in Kiswahili and secondary schools in English. Under the new structure, secondary education is moving to two pathways, general and vocational. Zanzibar runs its own education system; if the teacher names it, follow it. Use Tanzanian places, names and shilling amounts where a local example helps.",
     verifiedOn: "2026-11-28",
   },
   {

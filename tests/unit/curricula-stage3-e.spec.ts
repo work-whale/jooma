@@ -170,6 +170,17 @@ test.describe("rollouts", () => {
     expect(at("tanzania", "2028-01-01")).not.toMatch(/Standard VII/);
   });
 
+  test("Tanzania's prompt names the general and vocational secondary pathways (two reports agree), but not the press-only Amali date", () => {
+    const text = ownText(curriculumInstruction("tanzania"));
+    expect(text).toMatch(/general and vocational/);
+    expect(text).not.toMatch(/Amali|2028/);
+    expect(PROVENANCE.tanzania.notes).toMatch(/press-sourced/);
+  });
+
+  test("Zimbabwe's continuous assessment weighting stays out: one outlet only, and another gives a different split", () => {
+    expect(ownText(curriculumInstruction("zimbabwe"))).not.toMatch(/\d+ ?(%|percent)/);
+  });
+
   test("Zambia keeps the 2013 curriculum's last exams until 2028, then runs the new structure in full", () => {
     expect(at("zambia", "2026-11-28")).toMatch(/2013 curriculum/);
     expect(at("zambia", "2028-12-31")).toMatch(/2013 curriculum/);

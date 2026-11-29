@@ -59,8 +59,8 @@ Each profile names only what a source confirmed, so some terms fall back to gene
 - Ghana, Nigeria and Uganda have no attainment term (labels not confirmed).
 - Ethiopia: which end-of-primary and middle-school exams are regional or national.
 - Rwanda: whether S6 is on the old curriculum in 2026-27.
-- Tanzania: the Amali vocational stream (national from 2028) is not in the profile.
-- Zimbabwe: the continuous assessment weighting (one source only).
+- Tanzania: DONE in part (2026-11-29): the general and vocational secondary pathways are in, press-sourced (The Citizen and The Respondent agree). Still out, The Citizen only: the Amali name, the 39 pilots, the 2028 national rollout.
+- Zimbabwe: the continuous assessment weighting stays out (rechecked 2026-11-29): 20/80 is in The Herald only, and Zimadvocate (2024) gave 40/60. Needs a ZIMSEC or Ministry document, or a second outlet.
 - Scotland and Northern Ireland entries have no `verifiedOn`.
 
 ## 6. Older owner decisions still open
