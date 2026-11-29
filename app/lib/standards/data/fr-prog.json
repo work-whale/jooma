@@ -1,6 +1,6 @@
 {
  "source": {
-  "title": "Programmes d'enseignement (Ministère de l'Éducation nationale), the 2024 to 2026 programmes in force in 2026-27",
+  "title": "Programmes d'enseignement (Ministère de l'Éducation nationale): the 2024 to 2026 programmes, and the 2020 programmes for the years still on them, as in force in 2026-27",
   "file": "docs/standards/france",
   "files": [
    "docs/standards/france/men-c1-lang.pdf",
@@ -15,7 +15,10 @@
    "docs/standards/france/men-c3-sci.pdf",
    "docs/standards/france/men-cm-lv.pdf",
    "docs/standards/france/men-c4-fr.pdf",
-   "docs/standards/france/men-c4-maths.pdf"
+   "docs/standards/france/men-c4-maths.pdf",
+   "docs/standards/france/men2020-c4.pdf",
+   "docs/standards/france/men2020-c2.pdf",
+   "docs/standards/france/men2020-c3.pdf"
   ],
   "bo": {
    "men-c1-lang.pdf": "BO n° 41, 31-10-2024 (MENE2415135A), annexe 1",
@@ -30,11 +33,14 @@
    "men-c3-sci.pdf": "BO n° 24, 11-6-2026 (MENE2611650A), annexe 2",
    "men-cm-lv.pdf": "BO n° 12, 19-3-2026 (MENE2602911A), annexe 2",
    "men-c4-fr.pdf": "BO n° 10, 5-3-2026 (MENE2602912A), annexe 1",
-   "men-c4-maths.pdf": "BO n° 10, 5-3-2026 (MENE2602912A), annexe 2"
+   "men-c4-maths.pdf": "BO n° 10, 5-3-2026 (MENE2602912A), annexe 2",
+   "men2020-c4.pdf": "BO n° 31, 30-7-2020 (MENE2018714A), annexe 3",
+   "men2020-c2.pdf": "BO n° 31, 30-7-2020 (MENE2018714A), annexe 1",
+   "men2020-c3.pdf": "BO n° 31, 30-7-2020 (MENE2018714A), annexe 2"
   },
   "url": "https://www.education.gouv.fr/programmes-scolaires-41483",
   "licence": "education.gouv.fr legal notice (https://www.education.gouv.fr/mentions-legales-du-site-educationgouvfr-4526, checked 2026-11-28): official documents, including regulatory documents, are freely reusable with the source named.",
-  "credit": "Programmes d'enseignement of the Ministry of National Education (France), annexes to the arrêtés published in the Bulletin officiel (n° 41 of 31 October 2024, n° 16 of 17 April 2025, n° 10 of 5 March 2026, n° 12 of 19 March 2026, n° 19 of 7 May 2026 and n° 24 of 11 June 2026), https://www.education.gouv.fr/programmes-scolaires-41483. Statements are excerpts from the official French text, edited by Jooma into a list. © www.education.gouv.fr - MEN."
+  "credit": "Programmes d'enseignement of the Ministry of National Education (France), annexes to the arrêtés published in the Bulletin officiel (n° 41 of 31 October 2024, n° 16 of 17 April 2025, n° 10 of 5 March 2026, n° 12 of 19 March 2026, n° 19 of 7 May 2026 and n° 24 of 11 June 2026; and, for the years still on them, the 2020 cycle 2, 3 and 4 programmes in n° 31 of 30 July 2020), https://www.education.gouv.fr/programmes-scolaires-41483. Statements are excerpts from the official French text, edited by Jooma into a list. © www.education.gouv.fr - MEN."
  },
  "statements": [
   {
@@ -14259,6 +14265,4930 @@
     12
    ],
    "text": "Effectuer une boucle inconditionnelle simple permettant de répéter une séquence linéaire d’instructions un nombre précis de fois."
+  },
+  {
+   "id": "fr-prog-12456110a6",
+   "code": "",
+   "subject": "French",
+   "strand": "Langage oral",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Comprendre et interpréter des discours oraux élaborés (récit, exposé magistral, émission documentaire, journal d’information, etc.)."
+  },
+  {
+   "id": "fr-prog-8c2124feb4",
+   "code": "",
+   "subject": "French",
+   "strand": "Langage oral",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Élaborer et prononcer une intervention orale continue de cinq à dix minutes (présentation d’une œuvre littéraire ou artistique, exposé des résultats d'une recherche, défense argumentée d’un point de vue)."
+  },
+  {
+   "id": "fr-prog-fb7415f747",
+   "code": "",
+   "subject": "French",
+   "strand": "Langage oral",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Participer à un débat de manière constructive et en respectant la parole de l'autre."
+  },
+  {
+   "id": "fr-prog-a15cadf62a",
+   "code": "",
+   "subject": "French",
+   "strand": "Langage oral",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Lire un texte à haute voix de manière claire et intelligible ; dire de mémoire un texte littéraire ; s’engager dans un jeu théâtral."
+  },
+  {
+   "id": "fr-prog-442618a41f",
+   "code": "",
+   "subject": "French",
+   "strand": "Langage oral : Comprendre et interpréter des messages et des discours oraux complexes",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Identifier les visées d’un discours oral."
+  },
+  {
+   "id": "fr-prog-7b355de963",
+   "code": "",
+   "subject": "French",
+   "strand": "Langage oral : Comprendre et interpréter des messages et des discours oraux complexes",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Distinguer explicite et implicite."
+  },
+  {
+   "id": "fr-prog-f74f0b8d2f",
+   "code": "",
+   "subject": "French",
+   "strand": "Langage oral : S’exprimer de façon maîtrisée en s’adressant à un auditoire",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Savoir présenter un compte rendu à l’oral."
+  },
+  {
+   "id": "fr-prog-3ad8a2e917",
+   "code": "",
+   "subject": "French",
+   "strand": "Langage oral : S’exprimer de façon maîtrisée en s’adressant à un auditoire",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Savoir faire partager son point de vue sur une lecture, une œuvre, une situation."
+  },
+  {
+   "id": "fr-prog-0225790b9e",
+   "code": "",
+   "subject": "French",
+   "strand": "Langage oral : S’exprimer de façon maîtrisée en s’adressant à un auditoire",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Savoir utiliser des supports écrits pour l’expression orale."
+  },
+  {
+   "id": "fr-prog-80e05dc611",
+   "code": "",
+   "subject": "French",
+   "strand": "Langage oral : S’exprimer de façon maîtrisée en s’adressant à un auditoire",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Savoir raconter une histoire."
+  },
+  {
+   "id": "fr-prog-b89898d360",
+   "code": "",
+   "subject": "French",
+   "strand": "Langage oral : Participer de façon constructive à des échanges oraux",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Construire des relations avec autrui dans un échange, une conversation, une situation de recherche."
+  },
+  {
+   "id": "fr-prog-1569866659",
+   "code": "",
+   "subject": "French",
+   "strand": "Langage oral : Participer de façon constructive à des échanges oraux",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Participer à un débat, exprimer une opinion argumentée et prendre en compte son interlocuteur."
+  },
+  {
+   "id": "fr-prog-5df35f8559",
+   "code": "",
+   "subject": "French",
+   "strand": "Langage oral : Participer de façon constructive à des échanges oraux",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Animer et arbitrer un débat."
+  },
+  {
+   "id": "fr-prog-1a15c8f51b",
+   "code": "",
+   "subject": "French",
+   "strand": "Langage oral : Exploiter les ressources expressives et créatives de la parole",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Savoir utiliser les ressources de la voix, de la respiration, du regard, de la gestuelle, pour : lire ; dire de mémoire ; interpréter une scène de théâtre, un poème, etc. ; donner du relief à sa propre parole lors d’une prestation orale."
+  },
+  {
+   "id": "fr-prog-775a172f1e",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Lire et comprendre en autonomie des textes variés, des images et des documents composites, sur différents supports (papier, numérique)."
+  },
+  {
+   "id": "fr-prog-93e2fbb213",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Lire, comprendre et interpréter des textes littéraires en fondant l’interprétation sur quelques outils d’analyse simples."
+  },
+  {
+   "id": "fr-prog-b6f76aaf99",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Situer les textes littéraires dans leur contexte historique et culturel."
+  },
+  {
+   "id": "fr-prog-fba308dc0f",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Lire une œuvre complète et rendre compte oralement de sa lecture."
+  },
+  {
+   "id": "fr-prog-524e05c775",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Lire et comprendre, pour chaque niveau du cycle, au moins trois œuvres complètes du patrimoine étudiées en classe, trois œuvres complètes, notamment de littérature de jeunesse, en lecture cursive, et trois groupements de textes (lecture analytique ou cursive)."
+  },
+  {
+   "id": "fr-prog-0c9db17c5e",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image : Contrôler sa compréhension, devenir un lecteur autonome",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Vérifier sa compréhension de l’écrit de façon autonome."
+  },
+  {
+   "id": "fr-prog-b93ddaeeb5",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image : Contrôler sa compréhension, devenir un lecteur autonome",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Être capable de justifier son interprétation en s’appuyant précisément sur le texte."
+  },
+  {
+   "id": "fr-prog-0d78986dff",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image : Contrôler sa compréhension, devenir un lecteur autonome",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Être capable d’adapter sa lecture à l’objectif affiché."
+  },
+  {
+   "id": "fr-prog-972d76abe8",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image : Contrôler sa compréhension, devenir un lecteur autonome",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Savoir choisir un livre adapté à son niveau de lecture, ses goûts et ses besoins."
+  },
+  {
+   "id": "fr-prog-bcb274e584",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image : Lire des textes non littéraires, des images et des documents composites (y compris numériques)",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Connaître les caractéristiques génériques des différents documents étudiés (articles de presse d’information et scientifique, essais, textes documentaires, schémas, graphiques, tableaux, images fixes et mobiles, etc.)."
+  },
+  {
+   "id": "fr-prog-8d7676cef7",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image : Lire des textes non littéraires, des images et des documents composites (y compris numériques)",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Savoir décrire et analyser l’image fixe et mobile."
+  },
+  {
+   "id": "fr-prog-39f9a2a4bb",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image : Lire des œuvres littéraires et fréquenter des œuvres d’art",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Lire des œuvres appartenant à différents genres littéraires."
+  },
+  {
+   "id": "fr-prog-5bccd3efb6",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image : Lire des œuvres littéraires et fréquenter des œuvres d’art",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Lire des textes appartenant à différentes époques, en lien avec le programme d’histoire."
+  },
+  {
+   "id": "fr-prog-697289f43a",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image : Lire des œuvres littéraires et fréquenter des œuvres d’art",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Être capable de relier œuvre littéraire et œuvre artistique."
+  },
+  {
+   "id": "fr-prog-d420303fab",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image : Élaborer une interprétation de textes littéraires",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Connaître les caractéristiques majeures de l’esthétique des genres."
+  },
+  {
+   "id": "fr-prog-1a46d9e64e",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image : Élaborer une interprétation de textes littéraires",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Être capable de situer les œuvres lues dans leur époque, leur contexte de création."
+  },
+  {
+   "id": "fr-prog-7de8ed3815",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image : Élaborer une interprétation de textes littéraires",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Avoir des repères d’histoire littéraire et culturelle, en lien avec le programme d’histoire."
+  },
+  {
+   "id": "fr-prog-d37eefa69b",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image : Élaborer une interprétation de textes littéraires",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Percevoir les effets esthétiques et significatifs de la langue littéraire."
+  },
+  {
+   "id": "fr-prog-4004c0ddd7",
+   "code": "",
+   "subject": "French",
+   "strand": "Lecture et compréhension de l’écrit et de l’image : Élaborer une interprétation de textes littéraires",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Être capable d’en analyser les sources : notions d’analyse littéraire, de procédés stylistiques."
+  },
+  {
+   "id": "fr-prog-8f1b68dc09",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Communiquer par écrit et sur des supports variés (papier, numérique) un sentiment, un point de vue, un jugement argumenté en tenant compte du destinataire et en respectant les principales normes de la langue écrite."
+  },
+  {
+   "id": "fr-prog-f9bb97b1f3",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Formuler par écrit sa réception d’une œuvre littéraire ou artistique."
+  },
+  {
+   "id": "fr-prog-2373854fac",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Rédiger, en réponse à une consigne d’écriture, un écrit d’invention s’inscrivant dans un genre littéraire du programme, en s’assurant de sa cohérence et en respectant les principales normes de la langue écrite."
+  },
+  {
+   "id": "fr-prog-4df94901d6",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser l’écrit pour réfléchir, se donner des outils de travail."
+  },
+  {
+   "id": "fr-prog-2f72eef9e7",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture : Exploiter les principales fonctions de l’écrit",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Comprendre le rôle historique et social de l’écriture."
+  },
+  {
+   "id": "fr-prog-6a51095004",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture : Exploiter les principales fonctions de l’écrit",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser l’écrit pour penser et pour apprendre : Recourir régulièrement aux écrits de travail et aux écrits réflexifs : Écrits de travail : pour préparer des travaux, donner forme à une réflexion, classer, résumer, etc. Écrits réflexifs : pour expliquer une démarche, justifier une réponse, un propos. Connaître les techniques et les usages de la prise de notes."
+  },
+  {
+   "id": "fr-prog-35e307a53a",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture : Adopter des stratégies et des procédures d'écriture efficaces",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Acquérir et mettre en œuvre une démarche d’écriture (qui doit devenir progressivement autonome). Prendre en compte le destinataire, les visées du texte, les caractéristiques de son genre et le support d'écriture dès la préparation de l'écrit et jusqu'à la relecture ultime. Mettre en œuvre des stratégies permettant de trouver des idées ou des éléments du texte à écrire. Organiser l’écrit en fonction des règles propres au genre du texte à rédiger et à son support : connaissance des caractéristiques des genres littéraires pour composer librement des écrits, en intégrant éventuellement différents supports. Respecter les normes de l’écrit dès la première phase d’écriture (brouillon) : normes qui assurent l’unité et la cohérence du texte, mais aussi normes linguistiques."
+  },
+  {
+   "id": "fr-prog-75a6d75ace",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture : Adopter des stratégies et des procédures d'écriture efficaces",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Vérifier et améliorer la qualité de son texte (être capable de mettre à distance son texte pour l’évaluer et le faire évoluer), en cours d’écriture, lors de la relecture et a posteriori. Être conscient de ses fragilités et apprendre à identifier des zones d’erreurs possibles de manière autonome afin de faciliter la révision. Prendre en compte les normes de l’écrit pour réviser son texte : cohérence, cohésion (syntaxe, énonciation, éléments sémantiques qui assurent l’unité du texte) et normes linguistiques. Savoir recourir à la modalisation."
+  },
+  {
+   "id": "fr-prog-0e0277437e",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture : Exploiter des lectures pour enrichir son écrit",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Connaître les principaux genres littéraires et leurs caractéristiques."
+  },
+  {
+   "id": "fr-prog-91195b6ddf",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture : Exploiter des lectures pour enrichir son écrit",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Être capable de transférer dans ses propres écrits le lexique, les tournures syntaxiques découverts lors de lectures."
+  },
+  {
+   "id": "fr-prog-1eea2e6cdc",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture : Exploiter des lectures pour enrichir son écrit",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser des outils d’analyse des textes."
+  },
+  {
+   "id": "fr-prog-a546547dc8",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture : Exploiter des lectures pour enrichir son écrit",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Être capable d’adapter sa lecture à l’objectif affiché."
+  },
+  {
+   "id": "fr-prog-cfc070d997",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture : Exploiter des lectures pour enrichir son écrit",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Savoir choisir un livre adapté à son niveau de lecture, à ses goûts et à ses besoins."
+  },
+  {
+   "id": "fr-prog-6c7ca505d8",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture : Passer du recours intuitif à l’argumentation à un usage plus maîtrisé",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Connaître les principales fonctions et caractéristiques des discours argumentatifs."
+  },
+  {
+   "id": "fr-prog-2d0e41e586",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture : Passer du recours intuitif à l’argumentation à un usage plus maîtrisé",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Repérer et identifier des procédés destinés à étayer une argumentation (organisation du propos, choix des exemples, modalisation)."
+  },
+  {
+   "id": "fr-prog-50063cb1db",
+   "code": "",
+   "subject": "French",
+   "strand": "Écriture : Passer du recours intuitif à l’argumentation à un usage plus maîtrisé",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Être capable de structurer clairement un texte argumentatif et de l’illustrer."
+  },
+  {
+   "id": "fr-prog-252c53a445",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique)",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Mobiliser les connaissances orthographiques, syntaxiques et lexicales en expression écrite et orale ainsi qu’en révision de texte, dans des contextes variés."
+  },
+  {
+   "id": "fr-prog-17d3b73d92",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique)",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Être capable d’analyser les principaux constituants d’une phrase simple et complexe."
+  },
+  {
+   "id": "fr-prog-15c5853d89",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique)",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Être capable d’orthographier les mots d’usage courant, de conjuguer correctement les verbes, de pratiquer les accords dans le groupe nominal."
+  },
+  {
+   "id": "fr-prog-537614f04c",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Connaître les différences entre l'oral et l'écrit : Aspects syntaxiques",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Comprendre que la syntaxe de l’oral est différente de celle de l’écrit."
+  },
+  {
+   "id": "fr-prog-42b97bb088",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Connaître les différences entre l'oral et l'écrit : Aspects syntaxiques",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Être capable de transposer des énoncés oraux à l’écrit et inversement."
+  },
+  {
+   "id": "fr-prog-f249021acf",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Connaître les différences entre l'oral et l'écrit : Aspects syntaxiques",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Être capable d’insérer dans un texte des paroles rapportées : discours direct, indirect, indirect libre."
+  },
+  {
+   "id": "fr-prog-a8d222ee45",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Connaître les différences entre l'oral et l'écrit : Formes orales et formes graphiques",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Connaître les incidences de l’écrit sur l'oral (liaison) et de l’oral sur l’écrit (élision)."
+  },
+  {
+   "id": "fr-prog-af262de39f",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Connaître les différences entre l'oral et l'écrit : Aspects lexicaux",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Mesurer les écarts de niveau de langue entre l’oral et l’écrit."
+  },
+  {
+   "id": "fr-prog-80a880ae32",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Connaître les différences entre l'oral et l'écrit : Aspects lexicaux",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Être capable de recourir, dans le cadre de l’oral scolaire, à des éléments lexicaux de niveau soutenu."
+  },
+  {
+   "id": "fr-prog-bf9b4e6af3",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Analyser le fonctionnement de la phrase simple et de la phrase complexe : Fonctionnement de la phrase simple",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Distinguer les principaux constituants de la phrase et les hiérarchiser."
+  },
+  {
+   "id": "fr-prog-3c92a6fe28",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Analyser le fonctionnement de la phrase simple et de la phrase complexe : Fonctionnement de la phrase simple",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Identifier et analyser les constituants de la phrase simple. Être capable de reconnaître le sujet même dans les cas complexes (sujet éloigné). Approfondir la connaissance du COD et du COI. Identifier les compléments circonstanciels (NB : temps, lieu et cause abordés au cycle 3)."
+  },
+  {
+   "id": "fr-prog-0401afc57a",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Analyser le fonctionnement de la phrase simple et de la phrase complexe : Fonctionnement de la phrase simple",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Analyser la phrase à la forme impersonnelle."
+  },
+  {
+   "id": "fr-prog-5618f56f0a",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Analyser le fonctionnement de la phrase simple et de la phrase complexe : Fonctionnement de la phrase simple",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Élargir ses connaissances des fonctions grammaticales : Identifier l’attribut du COD. Identifier les expansions du nom déjà abordées au cycle 3 (épithète, complément du nom). Identifier l’apposition"
+  },
+  {
+   "id": "fr-prog-6c01ce9cc7",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Analyser le fonctionnement de la phrase simple et de la phrase complexe : Fonctionnement de la phrase simple",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Identifier les classes de mots. Identifier les classes de mots abordées aux cycles précédents ainsi que les groupes de mots : nom, verbe, adjectif et ses degrés (comparatif et superlatif), article défini, article indéfini, déterminant possessif, déterminant démonstratif, pronom personnel sujet et objet, adverbe, préposition, conjonction de coordination et de subordination, groupe nominal. Différencier déterminant (article défini, indéfini, partitif, déterminant possessif, interrogatif, indéfini, exclamatif, numéral), adjectif et ses degrés (comparatif et superlatif) et pronom (personnel, possessif, démonstratif, indéfini, interrogatif, relatif, adverbial)."
+  },
+  {
+   "id": "fr-prog-d354661a51",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Analyser le fonctionnement de la phrase simple et de la phrase complexe : Fonctionnement de la phrase simple",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Identifier les types (déclaratif, interrogatif, impératif) et les formes (négative, passive, exclamative, impersonnelle) de phrase."
+  },
+  {
+   "id": "fr-prog-3c2bb0bb3e",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Analyser le fonctionnement de la phrase simple et de la phrase complexe : Fonctionnement de la phrase complexe",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Distinguer phrase simple / complexe."
+  },
+  {
+   "id": "fr-prog-8bad577843",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Analyser le fonctionnement de la phrase simple et de la phrase complexe : Fonctionnement de la phrase complexe",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Identifier les constituants de la phrase complexe (par analogie avec les constituants de la phrase simple)."
+  },
+  {
+   "id": "fr-prog-1706b373b2",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Analyser le fonctionnement de la phrase simple et de la phrase complexe : Fonctionnement de la phrase complexe",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Connaître les notions de juxtaposition, coordination, subordination."
+  },
+  {
+   "id": "fr-prog-2257d763fd",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Analyser le fonctionnement de la phrase simple et de la phrase complexe : Fonctionnement de la phrase complexe",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Analyser les positions des propositions subordonnées (conjonctive, interrogative indirecte, relative, infinitive, participiale) et leurs relations avec les autres constituants de la phrase."
+  },
+  {
+   "id": "fr-prog-9e2167ea27",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Analyser le fonctionnement de la phrase simple et de la phrase complexe : Fonctionnement de la phrase complexe",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Comprendre la fonction grammaticale des propositions subordonnées dans la phrase."
+  },
+  {
+   "id": "fr-prog-d3195a80a9",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Analyser le fonctionnement de la phrase simple et de la phrase complexe : Fonctionnement de la phrase complexe",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Comprendre le fonctionnement de la proposition subordonnée relative et identifier la fonction du pronom relatif dans la subordonnée."
+  },
+  {
+   "id": "fr-prog-9b6a677fd5",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Analyser le fonctionnement de la phrase simple et de la phrase complexe : Rôle de la ponctuation",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Analyser le rôle syntaxique des signes de ponctuation et utiliser ces signes à bon escient."
+  },
+  {
+   "id": "fr-prog-30d582efd1",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Consolider l’orthographe lexicale et grammaticale",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Connaître le fonctionnement des chaînes d'accord. Maîtriser l’accord dans le groupe nominal complexe (avec plusieurs noms, plusieurs adjectifs, une relative, des déterminants comme tout, chaque, leur, etc.). Maîtriser l’accord du participe passé avec être (à rapprocher de l’adjectif) et avec avoir (cas du COD antéposé) cas simples. Maîtriser l’accord de l’adjectif et du participe passé mis en apposition. Maîtriser l’accord du verbe dans les cas complexes (sujet éloigné du verbe, avec plusieurs noms, avec plusieurs personnes, pronom relatif, collectif ou distributif, indiquant une quantité, présence d'un pronom ou d'un autre groupe syntaxique entre le donneur d'accord et le verbe…)."
+  },
+  {
+   "id": "fr-prog-30055ea902",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Consolider l’orthographe lexicale et grammaticale",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Maîtriser la morphologie verbale écrite en appui sur les régularités et la décomposition du verbe (radical, terminaison qui comporte les marques de mode / temps, marques de personne pour les modes personnels). Connaître les verbes pronominaux. Identifier les principaux temps et modes (personnels et non personnels). Former les temps simples : systématiser les règles de construction des formes verbales aux différents temps simples (temps de l’indicatif, impératif présent, subjonctif présent, conditionnel présent) à partir de la connaissance des bases verbales. Construire les temps composés ; connaître les formes du participe passé des verbes (é, i, u et formes avec consonne finale). Construire le passif et analyser ses effets de sens."
+  },
+  {
+   "id": "fr-prog-ed6c8bfb56",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Consolider l’orthographe lexicale et grammaticale",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Mémoriser le présent, l’imparfait, le futur, le passé simple, le passé composé, le plus-que-parfait, le futur antérieur et le passé antérieur de l’indicatif, le présent et le passé du conditionnel, l'impératif présent, le présent, le passé, l’imparfait et le plus-que-parfait du subjonctif à toutes les personnes pour : être et avoir ; les verbes des trois groupes ; les verbes irréguliers du 3e groupe : faire, aller, dire, venir, pouvoir, voir, vouloir, prendre, savoir, falloir, valoir."
+  },
+  {
+   "id": "fr-prog-8124355fb2",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Consolider l’orthographe lexicale et grammaticale",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Mettre en évidence le lien entre le temps employé et le sens. Être initié à la valeur des temps à partir d'observations et de comparaisons : opposition entre temps simples et temps composés (non accompli/accompli); opposition entre temps qui embrassent ou non l’action dans sa totalité (borné/non borné : elle lut une page/elle lisait une page). Observer l’incidence de la valeur des temps sur leurs emplois (premier plan/ arrière-plan). Connaître les principaux emplois des différents modes."
+  },
+  {
+   "id": "fr-prog-cee8e95c70",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Consolider l’orthographe lexicale et grammaticale",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Mémoriser l’orthographe des affixes (préfixes, suffixes) et de leur effet éventuel sur le radical."
+  },
+  {
+   "id": "fr-prog-4070004154",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Consolider l’orthographe lexicale et grammaticale",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser sa connaissance de l’étymologie pour orthographier les mots ayant la même racine."
+  },
+  {
+   "id": "fr-prog-e129d9d8b9",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Consolider l’orthographe lexicale et grammaticale",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Mémoriser l’orthographe du lexique appris."
+  },
+  {
+   "id": "fr-prog-35efb289ad",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Consolider l’orthographe lexicale et grammaticale",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Observer la formation, les analogies, les régularités et construire des réflexes orthographiques."
+  },
+  {
+   "id": "fr-prog-d76010e32b",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Enrichir et structurer le lexique",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Enrichir son lexique par les lectures, en lien avec les entrées du programme de culture littéraire et artistique, par l’écriture, par les diverses activités conduites dans toutes les disciplines."
+  },
+  {
+   "id": "fr-prog-d429a86b01",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Enrichir et structurer le lexique",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Enrichir son lexique par l’usage du dictionnaire ou autres outils en version papier ou numérique."
+  },
+  {
+   "id": "fr-prog-439d0bade9",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Enrichir et structurer le lexique",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Savoir réutiliser à bon escient, à l’écrit et à l’oral, le lexique appris."
+  },
+  {
+   "id": "fr-prog-763b282984",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Enrichir et structurer le lexique",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Observer la formation des mots : dérivation et composition, étymologie et néologie, locutions, graphie des mots, notamment à partir d'éléments latins et grecs ou empruntés aux langues étrangères ; mettre en évidence les changements de catégorie syntaxique induits par la dérivation (déménager / déménagement ; beau / beauté, etc.) et de leurs incidences orthographiques."
+  },
+  {
+   "id": "fr-prog-1d534d2ff8",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Enrichir et structurer le lexique",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Connaître le sens des préfixes et suffixes les plus fréquents et de certaines racines latines et grecques."
+  },
+  {
+   "id": "fr-prog-ad9b62a435",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Enrichir et structurer le lexique",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Mettre en réseau des mots (groupements par champ lexical, par famille de mots et par champ sémantique) et maîtriser leur classement par degré d'intensité et de généralité."
+  },
+  {
+   "id": "fr-prog-f88d3b20a5",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Enrichir et structurer le lexique",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Analyser le sens des mots : polysémie et synonymie, antonymie et homonymie, nuances et glissements de sens, locutions, construction des verbes et variations de sens, dénotation, connotation et niveaux de langue."
+  },
+  {
+   "id": "fr-prog-50539e4515",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Enrichir et structurer le lexique",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser différents types de dictionnaires et d’outils numériques."
+  },
+  {
+   "id": "fr-prog-4927c0e9ac",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Construire les notions permettant l’analyse et l’élaboration des textes et des discours",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Observer les variations de la langue en fonction des enjeux de la communication. Repérer ce qui détermine un niveau de langue (situation de communication, enjeu, etc.), et ce qui le caractérise (organisation du propos, lexique, syntaxe) à partir de quelques exemples contrastés. Observer la variation à travers le repérage de différentes manières d'exprimer une même idée ou une idée nouvelle : évolution du sens des mots selon les époques, néologie, emprunts ; variation en fonction du lieu, du contexte, du moyen de communication."
+  },
+  {
+   "id": "fr-prog-5121ef5421",
+   "code": "",
+   "subject": "French",
+   "strand": "Étude de la langue (grammaire, orthographe, lexique) : Construire les notions permettant l’analyse et l’élaboration des textes et des discours",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Prendre en compte les caractéristiques des textes lus ou à rédiger. Identifier et interpréter les éléments de la situation d'énonciation : qui parle à qui ? où ? quand ? (marques de personne, de lieu et de temps) ; prendre en compte la situation d'énonciation dans l’écriture ; repérer et savoir utiliser les phénomènes d'accord en relation avec l'énonciation (je, tu). Reconnaître et utiliser les paroles rapportées, directement ou indirectement. Identifier et utiliser des marques d'organisation du texte (mise en page, typographie, ponctuation, connecteurs). Reconnaître des formes actives/passives et leurs valeurs sémantiques ; connaître les permutations pour marquer l'insistance ou l’emphase ; savoir recourir aux présentatifs ; valeur sémantique de la phrase impersonnelle."
+  },
+  {
+   "id": "fr-prog-85342de603",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser les nombres pour comparer, calculer et résoudre des problèmes."
+  },
+  {
+   "id": "fr-prog-2331708bf2",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Comprendre et utiliser les notions de divisibilité et de nombres premiers."
+  },
+  {
+   "id": "fr-prog-32660b2689",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser le calcul littéral."
+  },
+  {
+   "id": "fr-prog-e98436dfc5",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Utiliser les nombres pour comparer, calculer et résoudre des problèmes : Nombres",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser diverses représentations d’un même nombre (écriture décimale ou fractionnaire, notation scientifique, repérage sur une droite graduée)."
+  },
+  {
+   "id": "fr-prog-c87c54d07c",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Utiliser les nombres pour comparer, calculer et résoudre des problèmes : Nombres",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Passer d’une représentation d’un nombre à une autre."
+  },
+  {
+   "id": "fr-prog-9755663cf2",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Utiliser les nombres pour comparer, calculer et résoudre des problèmes : Comparaisons de nombres",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Comparer, ranger, encadrer des nombres rationnels en écriture décimale, fractionnaire ou scientifique"
+  },
+  {
+   "id": "fr-prog-9a3d413cd5",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Utiliser les nombres pour comparer, calculer et résoudre des problèmes : Comparaisons de nombres",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Repérer et placer un nombre rationnel sur une droite graduée."
+  },
+  {
+   "id": "fr-prog-f0fe5d54ab",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Utiliser les nombres pour comparer, calculer et résoudre des problèmes : Comparaisons de nombres",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Associer à des objets des ordres de grandeur (par exemple taille d’un atome, d’une bactérie, d’une alvéole pulmonaire, longueur de l’intestin, capacité de stockage d’un disque dur, vitesses du son et de la lumière, populations française et mondiale, distance Terre-Lune, distance du Soleil à l’étoile la plus proche, etc.)."
+  },
+  {
+   "id": "fr-prog-2e50ac4b78",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Utiliser les nombres pour comparer, calculer et résoudre des problèmes : Pratiquer le calcul exact ou approché, mental, à la main ou instrumenté",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Calculer avec des nombres relatifs, des fractions, des nombres décimaux."
+  },
+  {
+   "id": "fr-prog-cbc7425fda",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Utiliser les nombres pour comparer, calculer et résoudre des problèmes : Pratiquer le calcul exact ou approché, mental, à la main ou instrumenté",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Vérifier la vraisemblance d’un résultat, notamment en estimant son ordre de grandeur."
+  },
+  {
+   "id": "fr-prog-e5176b1e9f",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Utiliser les nombres pour comparer, calculer et résoudre des problèmes : Pratiquer le calcul exact ou approché, mental, à la main ou instrumenté",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Effectuer des calculs numériques simples impliquant des puissances, notamment en utilisant la notation scientifique."
+  },
+  {
+   "id": "fr-prog-a20c6191af",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Utiliser les nombres pour comparer, calculer et résoudre des problèmes : Pratiquer le calcul exact ou approché, mental, à la main ou instrumenté",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser la racine carrée pour résoudre des problèmes, notamment géométriques."
+  },
+  {
+   "id": "fr-prog-4226fb1787",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Utiliser les nombres pour comparer, calculer et résoudre des problèmes : Pratiquer le calcul exact ou approché, mental, à la main ou instrumenté",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Effectuer des calculs et des comparaisons pour traiter des problèmes."
+  },
+  {
+   "id": "fr-prog-9c3b6faba0",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Comprendre et utiliser les notions de divisibilité et de nombres premiers",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Déterminer si un entier est ou n’est pas multiple ou diviseur d’un autre entier."
+  },
+  {
+   "id": "fr-prog-852fccb866",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Comprendre et utiliser les notions de divisibilité et de nombres premiers",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Déterminer les nombres premiers inférieurs ou égaux à 100."
+  },
+  {
+   "id": "fr-prog-cbeacf774e",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Comprendre et utiliser les notions de divisibilité et de nombres premiers",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser les critères de divisibilité par 2, 3, 5, 9, 10."
+  },
+  {
+   "id": "fr-prog-9f59266c96",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Comprendre et utiliser les notions de divisibilité et de nombres premiers",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Déterminer les diviseurs d’un nombre à la main, à l’aide d’un tableur, d’une calculatrice."
+  },
+  {
+   "id": "fr-prog-c087994cac",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Comprendre et utiliser les notions de divisibilité et de nombres premiers",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Décomposer un nombre entier en produit de facteurs premiers (à la main ou à l’aide d’un logiciel)."
+  },
+  {
+   "id": "fr-prog-c86280fa11",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Comprendre et utiliser les notions de divisibilité et de nombres premiers",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Simplifier une fraction pour la rendre irréductible."
+  },
+  {
+   "id": "fr-prog-ecadf37cca",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Comprendre et utiliser les notions de divisibilité et de nombres premiers",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Modéliser et résoudre des problèmes mettant en jeu la divisibilité (engrenages, conjonction de phénomènes, etc.)."
+  },
+  {
+   "id": "fr-prog-5b90585061",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Utiliser le calcul littéral",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Développer, factoriser, réduire des expressions algébriques dans des cas très simples."
+  },
+  {
+   "id": "fr-prog-54de788494",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Utiliser le calcul littéral",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser le calcul littéral pour traduire une propriété générale (par exemple la distributivité simple), pour démontrer un résultat général (par exemple que la somme de trois entiers consécutifs est un multiple de trois), pour valider ou réfuter une conjecture, pour modéliser une situation."
+  },
+  {
+   "id": "fr-prog-9dbdd03709",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Utiliser le calcul littéral",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Mettre un problème en équation en vue de sa résolution."
+  },
+  {
+   "id": "fr-prog-c081138125",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème A - Nombres et calculs : Utiliser le calcul littéral",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Résoudre algébriquement des équations du premier degré ou s’y ramenant (équations produits), en particulier des équations du type x² = a."
+  },
+  {
+   "id": "fr-prog-0dd42d53cc",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Interpréter, représenter et traiter des données."
+  },
+  {
+   "id": "fr-prog-1866c5adfa",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Comprendre et utiliser des notions élémentaires de probabilités."
+  },
+  {
+   "id": "fr-prog-a33fd7b341",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Résoudre des problèmes de proportionnalité."
+  },
+  {
+   "id": "fr-prog-3814e4774f",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Comprendre et utiliser la notion de fonction."
+  },
+  {
+   "id": "fr-prog-8386a221ca",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Interpréter, représenter et traiter des données",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Recueillir des données, les organiser."
+  },
+  {
+   "id": "fr-prog-23fb728e47",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Interpréter, représenter et traiter des données",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Lire et interpréter des données sous forme de données brutes, de tableau, de diagramme (diagramme en bâtons, diagramme circulaire, histogramme)."
+  },
+  {
+   "id": "fr-prog-b5c8cefc09",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Interpréter, représenter et traiter des données",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser un tableur-grapheur pour présenter des données sous la forme d’un tableau ou d’un diagramme."
+  },
+  {
+   "id": "fr-prog-0aa2866732",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Interpréter, représenter et traiter des données",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Calculer des effectifs, des fréquences."
+  },
+  {
+   "id": "fr-prog-caa9c74546",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Interpréter, représenter et traiter des données",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Calculer et interpréter des indicateurs de position ou de dispersion d'une série statistique."
+  },
+  {
+   "id": "fr-prog-ba3ea53644",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Comprendre et utiliser des notions élémentaires de probabilités",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Aborder les questions relatives au hasard à partir de problèmes simples."
+  },
+  {
+   "id": "fr-prog-daafdbb243",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Comprendre et utiliser des notions élémentaires de probabilités",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Calculer des probabilités dans des cas simples (par exemple évaluation des chances de gain dans un jeu)."
+  },
+  {
+   "id": "fr-prog-a193e320b1",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Comprendre et utiliser des notions élémentaires de probabilités",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Exprimer des probabilités sous diverses formes (décimale, fractionnaire, pourcentage)."
+  },
+  {
+   "id": "fr-prog-b6683a368d",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Comprendre et utiliser des notions élémentaires de probabilités",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Faire le lien entre fréquence et probabilité."
+  },
+  {
+   "id": "fr-prog-3f0d86e000",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Résoudre des problèmes de proportionnalité",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Reconnaître une situation de proportionnalité ou de non-proportionnalité."
+  },
+  {
+   "id": "fr-prog-f51ebdfe32",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Résoudre des problèmes de proportionnalité",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Calculer une quatrième proportionnelle."
+  },
+  {
+   "id": "fr-prog-3f30f62a1d",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Résoudre des problèmes de proportionnalité",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Partager une quantité (par exemple une somme d’argent) en deux ou trois parts selon un ratio donné."
+  },
+  {
+   "id": "fr-prog-b14c5ef7ff",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Résoudre des problèmes de proportionnalité",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser une formule liant deux grandeurs dans une situation de proportionnalité (par exemple la longueur d’un cercle en fonction de son rayon, la loi d’Ohm exprimant la tension en fonction de l’intensité, la distance parcourue en fonction du temps à vitesse constante, etc.)."
+  },
+  {
+   "id": "fr-prog-7deba02a99",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Résoudre des problèmes de proportionnalité",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Résoudre des problèmes utilisant la proportionnalité (pourcentages, échelles, agrandissement réduction)."
+  },
+  {
+   "id": "fr-prog-a039a32dc8",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Comprendre et utiliser la notion de fonction",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Passer d’un mode de représentation d’une fonction à un autre."
+  },
+  {
+   "id": "fr-prog-aeae3121f4",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Comprendre et utiliser la notion de fonction",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Déterminer, à partir d’un mode de représentation, l’image ou un antécédent d’un nombre par une fonction."
+  },
+  {
+   "id": "fr-prog-81f69b8bbd",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Comprendre et utiliser la notion de fonction",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Représenter graphiquement une fonction linéaire, une fonction affine."
+  },
+  {
+   "id": "fr-prog-f131b1960a",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Comprendre et utiliser la notion de fonction",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Modéliser un phénomène continu par une fonction."
+  },
+  {
+   "id": "fr-prog-1bd713ae58",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Comprendre et utiliser la notion de fonction",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Modéliser une situation de proportionnalité à l’aide d’une fonction linéaire."
+  },
+  {
+   "id": "fr-prog-93b4fb11c9",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème B - Organisation et gestion de données, fonctions : Comprendre et utiliser la notion de fonction",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Résoudre des problèmes modélisés par des fonctions."
+  },
+  {
+   "id": "fr-prog-32f7282426",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème C - Grandeurs et mesures",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Calculer avec des grandeurs mesurables ; exprimer les résultats dans les unités adaptées."
+  },
+  {
+   "id": "fr-prog-1e910e2388",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème C - Grandeurs et mesures",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Comprendre l’effet de quelques transformations sur les figures géométriques."
+  },
+  {
+   "id": "fr-prog-872759eb9c",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème C - Grandeurs et mesures : Calculer avec des grandeurs mesurables ; exprimer les résultats dans les unités adaptées",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Mener des calculs impliquant des grandeurs mesurables, notamment des grandeurs composées, exprimer les résultats dans les unités adaptées."
+  },
+  {
+   "id": "fr-prog-43a8260f24",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème C - Grandeurs et mesures : Calculer avec des grandeurs mesurables ; exprimer les résultats dans les unités adaptées",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Vérifier la cohérence des résultats du point de vue des unités."
+  },
+  {
+   "id": "fr-prog-472c15d59d",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème C - Grandeurs et mesures : Calculer avec des grandeurs mesurables ; exprimer les résultats dans les unités adaptées",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Effectuer des conversions d’unités."
+  },
+  {
+   "id": "fr-prog-2cd5fe8f00",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème C - Grandeurs et mesures : Comprendre l’effet de quelques transformations sur les figures géométriques",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser un rapport de réduction ou d'agrandissement (architecture, maquettes) pour calculer des longueurs, des aires, des volumes."
+  },
+  {
+   "id": "fr-prog-d3a0a516d2",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème C - Grandeurs et mesures : Comprendre l’effet de quelques transformations sur les figures géométriques",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser l’échelle d’une carte."
+  },
+  {
+   "id": "fr-prog-37962acba4",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème C - Grandeurs et mesures : Comprendre l’effet de quelques transformations sur les figures géométriques",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser des transformations pour calculer des grandeurs géométriques."
+  },
+  {
+   "id": "fr-prog-38acc5974d",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème C - Grandeurs et mesures : Comprendre l’effet de quelques transformations sur les figures géométriques",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Faire le lien entre la proportionnalité et certaines configurations ou transformations géométriques (agrandissement réduction, triangles semblables, homothéties)."
+  },
+  {
+   "id": "fr-prog-f6088cac7a",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème D - Espace et géométrie",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Représenter l’espace."
+  },
+  {
+   "id": "fr-prog-63c2086604",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème D - Espace et géométrie",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser les notions de géométrie plane pour démontrer."
+  },
+  {
+   "id": "fr-prog-891b6c7cc9",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème D - Espace et géométrie : Représenter l’espace",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "(Se) repérer sur une droite graduée, dans le plan muni d'un repère orthogonal, dans un parallélépipède rectangle, sur une sphère."
+  },
+  {
+   "id": "fr-prog-3309cbd5f6",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème D - Espace et géométrie : Représenter l’espace",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Reconnaître des solides (pavé droit, cube, prisme, cylindre, pyramide, cône, boule)."
+  },
+  {
+   "id": "fr-prog-99f25c071e",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème D - Espace et géométrie : Représenter l’espace",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Construire et mettre en relation des représentations de ces solides (vues en perspective cavalière, de face, de dessus, sections planes, patrons, etc.)."
+  },
+  {
+   "id": "fr-prog-60982ec014",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème D - Espace et géométrie : Représenter l’espace",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Utiliser un logiciel de géométrie dynamique pour représenter des solides."
+  },
+  {
+   "id": "fr-prog-3ae98cb1d6",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème D - Espace et géométrie : Utiliser les notions de géométrie plane pour démontrer",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Mettre en œuvre ou écrire un protocole de construction d’une figure géométrique."
+  },
+  {
+   "id": "fr-prog-6393362d5d",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème D - Espace et géométrie : Utiliser les notions de géométrie plane pour démontrer",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Faire le lien entre les cas d’égalité des triangles et la construction d’un triangle à partir de la donnée de longueurs des côtés et/ou de mesures d’angles."
+  },
+  {
+   "id": "fr-prog-6b6efd9fa3",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème D - Espace et géométrie : Utiliser les notions de géométrie plane pour démontrer",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Comprendre l’effet d’une translation, d’une symétrie (axiale et centrale), d’une rotation, d’une homothétie sur une figure."
+  },
+  {
+   "id": "fr-prog-bbeabceee7",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème D - Espace et géométrie : Utiliser les notions de géométrie plane pour démontrer",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Mobiliser les connaissances des figures, des configurations et des transformations au programme pour déterminer des grandeurs géométriques."
+  },
+  {
+   "id": "fr-prog-1a7bc3eb02",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème D - Espace et géométrie : Utiliser les notions de géométrie plane pour démontrer",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Mener des raisonnements et s’initier à la démonstration en utilisant les propriétés des figures, des configurations et des transformations."
+  },
+  {
+   "id": "fr-prog-7c5cd306a2",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème E - Algorithmique et programmation",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Écrire, mettre au point et exécuter un programme simple."
+  },
+  {
+   "id": "fr-prog-1ed6167a3c",
+   "code": "",
+   "subject": "Mathematics",
+   "strand": "Thème E - Algorithmique et programmation : Écrire, mettre au point, exécuter un programme",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné."
+  },
+  {
+   "id": "fr-prog-21809747aa",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Qu’est-ce que la matière ?",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Identifier les trois états de la matière et observer des changements d’états."
+  },
+  {
+   "id": "fr-prog-813344d256",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Qu’est-ce que la matière ?",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Identifier un changement d’état de l’eau dans un phénomène de la vie quotidienne."
+  },
+  {
+   "id": "fr-prog-afa2088775",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Qu’est-ce que la matière ? : Identifier les trois états de la matière et observer des changements d’états ; Identifier un changement d’état de l’eau dans un phénomène de la vie quotidienne",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Comparer et mesurer la température, le volume, la masse de l’eau à l’état liquide et à l’état solide."
+  },
+  {
+   "id": "fr-prog-bbb3f510b2",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Qu’est-ce que la matière ? : Identifier les trois états de la matière et observer des changements d’états ; Identifier un changement d’état de l’eau dans un phénomène de la vie quotidienne",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Reconnaître les états de l’eau et leur manifestation dans divers phénomènes naturels."
+  },
+  {
+   "id": "fr-prog-44be6ec02f",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Qu’est-ce que la matière ? : Identifier les trois états de la matière et observer des changements d’états ; Identifier un changement d’état de l’eau dans un phénomène de la vie quotidienne",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Mettre en œuvre des expériences simples impliquant l’eau et/ou l’air."
+  },
+  {
+   "id": "fr-prog-f1488efcaf",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Comment reconnaître le monde vivant ?",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Connaître des caractéristiques du monde vivant, ses interactions, sa diversité."
+  },
+  {
+   "id": "fr-prog-92edb15036",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Comment reconnaître le monde vivant ?",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Reconnaître des comportements favorables à sa santé."
+  },
+  {
+   "id": "fr-prog-a52af5dbda",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Comment reconnaître le monde vivant ? : Connaître des caractéristiques du monde vivant, ses interactions, sa diversité",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Identifier ce qui est animal, végétal, minéral ou élaboré par des êtres vivants."
+  },
+  {
+   "id": "fr-prog-a558f2f96f",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Comment reconnaître le monde vivant ? : Connaître des caractéristiques du monde vivant, ses interactions, sa diversité",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Identifier les interactions des êtres vivants entre eux et avec leur milieu"
+  },
+  {
+   "id": "fr-prog-56665b0e18",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Comment reconnaître le monde vivant ? : Connaître des caractéristiques du monde vivant, ses interactions, sa diversité",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Identifier quelques interactions dans l’école."
+  },
+  {
+   "id": "fr-prog-53b49ddec4",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Comment reconnaître le monde vivant ? : Reconnaître des comportements favorables à sa santé",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Repérer les éléments permettant la réalisation d’un mouvement corporel."
+  },
+  {
+   "id": "fr-prog-b27a8b2cc6",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Comment reconnaître le monde vivant ? : Reconnaître des comportements favorables à sa santé",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Mesurer et observer la croissance de son corps."
+  },
+  {
+   "id": "fr-prog-b35132a86a",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Comment reconnaître le monde vivant ? : Reconnaître des comportements favorables à sa santé",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Mettre en œuvre et apprécier quelques règles d’hygiène de vie : variété alimentaire, activité physique, capacité à se relaxer et mise en relation de son âge et de ses besoins en sommeil, habitudes quotidiennes de propreté (dents, mains, corps)."
+  },
+  {
+   "id": "fr-prog-eb3cae7111",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Les objets techniques. Qu’est-ce que c’est ? À quels besoins répondent-ils ? Comment fonctionnent-ils ?",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Comprendre la fonction et le fonctionnement d’objets fabriqués."
+  },
+  {
+   "id": "fr-prog-e97e1ea466",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Les objets techniques. Qu’est-ce que c’est ? À quels besoins répondent-ils ? Comment fonctionnent-ils ?",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Réaliser quelques objets et circuits électriques simples, en respectant des règles élémentaires de sécurité."
+  },
+  {
+   "id": "fr-prog-4f1f5f7be6",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Les objets techniques. Qu’est-ce que c’est ? À quels besoins répondent-ils ? Comment fonctionnent-ils ?",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Commencer à s’approprier un environnement numérique."
+  },
+  {
+   "id": "fr-prog-22dbf094a9",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Les objets techniques. Qu’est-ce que c’est ? À quels besoins répondent-ils ? Comment fonctionnent-ils ? : Comprendre la fonction et le fonctionnement d’objets fabriqués",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Observer et utiliser des objets techniques et identifier leur fonction."
+  },
+  {
+   "id": "fr-prog-34cccb69a8",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Les objets techniques. Qu’est-ce que c’est ? À quels besoins répondent-ils ? Comment fonctionnent-ils ? : Comprendre la fonction et le fonctionnement d’objets fabriqués",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Identifier des activités de la vie quotidienne ou professionnelle faisant appel à des outils et objets techniques."
+  },
+  {
+   "id": "fr-prog-839b1b86f0",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Les objets techniques. Qu’est-ce que c’est ? À quels besoins répondent-ils ? Comment fonctionnent-ils ? : Réaliser quelques objets et circuits électriques simples, en respectant des règles élémentaires de sécurité",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Réaliser des objets techniques par association d’éléments existants en suivant un schéma de montage."
+  },
+  {
+   "id": "fr-prog-491e65cf24",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Les objets techniques. Qu’est-ce que c’est ? À quels besoins répondent-ils ? Comment fonctionnent-ils ? : Réaliser quelques objets et circuits électriques simples, en respectant des règles élémentaires de sécurité",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Identifier les propriétés de la matière vis-à-vis du courant électrique."
+  },
+  {
+   "id": "fr-prog-a20dde41b1",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Les objets techniques. Qu’est-ce que c’est ? À quels besoins répondent-ils ? Comment fonctionnent-ils ? : Réaliser quelques objets et circuits électriques simples, en respectant des règles élémentaires de sécurité",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Différencier des objets selon qu’ils sont alimentés avec des piles ou avec le courant du secteur."
+  },
+  {
+   "id": "fr-prog-609f5b345b",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Les objets techniques. Qu’est-ce que c’est ? À quels besoins répondent-ils ? Comment fonctionnent-ils ? : Commencer à s’approprier un environnement numérique",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Décrire l’architecture simple d’un dispositif informatique."
+  },
+  {
+   "id": "fr-prog-035eb71df8",
+   "code": "",
+   "subject": "Science",
+   "strand": "Questionner le monde du vivant, de la matière et des objets : Les objets techniques. Qu’est-ce que c’est ? À quels besoins répondent-ils ? Comment fonctionnent-ils ? : Commencer à s’approprier un environnement numérique",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Avoir acquis une familiarisation suffisante avec le traitement de texte et en faire un usage rationnel (en lien avec le français)."
+  },
+  {
+   "id": "fr-prog-7753d2cb76",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matière, mouvement, énergie, information",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Décrire les états et la constitution de la matière à l’échelle macroscopique."
+  },
+  {
+   "id": "fr-prog-0800498933",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matière, mouvement, énergie, information",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Observer et décrire différents types de mouvements."
+  },
+  {
+   "id": "fr-prog-eeb04c66dd",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matière, mouvement, énergie, information",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Identifier différentes ressources en énergie et connaître quelques conversions d’énergie."
+  },
+  {
+   "id": "fr-prog-3463815655",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matière, mouvement, énergie, information",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Identifier un signal et une information."
+  },
+  {
+   "id": "fr-prog-ac5567ed75",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matière, mouvement, énergie, information : Décrire les états et la constitution de la matière à l’échelle macroscopique",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Mettre en œuvre des observations et des expériences pour caractériser un échantillon de matière."
+  },
+  {
+   "id": "fr-prog-e996bf0932",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matière, mouvement, énergie, information : Décrire les états et la constitution de la matière à l’échelle macroscopique",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Identifier à partir de ressources documentaires les différents constituants d’un mélange."
+  },
+  {
+   "id": "fr-prog-eb1f75ed09",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matière, mouvement, énergie, information : Décrire les états et la constitution de la matière à l’échelle macroscopique",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Mettre en œuvre un protocole de séparation de constituants d’un mélange."
+  },
+  {
+   "id": "fr-prog-bdd1a2b4c4",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matière, mouvement, énergie, information : Observer et décrire différents types de mouvements",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Décrire un mouvement et identifier les différences entre mouvements circulaire ou rectiligne."
+  },
+  {
+   "id": "fr-prog-304730840c",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matière, mouvement, énergie, information : Observer et décrire différents types de mouvements",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Élaborer et mettre en œuvre un protocole pour appréhender la notion de mouvement et de mesure de la valeur de la vitesse d’un objet."
+  },
+  {
+   "id": "fr-prog-551d1ba0ca",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matière, mouvement, énergie, information : Identifier différentes ressources en énergie et connaître quelques conversions d’énergie",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Identifier des formes d’énergie et des ressources en énergie."
+  },
+  {
+   "id": "fr-prog-54fcefc31b",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matière, mouvement, énergie, information : Identifier différentes ressources en énergie et connaître quelques conversions d’énergie",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Reconnaître les situations où l’énergie est stockée, transformée, utilisée. La fabrication et le fonctionnement d’un objet technique nécessitent de l’énergie."
+  },
+  {
+   "id": "fr-prog-762480e9c6",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matière, mouvement, énergie, information : Identifier différentes ressources en énergie et connaître quelques conversions d’énergie",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Identifier quelques éléments d’une chaîne d’énergie domestique simple."
+  },
+  {
+   "id": "fr-prog-285e5140c5",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matière, mouvement, énergie, information : Identifier différentes ressources en énergie et connaître quelques conversions d’énergie",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Identifier quelques-uns des besoins en énergie de l’être humain pour le fonctionnement du corps et pour la vie quotidienne (se chauffer, se déplacer, s’éclairer…)"
+  },
+  {
+   "id": "fr-prog-1d7f11c6ca",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matière, mouvement, énergie, information : Identifier un signal et une information",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Identifier différents signaux (sonores, lumineux, radio…)."
+  },
+  {
+   "id": "fr-prog-54e311b2b5",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Classer les organismes, exploiter les liens de parenté pour comprendre et expliquer l’évolution des organismes."
+  },
+  {
+   "id": "fr-prog-3705aade99",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Expliquer les besoins variables en aliments de l’être humain ; l’origine et les techniques mises en œuvre pour transformer et conserver les aliments."
+  },
+  {
+   "id": "fr-prog-73f0d51a93",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Décrire comment les êtres vivants se développent et deviennent aptes à se reproduire."
+  },
+  {
+   "id": "fr-prog-b1cab0d82b",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Mettre en évidence la place et l’interdépendance de différents êtres vivants dans un réseau trophique."
+  },
+  {
+   "id": "fr-prog-78ed9fa8de",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent : Classer les organismes, exploiter les liens de parenté pour comprendre et expliquer l’évolution des organismes : Unité, diversité des organismes vivants",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Reconnaître une cellule"
+  },
+  {
+   "id": "fr-prog-e2b9343cc5",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent : Classer les organismes, exploiter les liens de parenté pour comprendre et expliquer l’évolution des organismes : Unité, diversité des organismes vivants",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Utiliser différents critères pour classer les êtres vivants ; identifier des liens de parenté entre des organismes."
+  },
+  {
+   "id": "fr-prog-8344cda72d",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent : Classer les organismes, exploiter les liens de parenté pour comprendre et expliquer l’évolution des organismes : Unité, diversité des organismes vivants",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Identifier les changements des peuplements de la Terre au cours du temps."
+  },
+  {
+   "id": "fr-prog-966e20cbdf",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent : Expliquer les besoins variables en aliments de l’être humain ; l’origine et les techniques mises en œuvre pour transformer et conserver les aliments : Les fonctions de nutrition",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Établir une relation entre l’activité, l’âge, les conditions de l’environnement et les besoins de l’organisme."
+  },
+  {
+   "id": "fr-prog-671bfe9f61",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent : Expliquer les besoins variables en aliments de l’être humain ; l’origine et les techniques mises en œuvre pour transformer et conserver les aliments : Les fonctions de nutrition",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Relier l’approvisionnement des organes aux fonctions de nutrition (digestion, respiration, circulation)."
+  },
+  {
+   "id": "fr-prog-3c87d68284",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent : Expliquer les besoins variables en aliments de l’être humain ; l’origine et les techniques mises en œuvre pour transformer et conserver les aliments : Les fonctions de nutrition",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Mettre en évidence la place des microorganismes dans la production et la conservation des aliments."
+  },
+  {
+   "id": "fr-prog-ebddc6264b",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent : Expliquer les besoins variables en aliments de l’être humain ; l’origine et les techniques mises en œuvre pour transformer et conserver les aliments : Les fonctions de nutrition",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Mettre en relation les paramètres physico-chimiques lors de la conservation des aliments et la limitation de la prolifération de microorganismes pathogènes."
+  },
+  {
+   "id": "fr-prog-d0af9de144",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent : Décrire comment les êtres vivants se développent et deviennent aptes à se reproduire",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Identifier et caractériser les modifications subies par un organisme vivant (naissance, croissance, capacité à se reproduire, vieillissement, mort) au cours de sa vie."
+  },
+  {
+   "id": "fr-prog-6c3c75de85",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent : Décrire comment les êtres vivants se développent et deviennent aptes à se reproduire",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Décrire et identifier les changements du corps au moment de la puberté."
+  },
+  {
+   "id": "fr-prog-247f50813d",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent : Mettre en évidence l’interdépendance des différents êtres vivants dans un réseau trophique",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Découvrir que tout être vivant produit sa matière à partir de celle qu’il prélève."
+  },
+  {
+   "id": "fr-prog-777f76973f",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent : Mettre en évidence l’interdépendance des différents êtres vivants dans un réseau trophique",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Relier la production de matière par les organismes chlorophylliens et leurs besoins."
+  },
+  {
+   "id": "fr-prog-0c79c4a2bb",
+   "code": "",
+   "subject": "Science",
+   "strand": "Le vivant, sa diversité et les fonctions qui le caractérisent : Mettre en évidence l’interdépendance des différents êtres vivants dans un réseau trophique",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Relier la production de matière par les animaux et leur consommation de nourriture provenant d’autres êtres vivants."
+  },
+  {
+   "id": "fr-prog-4398f979a9",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matériaux et objets techniques",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Identifier les principales évolutions du besoin et des objets."
+  },
+  {
+   "id": "fr-prog-40501b15ab",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matériaux et objets techniques",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Décrire le fonctionnement d’objets techniques, leurs fonctions et leurs constitutions."
+  },
+  {
+   "id": "fr-prog-20cbc40f83",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matériaux et objets techniques",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Identifier les principales familles de matériaux."
+  },
+  {
+   "id": "fr-prog-7299815737",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matériaux et objets techniques",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Concevoir et produire tout ou partie d’un objet technique en équipe pour traduire une solution technologique répondant à un besoin."
+  },
+  {
+   "id": "fr-prog-25a1567c1a",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matériaux et objets techniques",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Repérer et comprendre la communication et la gestion de l'information."
+  },
+  {
+   "id": "fr-prog-aba97fd242",
+   "code": "",
+   "subject": "Science",
+   "strand": "Matériaux et objets techniques : Identifier les principales évolutions du besoin et des objets",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Repérer les évolutions d’un objet dans différents contextes (historique, économique, culturel)."
+  },
+  {
+   "id": "fr-prog-f8936bf8fd",
+   "code": "",
+   "subject": "Science",
+   "strand": "La planète Terre. Les êtres vivants dans leur environnement",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Situer la Terre dans le système solaire et caractériser les conditions de la vie terrestre."
+  },
+  {
+   "id": "fr-prog-eca24b51cd",
+   "code": "",
+   "subject": "Science",
+   "strand": "La planète Terre. Les êtres vivants dans leur environnement",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Identifier des enjeux liés à l’environnement."
+  },
+  {
+   "id": "fr-prog-a2558b8bf3",
+   "code": "",
+   "subject": "Science",
+   "strand": "La planète Terre. Les êtres vivants dans leur environnement : Situer la Terre dans le système solaire et caractériser les conditions de la vie terrestre",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Situer la Terre dans le système solaire."
+  },
+  {
+   "id": "fr-prog-300a40e18c",
+   "code": "",
+   "subject": "Science",
+   "strand": "La planète Terre. Les êtres vivants dans leur environnement : Situer la Terre dans le système solaire et caractériser les conditions de la vie terrestre",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Caractériser les conditions de vie sur Terre (atmosphère, température, présence d’eau liquide)."
+  },
+  {
+   "id": "fr-prog-eb5507cc71",
+   "code": "",
+   "subject": "Science",
+   "strand": "La planète Terre. Les êtres vivants dans leur environnement : Situer la Terre dans le système solaire et caractériser les conditions de la vie terrestre",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Décrire les mouvements de la Terre (rotation sur elle-même et alternance jour-nuit, autour du Soleil et cycle des saisons)."
+  },
+  {
+   "id": "fr-prog-3ede7b5d44",
+   "code": "",
+   "subject": "Science",
+   "strand": "La planète Terre. Les êtres vivants dans leur environnement : Situer la Terre dans le système solaire et caractériser les conditions de la vie terrestre",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Identifier les composantes biologiques et géologiques d’un paysage."
+  },
+  {
+   "id": "fr-prog-cf862dbcaf",
+   "code": "",
+   "subject": "Science",
+   "strand": "La planète Terre. Les êtres vivants dans leur environnement : Situer la Terre dans le système solaire et caractériser les conditions de la vie terrestre",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Relier certains phénomènes naturels (tempêtes, inondations, tremblements de terre) à des risques pour les populations."
+  },
+  {
+   "id": "fr-prog-92477f78aa",
+   "code": "",
+   "subject": "Science",
+   "strand": "La planète Terre. Les êtres vivants dans leur environnement : Identifier des enjeux liés à l’environnement : Répartition des êtres vivants et peuplement des milieux",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Décrire un milieu de vie dans ses diverses composantes."
+  },
+  {
+   "id": "fr-prog-537e131d7b",
+   "code": "",
+   "subject": "Science",
+   "strand": "La planète Terre. Les êtres vivants dans leur environnement : Identifier des enjeux liés à l’environnement : Répartition des êtres vivants et peuplement des milieux",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Relier le peuplement d’un milieu et les conditions de vie."
+  },
+  {
+   "id": "fr-prog-d33c0fd00c",
+   "code": "",
+   "subject": "Science",
+   "strand": "La planète Terre. Les êtres vivants dans leur environnement : Identifier des enjeux liés à l’environnement : Répartition des êtres vivants et peuplement des milieux",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Identifier la nature des interactions entre les êtres vivants et leur importance dans le peuplement des milieux."
+  },
+  {
+   "id": "fr-prog-e079499e14",
+   "code": "",
+   "subject": "Science",
+   "strand": "La planète Terre. Les êtres vivants dans leur environnement : Identifier des enjeux liés à l’environnement : Répartition des êtres vivants et peuplement des milieux",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Identifier quelques impacts humains dans un environnement (comportements, aménagements, impacts de certaines technologies...)."
+  },
+  {
+   "id": "fr-prog-5e3b94f895",
+   "code": "",
+   "subject": "Science",
+   "strand": "La planète Terre. Les êtres vivants dans leur environnement : Identifier des enjeux liés à l’environnement : Répartition des êtres vivants et peuplement des milieux",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Suivre et décrire le devenir de quelques matériaux de l’environnement proche."
+  },
+  {
+   "id": "fr-prog-2c96a40063",
+   "code": "",
+   "subject": "Science",
+   "strand": "La planète Terre. Les êtres vivants dans leur environnement : Identifier des enjeux liés à l’environnement : Répartition des êtres vivants et peuplement des milieux",
+   "ages": [
+    10,
+    11
+   ],
+   "text": "Relier les besoins de l’être humain, l'exploitation des ressources naturelles et les impacts à prévoir et gérer (risques, rejets, valorisations, épuisement des stocks)."
+  },
+  {
+   "id": "fr-prog-3567f30015",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière.",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Décrire la constitution et les états de la matière"
+  },
+  {
+   "id": "fr-prog-db19e63dce",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière.",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Décrire et expliquer des transformations chimiques"
+  },
+  {
+   "id": "fr-prog-6b2182ec31",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière.",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Décrire l’organisation de la matière dans l’Univers"
+  },
+  {
+   "id": "fr-prog-d02dab5e42",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire la constitution et les états de la matière",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Caractériser les différents états de la matière (solide, liquide et gaz)."
+  },
+  {
+   "id": "fr-prog-6c3165d64b",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire la constitution et les états de la matière",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Proposer et mettre en œuvre un protocole expérimental pour étudier les propriétés des changements d’état."
+  },
+  {
+   "id": "fr-prog-910a7e9b0f",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire la constitution et les états de la matière",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Caractériser les différents changements d’état d’un corps pur."
+  },
+  {
+   "id": "fr-prog-8e1219a162",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire la constitution et les états de la matière",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Interpréter les changements d’état au niveau microscopique."
+  },
+  {
+   "id": "fr-prog-f28572ab59",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire la constitution et les états de la matière",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Proposer et mettre en œuvre un protocole expérimental pour déterminer une masse volumique d’un liquide ou d’un solide."
+  },
+  {
+   "id": "fr-prog-386bb5a5e7",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire la constitution et les états de la matière",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Exploiter des mesures de masse volumique pour différencier des espèces chimiques."
+  },
+  {
+   "id": "fr-prog-1669fa96f6",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire la constitution et les états de la matière",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Concevoir et réaliser des expériences pour caractériser des mélanges."
+  },
+  {
+   "id": "fr-prog-80e0a69104",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire la constitution et les états de la matière",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Estimer expérimentalement une valeur de solubilité dans l’eau."
+  },
+  {
+   "id": "fr-prog-b6733d02f8",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire et expliquer des transformations chimiques",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Mettre en œuvre des tests caractéristiques d’espèces chimiques à partir d’une banque fournie."
+  },
+  {
+   "id": "fr-prog-ccd4f085df",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire et expliquer des transformations chimiques",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Identifier expérimentalement une transformation chimique."
+  },
+  {
+   "id": "fr-prog-952168673f",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire et expliquer des transformations chimiques",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Distinguer transformation chimique et mélange, transformation chimique et transformation physique."
+  },
+  {
+   "id": "fr-prog-09fa3cad5c",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire et expliquer des transformations chimiques",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Interpréter une transformation chimique comme une redistribution des atomes."
+  },
+  {
+   "id": "fr-prog-fb8d7e2a0c",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire et expliquer des transformations chimiques",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Utiliser une équation de réaction chimique fournie pour décrire une transformation chimique observée."
+  },
+  {
+   "id": "fr-prog-6ef4d12807",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire et expliquer des transformations chimiques",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Associer leurs symboles aux éléments à l’aide de la classification périodique."
+  },
+  {
+   "id": "fr-prog-f88f372946",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire et expliquer des transformations chimiques",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Interpréter une formule chimique en termes atomiques."
+  },
+  {
+   "id": "fr-prog-7b567c1b66",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire et expliquer des transformations chimiques : Propriétés de quelques transformations chimiques",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Identifier le caractère acide ou basique d’une solution par mesure de pH."
+  },
+  {
+   "id": "fr-prog-b159e70caf",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire et expliquer des transformations chimiques : Propriétés de quelques transformations chimiques",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Associer le caractère acide ou basique à la présence d’ions H⁺ et OH⁻."
+  },
+  {
+   "id": "fr-prog-c9e2639f4e",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire et expliquer des transformations chimiques : Propriétés de quelques transformations chimiques",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Identifier les gaz à effet de serre produits lors de transformations chimiques."
+  },
+  {
+   "id": "fr-prog-87de9c0fa7",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire l’organisation de la matière dans l’Univers",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Décrire la structure de l’Univers et du système solaire."
+  },
+  {
+   "id": "fr-prog-6197486acd",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire l’organisation de la matière dans l’Univers",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Aborder les différentes unités de distance et savoir les convertir : du kilomètre à l’année-lumière."
+  },
+  {
+   "id": "fr-prog-ca93d25525",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Organisation et transformations de la matière. : Décrire l’organisation de la matière dans l’Univers",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Comparer les ressources terrestres de certains éléments."
+  },
+  {
+   "id": "fr-prog-953c84f5a5",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Mouvement et interactions",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Caractériser un mouvement."
+  },
+  {
+   "id": "fr-prog-e6483ac0b7",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Mouvement et interactions",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Modéliser une action exercée sur un objet par une force caractérisée par une direction, un sens et une valeur."
+  },
+  {
+   "id": "fr-prog-b9a4f9203c",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Mouvement et interactions : Caractériser un mouvement",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Caractériser le mouvement d’un objet."
+  },
+  {
+   "id": "fr-prog-8bff1357b4",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Mouvement et interactions : Caractériser un mouvement",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Utiliser la relation liant vitesse, distance et durée dans le cas d’un mouvement uniforme."
+  },
+  {
+   "id": "fr-prog-10d8855877",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Mouvement et interactions : Modéliser une action exercée sur un objet par une force caractérisée par une direction, un sens et une valeur",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Identifier les actions mises en jeu (de contact ou à distance) et les modéliser par des forces."
+  },
+  {
+   "id": "fr-prog-53a234bb51",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Mouvement et interactions : Modéliser une action exercée sur un objet par une force caractérisée par une direction, un sens et une valeur",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Exploiter l’expression littérale scalaire de la loi de gravitation universelle, la loi étant fournie."
+  },
+  {
+   "id": "fr-prog-e0d500b8a2",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : L’énergie, ses transferts et ses conversions",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Identifier les sources, les transferts, les conversions et les formes d’énergie."
+  },
+  {
+   "id": "fr-prog-953fd96ebc",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : L’énergie, ses transferts et ses conversions",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Utiliser la conservation de l’énergie."
+  },
+  {
+   "id": "fr-prog-4f352967d4",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : L’énergie, ses transferts et ses conversions",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Réaliser des circuits électriques simples et exploiter les lois de l’électricité."
+  },
+  {
+   "id": "fr-prog-cebba8ec72",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : L’énergie, ses transferts et ses conversions : Identifier les sources, les transferts, les conversions et les formes d’énergie ; Utiliser la conservation de l’énergie",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Identifier les différentes formes d’énergie."
+  },
+  {
+   "id": "fr-prog-0046ad7476",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : L’énergie, ses transferts et ses conversions : Identifier les sources, les transferts, les conversions et les formes d’énergie ; Utiliser la conservation de l’énergie",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Identifier un dispositif de conversion d’énergie dont le fonctionnement s’accompagne d’une émission de dioxyde de carbone."
+  },
+  {
+   "id": "fr-prog-a87f24f226",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : L’énergie, ses transferts et ses conversions : Identifier les sources, les transferts, les conversions et les formes d’énergie ; Utiliser la conservation de l’énergie",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Établir un bilan énergétique pour un système simple."
+  },
+  {
+   "id": "fr-prog-a0664544ad",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : L’énergie, ses transferts et ses conversions : Identifier les sources, les transferts, les conversions et les formes d’énergie ; Utiliser la conservation de l’énergie",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Analyser une situation où, pour un système donné, les valeurs des transferts d’énergie entrant et sortant sont différentes."
+  },
+  {
+   "id": "fr-prog-53f7d137f6",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : L’énergie, ses transferts et ses conversions : Identifier les sources, les transferts, les conversions et les formes d’énergie ; Utiliser la conservation de l’énergie",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Utiliser la relation liant puissance, énergie et durée."
+  },
+  {
+   "id": "fr-prog-fe6143dbbe",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : L’énergie, ses transferts et ses conversions : Identifier les sources, les transferts, les conversions et les formes d’énergie ; Utiliser la conservation de l’énergie",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Associer l’émission et l’absorption d’un rayonnement à un transfert d’énergie."
+  },
+  {
+   "id": "fr-prog-13a3329843",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : L’énergie, ses transferts et ses conversions : Réaliser des circuits électriques simples et exploiter les lois de l’électricité",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Élaborer et mettre en œuvre un protocole expérimental simple visant à réaliser un circuit électrique répondant à un cahier des charges ou à vérifier une loi de l’électricité."
+  },
+  {
+   "id": "fr-prog-9fe12bc963",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : L’énergie, ses transferts et ses conversions : Réaliser des circuits électriques simples et exploiter les lois de l’électricité",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Exploiter les lois de l’électricité."
+  },
+  {
+   "id": "fr-prog-e6d7c5e21c",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : L’énergie, ses transferts et ses conversions : Réaliser des circuits électriques simples et exploiter les lois de l’électricité",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Mettre en relation les lois de l’électricité et les règles de sécurité dans ce domaine."
+  },
+  {
+   "id": "fr-prog-5852258596",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : L’énergie, ses transferts et ses conversions : Réaliser des circuits électriques simples et exploiter les lois de l’électricité",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Conduire un calcul de consommation d’énergie électrique relatif à une situation de la vie courante."
+  },
+  {
+   "id": "fr-prog-e5f2d1348a",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : L’énergie, ses transferts et ses conversions : Réaliser des circuits électriques simples et exploiter les lois de l’électricité",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Relation liant l’énergie, la puissance électrique et la durée."
+  },
+  {
+   "id": "fr-prog-522bcf7e37",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Des signaux pour observer et communiquer",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Caractériser différents types de signaux (lumineux, sonores, radio…)."
+  },
+  {
+   "id": "fr-prog-f3ed595dff",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Des signaux pour observer et communiquer",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Utiliser les propriétés de ces signaux."
+  },
+  {
+   "id": "fr-prog-fb2a591913",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Des signaux pour observer et communiquer : Signaux lumineux",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Distinguer une source primaire (objet lumineux) d’un objet diffusant."
+  },
+  {
+   "id": "fr-prog-3cd5483c8e",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Des signaux pour observer et communiquer : Signaux lumineux",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Exploiter expérimentalement la propagation rectiligne de la lumière dans le vide et le modèle du rayon lumineux."
+  },
+  {
+   "id": "fr-prog-f16f9dd9ab",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Des signaux pour observer et communiquer : Signaux lumineux",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Utiliser l’unité « année-lumière » comme unité de distance."
+  },
+  {
+   "id": "fr-prog-9941ab4620",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Des signaux pour observer et communiquer : Signaux sonores",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Décrire les conditions de propagation d’un son."
+  },
+  {
+   "id": "fr-prog-a23b405307",
+   "code": "",
+   "subject": "Science",
+   "strand": "Physique-chimie : Des signaux pour observer et communiquer : Signaux sonores",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Relier la distance parcourue par un son à la durée de propagation."
+  },
+  {
+   "id": "fr-prog-35af327ccc",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : La planète Terre, l’environnement et l’action humaine",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Explorer et expliquer certains phénomènes géologiques liés au fonctionnement de la Terre."
+  },
+  {
+   "id": "fr-prog-cc2add17f2",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : La planète Terre, l’environnement et l’action humaine",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Explorer et expliquer certains éléments de météorologie et de climatologie."
+  },
+  {
+   "id": "fr-prog-0bc15bb9e1",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : La planète Terre, l’environnement et l’action humaine",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Identifier les principaux impacts de l’action humaine, bénéfices et risques, à la surface de la planète Terre."
+  },
+  {
+   "id": "fr-prog-ef8055a42c",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : La planète Terre, l’environnement et l’action humaine",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Envisager ou justifier des comportements responsables face à l’environnement et à la préservation des ressources limitées de la planète."
+  },
+  {
+   "id": "fr-prog-4d0d141fb3",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : La planète Terre, l’environnement et l’action humaine",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Expliquer quelques phénomènes géologiques à partir du contexte géodynamique global."
+  },
+  {
+   "id": "fr-prog-2218b9281b",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : La planète Terre, l’environnement et l’action humaine",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Expliquer quelques phénomènes météorologiques et climatiques."
+  },
+  {
+   "id": "fr-prog-e18c70c7b6",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : La planète Terre, l’environnement et l’action humaine",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Relier les connaissances scientifiques sur les risques naturels (ex. : séismes, cyclones, inondations) ainsi que ceux liés aux activités humaines (pollution de l’air et des mers, réchauffement climatique, montée du niveau des océans…) aux mesures de prévention, de protection, d’adaptation, ou d’atténuation."
+  },
+  {
+   "id": "fr-prog-4be2f81b05",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : La planète Terre, l’environnement et l’action humaine",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Caractériser quelques-uns des principaux enjeux de l’exploitation d’une ressource naturelle par l’être humain, en lien avec quelques grandes questions de société."
+  },
+  {
+   "id": "fr-prog-62257203eb",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : La planète Terre, l’environnement et l’action humaine",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Expliquer les choix en matière de gestion de ressources naturelles à différentes échelles."
+  },
+  {
+   "id": "fr-prog-7c6a2ec392",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : La planète Terre, l’environnement et l’action humaine",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Expliquer comment une activité humaine peut modifier l’organisation et le fonctionnement des écosystèmes en lien avec quelques questions environnementales globales."
+  },
+  {
+   "id": "fr-prog-b16eea2048",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : La planète Terre, l’environnement et l’action humaine",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Analyser les impacts engendrés par le rythme, la nature (bénéfices/nuisances), l’importance et la variabilité des actions de l’être humain sur l’environnement."
+  },
+  {
+   "id": "fr-prog-f65468dc6a",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le vivant et son évolution",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Expliquer l’organisation et le fonctionnement du monde vivant, sa dynamique à différentes échelles d’espace et de temps."
+  },
+  {
+   "id": "fr-prog-a0c6a23a82",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le vivant et son évolution",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Établir des relations de causalité entre différents faits pour expliquer : la nutrition des organismes ; la dynamique des populations ; la classification du vivant ; la biodiversité (diversité des espèces) ; la diversité génétique des individus ; l’évolution des êtres vivants."
+  },
+  {
+   "id": "fr-prog-8bc741fce0",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le vivant et son évolution",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Relier les besoins en nutriments et dioxygène des cellules animales et le rôle des systèmes de transport dans l’organisme."
+  },
+  {
+   "id": "fr-prog-d7aeb563ec",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le vivant et son évolution",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Relier les besoins des cellules d’une plante chlorophyllienne (CO₂, eau, sels minéraux et énergie lumineuse), les lieux de production ou de prélèvement de matière et de stockage et les systèmes de transport au sein de la plante."
+  },
+  {
+   "id": "fr-prog-30d97f1de6",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le vivant et son évolution",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Relier des éléments de biologie de la reproduction sexuée et asexuée des êtres vivants et l’influence du milieu sur la survie des individus, à la dynamique des populations."
+  },
+  {
+   "id": "fr-prog-84bc7de58c",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le vivant et son évolution",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Relier l’étude des relations de parenté entre les êtres vivants, et l’évolution."
+  },
+  {
+   "id": "fr-prog-d0d332383a",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le vivant et son évolution",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Expliquer sur quoi reposent la diversité et la stabilité génétique des individus."
+  },
+  {
+   "id": "fr-prog-608058e1f2",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le vivant et son évolution",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Expliquer les mécanismes à l’origine de la diversité et de la stabilité génétique des individus."
+  },
+  {
+   "id": "fr-prog-c9ec887ce6",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le vivant et son évolution",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Expliquer comment les phénotypes sont déterminés par les génotypes et par l’action de l’environnement."
+  },
+  {
+   "id": "fr-prog-de9a016c3b",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le vivant et son évolution",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Relier, comme des processus dynamiques, la diversité génétique et la biodiversité."
+  },
+  {
+   "id": "fr-prog-797799d1e7",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le vivant et son évolution",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Mettre en évidence des faits d’évolution des espèces et donner des arguments en faveur de quelques mécanismes de l’évolution."
+  },
+  {
+   "id": "fr-prog-2328fe1c2f",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le corps humain et la santé",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Expliquer quelques processus biologiques impliqués dans le fonctionnement de l’organisme humain, jusqu’au niveau moléculaire : activités musculaire, nerveuse, cardio-vasculaire et respiratoire, activité cérébrale, alimentation et digestion, relations avec le monde microbien, reproduction et sexualité."
+  },
+  {
+   "id": "fr-prog-28cd7e1f94",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le corps humain et la santé",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Relier la connaissance de ces processus biologiques aux enjeux liés aux comportements responsables individuels et collectifs en matière de santé."
+  },
+  {
+   "id": "fr-prog-7c26be69b5",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le corps humain et la santé",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Expliquer comment le système nerveux, le système respiratoire et le système cardiovasculaire interviennent lors d’un effort musculaire, en identifiant les capacités et les limites de l’organisme."
+  },
+  {
+   "id": "fr-prog-0108ebcaf1",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le corps humain et la santé",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Mettre en évidence le rôle du cerveau dans la réception et l’intégration d’informations multiples."
+  },
+  {
+   "id": "fr-prog-27f3317977",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le corps humain et la santé",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Relier quelques comportements à leurs effets sur le fonctionnement du système nerveux."
+  },
+  {
+   "id": "fr-prog-dd7d63fed8",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le corps humain et la santé",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Expliquer le devenir des aliments dans le tube digestif."
+  },
+  {
+   "id": "fr-prog-055fef96d2",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le corps humain et la santé",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Relier la nature des aliments et leurs apports qualitatifs et quantitatifs pour comprendre l’importance de l’alimentation pour l’organisme (besoins nutritionnels)."
+  },
+  {
+   "id": "fr-prog-a8e407b3fd",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le corps humain et la santé",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Relier le monde microbien hébergé par notre organisme et son fonctionnement."
+  },
+  {
+   "id": "fr-prog-bf45c65ec1",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le corps humain et la santé",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Expliquer les réactions qui permettent à l’organisme de se préserver des micro-organismes pathogènes."
+  },
+  {
+   "id": "fr-prog-c57d8e10c8",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le corps humain et la santé",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Relier ses connaissances aux politiques de prévention et de lutte contre la contamination et/ou l’infection."
+  },
+  {
+   "id": "fr-prog-bb29903558",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le corps humain et la santé",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Relier le fonctionnement des appareils reproducteurs à partir de la puberté aux principes de la maîtrise de la reproduction."
+  },
+  {
+   "id": "fr-prog-a7230a80df",
+   "code": "",
+   "subject": "Science",
+   "strand": "SVT : Le corps humain et la santé",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Expliquer sur quoi reposent les comportements responsables dans le domaine de la sexualité : fertilité, grossesse, respect de l’autre, choix raisonné de la procréation, contraception, prévention des infections sexuellement transmissibles."
+  },
+  {
+   "id": "fr-prog-e8f459cd5e",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Design, innovation et créativité",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Imaginer des solutions en réponse aux besoins, matérialiser des idées en intégrant une dimension design."
+  },
+  {
+   "id": "fr-prog-b90bf57939",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Design, innovation et créativité",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Réaliser, de manière collaborative, le prototype d’un objet communicant."
+  },
+  {
+   "id": "fr-prog-c71103d9fe",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Design, innovation et créativité : Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Identifier un besoin (biens matériels ou services) et énoncer un problème technique ; identifier les conditions, contraintes et ressources correspondantes dans une logique d’écoconception, qualifier et quantifier simplement les performances d’un objet technique existant ou à créer."
+  },
+  {
+   "id": "fr-prog-d439f062ef",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Design, innovation et créativité : Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Imaginer, synthétiser et formaliser une procédure, un protocole."
+  },
+  {
+   "id": "fr-prog-913af29097",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Design, innovation et créativité : Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Participer à l’organisation de projets, la définition des rôles, la planification (se projeter et anticiper) et aux revues de projet."
+  },
+  {
+   "id": "fr-prog-1a463c0cc8",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Design, innovation et créativité : Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Imaginer des solutions pour produire des objets et des éléments de programmes informatiques en réponse au besoin."
+  },
+  {
+   "id": "fr-prog-b4400c725a",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Design, innovation et créativité : Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Organiser, structurer et stocker des ressources numériques."
+  },
+  {
+   "id": "fr-prog-62bfefab41",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Design, innovation et créativité : Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Présenter à l’oral et à l’aide de supports numériques multimédia des solutions techniques au moment des revues de projet."
+  },
+  {
+   "id": "fr-prog-f0ac09cd75",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Design, innovation et créativité : Réaliser, de manière collaborative, le prototype d’un objet communicant",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Réaliser, de manière collaborative, le prototype d’un objet pour valider une solution."
+  },
+  {
+   "id": "fr-prog-8e0de399be",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Les objets techniques, les services et les changements induits dans la société",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Comparer et commenter les évolutions des objets et systèmes."
+  },
+  {
+   "id": "fr-prog-a6443b61f8",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Les objets techniques, les services et les changements induits dans la société",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Exprimer sa pensée à l’aide d’outils de description adaptés."
+  },
+  {
+   "id": "fr-prog-1033f9b369",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Les objets techniques, les services et les changements induits dans la société",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Développer les bonnes pratiques de l’usage des objets communicants."
+  },
+  {
+   "id": "fr-prog-1417e657e2",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Les objets techniques, les services et les changements induits dans la société : Comparer et commenter les évolutions des objets et systèmes",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Regrouper des objets en familles et lignées."
+  },
+  {
+   "id": "fr-prog-4b678e9b6d",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Les objets techniques, les services et les changements induits dans la société : Comparer et commenter les évolutions des objets et systèmes",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Relier les évolutions technologiques aux inventions et innovations qui marquent des ruptures dans les solutions techniques."
+  },
+  {
+   "id": "fr-prog-7e701d5152",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Les objets techniques, les services et les changements induits dans la société : Comparer et commenter les évolutions des objets et systèmes",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Comparer et commenter les évolutions des objets en articulant différents points de vue : fonctionnel, structurel, environnemental (ressources disponibles, matériaux utilisés, bilan carbone, procédé de fabrication, recyclage…), technique, scientifique, social, historique, économique."
+  },
+  {
+   "id": "fr-prog-1283dc947a",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Les objets techniques, les services et les changements induits dans la société : Comparer et commenter les évolutions des objets et systèmes",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Élaborer un document qui synthétise ces comparaisons et ces commentaires."
+  },
+  {
+   "id": "fr-prog-7e29e1e0ba",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Les objets techniques, les services et les changements induits dans la société : Exprimer sa pensée à l’aide d’outils de description adaptés",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Exprimer sa pensée à l’aide d’outils de description adaptés : croquis, schémas, graphes, diagrammes, tableaux."
+  },
+  {
+   "id": "fr-prog-6676307f8f",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : Les objets techniques, les services et les changements induits dans la société : Exprimer sa pensée à l’aide d’outils de description adaptés",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Lire, utiliser et produire, à l’aide d’outils de représentation numérique, des choix de solutions sous forme de dessins ou de schémas."
+  },
+  {
+   "id": "fr-prog-f7f4a97e2f",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : La modélisation et la simulation des objets et systèmes techniques",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Analyser le fonctionnement et la structure d’un objet."
+  },
+  {
+   "id": "fr-prog-242bacad3c",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : La modélisation et la simulation des objets et systèmes techniques",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Utiliser une modélisation et simuler le comportement d’un objet."
+  },
+  {
+   "id": "fr-prog-da4644897d",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : La modélisation et la simulation des objets et systèmes techniques : Analyser le fonctionnement et la structure d’un objet",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Respecter une procédure de travail garantissant un résultat en respectant les règles de sécurité et d’utilisation des outils mis à disposition."
+  },
+  {
+   "id": "fr-prog-f951355d8d",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : La modélisation et la simulation des objets et systèmes techniques : Analyser le fonctionnement et la structure d’un objet",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Associer des solutions techniques à des fonctions."
+  },
+  {
+   "id": "fr-prog-d522383ba1",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : La modélisation et la simulation des objets et systèmes techniques : Analyser le fonctionnement et la structure d’un objet",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Analyser le fonctionnement et la structure d’un objet, identifier les entrées et sorties."
+  },
+  {
+   "id": "fr-prog-76ee07657f",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : La modélisation et la simulation des objets et systèmes techniques : Analyser le fonctionnement et la structure d’un objet",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Identifier le(s) matériau(x), les flux d’énergie et d’information sur un objet et décrire les transformations qui s’opèrent."
+  },
+  {
+   "id": "fr-prog-1b07ea88c5",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : La modélisation et la simulation des objets et systèmes techniques : Analyser le fonctionnement et la structure d’un objet",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Décrire, en utilisant les outils et langages de descriptions adaptés, le fonctionnement, la structure et le comportement des objets."
+  },
+  {
+   "id": "fr-prog-26f001700c",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : La modélisation et la simulation des objets et systèmes techniques : Analyser le fonctionnement et la structure d’un objet",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Mesurer des grandeurs de manière directe ou indirecte."
+  },
+  {
+   "id": "fr-prog-dcb6801637",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : La modélisation et la simulation des objets et systèmes techniques : Analyser le fonctionnement et la structure d’un objet",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Interpréter des résultats expérimentaux, en tirer une conclusion et la communiquer en argumentant."
+  },
+  {
+   "id": "fr-prog-fecd80eccd",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : La modélisation et la simulation des objets et systèmes techniques : Utiliser une modélisation et simuler le comportement d’un objet",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Utiliser une modélisation pour comprendre, formaliser, partager, construire, investiguer, prouver."
+  },
+  {
+   "id": "fr-prog-6a626ae4ca",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : La modélisation et la simulation des objets et systèmes techniques : Utiliser une modélisation et simuler le comportement d’un objet",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Simuler numériquement la structure et/ou le comportement d’un objet. Interpréter le comportement de l’objet technique et le communiquer en argumentant."
+  },
+  {
+   "id": "fr-prog-05fea61fd9",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : L’informatique et la programmation",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Comprendre le fonctionnement d’un réseau informatique."
+  },
+  {
+   "id": "fr-prog-00ceb0be7d",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : L’informatique et la programmation",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Écrire, mettre au point et exécuter un programme."
+  },
+  {
+   "id": "fr-prog-ff925df8d5",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : L’informatique et la programmation : Écrire, mettre au point et exécuter un programme",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Analyser le comportement attendu d’un système réel et décomposer le problème posé en sous-problèmes afin de structurer un programme de commande."
+  },
+  {
+   "id": "fr-prog-6475012b08",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : L’informatique et la programmation : Écrire, mettre au point et exécuter un programme",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Écrire, mettre au point (tester, corriger) et exécuter un programme commandant un système réel et vérifier le comportement attendu."
+  },
+  {
+   "id": "fr-prog-c7a047894c",
+   "code": "",
+   "subject": "Science",
+   "strand": "Technologie : L’informatique et la programmation : Écrire, mettre au point et exécuter un programme",
+   "ages": [
+    12,
+    13,
+    14
+   ],
+   "text": "Écrire un programme dans lequel des actions sont déclenchées par des événements extérieurs."
+  },
+  {
+   "id": "fr-prog-99bc59a27b",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Comprendre l’oral",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Comprendre des mots familiers et des expressions très courantes au sujet de soi, de sa famille et de l'environnement concret et immédiat, si les gens parlent lentement et distinctement."
+  },
+  {
+   "id": "fr-prog-c74f276367",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Comprendre l’oral",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Comprendre les consignes de classe."
+  },
+  {
+   "id": "fr-prog-abc1b3f8cc",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Comprendre l’oral",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Utiliser quelques mots familiers et quelques expressions très courantes."
+  },
+  {
+   "id": "fr-prog-5023528c5f",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Comprendre l’oral",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Suivre le fil d’une histoire très courte."
+  },
+  {
+   "id": "fr-prog-e0fca6261a",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Comprendre l’oral",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Suivre des instructions courtes et simples."
+  },
+  {
+   "id": "fr-prog-27c0af9c6a",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : S'exprimer oralement en continu",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Utiliser des expressions et des phrases simples pour se décrire, décrire le lieu d'habitation et les gens de l’entourage."
+  },
+  {
+   "id": "fr-prog-736ef5256c",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : S'exprimer oralement en continu",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Reproduire un modèle oral."
+  },
+  {
+   "id": "fr-prog-ac34860959",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : S'exprimer oralement en continu",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Utiliser des expressions courtes ou phrases proches des modèles rencontrés lors des apprentissages pour se décrire."
+  },
+  {
+   "id": "fr-prog-41cb9cd980",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : S'exprimer oralement en continu",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Lire à haute voix de manière expressive un texte bref."
+  },
+  {
+   "id": "fr-prog-a868f8e338",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : S'exprimer oralement en continu",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Raconter une histoire courte à partir d’images ou de modèles déjà rencontrés."
+  },
+  {
+   "id": "fr-prog-e82de72fac",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Prendre part à une conversation",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Poser des questions simples sur des sujets familiers ou sur ce dont on a immédiatement besoin, ainsi que répondre à de telles questions."
+  },
+  {
+   "id": "fr-prog-fce4eabf37",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Prendre part à une conversation",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Saluer."
+  },
+  {
+   "id": "fr-prog-468a5c17b0",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Prendre part à une conversation",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Se présenter."
+  },
+  {
+   "id": "fr-prog-6e03efc8e6",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Prendre part à une conversation",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Demander à quelqu’un de ses nouvelles et réagir, donner de ses nouvelles."
+  },
+  {
+   "id": "fr-prog-89f4e7eb1a",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Prendre part à une conversation",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Formuler des souhaits basiques."
+  },
+  {
+   "id": "fr-prog-e15792a603",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Prendre part à une conversation",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Utiliser des formules de politesse."
+  },
+  {
+   "id": "fr-prog-c7c7676916",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Prendre part à une conversation",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Répondre à des questions sur des sujets familiers."
+  },
+  {
+   "id": "fr-prog-5132818a92",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Prendre part à une conversation",
+   "ages": [
+    7,
+    8
+   ],
+   "text": "Épeler des mots et des noms familiers."
+  },
+  {
+   "id": "fr-prog-0e24f2d95f",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écouter et comprendre : Niveau A1 (niveau introductif ou de découverte)",
+   "ages": [
+    10
+   ],
+   "text": "L'élève est capable de comprendre des mots familiers et des expressions très courantes sur lui-même, sa famille et son environnement immédiat (notamment scolaire)."
+  },
+  {
+   "id": "fr-prog-747107f128",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écouter et comprendre : Niveau A2 (niveau intermédiaire)",
+   "ages": [
+    10
+   ],
+   "text": "L'élève est capable de comprendre une intervention brève si elle est claire et simple."
+  },
+  {
+   "id": "fr-prog-456ce7fa42",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écouter et comprendre",
+   "ages": [
+    10
+   ],
+   "text": "Comprendre l'ensemble des consignes utilisées en classe."
+  },
+  {
+   "id": "fr-prog-3fe362d4f9",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écouter et comprendre",
+   "ages": [
+    10
+   ],
+   "text": "Suivre les instructions données."
+  },
+  {
+   "id": "fr-prog-09dbb45161",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écouter et comprendre",
+   "ages": [
+    10
+   ],
+   "text": "Comprendre des mots familiers et des expressions courantes."
+  },
+  {
+   "id": "fr-prog-82f9bd9589",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écouter et comprendre",
+   "ages": [
+    10
+   ],
+   "text": "Suivre le fil d'une histoire simple (conte, légende, etc.)."
+  },
+  {
+   "id": "fr-prog-2dcd3c1028",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écouter et comprendre",
+   "ages": [
+    10
+   ],
+   "text": "Identifier le sujet d'un message oral de courte durée."
+  },
+  {
+   "id": "fr-prog-4e5f29b469",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écouter et comprendre",
+   "ages": [
+    10
+   ],
+   "text": "Comprendre et extraire l'information essentielle d'un message oral de courte durée."
+  },
+  {
+   "id": "fr-prog-f7e8afe234",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Lire et comprendre : Niveau A1 (niveau introductif ou de découverte)",
+   "ages": [
+    10
+   ],
+   "text": "L'élève est capable de comprendre des mots familiers et des phrases très simples."
+  },
+  {
+   "id": "fr-prog-98a47b4905",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Lire et comprendre : Niveau A2 (niveau intermédiaire)",
+   "ages": [
+    10
+   ],
+   "text": "L'élève est capable de comprendre des textes courts et simples."
+  },
+  {
+   "id": "fr-prog-3c97dba05b",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Lire et comprendre",
+   "ages": [
+    10
+   ],
+   "text": "Comprendre des textes courts et simples (consignes, correspondance, poésie, recette, texte informatif, texte de fiction, etc.) accompagnés d'un document visuel, en s'appuyant sur des éléments connus."
+  },
+  {
+   "id": "fr-prog-9bf6abd1e7",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Parler en continu : Niveau A1 (niveau introductif ou de découverte)",
+   "ages": [
+    10
+   ],
+   "text": "L'élève est capable d'utiliser des expressions et des phrases simples pour parler de lui et de son environnement immédiat."
+  },
+  {
+   "id": "fr-prog-fc35b7611e",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Parler en continu : Niveau A2 (niveau intermédiaire)",
+   "ages": [
+    10
+   ],
+   "text": "L'élève est capable de produire en termes simples des énoncés sur les gens et les choses."
+  },
+  {
+   "id": "fr-prog-3d6012952f",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Parler en continu",
+   "ages": [
+    10
+   ],
+   "text": "Reproduire un modèle oral (répéter, réciter, etc.)."
+  },
+  {
+   "id": "fr-prog-b88b5bb33b",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Parler en continu",
+   "ages": [
+    10
+   ],
+   "text": "Lire à haute voix et de manière expressive un texte bref."
+  },
+  {
+   "id": "fr-prog-e32900f11c",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Parler en continu",
+   "ages": [
+    10
+   ],
+   "text": "Se présenter oralement et présenter les autres."
+  },
+  {
+   "id": "fr-prog-f620541e8b",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Parler en continu",
+   "ages": [
+    10
+   ],
+   "text": "Décrire son environnement quotidien, des personnes et/ou des activités culturellement connotées."
+  },
+  {
+   "id": "fr-prog-70de1718b1",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Parler en continu",
+   "ages": [
+    10
+   ],
+   "text": "Raconter une histoire courte à l'aide de supports visuels."
+  },
+  {
+   "id": "fr-prog-c8f02fd259",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Parler en continu",
+   "ages": [
+    10
+   ],
+   "text": "Faire une brève annonce (date, anniversaire, invitation, etc.) en situant l'événement dans le temps et l'espace."
+  },
+  {
+   "id": "fr-prog-5c2a5f4ede",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écrire : Niveau A1 (niveau introductif ou de découverte)",
+   "ages": [
+    10
+   ],
+   "text": "L'élève est capable de copier un modèle écrit, d'écrire un court message et de renseigner un questionnaire simple."
+  },
+  {
+   "id": "fr-prog-72156c7aad",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écrire : Niveau A2 (niveau intermédiaire)",
+   "ages": [
+    10
+   ],
+   "text": "L'élève est capable de produire des énoncés simples et brefs."
+  },
+  {
+   "id": "fr-prog-241609991a",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écrire",
+   "ages": [
+    10
+   ],
+   "text": "Copier des mots isolés et des textes courts."
+  },
+  {
+   "id": "fr-prog-069e10ef9f",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écrire",
+   "ages": [
+    10
+   ],
+   "text": "Écrire sous la dictée des expressions connues."
+  },
+  {
+   "id": "fr-prog-39902d7f6c",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écrire",
+   "ages": [
+    10
+   ],
+   "text": "Renseigner un questionnaire."
+  },
+  {
+   "id": "fr-prog-3758b87d31",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écrire",
+   "ages": [
+    10
+   ],
+   "text": "Produire de manière autonome quelques phrases sur soi-même, les autres, des personnages réels ou imaginaires."
+  },
+  {
+   "id": "fr-prog-4689d0c34c",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écrire",
+   "ages": [
+    10
+   ],
+   "text": "Décrire des objets, des lieux."
+  },
+  {
+   "id": "fr-prog-1322169b5c",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écrire",
+   "ages": [
+    10
+   ],
+   "text": "Raconter succinctement des expériences vécues ou imaginées."
+  },
+  {
+   "id": "fr-prog-9d12f3984c",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Écrire",
+   "ages": [
+    10
+   ],
+   "text": "Rédiger un courrier court et simple, en référence à des modèles (message électronique, carte postale, lettre)."
+  },
+  {
+   "id": "fr-prog-f6d4768d7b",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Réagir et dialoguer : Niveau A1 (niveau introductif ou de découverte)",
+   "ages": [
+    10
+   ],
+   "text": "L'élève est capable de communiquer, de façon simple, à condition que l'interlocuteur soit disposé à répéter ou à reformuler ses phrases plus lentement et à l'aider à formuler ce qu'il essaie de dire."
+  },
+  {
+   "id": "fr-prog-8f7a9f14e5",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Réagir et dialoguer : Niveau A2 (niveau intermédiaire)",
+   "ages": [
+    10
+   ],
+   "text": "L'élève est capable d'interagir de façon simple et de reformuler son propos pour s'adapter à l'interlocuteur."
+  },
+  {
+   "id": "fr-prog-a704b700ba",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Réagir et dialoguer",
+   "ages": [
+    10
+   ],
+   "text": "Établir un contact social (saluer, se présenter, présenter quelqu'un, etc.)."
+  },
+  {
+   "id": "fr-prog-b9458a0754",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Réagir et dialoguer",
+   "ages": [
+    10
+   ],
+   "text": "Demander à quelqu'un de ses nouvelles et réagir en utilisant des formules de politesse."
+  },
+  {
+   "id": "fr-prog-2d0fffa70d",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Réagir et dialoguer",
+   "ages": [
+    10
+   ],
+   "text": "Dialoguer pour échanger / obtenir des renseignements (itinéraire, horaire, prix, etc.)."
+  },
+  {
+   "id": "fr-prog-4f29d46f06",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Réagir et dialoguer",
+   "ages": [
+    10
+   ],
+   "text": "Dialoguer sur des sujets familiers (école, loisirs, maison, etc.)."
+  },
+  {
+   "id": "fr-prog-bfc1b89d63",
+   "code": "",
+   "subject": "English",
+   "strand": "Activités langagières : Réagir et dialoguer",
+   "ages": [
+    10
+   ],
+   "text": "Réagir à des propositions, dans des situations de la vie courante (remercier, féliciter, présenter des excuses, accepter, refuser, etc.)."
+  },
+  {
+   "id": "fr-prog-ebf6e46415",
+   "code": "",
+   "subject": "English",
+   "strand": "Écouter et comprendre : Niveau A1",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Peut comprendre des mots familiers et des expressions courantes sur lui-même, sa famille et son environnement."
+  },
+  {
+   "id": "fr-prog-b3731401fd",
+   "code": "",
+   "subject": "English",
+   "strand": "Écouter et comprendre : Niveau A2",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Peut comprendre une intervention brève si elle est claire et simple."
+  },
+  {
+   "id": "fr-prog-8e3a6b0a30",
+   "code": "",
+   "subject": "English",
+   "strand": "Écouter et comprendre : Niveau B1",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Peut comprendre une information factuelle sur des sujets simples en distinguant l’idée générale et les points de détail, à condition que l’articulation soit claire et l’accent courant."
+  },
+  {
+   "id": "fr-prog-46f9622500",
+   "code": "",
+   "subject": "English",
+   "strand": "Écouter et comprendre",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Comprendre des textes oraux de genres différents : message en continu sur un point d’intérêt personnel ; grandes lignes d’un débat contradictoire ; déroulement et intrigue d’un récit de fiction simple."
+  },
+  {
+   "id": "fr-prog-c47d9de1e1",
+   "code": "",
+   "subject": "English",
+   "strand": "Écouter et comprendre",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Suivre une conversation d’une certaine longueur sur un sujet familier ou d’actualité."
+  },
+  {
+   "id": "fr-prog-2acd3eb54c",
+   "code": "",
+   "subject": "English",
+   "strand": "Écouter et comprendre",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Gérer une variété de supports oraux en vue de construire du sens, interpréter, problématiser."
+  },
+  {
+   "id": "fr-prog-6ba35e1c31",
+   "code": "",
+   "subject": "English",
+   "strand": "Lire : Niveau A1",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Peut comprendre des textes très courts et très simples, phrase par phrase, en relevant des noms, des mots familiers et des expressions très élémentaires et en relisant si nécessaire."
+  },
+  {
+   "id": "fr-prog-13181dd8fe",
+   "code": "",
+   "subject": "English",
+   "strand": "Lire : Niveau A2",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Peut comprendre de courts textes simples sur des sujets concrets courants avec une fréquence élevée de langue quotidienne."
+  },
+  {
+   "id": "fr-prog-5608c484dd",
+   "code": "",
+   "subject": "English",
+   "strand": "Lire : Niveau B1",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Peut lire des textes factuels directs sur des sujets relatifs à son domaine et à ses intérêts avec un niveau satisfaisant de compréhension."
+  },
+  {
+   "id": "fr-prog-4777274776",
+   "code": "",
+   "subject": "English",
+   "strand": "Lire",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Comprendre des textes écrits de genres différents."
+  },
+  {
+   "id": "fr-prog-a7ebfbb603",
+   "code": "",
+   "subject": "English",
+   "strand": "Lire",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Saisir la trame narrative d’un récit clairement structuré."
+  },
+  {
+   "id": "fr-prog-0d2f679620",
+   "code": "",
+   "subject": "English",
+   "strand": "Lire",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Trouver des informations dans un texte abordant une thématique connue."
+  },
+  {
+   "id": "fr-prog-51eb504451",
+   "code": "",
+   "subject": "English",
+   "strand": "Lire",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Gérer une variété de supports écrits, en vue de construire du sens, interpréter, problématiser."
+  },
+  {
+   "id": "fr-prog-4a063ff93f",
+   "code": "",
+   "subject": "English",
+   "strand": "Lire",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Traiter les informations, les mettre en relation pour poser un questionnement."
+  },
+  {
+   "id": "fr-prog-43c339a14b",
+   "code": "",
+   "subject": "English",
+   "strand": "Réagir et dialoguer : Niveau A1",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Peut interagir brièvement dans des situations déjà connues en utilisant des mots et expressions simples et avec un débit lent."
+  },
+  {
+   "id": "fr-prog-d6d3903861",
+   "code": "",
+   "subject": "English",
+   "strand": "Réagir et dialoguer : Niveau A2",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Peut interagir avec une aisance raisonnable dans des situations bien structurées et de courtes conversations à condition que le locuteur apporte de l’aide le cas échéant."
+  },
+  {
+   "id": "fr-prog-3349a4a82c",
+   "code": "",
+   "subject": "English",
+   "strand": "Réagir et dialoguer : Niveau B1",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Peut exprimer un avis, manifester un sentiment et donner quelques éléments simples de contexte sur un sujet abstrait ou culturel."
+  },
+  {
+   "id": "fr-prog-46b8fb9c50",
+   "code": "",
+   "subject": "English",
+   "strand": "Réagir et dialoguer",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Échanger des informations."
+  },
+  {
+   "id": "fr-prog-cf477a4e2d",
+   "code": "",
+   "subject": "English",
+   "strand": "Réagir et dialoguer",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Exprimer ses sentiments et réagir à des sentiments exprimés."
+  },
+  {
+   "id": "fr-prog-7694b9d5b8",
+   "code": "",
+   "subject": "English",
+   "strand": "Réagir et dialoguer",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Reformuler un point pour quelqu’un qui n’a pas compris."
+  },
+  {
+   "id": "fr-prog-8d901ec951",
+   "code": "",
+   "subject": "English",
+   "strand": "Réagir et dialoguer",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Synthétiser les informations essentielles d’un document pour quelqu’un qui n’en a pas eu connaissance."
+  },
+  {
+   "id": "fr-prog-e3f5c9e493",
+   "code": "",
+   "subject": "English",
+   "strand": "Parler en continu : Niveau A1",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Peut produire des expressions simples, isolées, sur les gens et les choses."
+  },
+  {
+   "id": "fr-prog-a4a86fea20",
+   "code": "",
+   "subject": "English",
+   "strand": "Parler en continu : Niveau A2",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Peut décrire ou présenter simplement des gens, des conditions de vie, des activités quotidiennes, ce qu’on aime ou pas, par de courtes séries d’expressions ou de phrases."
+  },
+  {
+   "id": "fr-prog-64061a2f17",
+   "code": "",
+   "subject": "English",
+   "strand": "Parler en continu : Niveau B1",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Peut assez aisément mener à bien une description directe et non compliquée de sujets variés dans son domaine en la présentant comme une succession linéaire de points."
+  },
+  {
+   "id": "fr-prog-938058ed66",
+   "code": "",
+   "subject": "English",
+   "strand": "Parler en continu",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Présenter, décrire : événements, activités passées, expériences personnelles."
+  },
+  {
+   "id": "fr-prog-a29b1d2e5f",
+   "code": "",
+   "subject": "English",
+   "strand": "Parler en continu",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Se raconter : origine, famille, voyages, imaginaire, projets."
+  },
+  {
+   "id": "fr-prog-4255b05f2f",
+   "code": "",
+   "subject": "English",
+   "strand": "Parler en continu",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Expliquer à d’autres un fait culturel."
+  },
+  {
+   "id": "fr-prog-eaf221d51b",
+   "code": "",
+   "subject": "English",
+   "strand": "Parler en continu",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Exprimer son opinion personnelle sur une œuvre, un fait de société, et argumenter."
+  },
+  {
+   "id": "fr-prog-9fc82000d0",
+   "code": "",
+   "subject": "English",
+   "strand": "Parler en continu",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Formuler des hypothèses sur un contenu, un événement ou une expérience future."
+  },
+  {
+   "id": "fr-prog-3ae394f0bd",
+   "code": "",
+   "subject": "English",
+   "strand": "Écrire et réagir à l’écrit : Niveau A1",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Peut écrire des expressions et phrases simples isolées."
+  },
+  {
+   "id": "fr-prog-e950002bf3",
+   "code": "",
+   "subject": "English",
+   "strand": "Écrire et réagir à l’écrit : Niveau A2",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Peut écrire une série d’expressions et de phrases simples reliées par des connecteurs simples tels que « et », « mais » et « parce que »."
+  },
+  {
+   "id": "fr-prog-cee056f9ed",
+   "code": "",
+   "subject": "English",
+   "strand": "Écrire et réagir à l’écrit : Niveau B1",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Peut écrire un énoncé simple et bref sur des sujets familiers ou déjà connus."
+  },
+  {
+   "id": "fr-prog-e3c09b5106",
+   "code": "",
+   "subject": "English",
+   "strand": "Écrire et réagir à l’écrit",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Prendre des notes/les mettre en forme et reformuler de manière ordonnée."
+  },
+  {
+   "id": "fr-prog-5f63f01f4f",
+   "code": "",
+   "subject": "English",
+   "strand": "Écrire et réagir à l’écrit",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Résumer. Rendre compte."
+  },
+  {
+   "id": "fr-prog-45bde518d6",
+   "code": "",
+   "subject": "English",
+   "strand": "Écrire et réagir à l’écrit",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Rédiger en réaction à un message ou à une situation vécue."
+  },
+  {
+   "id": "fr-prog-6e3584e974",
+   "code": "",
+   "subject": "English",
+   "strand": "Écrire et réagir à l’écrit",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Écrire une histoire, un article, une publicité."
+  },
+  {
+   "id": "fr-prog-56f46012a4",
+   "code": "",
+   "subject": "English",
+   "strand": "Écrire et réagir à l’écrit",
+   "ages": [
+    13,
+    14
+   ],
+   "text": "Écrire à la manière de…"
   }
  ]
 }

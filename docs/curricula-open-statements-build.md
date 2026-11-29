@@ -411,6 +411,76 @@ Credit (`credits.ts`, stored in the JSON, on `/terms` section 13): names the pro
 - Release: behind the batch C switch (`curricula_s3_c`). No migration.
 - **Upkeep:** the in-force years move each September until 2028. At 2027-09-01 the CE1, CE2, CM2, 6e science and CE1, CE2, CM2 language parts of these same PDFs come into force, and 4e for French and maths: change `ages` in `FR_SOURCES` and rebuild (no new reader needed). 3e follows in 2028.
 
+## 8. Brazil and Argentina: step 0, licence check (2026-11-29, NOT CONFIRMED, nothing built)
+
+Owner's rule for this batch: nothing is built until each licence is confirmed.
+
+**Brazil (BNCC, EI and EF).**
+- The BNCC PDF (cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf, 600 pages, sha256 ad623d7b33986a4e87e1441a4e675064cd30db3650b86a75caefa476e802272b) has no licence, copyright or reproduction notice anywhere. Searched every page for reprodu, licen, direitos, creative, copyright, permitid, "citada a fonte"; the only hits are curriculum text. Page 9 calls it "Este documento normativo".
+- basenacionalcomum.mec.gov.br answers 403 to every client, so its footer could not be read.
+- The gov.br portal (https://www.gov.br/pt-br/termos-de-uso) says: "Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada." That is CC BY-ND 3.0, which allows commercial use. But it covers the gov.br portal, and the BNCC is not hosted there.
+- Statute: Lei 9.610/1998, Art. 8, IV (planalto.gov.br) leaves "os textos de tratados ou convenções, leis, decretos, regulamentos, decisões judiciais e demais atos oficiais" out of copyright. Whether the BNCC counts as an "ato oficial" depends on Resolução CNE/CP nº 2/2017 Art. 1 (whether the Resolution "e seu Anexo" institute it). portal.mec.gov.br and normativasconselhos.mec.gov.br did not resolve from here, so Art. 1 is unread. Even if it reads that way, this is the statute route that was rejected for Vietnam.
+
+**Argentina (NAP).**
+- https://www.argentina.gob.ar/terminos-y-condiciones: "El Administrador licencia todos sus contenidos bajo la licencia Creative Commons Atribución 4.0 Internacional ... excepto cuando se declare lo contrario." Its scope list ("Alcance") does not name educ.ar.
+- Every NAP booklet now links to educ.ar (for example /recursos/132575 primer ciclo, /132576 segundo ciclo, /110560 séptimo, /110569 to /110576 ciclo básico, /132577 lenguas extranjeras). educ.ar refused the connection from both clients, so no booklet's own notice was read. No Nivel Inicial NAP link was found.
+
+## 9. France phase 2: the 2020 programmes, same framework `fr-prog` (BUILT 2026-11-29)
+
+### 9.1 Owner decisions (2026-11-29)
+
+- **A statement is an "Attendu de fin de cycle" or a "Compétence associée"**, word for word. "Connaissances" (noun lists), examples, repères, commentary and terminology are not statements.
+- **Every 2020 part still in force in 2026-27**, core four subjects. 6e and 5e English (the 2025 collège text, few itemised objectives) not built.
+- **Cycle 4 science is SVT, physique-chimie and technologie**, all under Science, the strand starting "SVT :", "Physique-chimie :" or "Technologie :".
+
+### 9.2 Source
+
+BO n° 31 of 30 July 2020 (MENE2018714A), https://www.education.gouv.fr/bo/20/Hebdo31/MENE2018714A.htm, fetched 2026-11-29 (browser user agent). Same licence as phase 1. Saved in `docs/standards/france/`.
+
+| File | Annex | Parts read (pages), ages | sha256 |
+|---|---|---|---|
+| `men2020-c2.pdf` | annexe 1, cycle 2 | languages (22 to 26) and Questionner le monde du vivant, de la matière et des objets (46 to 54; not "l'espace et le temps"), CE1, CE2 | a4c0900b4d9127391f2c096bfc3c2d6460d9432b8f0cdce87b2bae16bcd5f881 |
+| `men2020-c3.pdf` | annexe 2, cycle 3 | languages (32 to 40), CM2; sciences et technologie (77 to 88), CM2, 6e | c6d88055f924c65d5d2efcdaff2a3c65b4bfaa4d885b00f6c34bf6d8c3ed32a3 |
+| `men2020-c4.pdf` | annexe 3, cycle 4 | French (11 to 34), maths (126 to 136), languages (35 to 46), 4e, 3e; physique-chimie (95 to 105), SVT (106 to 115), technologie (116 to 125), 5e, 4e, 3e | 16efa795f59f25f726e3f443934198e22c01fad04e1ba78a01ed10a11a3a14eb |
+
+Cycle 4 science is on the 2020 text in 5e too: the 2026 texts gave 5e new French, maths and languages only. The phase 1 log's "4e and 3e in every subject" missed that.
+
+### 9.3 What the PDFs do, and what the builder does about it
+
+`readSource2020` in `scripts/build-france-standards.mjs` (phase 1's reader is unchanged; phase 1's 1,410 ids are unchanged):
+- **Each topic** (a 14 pt heading) has an "Attendus de fin de cycle" list ("-" items; a bold line followed by items, such as a CECRL level, joins the strand; indented "-" parts under an attendu ending ":" join it without dashes), then tables.
+- **Two-column tables** ("Connaissances et compétences associées", examples right): a bold row across the table restates an attendu and heads the strand (two attendus restated one above the other are joined with " ; "); a bold label at the left column's edge heads the items under it; a "-" item is a connaissance and is left out with its indented lines; an unbulleted paragraph is a compétence, ending at a full stop. A compétence ending ":" takes its "-" parts.
+- **Column edge:** the lesser of the examples header's x and the commonest start of the right column's text, less 6 pt (the text can start 35 pt left of its header). Header words split by the PDF ("compé" + "tences", "as" + "sociées", "Attendus de fin de" + "cycle", "compétence" singular) are matched without spaces.
+- **Cycle 4 maths** (`labelled`): one column; "Connaissances" and "Compétences associées" label "-" lists; only the second are statements; an unbulleted line is commentary.
+- **Cycle 4 French** (`dashComp`): the header is reversed ("Compétences et connaissances associées") and every "-" item is a compétence, often in bold; its "o" sub-bullets and wrapped lines (bold too) join it. A row heading can sit above the table header, read before the table opens.
+- **Never statements:** "Repères de progressivité" and "Terminologie utilisée" (read nothing until the next list or table), the "Compétences travaillées" box, bold sentences of an introduction (a bold line next to another, or carried on in lower case on the next line, even over a page break), "Croisements entre enseignements".
+- **Small print:** three hand fixes in `FR_FIX` (x² = a, CO₂, H⁺ and OH⁻). "Saluer." made the length floor 6.
+- **Order:** the 2020 sources are listed by subject, so the card lists every year's subjects as French, Mathematics, Science, English.
+
+### 9.4 Counts (pinned in `tests/unit/france-standards.spec.ts`)
+
+440 new statements, 1,850 in all; JSON one on-demand chunk as before.
+
+| Age | 7 CE1 | 8 CE2 | 10 CM2 | 11 6e | 12 5e | 13 4e | 14 3e |
+|---|---|---|---|---|---|---|---|
+| French | | | | | | 89 | 89 |
+| Mathematics | | | | | | 70 | 70 |
+| Science | 23 | 23 | 49 | 49 | 119 | 119 | 119 |
+| English | 18 | 18 | 35 | | | 37 | 37 |
+
+### 9.5 App changes
+
+- `FRAMEWORK_AGES["fr-prog"]` now 3 to 14, so the card covers PS to 3e. The credit (`credits.ts` and the JSON) adds "the 2020 cycle 2, 3 and 4 programmes in n° 31 of 30 July 2020". No migration, no new switch (still batch C).
+
+### 9.6 Tests and results (2026-11-29)
+
+- Unit, written first and seen red (9 failing), then green: 27 France tests. New: the 2020 sources by sha256; attendus and compétences pinned with strand and ages (cycle 4 maths, cycle 3 science, SVT, physique-chimie); one pin per layout the reader had to learn (a one-word compétence under a heading inside a Repères block, a CECRL level, parts after ":", a bold wrapped French item under a row set above its table, a two-line cell label, the " ; " row); never statements (connaissances, examples, commentary, Repères, terminology, the Compétences travaillées box, introduction prose, Questionner l'espace et le temps, other subjects); cycle 4 science strands; ages; subjects and their order each year; counts; credit; every statement in its PDF (four hand-checked ones pinned instead: the three small-print fixes and the "o"-bullet statement, whose parts read under 12 characters in pdf.js order). The PDF read's beforeAll now has 60 s (16 PDFs time out at 10 s under the full suite).
+- One-off mutation check (not kept): a letter changed in each of the 436 checkable new statements; 433 caught. The 3 that pass are sentences printed twice on their page (an attendu restated as a row heading, or in the examples), so the checker can finish a broken first copy from the second. Not a data fault; noted rather than loosening the checker.
+- Whole unit suite 2,821 passed; ESLint clean on changed files; language check passed.
+- E2E `tests/tools/curricula-standards.spec.ts` 10 of 10 on a staging production build. New France 3e case: subject typed "SVT"; subjects French, Mathematics, Science, English in that order; 119 science statements; searched and ticked an SVT compétence, sent as `fr-prog-2218b9281b`. Screenshots in `docs/screenshots/2026-11-29-france-phase2/` (gitignored).
+- No live model run: no prompt or schema changed (the own-language line already fires by framework id).
+- **Upkeep:** each September to 2028, as the new texts come in (section 7.7), shrink the 2020 sources' `ages` (CE1, CE2, CM2, 6e science and CE1, CE2, CM2 languages leave the 2020 text in 2027; 4e French and maths in 2027, 3e in 2028; check the cycle 4 language and science dates then) and rebuild.
+
 ## 4. Not tested, on purpose
 
 - How well the topic matcher picks Japanese or Chinese statements for English topics across many topics: needs many live runs (one live case per country).

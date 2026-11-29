@@ -30,9 +30,10 @@
  *                          Syllabus API snapshot (same builder)
  *   - data/se-gy25.json    Sweden: the upper secondary subject syllabuses (GY25),
  *                          the same way
- *   - data/fr-prog.json    France: the Ministry's 2024 to 2026 programmes, the
- *                          learning objectives in French, for the years each
- *                          is in force in 2026-27, built by
+ *   - data/fr-prog.json    France: the Ministry's 2024 to 2026 programmes (the
+ *                          learning objectives) and, for the years still on
+ *                          them, the 2020 programmes (attendus and
+ *                          compétences), in French, PS to 3e, built by
  *                          scripts/build-france-standards.mjs
  *
  * Statements carry the AGES they apply to, not a grade name, so one file
@@ -140,7 +141,7 @@ export const FRAMEWORK_AGES: Record<FrameworkId, readonly number[]> = {
   // 2026-11-28). French and maths at every one of these ages; science at 3 to
   // 6 and 9 (cycle 1, CP, CM1), English at 6 and 9 (CP, CM1). The 2020 and
   // 2019 texts still in force elsewhere are a later build.
-  "fr-prog": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "fr-prog": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
 };
 
 /** Load one framework's statements. Each file is its own chunk, fetched

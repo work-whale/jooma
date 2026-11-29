@@ -52,7 +52,7 @@ const sha1 = (s) => createHash("sha1").update(s).digest("hex");
 const DASHES = new RegExp(`[${String.fromCharCode(0x2013)}${String.fromCharCode(0x2014)}]`, "g");
 
 export const FR_CREDIT =
-  "Programmes d'enseignement of the Ministry of National Education (France), annexes to the arrêtés published in the Bulletin officiel (n° 41 of 31 October 2024, n° 16 of 17 April 2025, n° 10 of 5 March 2026, n° 12 of 19 March 2026, n° 19 of 7 May 2026 and n° 24 of 11 June 2026), https://www.education.gouv.fr/programmes-scolaires-41483. Statements are excerpts from the official French text, edited by Jooma into a list. © www.education.gouv.fr - MEN.";
+  "Programmes d'enseignement of the Ministry of National Education (France), annexes to the arrêtés published in the Bulletin officiel (n° 41 of 31 October 2024, n° 16 of 17 April 2025, n° 10 of 5 March 2026, n° 12 of 19 March 2026, n° 19 of 7 May 2026 and n° 24 of 11 June 2026; and, for the years still on them, the 2020 cycle 2, 3 and 4 programmes in n° 31 of 30 July 2020), https://www.education.gouv.fr/programmes-scolaires-41483. Statements are excerpts from the official French text, edited by Jooma into a list. © www.education.gouv.fr - MEN.";
 const FR_LICENCE =
   "education.gouv.fr legal notice (https://www.education.gouv.fr/mentions-legales-du-site-educationgouvfr-4526, checked 2026-11-28): official documents, including regulatory documents, are freely reusable with the source named.";
 
@@ -93,6 +93,34 @@ export const FR_SOURCES = [
   { id: "c4-maths", file: "men-c4-maths.pdf", subject: "Mathematics", ages: [12], bo: "BO n° 10, 5-3-2026 (MENE2602912A), annexe 2" },
 ];
 
+/**
+ * Phase 2 (owner, 2026-11-29): the 2020 programmes (BO n° 31, 30-7-2020,
+ * MENE2018714A, one annex per cycle), for the subjects and years still on
+ * them in 2026-27. A statement is an "Attendu de fin de cycle" or a
+ * "Compétence associée", word for word; "Connaissances" are not. `pages` is
+ * the subject's part of the annex; `domain` keeps only the topics it names;
+ * `prefix` starts every strand (cycle 4 science: which of the three).
+ * `labelled`: the table is one column with "Connaissances" and "Compétences
+ * associées" labels (cycle 4 maths), not two columns.
+ */
+const BO2020 = "BO n° 31, 30-7-2020 (MENE2018714A)";
+// Listed by subject (French, maths, science, English): the card lists a
+// year's subjects in the order the data first names them, as in phase 1.
+export const FR2020_SOURCES = [
+  // Cycle 4 French: "Compétences et connaissances associées", where each "-"
+  // item is a compétence and its "o" sub-bullets are parts of it.
+  { id: "2020-c4-fr", file: "men2020-c4.pdf", annexe: 3, pages: [11, 34], subject: "French", ages: [13, 14], dashComp: true },
+  { id: "2020-c4-maths", file: "men2020-c4.pdf", annexe: 3, pages: [126, 136], subject: "Mathematics", ages: [13, 14], labelled: true },
+  { id: "2020-c2-qlm", file: "men2020-c2.pdf", annexe: 1, pages: [46, 54], subject: "Science", ages: [7, 8], domain: /^Questionner le monde du vivant, de la matière et des objets$/ },
+  { id: "2020-c3-sci", file: "men2020-c3.pdf", annexe: 2, pages: [77, 88], subject: "Science", ages: [10, 11] },
+  { id: "2020-c4-pc", file: "men2020-c4.pdf", annexe: 3, pages: [95, 105], subject: "Science", ages: [12, 13, 14], prefix: "Physique-chimie" },
+  { id: "2020-c4-svt", file: "men2020-c4.pdf", annexe: 3, pages: [106, 115], subject: "Science", ages: [12, 13, 14], prefix: "SVT" },
+  { id: "2020-c4-tech", file: "men2020-c4.pdf", annexe: 3, pages: [116, 125], subject: "Science", ages: [12, 13, 14], prefix: "Technologie" },
+  { id: "2020-c2-lv", file: "men2020-c2.pdf", annexe: 1, pages: [22, 26], subject: "English", ages: [7, 8] },
+  { id: "2020-c3-lv", file: "men2020-c3.pdf", annexe: 2, pages: [32, 40], subject: "English", ages: [10] },
+  { id: "2020-c4-lv", file: "men2020-c4.pdf", annexe: 3, pages: [35, 46], subject: "English", ages: [13, 14] },
+];
+
 /** Headings that never name a strand. */
 const NOT_STRAND = /^(Annexe|Programme d|Objectifs|Exemples de réussite|Propositions de démarches|Intention|Introduction|Points de vigilance|Automatismes|Prolongements possibles|Attendus|Sommaire|Repères de progressivité|Connaissances et capacités attendues)/;
 
@@ -101,7 +129,16 @@ const NOT_STRAND = /^(Annexe|Programme d|Objectifs|Exemples de réussite|Proposi
  * (a stacked fraction) must be listed here, as read (with each small run shown
  * as [?]) and as printed, or the build stops. Filled during the build.
  */
-export const FR_FIX = new Map([]);
+export const FR_FIX = new Map([
+  // Phase 2 (2020 texts): a superscript, a subscript and ion charges, read
+  // off the rendered pages (c4 maths p131, SVT p110, physique-chimie p98).
+  ["Résoudre algébriquement des équations du premier degré ou s’y ramenant (équations produits), en particulier des équations du type x[?] = a.", "Résoudre algébriquement des équations du premier degré ou s’y ramenant (équations produits), en particulier des équations du type x² = a."],
+  [
+    "Relier les besoins des cellules d’une plante chlorophyllienne (CO[?], eau, sels minéraux et énergie lumineuse), les lieux de production ou de prélèvement de matière et de stockage et les systèmes de transport au sein de la plante.",
+    "Relier les besoins des cellules d’une plante chlorophyllienne (CO₂, eau, sels minéraux et énergie lumineuse), les lieux de production ou de prélèvement de matière et de stockage et les systèmes de transport au sein de la plante.",
+  ],
+  ["Associer le caractère acide ou basique à la présence d’ions H[?] et OH[?].", "Associer le caractère acide ou basique à la présence d’ions H⁺ et OH⁻."],
+]);
 
 // ── Reading a page ──────────────────────────────────────────────────────────
 
@@ -432,6 +469,354 @@ async function readSource(src, problems) {
   return out;
 }
 
+// ── Reading a 2020 programme ────────────────────────────────────────────────
+
+/** Topics with no statements (prose and cross-subject notes). */
+const SKIP_TOPIC_2020 = /^(Croisements entre enseignements|Repères de progressivité)/;
+/** Bold lines that are rubrics, not headings. */
+const NOT_SUB_2020 = /^(Compétences travaillées|Domaines du socle|Repères de progressivité|Croisements entre enseignements|Attendus de fin de cycle|Connaissances et compétences|Exemples de situations|Ex ?emples)/;
+const sansStop = (s) => s.replace(/\s*[.:]$/, "");
+
+/**
+ * One subject of a 2020 annex. Each topic (a 14 pt heading) has an
+ * "Attendus de fin de cycle" list ("-" items; a bold line inside it, such as
+ * a CECRL level, joins the strand), then a table of "Connaissances et
+ * compétences associées":
+ *   - two columns (examples right): a bold row (often across both columns)
+ *     restates an attendu and heads the strand; in the left column, a "-"
+ *     item is a connaissance (left out, with its indented wrapped lines); an
+ *     unbulleted paragraph at the column's edge is a compétence, ending at a
+ *     full stop or at the next item;
+ *   - `labelled` (cycle 4 maths): one column; "Connaissances" and
+ *     "Compétences associées" label lists of "-" items; only the second are
+ *     statements; an unbulleted line ends a list (commentary).
+ * Prose at full width ends a table.
+ */
+async function readSource2020(src, problems) {
+  const pdf = await getDocumentProxy(new Uint8Array(readFileSync(`${DIR}/${src.file}`)));
+  const all = [];
+  for (let p = src.pages[0]; p <= src.pages[1]; p++) for (const l of toLines(await pageItems(pdf, p))) all.push({ ...l, page: p });
+
+  const starts = new Map();
+  for (const l of all) starts.set(Math.round(l.items[0].x), (starts.get(Math.round(l.items[0].x)) ?? 0) + 1);
+  // The leftmost x that many lines start at (a table's left column, a few pt
+  // right of it, can outnumber the prose).
+  const margin = Math.min(...[...starts].filter(([, n]) => n >= Math.max(10, all.length * 0.05)).map(([x]) => x));
+  const wordsOf = (items) => items.filter((i) => /[\p{L}\p{N}]/u.test(i.str));
+  const allBold = (items) => wordsOf(items).length > 0 && wordsOf(items).every((i) => i.bold);
+  const height = (l) => Math.max(0, ...wordsOf(l.items).map((i) => i.h));
+  const smallFor = (l, items) => l.small.filter((s) => items.some((it) => s.x >= it.x - 10 && s.x <= it.x + it.w + 10));
+  const textOf = (l, items = l.items) => tidy(joinRuns(items, smallFor(l, items), l.y));
+  const isDash = (items) => /^-(\s|$)/.test(items[0].str.trimStart()) && items[0].str.trim() !== "-" ? true : items[0].str.trim() === "-";
+  const afterDash = (l, items) => textOf(l, items).replace(/^-\s*/, "");
+
+  const out = [];
+  let topic = null;
+  let topicLine = null;
+  let sub = null;
+  let subLine = null;
+  let skip = false;
+  let inDomain = !src.domain;
+  let mode = null; // "attendus" | "table" | "labelled"
+  let level = null;
+  let row = null;
+  let row2 = null;
+  let rowLine = null;
+  let row2Line = null;
+  let pendingRow = null;
+  let pendingLine = null;
+  let label = null;
+  let split = Infinity;
+  let leftX = null;
+  let inK = false;
+  let cur = null;
+  let attendus = [];
+
+  const flush = () => {
+    if (cur) {
+      out.push(cur);
+      if (mode === "attendus") attendus.push(sansStop(cur.text));
+    }
+    cur = null;
+  };
+  const strandOf = (...extra) => [src.prefix, topic, sub, ...extra].filter(Boolean).join(" : ");
+  const start = (l, text, ...extra) => {
+    flush();
+    cur = { src, ages: src.ages, strand: strandOf(...extra), text, where: `${src.id} p${l.page} y${Math.round(l.y)}` };
+  };
+  const append = (text) => {
+    cur.text = tidy(`${cur.text} ${text}`);
+  };
+  /** A heading set on two lines joins; two attendus restated one above the
+   *  other are kept apart with " ; ". */
+  const joinHeading = (prev, t) => (attendus.includes(sansStop(prev)) ? `${prev} ; ${t}` : tidy(`${prev} ${t}`));
+
+  for (let i = 0; i < all.length; i++) {
+    const l = all[i];
+    const t = plain(l);
+    if (/^©/.test(t) || /^\d{1,3}$/.test(t)) continue;
+    const h = height(l);
+
+    if (h >= 14.5) {
+      // The subject's title; the next subject's ends the part.
+      // (The first page can carry two: "Volet 3 : ..." and "Français".)
+      if (topic === null) continue;
+      break;
+    }
+    if (h >= 13.5) {
+      flush();
+      mode = null;
+      const text = textOf(l);
+      if (topicLine && all[i - 1] === topicLine && topicLine.page === l.page) topic = tidy(`${topic} ${text}`);
+      else topic = text;
+      topicLine = l;
+      sub = null;
+      row = row2 = null;
+      attendus = [];
+      skip = SKIP_TOPIC_2020.test(topic);
+      if (src.domain) inDomain = src.domain.test(topic);
+      continue;
+    }
+    if (skip || !inDomain || topic === null) continue;
+
+    // Matched without spaces ("Attendus de fin de" + "cycle").
+    const isAttendus = (x) => x && /^Attendusdefindecycle/.test(plain(x).replace(/\s/g, "")) && allBold(x.items);
+    if (isAttendus(l)) {
+      flush();
+      mode = "attendus";
+      level = null;
+      continue;
+    }
+    // A bullet glyph then bold text at the margin ("• Prendre part à une
+    // conversation") opens a part, whatever came before (a Repères block).
+    // (A "-" is an item's dash, not a bullet: cycle 4 French sets items bold.)
+    if (Math.abs(l.items[0].x - margin) < 3 && l.items.length > 1 && !/[\p{L}\p{N}]/u.test(l.items[0].str) && !/^[-−]$/.test(l.items[0].str.trim()) && allBold(l.items.slice(1))) {
+      flush();
+      mode = null;
+      sub = textOf(l, l.items.slice(1));
+      subLine = l;
+      row = row2 = null;
+      pendingRow = pendingLine = null;
+      continue;
+    }
+    // "Repères de progressivité": prose and lists by level, never statements,
+    // until the next list or table.
+    if (/^(Repères de progressivité|Terminologie utilisée)/.test(t) && allBold(l.items)) {
+      flush();
+      mode = "repères";
+      continue;
+    }
+    // A bold line or two right above "Attendus de fin de cycle" heads the
+    // part, even where the table before it has not ended ("Les objets
+    // techniques. Qu'est-ce que c'est ? ...").
+    if (allBold(l.items) && !isAttendus(l) && (isAttendus(all[i + 1]) || (allBold(all[i + 1]?.items ?? []) && isAttendus(all[i + 2])))) {
+      flush();
+      mode = null;
+      const text = textOf(l).replace(/^[^\p{L}\p{N}(«]+/u, "");
+      sub = subLine && all[i - 1] === subLine ? tidy(`${sub} ${text}`) : text;
+      subLine = l;
+      row = row2 = null;
+      continue;
+    }
+    // Matched without spaces: the header can be split mid-word ("compé" +
+    // "tences") or run into the next column ("compétencesExemples").
+    if (/^(Connaissancesetcompétences?|Compétencesetconnaissances)(associées|Ex|$)/.test(t.replace(/\s/g, "")) && allBold(l.items) && !src.labelled) {
+      flush();
+      // The row heading right above this header: read outside a table, or as
+      // the last line of the table before (cycle 4 French).
+      const near = (x) => x && x.page === l.page && x.y - l.y < 40;
+      row = near(pendingLine) ? pendingRow : mode === "table" && near(rowLine) ? row : null;
+      mode = "table";
+      row2 = null;
+      pendingRow = pendingLine = null;
+      rowLine = null;
+      leftX = null;
+      inK = false;
+      // The examples column's header can sit a line above or below this one.
+      // (Not a split word of this header: "compétences as" + "sociées".)
+      const right = [all[i - 1], l, all[i + 1]]
+        .filter((x) => x && x.page === l.page)
+        .flatMap((x) => x.items.filter((it) => it.bold && it.x > margin + 150 && /^(Ex|emples|ressources|situations|d’outils|de ressources|et de ressources)/.test(it.str.trim())));
+      // The examples text can start left of its header: the edge is the
+      // lesser of the header and the commonest start of a run out there.
+      const at = new Map();
+      for (let j = i + 1; j < Math.min(all.length, i + 25) && all[j].page === l.page; j++) {
+        const its = all[j].items;
+        its.forEach((it, k) => {
+          const apart = k === 0 || it.x - (its[k - 1].x + its[k - 1].w) > 6;
+          if (apart && it.x > margin + 150) at.set(Math.round(it.x), (at.get(Math.round(it.x)) ?? 0) + 1);
+        });
+      }
+      const common = [...at].sort((a, b) => b[1] - a[1])[0]?.[0] ?? Infinity;
+      split = right.length ? Math.min(...right.map((it) => it.x), common) - 6 : Infinity;
+      if (!right.length) problems.push(`${src.id} p${l.page}: a table with no examples column`);
+      continue;
+    }
+
+    if (mode === "repères") continue;
+
+    if (mode === "attendus") {
+      if (isDash(l.items) && Math.abs(l.items[0].x - margin) < 3) {
+        start(l, afterDash(l, l.items), level);
+        continue;
+      }
+      // A bold line inside the list (a CECRL level) has more items under it.
+      const next = all[i + 1];
+      if (allBold(l.items) && !NOT_SUB_2020.test(t) && next && isDash(next.items) && Math.abs(next.items[0].x - margin) < 3) {
+        flush();
+        level = textOf(l).replace(/\s*:$/, "");
+        continue;
+      }
+      if (cur && l.items[0].x > margin + 4 && !allBold(l.items)) {
+        // An indented "-" item under an attendu ending in ":" is one of its
+        // parts, joined without its dash (as in phase 1).
+        append(isDash(l.items) ? afterDash(l, l.items) : textOf(l));
+        continue;
+      }
+      flush();
+      mode = null;
+    }
+
+    if (mode === "table") {
+      const left = l.items.filter((it) => it.x < split);
+      if (!left.length) continue;
+      // Cycle 4 French sets compétences in bold: a bold line indented under
+      // one (less than a row heading's centring) is its wrapped line.
+      // (A row heading can start as far in, but runs wider than the column.)
+      const wrapped = src.dashComp && cur && left[0].x > (leftX ?? margin) + 4 && left[0].x < (leftX ?? margin) + 28 && !left.some((it) => it.x + it.w > split + 8);
+      if (!wrapped && !isDash(left) && (allBold(l.items) || allBold(left))) {
+        // Rubric lines of the header ("associées", "ressources pour l'élève").
+        const leftText = textOf(l, left);
+        if (NOT_SUB_2020.test(t) || /^(associées|sociées|compétences associées)$/.test(leftText) || !wordsOf(left).length) continue;
+        flush();
+        inK = false;
+        // A row across the table (centred, or wider than the left column)
+        // restates an attendu; a bold label at the left column's edge, inside
+        // the cell, heads the compétences under it.
+        const lx = leftX ?? margin;
+        const across = left[0].x > lx + 4 || left.some((it) => it.x + it.w > split + 8) || (rowLine && all[i - 1] === rowLine && allBold(l.items));
+        if (across) {
+          const text = textOf(l);
+          row = rowLine && all[i - 1] === rowLine ? joinHeading(row, text) : text;
+          row2 = null;
+          rowLine = l;
+        } else {
+          const text = textOf(l, left);
+          row2 = row2Line && all[i - 1] === row2Line && row2 ? tidy(`${row2} ${text}`) : text;
+          row2Line = l;
+        }
+        continue;
+      }
+      if (left.some((it) => it.x + it.w > split + 8)) {
+        // Prose across the page: the table has ended.
+        flush();
+        mode = null;
+        continue;
+      }
+      leftX ??= left[0].x;
+      if (src.dashComp) {
+        // Each "-" item is a compétence; an "o" sub-bullet (small print) and
+        // every indented line join the one above.
+        if (isDash(left) && Math.abs(left[0].x - leftX) < 3) start(l, afterDash(l, left), row, row2);
+        else if (cur) append(textOf(l, left[0].str.trim() === "o" && left[0].h < 9 ? left.slice(1) : left).replace(/^[^\p{L}\p{N}(«]+/u, ""));
+        else problems.push(`${src.id} p${l.page}: text before any compétence: ${textOf(l, left)}`);
+        continue;
+      }
+      // A "-" item under a compétence ending in ":" is one of its parts
+      // ("Comprendre des textes oraux de genres différents : - message ...").
+      if (isDash(left) && cur && !inK && (cur.parts || /:$/.test(cur.text))) {
+        append(afterDash(l, left));
+        cur.parts = true;
+        continue;
+      }
+      if (isDash(left)) {
+        flush();
+        inK = true;
+        continue;
+      }
+      if (left[0].x > leftX + 4) {
+        if (inK) continue;
+        if (cur) append(textOf(l, left));
+        else problems.push(`${src.id} p${l.page}: an indented line before any compétence: ${textOf(l, left)}`);
+        continue;
+      }
+      if (cur && !inK && !/[.!?]$/.test(cur.text)) append(textOf(l, left));
+      else {
+        inK = false;
+        start(l, textOf(l, left), row, row2);
+      }
+      continue;
+    }
+
+    // A bold line next to another bold line at the margin, closer than a
+    // heading's gap, is a line of a bold paragraph (a topic's introduction).
+    const boldAtMargin = (x) => x && x.page === l.page && allBold(x.items) && Math.abs(x.items[0].x - margin) < 20 && Math.abs(x.y - l.y) < h * 1.6;
+    // So is one whose sentence carries on, bold and in lower case, on the
+    // next line, even over a page break.
+    const next = all[i + 1];
+    const carriesOn = next && allBold(next.items) && Math.abs(next.items[0].x - margin) < 20 && /^[\p{Ll}]/u.test(plain(next));
+    const inBoldProse = Math.abs(l.items[0].x - margin) < 20 && (boldAtMargin(all[i - 1]) || boldAtMargin(all[i + 1]) || carriesOn);
+    if (inBoldProse) continue;
+
+    if (src.labelled && (mode === "labelled" || (mode === null && allBold(l.items)))) {
+      mode = "labelled";
+      if (allBold(l.items)) {
+        flush();
+        label = null;
+        const text = textOf(l);
+        if (Math.abs(l.items[0].x - margin) < 3) row2 = text;
+        else {
+          row = rowLine && all[i - 1] === rowLine ? joinHeading(row, text) : text;
+          row2 = null;
+          rowLine = l;
+        }
+        continue;
+      }
+      if (t === "Connaissances") {
+        flush();
+        label = "K";
+        continue;
+      }
+      if (t === "Compétences associées") {
+        flush();
+        label = "C";
+        continue;
+      }
+      if (isDash(l.items) && Math.abs(l.items[0].x - margin) < 3) {
+        if (label === "C") start(l, afterDash(l, l.items), row, row2);
+        else flush();
+        continue;
+      }
+      if (cur && Math.abs(l.items[0].x - (margin + 8)) < 1.5) {
+        append(textOf(l));
+        continue;
+      }
+      flush();
+      label = null;
+      continue;
+    }
+
+    // Outside a list or table: a centred bold line restates an attendu right
+    // above the table it heads (cycle 4 French).
+    if (mode === null && allBold(l.items) && l.items[0].x > margin + 20 && !NOT_SUB_2020.test(t)) {
+      const text = textOf(l);
+      pendingRow = pendingLine && all[i - 1] === pendingLine ? tidy(`${pendingRow} ${text}`) : text;
+      pendingLine = l;
+      continue;
+    }
+    // Outside a list or table: a bold line at the margin heads what follows.
+    // (Not a bold sentence of an introduction: "La grammaire est au service
+    // de la réflexion sur la langue.")
+    const subText = textOf(l).replace(/^[^\p{L}\p{N}(«]+/u, "");
+    if (mode === null && allBold(l.items) && Math.abs(l.items[0].x - margin) < 20 && !NOT_SUB_2020.test(t) && !/\.$/.test(t) && /^[\p{Lu}«(]/u.test(subText)) {
+      sub = subText;
+      row = row2 = null;
+    }
+  }
+  flush();
+  return out;
+}
+
 // ── Building ────────────────────────────────────────────────────────────────
 
 function fillHoles(text, where, problems) {
@@ -468,6 +853,27 @@ async function main() {
       byKey.set(key, { id: `fr-prog-${sha1(key).slice(0, 10)}`, code: "", subject: src.subject, strand: s.strand, ages: [s.age], text });
     }
   }
+  for (const src of FR2020_SOURCES) {
+    if (debug && debug !== src.id) continue;
+    const found = await readSource2020(src, problems);
+    if (debug) {
+      for (const s of found) console.log(`${s.where}\t${s.strand}\t${s.text}`);
+      const open = found.filter((s) => !/[.!?»)]$/.test(s.text));
+      if (open.length) console.log(`no full stop (${open.length}):\n${open.map((s) => `  ${s.where} ${s.text}`).join("\n")}`);
+      console.log(problems.join("\n"));
+      console.log(`${found.length} statements`);
+      return;
+    }
+    for (const s of found) {
+      const text = fillHoles(s.text, s.where, problems);
+      if (!/^[\p{Lu}À-Ý(«]/u.test(text)) problems.push(`${s.where}: does not start with a capital: ${text}`);
+      // (The 2020 language programmes have one-word compétences: "Saluer.")
+      if (text.length < 6) problems.push(`${s.where}: too short: ${text}`);
+      const key = `${src.id}|${s.strand}|${text}`;
+      if (byKey.has(key)) continue;
+      byKey.set(key, { id: `fr-prog-${sha1(key).slice(0, 10)}`, code: "", subject: src.subject, strand: s.strand, ages: [...s.ages], text });
+    }
+  }
   const statements = [...byKey.values()];
   for (const s of statements) s.ages.sort((a, b) => a - b);
   if (new Set(statements.map((s) => s.id)).size !== statements.length) problems.push("duplicate ids");
@@ -480,10 +886,10 @@ async function main() {
     JSON.stringify(
       {
         source: {
-          title: "Programmes d'enseignement (Ministère de l'Éducation nationale), the 2024 to 2026 programmes in force in 2026-27",
+          title: "Programmes d'enseignement (Ministère de l'Éducation nationale): the 2024 to 2026 programmes, and the 2020 programmes for the years still on them, as in force in 2026-27",
           file: DIR,
-          files: FR_SOURCES.map((s) => `${DIR}/${s.file}`),
-          bo: Object.fromEntries(FR_SOURCES.map((s) => [s.file, s.bo])),
+          files: [...new Set([...FR_SOURCES, ...FR2020_SOURCES].map((s) => `${DIR}/${s.file}`))],
+          bo: Object.fromEntries([...FR_SOURCES.map((s) => [s.file, s.bo]), ...FR2020_SOURCES.map((s) => [s.file, `${BO2020}, annexe ${s.annexe}`])]),
           url: "https://www.education.gouv.fr/programmes-scolaires-41483",
           licence: FR_LICENCE,
           credit: FR_CREDIT,

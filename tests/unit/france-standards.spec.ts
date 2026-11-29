@@ -56,10 +56,14 @@ const SHA256: Record<string, string> = {
   "men-c4-fr.pdf": "19359a2d376f73f4d41ceb1098bff9ea4f69ab2abb63dc486e67ea30cd338187",
   "men-c4-maths.pdf": "e20a05da6c68a08c4487fc63a3345c902f5249b4bf6e950765bfb9c2da0aadb9",
   "men-cm-lv.pdf": "5a2a35ac1ce93df468c52c3b335861a48f5b42c4c49c958dae3fb9b2b5cb4006",
+  // Phase 2: the 2020 programmes (BO n° 31, 30-7-2020, MENE2018714A).
+  "men2020-c2.pdf": "a4c0900b4d9127391f2c096bfc3c2d6460d9432b8f0cdce87b2bae16bcd5f881",
+  "men2020-c3.pdf": "c6d88055f924c65d5d2efcdaff2a3c65b4bfaa4d885b00f6c34bf6d8c3ed32a3",
+  "men2020-c4.pdf": "16efa795f59f25f726e3f443934198e22c01fad04e1ba78a01ed10a11a3a14eb",
 };
 
 test.describe("France: the sources", () => {
-  test("the data names the 13 PDFs, and each is the copy that was read", () => {
+  test("the data names the 16 PDFs, and each is the copy that was read", () => {
     expect(FR.source.files.map((f) => f.replace("docs/standards/france/", "")).sort()).toEqual(Object.keys(SHA256).sort());
     for (const f of FR.source.files) {
       const sum = createHash("sha256").update(readFileSync(f)).digest("hex");
@@ -178,13 +182,13 @@ test.describe("France: the data", () => {
     for (const s of ALL) expect(s.strand, s.id).not.toMatch(/Objectifs d|Exemples de réussite|Automatismes|Connaissances et capacités attendues|^Programme d|^Annexe/);
   });
 
-  test("ages: PS = 3 to 5e = 12; science and English only where their new programmes are in force", () => {
-    expect(FRAMEWORK_AGES["fr-prog"]).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  test("ages: PS = 3 to 3e = 14; English everywhere but 6e and 5e (the 2025 collège text, not built)", () => {
+    expect(FRAMEWORK_AGES["fr-prog"]).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
     const agesOf = (subject: string) => [...new Set(ALL.filter((s) => s.subject === subject).flatMap((s) => s.ages))].sort((a, b) => a - b);
-    expect(agesOf("French")).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
-    expect(agesOf("Mathematics")).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
-    expect(agesOf("Science")).toEqual([3, 4, 5, 6, 9]);
-    expect(agesOf("English")).toEqual([6, 9]);
+    expect(agesOf("French")).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+    expect(agesOf("Mathematics")).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+    expect(agesOf("Science")).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+    expect(agesOf("English")).toEqual([6, 7, 8, 9, 10, 13, 14]);
     // A shifted band would move these.
     expect(byText("Comparer les masses de différents objets.")[0]?.ages).toEqual([6]);
   });
@@ -192,12 +196,13 @@ test.describe("France: the data", () => {
   test("counts are pinned", () => {
     const count: Record<string, Record<number, number>> = {};
     for (const s of ALL) for (const a of s.ages) (count[s.subject] ??= {})[a] = (count[s.subject][a] ?? 0) + 1;
-    expect(ALL.length).toBe(1410);
+    // Phase 1: 1,410 (the 2024 to 2026 texts); phase 2: 440 (the 2020 texts).
+    expect(ALL.length).toBe(1850);
     expect(count).toEqual({
-      French: { 3: 27, 4: 37, 5: 39, 6: 59, 7: 56, 8: 52, 9: 94, 10: 83, 11: 85, 12: 83 },
-      Mathematics: { 3: 17, 4: 28, 5: 35, 6: 66, 7: 65, 8: 51, 9: 129, 10: 115, 11: 101, 12: 104 },
-      Science: { 3: 14, 4: 15, 5: 18, 6: 18, 9: 38 },
-      English: { 6: 35, 9: 69 },
+      French: { 3: 27, 4: 37, 5: 39, 6: 59, 7: 56, 8: 52, 9: 94, 10: 83, 11: 85, 12: 83, 13: 89, 14: 89 },
+      Mathematics: { 3: 17, 4: 28, 5: 35, 6: 66, 7: 65, 8: 51, 9: 129, 10: 115, 11: 101, 12: 104, 13: 70, 14: 70 },
+      Science: { 3: 14, 4: 15, 5: 18, 6: 18, 7: 23, 8: 23, 9: 38, 10: 49, 11: 49, 12: 119, 13: 119, 14: 119 },
+      English: { 6: 35, 7: 18, 8: 18, 9: 69, 10: 35, 13: 37, 14: 37 },
     });
   });
 
@@ -208,7 +213,112 @@ test.describe("France: the data", () => {
     expect(c).toContain("Bulletin officiel");
     expect(c).toContain("© www.education.gouv.fr - MEN");
     expect(c).toContain("edited");
+    expect(c).toContain("n° 31 of 30 July 2020");
     expect(c).not.toMatch(DASHES);
+  });
+});
+
+test.describe("France phase 2: the 2020 programmes", () => {
+  /*
+   * Owner, 2026-11-29: from the 2020 texts still in force in 2026-27, a
+   * statement is an "Attendu de fin de cycle" or a "Compétence associée", word
+   * for word; "Connaissances" (noun lists), examples, repères and commentary
+   * are not statements. Each holds for every year of its cycle still on the
+   * 2020 text. Cycle 4 science is SVT, physique-chimie and technologie, all
+   * under Science, the strand naming which.
+   */
+  const pin = (text: string, subject: string, strand: string, ages: number[]) => {
+    const found = byText(text);
+    expect(found, text).toHaveLength(1);
+    expect(found[0]).toMatchObject({ subject, strand, ages });
+  };
+
+  test("the 2020 annexes are sources", () => {
+    const files = FR.source.files.filter((f) => f.includes("men2020-")).sort();
+    expect(files).toEqual(["men2020-c2.pdf", "men2020-c3.pdf", "men2020-c4.pdf"].map((f) => `docs/standards/france/${f}`));
+  });
+
+  test("attendus de fin de cycle, word for word, under their topic", () => {
+    // Cycle 4 maths (4e, 3e; 5e is on the 2026 text).
+    pin("Utiliser le calcul littéral.", "Mathematics", "Thème A - Nombres et calculs", [13, 14]);
+    // Cycle 3 science (CM2, 6e; CM1 is on the 2026 text).
+    pin("Identifier un signal et une information.", "Science", "Matière, mouvement, énergie, information", [10, 11]);
+    // Cycle 4 SVT (5e, 4e, 3e: no new science text for cycle 4).
+    pin("Explorer et expliquer certains éléments de météorologie et de climatologie.", "Science", "SVT : La planète Terre, l’environnement et l’action humaine", [12, 13, 14]);
+  });
+
+  test("compétences associées, word for word, under their attendu", () => {
+    pin("Déterminer les nombres premiers inférieurs ou égaux à 100.", "Mathematics", "Thème A - Nombres et calculs : Comprendre et utiliser les notions de divisibilité et de nombres premiers", [13, 14]);
+    // A compétence wrapped over three lines of the table's left column.
+    pin(
+      "Mettre en œuvre des observations et des expériences pour caractériser un échantillon de matière.",
+      "Science",
+      "Matière, mouvement, énergie, information : Décrire les états et la constitution de la matière à l’échelle macroscopique",
+      [10, 11],
+    );
+    pin("Caractériser les différents états de la matière (solide, liquide et gaz).", "Science", "Physique-chimie : Organisation et transformations de la matière. : Décrire la constitution et les états de la matière", [12, 13, 14]);
+  });
+
+  test("the layouts the reader had to learn, one statement each", () => {
+    // Cycle 2 languages: a one-word compétence, under a heading set inside a Repères block.
+    pin("Saluer.", "English", "Activités langagières : Prendre part à une conversation", [7, 8]);
+    // Cycle 4 languages: an attendu under its CECRL level.
+    pin("Peut comprendre des mots familiers et des expressions courantes sur lui-même, sa famille et son environnement.", "English", "Écouter et comprendre : Niveau A1", [13, 14]);
+    // Cycle 4 languages: a compétence ending in ":" with its "-" parts.
+    pin(
+      "Comprendre des textes oraux de genres différents : message en continu sur un point d’intérêt personnel ; grandes lignes d’un débat contradictoire ; déroulement et intrigue d’un récit de fiction simple.",
+      "English",
+      "Écouter et comprendre",
+      [13, 14],
+    );
+    // Cycle 4 French: a bold "-" item wrapped onto a bold line, under the row heading set above the table.
+    pin("Comprendre le rôle historique et social de l’écriture.", "French", "Écriture : Exploiter les principales fonctions de l’écrit", [13, 14]);
+    // Cycle 4 French: a row heading that starts where a wrapped line would, kept as a heading.
+    expect(ALL.some((s) => s.strand === "Lecture et compréhension de l’écrit et de l’image : Lire des textes non littéraires, des images et des documents composites (y compris numériques)")).toBe(true);
+    // Questionner le monde: a sub-heading over two lines, and its two attendus restated one above the other.
+    pin("Identifier les trois états de la matière et observer des changements d’états.", "Science", "Questionner le monde du vivant, de la matière et des objets : Qu’est-ce que la matière ?", [7, 8]);
+    expect(ALL.some((s) => s.strand.endsWith("Qu’est-ce que la matière ? : Identifier les trois états de la matière et observer des changements d’états ; Identifier un changement d’état de l’eau dans un phénomène de la vie quotidienne"))).toBe(true);
+    // Cycle 3 science: a bold label inside the cell, set on two lines.
+    pin(
+      "Décrire un milieu de vie dans ses diverses composantes.",
+      "Science",
+      "La planète Terre. Les êtres vivants dans leur environnement : Identifier des enjeux liés à l’environnement : Répartition des êtres vivants et peuplement des milieux",
+      [10, 11],
+    );
+  });
+
+  test("never a statement: connaissances, examples, commentary, the other domain of Questionner le monde", () => {
+    const never = [
+      // Connaissances (cycle 4 maths, cycle 3 science).
+      "Multiples et diviseurs.",
+      "Critères de divisibilité par 2, 3, 5, 9.",
+      "Diversité de la matière : métaux, minéraux, verres, plastiques, matière issue du vivant.",
+      // Examples column (cycle 3 science).
+      "Séparer des constituants par décantation, filtration, évaporation.",
+      // Commentary under a table (cycle 4 maths).
+      "Il est attendu de démontrer au moins une propriété du calcul fractionnaire en utilisant le calcul littéral et la définition du quotient.",
+      // Repères de progressivité (cycle 4 languages).
+      "Repérer des indices sonores simples.",
+      // Terminologie utilisée (cycle 4 French).
+      "Nature (ou classe grammaticale) / fonction",
+      // Compétences travaillées, the box before each subject (cycle 4 French).
+      "Contrôler sa compréhension, devenir un lecteur autonome.",
+    ];
+    // No strand carries prose from an introduction.
+    for (const s of ALL) expect(s.strand, s.id).not.toMatch(/La grammaire est au service|pour s'approprier/);
+    for (const t of never) expect(byText(t), t).toHaveLength(0);
+    for (const s of ALL) expect(s.text, s.id).not.toMatch(/^- /);
+    // Questionner l'espace et le temps is history and geography.
+    expect(ALL.some((s) => /Questionner l’espace et le temps/.test(s.strand))).toBe(false);
+    // Neither other subjects nor rubric headings.
+    for (const s of ALL) expect(s.strand, s.id).not.toMatch(/Croisements entre enseignements|Repères de progressivité|Compétences travaillées|Histoire|Géographie|Éducation physique|Arts plastiques/);
+  });
+
+  test("cycle 4 science names its subject in the strand", () => {
+    const c4sci = ALL.filter((s) => s.subject === "Science" && s.ages.includes(13));
+    expect(c4sci.length).toBeGreaterThan(0);
+    for (const s of c4sci) expect(s.strand, s.id).toMatch(/^(SVT|Physique-chimie|Technologie) : /);
+    for (const p of ["SVT", "Physique-chimie", "Technologie"]) expect(c4sci.some((s) => s.strand.startsWith(`${p} : `)), p).toBe(true);
   });
 });
 
@@ -242,6 +352,9 @@ test.describe("France: every statement is in its PDF", () => {
   }
   let pages: string[] = [];
   test.beforeAll(async () => {
+    // 16 PDFs (the three 2020 annexes are 64 to 138 pages): past the unit
+    // default of 10 s when the whole suite runs in parallel.
+    test.setTimeout(60_000);
     const { getDocumentProxy, extractText } = await import("unpdf");
     pages = [];
     for (const f of FR.source.files) {
@@ -252,10 +365,28 @@ test.describe("France: every statement is in its PDF", () => {
   const comparable = (text: string) => norm(text).replace(/[0-9]+\/[0-9]+/g, "").replace("fractiona/b", "fraction");
   const inSomePdf = (text: string) => pages.some((p) => missing(comparable(text), p) === null);
 
+  // Phase 2: small print written in by hand (FR_FIX: a superscript, a
+  // subscript, ion charges), and the one statement whose parts follow "o"
+  // bullets ("pour : o lire ; o dire ..."), so its parts are under 12
+  // characters in this reading. Each is pinned here, word for word, instead.
+  const HAND_CHECKED = [
+    "Résoudre algébriquement des équations du premier degré ou s’y ramenant (équations produits), en particulier des équations du type x² = a.",
+    "Relier les besoins des cellules d’une plante chlorophyllienne (CO₂, eau, sels minéraux et énergie lumineuse), les lieux de production ou de prélèvement de matière et de stockage et les systèmes de transport au sein de la plante.",
+    "Associer le caractère acide ou basique à la présence d’ions H⁺ et OH⁻.",
+    "Savoir utiliser les ressources de la voix, de la respiration, du regard, de la gestuelle, pour : lire ; dire de mémoire ; interpréter une scène de théâtre, un poème, etc. ; donner du relief à sa propre parole lors d’une prestation orale.",
+  ];
+
   test("word for word", () => {
     const fractions = ALL.filter((s) => /[0-9]+\/[0-9]+/.test(s.text) && /,\s*[0-9]+\/[0-9]+,/.test(s.text));
-    const bad = ALL.filter((s) => !fractions.includes(s) && !inSomePdf(s.text)).map((s) => `${s.id} ${s.text}`);
+    const bad = ALL.filter((s) => !fractions.includes(s) && !HAND_CHECKED.includes(s.text) && !inSomePdf(s.text)).map((s) => `${s.id} ${s.text}`);
     expect(bad).toEqual([]);
+  });
+
+  test("the hand-checked statements are there, each once, and nothing else needed it", () => {
+    for (const t of HAND_CHECKED) expect(byText(t), t).toHaveLength(1);
+    // Their text outside the hand-filled part is still in the PDF.
+    expect(inSomePdf("Associer le caractère acide ou basique à la présence d’ions")).toBe(true);
+    expect(inSomePdf("Résoudre algébriquement des équations du premier degré ou s’y ramenant (équations produits), en particulier des équations du type")).toBe(true);
   });
 
   test("a changed character is caught", () => {
@@ -271,15 +402,15 @@ test.describe("France: every statement is in its PDF", () => {
 });
 
 test.describe("France: the curriculum uses it", () => {
-  test("France aligns to it, permitted, from PS to 5e", () => {
+  test("France aligns to it, permitted, from PS to 3e", () => {
     const c = getCurriculum("france")!;
     expect(c.alignment).toEqual({ frameworks: ["fr-prog"], adapted: false });
     expect(FRAMEWORK_PERMITTED["fr-prog"]).toBe(true);
     expect(alignmentMode("france")).toBe("standards");
-    expect(alignmentYears(c).map((y) => y.label)).toEqual(["PS", "MS", "GS", "CP", "CE1", "CE2", "CM1", "CM2", "6e", "5e"]);
+    expect(alignmentYears(c).map((y) => y.label)).toEqual(["PS", "MS", "GS", "CP", "CE1", "CE2", "CM1", "CM2", "6e", "5e", "4e", "3e"]);
     expect(frameworksForYear(c, "PS")).toEqual(["fr-prog"]);
-    expect(frameworksForYear(c, "5e")).toEqual(["fr-prog"]);
-    expect(frameworksForYear(c, "4e")).toEqual([]);
+    expect(frameworksForYear(c, "3e")).toEqual(["fr-prog"]);
+    expect(frameworksForYear(c, "2de")).toEqual([]);
     expect(frameworksForYear(c, "Terminale")).toEqual([]);
   });
 
@@ -287,8 +418,14 @@ test.describe("France: the curriculum uses it", () => {
     const c = getCurriculum("france")!;
     const subjects = (label: string) => [...new Set(statementsForAge([FR], c.years.find((y) => y.label === label)!.age).map((s) => s.subject))].sort();
     for (const y of ["PS", "MS", "GS"]) expect(subjects(y), y).toEqual(["French", "Mathematics", "Science"]);
-    for (const y of ["CP", "CM1"]) expect(subjects(y), y).toEqual(["English", "French", "Mathematics", "Science"]);
-    for (const y of ["CE1", "CE2", "CM2", "6e", "5e"]) expect(subjects(y), y).toEqual(["French", "Mathematics"]);
+    for (const y of ["CP", "CE1", "CE2", "CM1", "CM2", "4e", "3e"]) expect(subjects(y), y).toEqual(["English", "French", "Mathematics", "Science"]);
+    for (const y of ["6e", "5e"]) expect(subjects(y), y).toEqual(["French", "Mathematics", "Science"]);
+    // The card lists them as the data first names them: French, maths, science, English, every year.
+    const order = ["French", "Mathematics", "Science", "English"];
+    for (const y of c.years.filter((x) => x.age <= 14)) {
+      const seen = [...new Set(statementsForAge([FR], y.age).map((s) => s.subject))];
+      expect(seen, y.label).toEqual(order.filter((s) => seen.includes(s)));
+    }
   });
 
   test("the card sends the ticked statements and names the programmes", () => {
