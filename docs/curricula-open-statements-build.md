@@ -481,6 +481,22 @@ Cycle 4 science is on the 2020 text in 5e too: the 2026 texts gave 5e new French
 - No live model run: no prompt or schema changed (the own-language line already fires by framework id).
 - **Upkeep:** each September to 2028, as the new texts come in (section 7.7), shrink the 2020 sources' `ages` (CE1, CE2, CM2, 6e science and CE1, CE2, CM2 languages leave the 2020 text in 2027; 4e French and maths in 2027, 3e in 2028; check the cycle 4 language and science dates then) and rebuild.
 
+## 10. Brazil retry and Finland: step 0 (2026-11-29, NOT CONFIRMED, nothing built)
+
+**Brazil retry, with a real browser (Playwright Chromium).**
+- basenacionalcomum.mec.gov.br (home and /a-base): page load timed out at 45 seconds.
+- https://www.gov.br/mec/pt-br/acesso-a-informacao/termos-de-uso: HTTP 200, but the page is an image CAPTCHA ("What code is in the image?"). Left alone on purpose: Jooma does not get past CAPTCHAs.
+- portal.mec.gov.br (where the Resolution PDF sits) does not resolve from here, and in.gov.br (Diário Oficial search) failed with an HTTP/2 protocol error.
+- The Internet Archive holds both the BNCC home page (snapshot 2025-11-29) and the Resolution PDF (snapshot 2025-06-28, path /images/historico/RESOLUCAOCNE_CP222DEDEZEMBRODE2017.pdf), but web.archive.org is blocked for this machine's tools. Not worked around.
+- So Brazil still needs the owner to paste, from a browser: the BNCC site footer, MEC's termos de uso, and Art. 1 of Resolução CNE/CP nº 2/2017 (or open the archive snapshots above).
+
+**Finland (ePerusteet, OPH).**
+- No explicit licence found. The ePerusteet footer links only to the accessibility statement and the staff login; Opintopolku's /konfo/fi/sivu/kayttoehdot is "Sivua ei löytynyt" (not found); oph.fi open data pages 404; avoindata.fi answers 403 (pages and CKAN API).
+- Statute: Tekijänoikeuslaki 404/1961, 9 § (finlex.fi/fi/lainsaadanto/1961/404, read 2026-11-29): "Tekijänoikeutta ei ole: ... 2) muihin ... ministeriöiden ja valtion muiden viranomaisten määräyskokoelmista annetun lain (189/2000) mukaan julkaistaviin päätöksiin, määräyksiin ja muihin asiakirjoihin; ... 4) viranomaisen tai muun julkisen toimielimen päätöksiin ja lausumiin; 5) ... käännöksiin." ("There is no copyright in: ... decisions, regulations and other documents published under the Act on authorities' regulation collections; decisions and statements of an authority; ... translations of these made by or for the authority.") The section does not cover independent works contained in those documents.
+- The 2014 core curriculum for basic education (ePerusteet id 419550, diaarinumero 104/011/2014) describes itself as "Opetushallituksen antama valtakunnallinen määräys" (a national regulation issued by OPH) and ships a määräyskirje (maarays_perusopetus_104_011_2014.pdf). So 9 § most likely puts the text outside copyright, in Finnish and in OPH's own Swedish.
+- That is the statute route, as for Vietnam, which the owner left out without a lawyer. Owner decides.
+- Technically open: the external API (eperusteet-service/api/external/perusteet, /peruste/{id}) answered without a key; peruste 419550 is 9.2 MB of JSON. A build would still need Finnish (and Swedish) output, which Jooma cannot write yet.
+
 ## 4. Not tested, on purpose
 
 - How well the topic matcher picks Japanese or Chinese statements for English topics across many topics: needs many live runs (one live case per country).
