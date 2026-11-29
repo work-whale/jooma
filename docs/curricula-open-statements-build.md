@@ -642,6 +642,21 @@ By source: seconde maths 61, première speciality 43 and enseignement scientifiq
 - Brazil 3º ano, "Maths", "Reading, writing and comparing numbers up to 1000": EF03MA01, EF03MA02, EF03MA04; an English worksheet on numbers to 1,000. Passed first time.
 - France terminale, "Physics", "Radioactive decay and half-life": the first run picked three **SVT** rock-dating objectives (Science holds SVT, physique-chimie and enseignement scientifique). Fixed in `app/lib/standards/suggest.ts`: a typed discipline (physics, chemistry, biology, geology, SVT, life or earth science; fysik, kemi, biologi) keeps its own strands inside Science where strands name them (France from 5e, Sweden from grade 4), never narrowing to nothing and never from the topic. Also: "geology" now means Science, and "éducation physique" no longer does (it is PE). Rerun: three physique-chimie objectives (isotopes on an (N,Z) diagram, the population of radioactive nuclei, the decay law and curve), an English worksheet on decay curves. Unit tests in france-standards and sweden-standards; the live spec now pins physique-chimie.
 
+## 14. Argentina: step 0 again (2026-11-29, CLOSED, nothing built)
+
+educ.ar still refuses every connection, and the owner cannot open it either. The NAP do reach us from two other Ministry hosts:
+- the CFE resolutions, with the NAP as their annexes: https://cfe.educacion.gob.ar/resoluciones/res04/228-04-aneegb.pdf (Res. CFE 228/04 Anexo II, primer ciclo, 29 pages, sha256 a5fb10fad84b663128bb6bcaf3fd8aa3f60b53b659822b721aaf97ce75ef3ffe);
+- the Biblioteca Nacional de Maestros: https://bnm.educacion.gob.ar/digital/documentos/EL000977.pdf (the NAP Primer Ciclo booklet, 36 pages, sha256 f95a8b51326f2a15200c7cbb1fa8e3bc7c28865ad9fdc5b48edf96b7b9f775f5).
+
+Licence findings:
+- https://www.argentina.gob.ar/terminos-y-condiciones: "El Administrador licencia todos sus contenidos bajo la licencia Creative Commons Atribución 4.0 Internacional", the Administrador being "el Estado Nacional". But its Alcance lists only the Portal del Estado Nacional (argentina.gob.ar), Turnos, some apps and surveys. educacion.gob.ar, cfe.educacion.gob.ar and bnm.educacion.gob.ar are not named.
+- cfe.educacion.gob.ar's home page returns an empty body; bnm.educacion.gob.ar has no licence or copyright notice. Neither PDF has one (searched for reprodu, licen, derechos, creative, copyright, Hecho el depósito, 11.723, ISBN).
+- Ley 11.723 (current text, argentina.gob.ar/normativa, all 89 articles read): no article leaves laws, decrees, resolutions or other official acts out of protection, so the statute route used for Brazil does not exist here. Art. 10 allows up to a thousand words with commentary for teaching, which does not fit a statement bank.
+- No full NAP text was found on argentina.gob.ar itself (where CC BY 4.0 would apply); its pages only cite the NAP and link to educ.ar.
+- Trying educ.ar's file servers (backend.educ.ar, cdn.educ.ar) was blocked by the session's safety check as a way round the refused site, and was not pursued.
+
+Result: no open licence confirmed. Not built. Permission ask added as row 78 of docs/curricula-permissions.md.
+
 ## 4. Not tested, on purpose
 
 - How well the topic matcher picks Japanese or Chinese statements for English topics across many topics: needs many live runs (one live case per country).
