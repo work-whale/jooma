@@ -657,6 +657,14 @@ Licence findings:
 
 Result: no open licence confirmed. Not built. Permission ask added as row 78 of docs/curricula-permissions.md.
 
+## 15. Finland and Vietnam: owner decisions (2026-11-29)
+
+Owner: treat both like Brazil. Build on the statute route (Finland: Tekijänoikeuslaki 9 §; Vietnam: IP Law Art. 15 with Circular 32/2018/TT-BGDĐT), credit the official source and the statute on the terms page, and add both to the permission email batch as confirmation asks. Finland goes behind the batch C switch, Vietnam behind batch B; no migration.
+
+- **Finland (`fi-` framework):** basic education, grades 1 to 9 only (core curriculum 2014 as amended; no pre-primary, no lukio). Core four: Finnish language and literature; maths; science (environmental studies 1 to 6, biology, physics, chemistry 7 to 9); English (A1). Language: OPH's own English where it exists and matches the text in force (9 § 5 covers authority translations); Finnish where it does not, with a card note. Never Jooma's translation.
+- **Vietnam (`vn-` framework):** grades 1 to 12, core four: Vietnamese (grades 1 to 9) and Literature (10 to 12); maths; science (Nature and Society 1 to 3, Science 4 to 5, Natural Sciences 6 to 9, physics, chemistry and biology 10 to 12); English. Statements are the "Yêu cầu cần đạt" per grade, verbatim Vietnamese with a card note (the English copies online are a private law library's, not MOET's). Step 0 checks for an official MOET English text and for later amendments (e.g. Circular 13/2022).
+- Order: Finland first (open ePerusteet API), then Vietnam.
+
 ## 4. Not tested, on purpose
 
 - How well the topic matcher picks Japanese or Chinese statements for English topics across many topics: needs many live runs (one live case per country).
