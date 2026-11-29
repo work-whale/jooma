@@ -248,6 +248,7 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       stages: "the folkeskole (Grade 0, the reception class, then Grades 1 to 9) and upper secondary (Upper Secondary 1 to 3)",
       exams: "the folkeskole leaving examinations at the end of Grade 9, and the upper secondary leaving exams",
       inspection: "the municipality's quality report every two years, the annual screening of public schools by the National Agency for Quality and Supervision, and evaluations by the Danish Evaluation Institute (EVA)",
+      send: "special needs education for pupils who need support for at least nine hours a week (in the ordinary class, a special class or a special school); below that, support within mainstream teaching, such as dual teacher arrangements and teaching assistants",
     },
     context:
       "Schools teach in Danish, with English from Grade 1. The school year runs from August to June. Use Danish places, names and krone amounts where a local example helps.",
@@ -274,6 +275,7 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       stages: "basic school (Grades 1 to 9, in three stages) and upper secondary school (gymnasium, Grades 10 to 12)",
       exams: "the basic school final examinations at the end of Grade 9, and the state examinations at the end of upper secondary (some electronic from 2027)",
       inspection: "state supervision by the Ministry of Education and Research and supervisory control by the school owner, with the school's own internal evaluation",
+      send: "special educational needs: an individual curriculum for one, several or all subjects, and enhanced or special support on the recommendation of the external advisory team of Rajaleidja",
     },
     context:
       "Schools teach in Estonian; former Russian-language schools are moving to Estonian by 2030. Use Estonian places, names and euro amounts where a local example helps.",
@@ -573,6 +575,7 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       stages: "primary school (szkoła podstawowa, Grades 1 to 8) and post-primary school (liceum 4 years, technikum 5 years)",
       exams: "the egzamin ósmoklasisty at the end of Grade 8, and the matura at the end of post-primary school",
       inspection: "pedagogical supervision (nadzór pedagogiczny) by the head of the Regional Education Authority (kurator oświaty), including inspections",
+      send: "special education on the basis of a statement of need (orzeczenie o potrzebie kształcenia specjalnego) issued by an assessment team at a public psychological and pedagogical counselling centre (poradnia psychologiczno-pedagogiczna), with an individual educational and therapeutic programme (IPET)",
     },
     context:
       "Schools teach in Polish. The school year runs from September to June. Use Polish places, names and zloty amounts where a local example helps.",
@@ -661,6 +664,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       curriculum: "the State Educational Programme of the Ministry of Education, with learning outcomes set for three cycles (Grades 1 to 3, 4 and 5, 6 to 9)",
       stages: "basic school (Grades 1 to 9) and upper secondary (Secondary 1 to 4, in gymnasium or vocational schools)",
       exams: "Testovanie 9 at the end of Grade 9, and the maturita at the end of upper secondary",
+      inspection: "the State School Inspectorate, the state body that inspects and externally evaluates schools",
+      send: "special educational needs diagnosed by a counselling and prevention facility, with an individual education programme (IVP) drawn up on its recommendations after consulting the parents",
     },
     context:
       "Schools teach in Slovak, and in some areas in Hungarian. Use Slovak places, names and euro amounts where a local example helps.",
@@ -776,6 +781,7 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       stages: "primary school (Grades 1 to 4), basic secondary (gymnasium, Grades 5 to 9) and profile secondary (lyceum, Grades 10 and 11, becoming 10 to 12)",
       exams: "the state final attestation, and the NMT (National Multisubject Test) for university entry",
       inspection: "institutional audits by the State Service of Education Quality of Ukraine (SSEQU)",
+      send: "inclusive education: an assessment by the inclusive resource centre (IRC), an individual development programme drawn up by the support team with the parents, and a teacher's assistant in the inclusive class",
     },
     context:
       "Schools teach in Ukrainian; many schools mix classroom and distance learning because of the war. Use Ukrainian places, names and hryvnia amounts where a local example helps.",
