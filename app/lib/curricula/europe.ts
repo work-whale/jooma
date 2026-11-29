@@ -130,6 +130,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       stages: "kindergarten (3 years), primary (Primary 1 to 6) and secondary (Secondary 1 to 6, in three two-year stages)",
       exams:
         "the Flemish tests (Primary 6 from 2026, Secondary 6 from 2027) in the Flemish Community; the CEB at the end of primary, the CE1D (last held in June 2027) and the CESS in the French Community",
+      inspection: "the inspectorate of the teacher's community; in the Flemish Community, the Onderwijsinspectie, whose inspection (doorlichting) of a school ends in an inspection report",
+      send: "the rules of the teacher's community; in the Flemish Community, learning support (leersteun) on the basis of a CLB report for the common curriculum (GC-verslag), or an IAC report for an individually adapted curriculum; in the German-speaking Community, a need diagnosed by Kaleido, with support staff from the Centre for Special Needs Education (ZFP)",
     },
     context:
       "Education is run by the three communities: schools teach in Dutch (Flemish Community), French (French Community) or German (German-speaking Community). Use Belgian places, names and euro amounts where a local example helps.",

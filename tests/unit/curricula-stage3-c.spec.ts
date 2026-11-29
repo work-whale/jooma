@@ -221,6 +221,8 @@ test.describe("Stage 3 batch C prompts", () => {
     portugal: { inspection: [/Inspectorate-General of Education and Science \(IGEC\)/], send: [/54\/2018/, /\bEMAEI\b/, /Inclusion Resource Centres \(CRI\)/] },
     romania: { inspection: [/\bARACIP\b/, /County School Inspectorates/, /\bCEAC\b/], send: [/support teachers/, /psycho-pedagogic specialists/] },
     slovakia: { inspection: [/State School Inspectorate/], send: [/counselling and prevention facility/, /individual education programme \(IVP\)/] },
+    // One entry, three communities: only the Flemish and German-speaking terms were confirmed.
+    belgium: { inspection: [/teacher's community/, /Onderwijsinspectie/, /doorlichting/], send: [/teacher's community/, /GC-verslag/, /\bIAC\b/, /Kaleido/] },
     spain: { inspection: [/autonomous community/, /State Education Inspectorate/], send: [/specific educational support needs/, /guidance teams/] },
     switzerland: { inspection: [/school supervisory authorities/, /external school evaluation/], send: [/enhanced measures/, /\bSAV\b/, /special needs teachers/] },
     serbia: { inspection: [/Institute for Education Quality and Evaluation/, /education inspectors/], send: [/Individual Education Plan \(IEP\)/, /pedagogical assistants/] },
