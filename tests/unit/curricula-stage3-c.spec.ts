@@ -186,6 +186,17 @@ test.describe("Stage 3 batch C prompts", () => {
     }
   });
 
+  test("France names its own school evaluation and inclusion terms in place of Ofsted and SEND (education.gouv.fr)", () => {
+    const text = curriculumInstruction("france");
+    const line = (uk: string) => text.split("\n").find((l) => l.startsWith(`- instead of ${uk}:`)) ?? "";
+    expect(line("Ofsted")).toMatch(/Conseil d'évaluation de l'École/);
+    expect(line("Ofsted")).toMatch(/\bIEN\b.*\bIA-IPR\b/);
+    expect(line("SEND, the SEND Code of Practice, EHCPs and the SENCO")).toMatch(/projet personnalisé de scolarisation \(PPS\)/);
+    expect(line("SEND, the SEND Code of Practice, EHCPs and the SENCO")).toMatch(/\bMDPH\b.*enseignant référent.*\bAESH\b.*\bULIS\b/);
+    // Only what the Ministry's pages name: no PAP (an academy's vademecum only).
+    expect(text).not.toMatch(/\bPAP\b/);
+  });
+
   test("no prompt names another batch C country's exam", () => {
     for (const id of C_IDS) {
       const text = curriculumInstruction(id);

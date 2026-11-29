@@ -738,6 +738,35 @@ test.describe("France: the topic matcher and the prompt", () => {
     expect(list.every((s) => s.subject === "Mathematics")).toBe(true);
   });
 
+  // Live run 2026-11-29: "Physics" + "Radioactive decay and half-life" in
+  // terminale got three SVT rock-dating objectives, because Science holds SVT,
+  // physique-chimie and enseignement scientifique together.
+  test("a typed discipline keeps its own strands inside Science: physics or chemistry is physique-chimie, biology is SVT", () => {
+    const tle = statementsForAge([FR], 17);
+    const heads = (typed: string, topic = "") => [...new Set(filterBySubject(tle, typed, topic).map((s) => s.strand.split(" : ")[0]))].sort();
+    for (const typed of ["Physics", "Chemistry", "physique-chimie", "Physique", "chimie", "Physics and chemistry"]) expect(heads(typed), typed).toEqual(["Spécialité physique-chimie"]);
+    for (const typed of ["Biology", "SVT", "Geology", "Life sciences"]) expect(heads(typed), typed).toEqual(["Spécialité SVT"]);
+    for (const typed of ["Science", "Sciences", "Enseignement scientifique"]) expect(heads(typed), typed).toEqual(["Enseignement scientifique", "Spécialité SVT", "Spécialité physique-chimie"]);
+    // Physics and biology together: both disciplines, nothing else.
+    expect(heads("Physics and biology")).toEqual(["Spécialité SVT", "Spécialité physique-chimie"]);
+    // The physique-chimie decay objective is now among the candidates.
+    const list = capCandidates(filterBySubject(tle, "Physics", "Radioactive decay and half-life"), "Radioactive decay and half-life");
+    expect(list.map((s) => s.text)).toContain("Exploiter la loi et une courbe de décroissance radioactive.");
+    expect(list.every((s) => s.strand.startsWith("Spécialité physique-chimie"))).toBe(true);
+  });
+
+  test("the discipline narrows only by the typed subject, never by the topic, and never to nothing", () => {
+    const tle = statementsForAge([FR], 17);
+    const science = tle.filter((s) => s.subject === "Science");
+    // A topic naming physics still picks Science, all of it.
+    expect(filterBySubject(tle, "", "Physics of radioactivity")).toEqual(science);
+    // CM1 science has no discipline strands: Physics keeps the whole of Science.
+    const cm1 = statementsForAge([FR], 9);
+    expect(filterBySubject(cm1, "Physics")).toEqual(cm1.filter((s) => s.subject === "Science"));
+    // "Éducation physique" is PE, not physics; France has no PE statements.
+    expect(filterBySubject(tle, "Éducation physique").length).toBe(tle.length);
+  });
+
   test("French statements add the own-language line, known by their framework", () => {
     const s = ALL.find((x) => x.subject === "Mathematics")!;
     const block = (statements: { id?: string; text: string }[]) =>

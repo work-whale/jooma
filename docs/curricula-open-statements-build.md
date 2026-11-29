@@ -635,6 +635,13 @@ By source: seconde maths 61, première speciality 43 and enseignement scientifiq
 - E2E `tests/tools/curricula-standards.spec.ts` on a staging production build: a 3º ano teacher sees Portuguese, Mathematics and Science; Mathematics lists 28 statements; EF03MA01 shows its code, the language note and the Resolution credit; the request carries "EF03MA01: Ler, escrever..." (the code goes first, as for Taiwan). 12 of 12 passed.
 - **Not tested, on purpose:** whether a strand's objeto de conhecimento would help teachers find a habilidade (left out as above); how well the matcher picks Portuguese statements for English topics across many topics (one live case would show it).
 
+## 13. The topic matcher, live, with English topics (2026-11-29)
+
+`tests/tools/curricula-matcher-live.spec.ts` (LIVE_MODEL=1), the matcher NOT mocked, English output chosen, staging tool_settings equal to production (suggest-subject gpt-4o-mini; worksheet-generator gpt-5.6-luna, low, medium).
+
+- Brazil 3º ano, "Maths", "Reading, writing and comparing numbers up to 1000": EF03MA01, EF03MA02, EF03MA04; an English worksheet on numbers to 1,000. Passed first time.
+- France terminale, "Physics", "Radioactive decay and half-life": the first run picked three **SVT** rock-dating objectives (Science holds SVT, physique-chimie and enseignement scientifique). Fixed in `app/lib/standards/suggest.ts`: a typed discipline (physics, chemistry, biology, geology, SVT, life or earth science; fysik, kemi, biologi) keeps its own strands inside Science where strands name them (France from 5e, Sweden from grade 4), never narrowing to nothing and never from the topic. Also: "geology" now means Science, and "éducation physique" no longer does (it is PE). Rerun: three physique-chimie objectives (isotopes on an (N,Z) diagram, the population of radioactive nuclei, the decay law and curve), an English worksheet on decay curves. Unit tests in france-standards and sweden-standards; the live spec now pins physique-chimie.
+
 ## 4. Not tested, on purpose
 
 - How well the topic matcher picks Japanese or Chinese statements for English topics across many topics: needs many live runs (one live case per country).

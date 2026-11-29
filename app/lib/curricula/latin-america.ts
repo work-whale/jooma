@@ -74,6 +74,8 @@ export const LATIN_AMERICA_CURRICULA: Curriculum[] = [
       curriculum: "the Base Nacional Comum Curricular (BNCC), with its competências and habilidades, made concrete in the state or municipal curriculum",
       stages: "educação infantil (pré-escola), ensino fundamental (anos iniciais, 1º to 5º ano; anos finais, 6º to 9º ano) and ensino médio (1ª to 3ª série)",
       exams: "the SAEB in the 2º, 5º and 9º ano and the 3ª série, and the ENEM for university entry",
+      inspection: "supervision by the secretaria de educação of the state or municipal school network, which authorises and supervises its schools",
+      send: "educação especial inclusiva: the Atendimento Educacional Especializado (AEE), alongside the ordinary class, with a Plano de AEE (PAEE) and a Plano Educacional Individualizado (PEI) drawn from a case study (estudo de caso), and a profissional de apoio escolar where the case study calls for one",
     },
     context:
       "Each state and municipal school network writes its own curriculum from the BNCC; if the teacher names their state, follow it. Schools teach in Portuguese. Use Brazilian places, names and real amounts where a local example helps.",

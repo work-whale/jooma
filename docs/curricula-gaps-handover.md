@@ -34,7 +34,7 @@ Licences that already allow commercial use. The owner decided (2026-11-27) to bu
 | Sweden (Skolverket Syllabus API) | CC0 1.0 | **BUILT 2026-11-28** (`se-lgr22` 271 + `se-gy25` 356 central content items in Skolverket's Swedish, with a card language note; snapshot in docs/standards/sweden). Behind the batch C switch. |
 | France (programmes) | education.gouv.fr legal notice: official and regulatory documents freely reusable with the source named | **PHASE 1 BUILT 2026-11-28** (`fr-prog`, 1,410 learning objectives from the 2024 to 2026 programmes). **PHASE 2 BUILT 2026-11-29** (440 attendus and compétences from the 2020 texts still in force; build log section 9). **PHASE 3 BUILT 2026-11-29** (1,193 from the lycée général and the 2025 English programmes, 6e, 5e and the lycée, LVA column; `fr-prog` now 3,043, PS to terminale; build log section 11). Open for the owner: terminale SVT's "Capacités, attitudes" are the text's own suggestions (kept; one line to drop); the technological track is not built. In-force ages need a rebuild each September to 2028. Behind the batch C switch. Build log sections 7 and 9. |
 | Finland (ePerusteet) | Statute only (Tekijänoikeuslaki 9 §) | Step 0 (2026-11-29): no explicit licence anywhere (ePerusteet, Opintopolku, OPH, avoindata.fi). The core curriculum calls itself an OPH "valtakunnallinen määräys", which 9 § leaves out of copyright. Same statute route as Vietnam: owner decides. API is open. Build log section 10. |
-| Argentina (NAP) | Probably open (argentina.gob.ar CC BY 4.0) | Step 0 (2026-11-29): the portal says CC BY 4.0, but the booklets are on educ.ar, which refused every connection. Retry educ.ar later (owner). Build log section 8. |
+| Argentina (NAP) | Probably open (argentina.gob.ar CC BY 4.0) | Step 0 (2026-11-29): the portal says CC BY 4.0, but the booklets are on educ.ar, which refused every connection. Retry educ.ar later (owner). Build log section 8. Retry 2026-11-29: educ.ar still refuses (the owner cannot open it either), but the same NAP reach us on two other Ministry hosts: the CFE resolutions with the NAP as their annexes (cfe.educacion.gob.ar, for example Res. CFE 228/04 Anexo II) and the Biblioteca Nacional de Maestros (bnm.educacion.gob.ar, for example EL000977). Both returned the PDFs. Next: licence step 0 on those hosts (is cfe.educacion.gob.ar under the argentina.gob.ar CC BY 4.0, or is the annex of a CFE resolution an official act, as for Brazil). |
 | Brazil (BNCC) | Not confirmed | Step 0 (2026-11-29): the BNCC PDF has no notice; basenacionalcomum.mec.gov.br and MEC's terms page sit behind bot checks (not bypassed). Waiting on the owner to paste the BNCC site footer, MEC's termos de uso and Art. 1 of Resolução CNE/CP nº 2/2017 from a browser. A Playwright retry (2026-11-29) hit a CAPTCHA on MEC's terms (left alone), a timeout on the BNCC site, and blocked archive copies. Build log sections 8 and 10. |
 | Vietnam | Open by statute only | Left out by the owner (no lawyer). |
 
@@ -55,13 +55,13 @@ Evidence rule (owner, 2026-11-29): a fact goes in when an official source confir
 
 Each profile names only what a source confirmed, so some terms fall back to generic wording. To patch, check the provenance note in `app/lib/curricula/provenance.ts` (each says what is Reference or missing):
 
-- Inspection and SEN terms are missing for most Stage 3 entries.
+- Inspection and SEN terms are missing for most Stage 3 entries. DONE for France and Brazil (2026-11-29, official sources, see their provenance notes). Still missing (inspection / send): batch A Qatar, Kuwait, Oman, Jordan, Egypt, Israel, Turkey (both), Saudi Arabia and Bahrain (send only); batch B all nine (Japan has send); batch C the other 25; batch D Mexico, Argentina, Chile, Colombia, Peru; batch E Ethiopia, Tanzania, Zambia, Zimbabwe (both), Rwanda (send only). A missing term is safe: the prompt says to leave a UK term out where there is no local one.
 - Ghana, Nigeria and Uganda have no attainment term (labels not confirmed).
 - Ethiopia: which end-of-primary and middle-school exams are regional or national.
 - Rwanda: whether S6 is on the old curriculum in 2026-27.
 - Tanzania: DONE in part (2026-11-29): the general and vocational secondary pathways are in, press-sourced (The Citizen and The Respondent agree). Still out, The Citizen only: the Amali name, the 39 pilots, the 2028 national rollout.
 - Zimbabwe: the continuous assessment weighting stays out (rechecked 2026-11-29): 20/80 is in The Herald only, and Zimadvocate (2024) gave 40/60. Needs a ZIMSEC or Ministry document, or a second outlet.
-- Scotland and Northern Ireland entries have no `verifiedOn`.
+- Scotland and Northern Ireland: DONE before this list was checked; both have `verifiedOn` 2026-11-20 (set with their statements), and neither adds prompt terms.
 
 ## 6. Older owner decisions still open
 

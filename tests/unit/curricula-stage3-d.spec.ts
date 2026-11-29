@@ -188,6 +188,20 @@ test.describe("Stage 3 batch D prompts", () => {
     }
   });
 
+  test("Brazil names its own supervision and inclusion terms in place of Ofsted and SEND (LDB, Decreto 12.686/2025)", () => {
+    const text = curriculumInstruction("brazil");
+    const line = (uk: string) => text.split("\n").find((l) => l.startsWith(`- instead of ${uk}:`)) ?? "";
+    // LDB art. 10 IV and 11 IV: each state or municipal system supervises its own schools.
+    expect(line("Ofsted")).toMatch(/secretaria de educação/);
+    expect(line("Ofsted")).toMatch(/state or municipal/);
+    const send = line("SEND, the SEND Code of Practice, EHCPs and the SENCO");
+    expect(send).toMatch(/Atendimento Educacional Especializado \(AEE\)/);
+    expect(send).toMatch(/\bPAEE\b.*\bPEI\b.*estudo de caso/);
+    expect(send).toMatch(/profissional de apoio escolar/);
+    // Not the revoked 2011 decree's salas de recursos multifuncionais.
+    expect(text).not.toMatch(/salas? de recursos/);
+  });
+
   test("no prompt names another batch D country's exam", () => {
     for (const id of D_IDS) {
       const text = curriculumInstruction(id);

@@ -319,6 +319,9 @@ export const EUROPE_CURRICULA: Curriculum[] = [
       stages:
         "cycle 1 (école maternelle: PS, MS, GS), cycle 2 (CP, CE1, CE2), cycle 3 (CM1, CM2, 6e), cycle 4 (5e, 4e, 3e) and the lycée (2de, 1re, terminale)",
       exams: "the national assessments (évaluations nationales), the diplôme national du brevet at the end of 3e, and the baccalauréat",
+      inspection:
+        "the evaluation of écoles and établissements in the framework of the Conseil d'évaluation de l'École (a self-evaluation, then an external evaluation), and the inspectors: the IEN for primary schools and the IA-IPR for secondary",
+      send: "the école inclusive for pupils with special educational needs (élèves à besoins éducatifs particuliers): a projet personnalisé de scolarisation (PPS) for a pupil with a disability, decided through the MDPH and followed by the enseignant référent, with support from an AESH and, where needed, an ULIS",
     },
     context:
       "Schools teach in French. The school year runs from early September to early July. Use French places, names and euro amounts where a local example helps.",

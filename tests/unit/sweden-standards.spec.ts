@@ -264,6 +264,21 @@ test.describe("Sweden: the topic matcher and the prompt", () => {
     expect(matchingSubjects("engelska", subjects)).toEqual(["English"]);
   });
 
+  test("from grade 4, a typed discipline keeps its own strands: Physics is Fysik, Chemistry Kemi, Biology Biologi", () => {
+    const g8 = statementsForAge([GR], 14);
+    const heads = (typed: string) => [...new Set(filterBySubject(g8, typed).map((s) => s.strand.split(":")[0]))].sort();
+    expect(heads("Physics")).toEqual(["Fysik"]);
+    expect(heads("fysik")).toEqual(["Fysik"]);
+    expect(heads("Chemistry")).toEqual(["Kemi"]);
+    expect(heads("kemi")).toEqual(["Kemi"]);
+    expect(heads("Biology")).toEqual(["Biologi"]);
+    expect(heads("Biologi")).toEqual(["Biologi"]);
+    expect(heads("Science")).toEqual(["Biologi", "Fysik", "Kemi"]);
+    // Grades 1 to 3 have no discipline strands: Physics keeps all of Science.
+    const g2 = statementsForAge([GR], 8);
+    expect(filterBySubject(g2, "Physics")).toEqual(g2.filter((s) => s.subject === "Science"));
+  });
+
   test("elsewhere, Swedish finds no Swedish subject", () => {
     expect(matchingSubjects("Swedish", ["Languages", "Mathematics"])).toEqual([]);
   });
