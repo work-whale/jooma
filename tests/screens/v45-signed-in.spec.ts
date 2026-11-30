@@ -130,7 +130,7 @@ for (const [label, viewport] of [["desktop", DESKTOP], ["phone", PHONE]] as cons
       await freeWith(t, 40);
       await signIn(page, t);
       await page.goto("/pricing");
-      await expect(page.getByRole("button", { name: /Continue with Pro/ })).toBeVisible(NAV);
+      await expect(page.getByRole("button", { name: "Choose Pro", exact: true })).toBeVisible(NAV);
       await shoot(page, `${label}-free-plan-picker`);
 
       const p = await teacher("Pell", {});

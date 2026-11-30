@@ -10,7 +10,7 @@ import PlanPicker from "@/app/account/billing/PlanPicker";
 import AmbassadorCodeField from "@/app/account/billing/AmbassadorCodeField";
 import { trialOfferFor, type TrialOfferRow } from "@/app/lib/trial-offer";
 import { accountAccess, type AccessRow } from "@/app/lib/account-access";
-import { isBillingInterval, type PlanId } from "@/app/lib/plans";
+import { isBillingInterval } from "@/app/lib/plans";
 import { cyberMondayActive } from "@/app/lib/cyber-monday";
 import ChosenPlanScreen from "./ChosenPlanScreen";
 
@@ -76,8 +76,6 @@ export default async function PricingPage({
   const v45Row = accessRow && (accessRow as AccessRow).resources_made !== undefined ? (accessRow as AccessRow) : null;
   const accountPlan = v45Row ? accountAccess(v45Row).accountPlan : null;
   const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
-  const asked = one(params.plan);
-  const initialPlan: PlanId | null = asked === "standard" || asked === "pro" || asked === "max" ? asked : null;
   const askedInterval = one(params.interval);
   const initialInterval = isBillingInterval(askedInterval) ? askedInterval : null;
   // Jooma 4.5 Step 7: the prompt that opened the picker, for checkout_started.
@@ -193,7 +191,6 @@ export default async function PricingPage({
             codeDiscount={codeDiscount}
             trialOfferEndsAt={trialOffer ? trialOffer.endsAt.toISOString() : null}
             accountPlan={accountPlan}
-            initialPlan={initialPlan}
             initialInterval={initialInterval}
             sourcePrompt={fromPrompt}
             cyberMonday={cyberMondayActive()}

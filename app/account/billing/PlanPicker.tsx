@@ -21,7 +21,7 @@ import DowngradeButton from "./DowngradeButton";
 import UpgradeButton from "./UpgradeButton";
 import CancelDowngradeButton from "./CancelDowngradeButton";
 import BillingChangePanel from "./BillingChangePanel";
-import { pickerDiffLine } from "@/app/lib/pricing-view";
+import Modal from "@/app/components/Modal";
 import { CYBER_MONDAY, cyberMondayMaxSavingPercent } from "@/app/lib/cyber-monday";
 import type { AccountPlan } from "@/app/lib/plan-config";
 
@@ -90,8 +90,6 @@ export default function PlanPicker({
   /** Jooma 4.5: the plan in force (Free, the trial or a paid plan), for the
    *  one-line diff. Null before the plans engine migration. */
   accountPlan = null,
-  /** Jooma 4.5: the card to open selected (?plan=). Pro by default. */
-  initialPlan = null,
   /** Jooma 4.5: the interval to open on (?interval=). Monthly by default. */
   initialInterval = null,
   /** Jooma 4.5 Step 7: the prompt that opened the picker (?from=). */
@@ -114,21 +112,17 @@ export default function PlanPicker({
   codeDiscount?: Discount | null;
   trialOfferEndsAt?: string | null;
   accountPlan?: AccountPlan | null;
-  initialPlan?: PlanId | null;
   initialInterval?: BillingInterval | null;
   sourcePrompt?: string | null;
   cyberMonday?: boolean;
 }) {
   /*
-   * Jooma 4.5 picker (spec Step 4): with no subscription to change, the cards
-   * are a choice, Pro selected, and one Continue opens Checkout. A subscriber
-   * keeps the per-card switch and its confirmation panel, because moving a
-   * live plan needs those consequences spelled out.
+   * With no subscription to change, a card's button opens Stripe Checkout at
+   * once: no "Selected" step and no Continue underneath, which teachers did
+   * not notice (owner, 2026-12-01). A subscriber's card opens the confirmation
+   * in a pop-up over the page, because moving a live plan charges the saved
+   * card and the exact figure must be seen before it is.
    */
-  const selecting = accountPlan !== null && !hasSubscription;
-  const [selected, setSelected] = useState<PlanId>(
-    initialPlan && plans.includes(initialPlan) ? initialPlan : plans.includes("pro") ? "pro" : plans[0],
-  );
   /** Open until the countdown reaches zero on this page, then the cards go
    *  back to full price without a reload. */
   const [offerOpen, setOfferOpen] = useState(Boolean(trialOfferEndsAt));
@@ -267,26 +261,16 @@ export default function PlanPicker({
     const move = moveFor(id);
     if (!move) return { kind: "none" };
 
-    if (move === "buy" && selecting) {
-      return {
-        kind: "button",
-        label: selected === id ? "Selected" : `Choose ${planCardName(id)}`,
-        onClick: () => setSelected(id),
-        disabled: pending !== null,
-      };
-    }
-
     if (move === "buy") {
       return {
         kind: "button",
-        label: pending === id ? "Starting checkout…" : planCardCta(id),
+        label: pending === id ? "Starting checkout…" : accountPlan !== null ? `Choose ${planCardName(id)}` : planCardCta(id),
         onClick: () => subscribe(id),
         disabled: pending !== null,
       };
     }
 
-    // Opens the confirmation panel below the grid. Selecting the card a second
-    // time closes it again, so the button is a toggle rather than a dead end.
+    // Opens the confirmation pop-up.
     return {
       kind: "button",
       // Their own plan at the other interval names the interval, since the
@@ -295,7 +279,7 @@ export default function PlanPicker({
         move === "billing" && id === current
           ? `Switch to ${interval === "year" ? "yearly" : "monthly"}`
           : `Switch to ${planCardName(id)}`,
-      onClick: () => setChanging(changing === id ? null : id),
+      onClick: () => setChanging(id),
       disabled: false,
     };
   }
@@ -409,7 +393,7 @@ export default function PlanPicker({
               features={planFeatures(id)}
               featured={id === FEATURED}
               badge={id === FEATURED ? (accountPlan !== null ? "Recommended" : "Most popular") : undefined}
-              current={isCurrent || (selecting && selected === id && moveFor(id) === "buy")}
+              current={isCurrent}
               action={actionFor(id)}
               footer={footer}
             />
@@ -417,29 +401,23 @@ export default function PlanPicker({
         })}
       </PlanCardGrid>
 
-      {/* Jooma 4.5: what changes, and the one Continue. */}
-      {selecting && moveFor(selected) === "buy" && (
-        <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-3" data-testid="picker-continue">
-          <p className="text-sm flex-1" style={{ color: "var(--j-body)" }} data-testid="picker-diff">
-            {pickerDiffLine(accountPlan, selected as "standard" | "pro" | "max")}
-          </p>
-          <button
-            type="button"
-            onClick={() => void subscribe(selected)}
-            disabled={pending !== null}
-            className="rounded-full px-7 py-3 text-sm font-extrabold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
-            style={{ backgroundColor: "var(--j-res)" }}
-          >
-            {pending ? "Starting checkout…" : `Continue with ${planCardName(selected)}`}
-          </button>
-        </div>
-      )}
-
-      {/* The confirmation, full width beneath the cards rather than inside the
-          one that was clicked. It carries a list of consequences and a pair of
-          buttons, and a card column is far too narrow to read that in. */}
-      {changing && (
-        <div className="mt-4">
+      {/* The confirmation, in a pop-up over the cards: a panel appearing below
+          the grid went unnoticed. It carries the exact charge, a list of
+          consequences and the confirm button. */}
+      <Modal
+        open={changing !== null}
+        onClose={() => setChanging(null)}
+        title={
+          !changing
+            ? "Change your plan"
+            : changing === current
+              ? `Switch to ${interval === "year" ? "yearly" : "monthly"} billing`
+              : `Change to ${planCardName(changing)}`
+        }
+        width="min(520px, 95vw)"
+      >
+        {changing && (
+        <div className="p-4" data-testid="plan-change-dialog">
           {moveFor(changing) === "billing" ? (
             <BillingChangePanel
               key={`${changing}-${interval}`}
@@ -463,7 +441,8 @@ export default function PlanPicker({
             />
           )}
         </div>
-      )}
+        )}
+      </Modal>
 
       {error && (
         <p className="text-sm mt-3" role="alert" style={{ color: "#c2342b" }}>

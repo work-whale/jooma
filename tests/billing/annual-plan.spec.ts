@@ -135,7 +135,7 @@ test.describe("Yearly billing", () => {
 
     await page.goto("/pricing");
     await expect(page.getByRole("radio", { name: "Monthly" })).toBeChecked();
-    await page.getByRole("button", { name: "Continue with Pro" }).click();
+    await page.getByRole("button", { name: "Choose Pro", exact: true }).click();
     await expect.poll(() => sent.length).toBe(1);
     // Strictly "month": a missing interval would also bill monthly, but would
     // mean the picker stopped saying what it was choosing.
@@ -146,7 +146,7 @@ test.describe("Yearly billing", () => {
 
     await page.goto("/pricing");
     await page.locator("label", { hasText: "Yearly" }).click();
-    await page.getByRole("button", { name: "Continue with Pro" }).click();
+    await page.getByRole("button", { name: "Choose Pro", exact: true }).click();
     await expect.poll(() => sent.length).toBe(2);
     expect(sent[1]).toEqual({ plan: "pro", interval: "year" });
   });

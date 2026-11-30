@@ -291,7 +291,10 @@ test.describe("Switching between monthly and yearly", () => {
     }
 
     await page.getByRole("button", { name: "Switch to yearly", exact: true }).click();
-    await expect(page.getByText("Switch to yearly billing?")).toBeVisible();
+    // In a pop-up over the cards, not a panel below them that went unnoticed.
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText("Switch to yearly billing?")).toBeVisible();
     await expect(page.getByRole("button", { name: /^Pay £\d+\.\d{2} and switch$/ })).toBeVisible();
   });
 
