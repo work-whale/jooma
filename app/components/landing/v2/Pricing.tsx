@@ -17,6 +17,7 @@ import {
   type Interval,
   type PricingCard,
 } from "@/app/lib/pricing-view";
+import { cyberMondayMaxSavingPercent } from "@/app/lib/cyber-monday";
 import Reveal from "./Reveal";
 import shared from "./landing.module.css";
 import styles from "./Pricing.module.css";
@@ -34,11 +35,13 @@ import styles from "./Pricing.module.css";
  * Pro is the dark "Recommended" card and comes first on a phone.
  */
 
-export default function Pricing() {
+export default function Pricing({ cyberMonday = false }: { cyberMonday?: boolean }) {
   const router = useRouter();
-  const [interval, setInterval] = useState<Interval>("month");
+  // While Cyber Monday runs the cards open on Yearly, where the offer is.
+  const [interval, setInterval] = useState<Interval>(cyberMonday ? "year" : "month");
   const [pending, setPending] = useState<string | null>(null);
-  const cards = pricingCards(interval);
+  const cards = pricingCards(interval, { cyberMonday });
+  const anyWas = cards.some((c) => c.was);
 
   async function choose(card: PricingCard) {
     setPending(card.id);
@@ -74,7 +77,11 @@ export default function Pricing() {
         </Reveal>
 
         <Reveal>
-          <BillingToggle value={interval} onChange={setInterval} savePercent={maxYearlySaving()} />
+          <BillingToggle
+            value={interval}
+            onChange={setInterval}
+            savePercent={cyberMonday ? cyberMondayMaxSavingPercent() : maxYearlySaving()}
+          />
 
           <div className={styles.cards}>
             {cards.map((card) => (
@@ -89,10 +96,26 @@ export default function Pricing() {
                 {card.badge && <span className={styles.badge}>{card.badge}</span>}
                 <h3 className={styles.name}>{card.name}</h3>
                 <p className={styles.tagline}>{card.tagline}</p>
-                <p className={styles.price}>
+                {card.was ? (
+                  <p className={styles.was} data-testid={`pricing-${card.id}-was`}>
+                    Normally <s>{card.was}</s> a year
+                  </p>
+                ) : (
+                  // Free has nothing struck; an empty row the same height keeps
+                  // its button in line with Standard's and Max's.
+                  anyWas && (
+                    <p className={styles.was} aria-hidden="true">
+                      &nbsp;
+                    </p>
+                  )
+                )}
+                <p
+                  className={`${styles.price} ${anyWas ? styles.priceStack : ""}`}
+                  data-testid={`pricing-${card.id}-price`}
+                >
                   <span key={card.price}>{card.price}</span> <small>{card.per}</small>
                 </p>
-                <p className={styles.note}>{card.note}</p>
+                <p className={`${styles.note} ${anyWas ? styles.noteTall : ""}`}>{card.note}</p>
                 <button
                   type="button"
                   className={`${styles.cta} ${card.id === "free" ? styles.ctaGhost : ""} ${

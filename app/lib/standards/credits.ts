@@ -48,6 +48,11 @@ const SE_GY25_CREDIT =
 const BR_BNCC_CREDIT =
   "Base Nacional Comum Curricular (BNCC), Educação Infantil and Ensino Fundamental, Ministry of Education (MEC), Brazil, instituted with its annex by Resolução CNE/CP nº 2 of 22 December 2017 (Diário Oficial da União, 22 December 2017, Seção 1), https://basenacionalcomum.mec.gov.br/. Statements are excerpts from the official Portuguese text, edited by Jooma into a list. Official acts are not protected by copyright in Brazil (Lei 9.610/1998, Art. 8, IV).";
 
+/** Finland: no terms ask for a credit; the source, the regulation and the
+ *  statute are named. */
+const FI_POPS_CREDIT =
+  "Perusopetuksen opetussuunnitelman perusteet 2014 (National core curriculum for basic education 2014), Finnish National Agency for Education (OPH/EDUFI), regulation 104/011/2014 as amended, from ePerusteet, https://eperusteet.opintopolku.fi/. Statements are the objectives of instruction for Finnish language and literature, mathematics, environmental studies, biology, physics, chemistry and English (A1), quoted from the official Finnish text and edited by Jooma into a list. Regulations issued by authorities are not protected by copyright in Finland (Tekijänoikeuslaki 404/1961, 9 §).";
+
 /** France: the legal notice asks that the source be named, with the mention
  *  "© www.education.gouv.fr - MEN". */
 const FR_PROG_CREDIT =
@@ -80,6 +85,7 @@ export const FRAMEWORK_CREDIT: Record<FrameworkId, string> = {
   "se-gy25": SE_GY25_CREDIT,
   "fr-prog": FR_PROG_CREDIT,
   "br-bncc": BR_BNCC_CREDIT,
+  "fi-pops": FI_POPS_CREDIT,
 };
 
 /** A line under the card for a framework whose statements are not in English:
@@ -93,5 +99,6 @@ export const FRAMEWORK_LANGUAGE_NOTE: Partial<Record<FrameworkId, string>> = {
   "se-gy25": "Statements are shown in Swedish, as Skolverket publishes them. Your resource is still written in the language you choose.",
   "fr-prog": "Statements are shown in French, as the Ministry of National Education publishes them. Your resource is still written in the language you choose.",
   "br-bncc": "Statements are shown in Portuguese, as Brazil's Ministry of Education publishes them. Your resource is still written in the language you choose.",
+  "fi-pops": "Statements are shown in Finnish, as the Finnish National Agency for Education publishes them. Your resource is still written in the language you choose.",
 };
 

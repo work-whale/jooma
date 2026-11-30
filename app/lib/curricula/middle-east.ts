@@ -77,6 +77,7 @@ export const MIDDLE_EAST_CURRICULA: Curriculum[] = [
         "the NAFS national assessments in Grades 3, 6 and 9, set by the Education and Training Evaluation Commission (ETEC), and the General Aptitude Test (Qudurat) and Achievement Test (Tahsili) for university entry",
       inspection: "school evaluation and school performance cards from the Education and Training Evaluation Commission (ETEC)",
       earlyYears: "the Ministry of Education's kindergarten curriculum",
+      send: "special education: inclusion in general schools with support programmes for learning difficulties, behavioural disorders and autism, a learning difficulties teacher in the school, and institutes for pupils with intellectual, visual or hearing disabilities",
       headteacher: "principal",
     },
     context:
@@ -105,6 +106,8 @@ export const MIDDLE_EAST_CURRICULA: Curriculum[] = [
       stages: "Kindergarten (KG1 and KG2), Primary (Grades 1 to 6), Preparatory (Grades 7 to 9) and Secondary (Grades 10 to 12)",
       exams: "the Ministry's Secondary School Certificate examinations at the end of Grade 12",
       earlyYears: "the Ministry's kindergarten curriculum",
+      inspection: "school evaluation by the Ministry of Education and Higher Education's Department of School Evaluation, against its quality standards for public and private schools",
+      send: "special and inclusive education: classroom support from a school-based special education team, overseen by the Ministry's Department of Special Education and Inclusive Education, with assessment at the Ministry's multidisciplinary centre and special education schools",
       headteacher: "principal",
     },
     context:
@@ -132,6 +135,8 @@ export const MIDDLE_EAST_CURRICULA: Curriculum[] = [
       stages: "Kindergarten (KG1 and KG2), Primary (Grades 1 to 5), Intermediate (Grades 6 to 9) and Secondary (Grades 10 to 12)",
       exams: "the Ministry's first-term and end-of-year examinations, with the Grade 12 final examinations at the end of secondary school",
       earlyYears: "the Ministry's kindergarten curriculum",
+      inspection: "technical guidance: the Ministry of Education's subject supervisors visit schools and evaluate teaching, alongside field visits by the educational districts",
+      send: "pupils with disabilities are certified by the Public Authority for Disability Affairs (PADA) and placed in integration programmes and classes in schools, special schools or rehabilitation centres, with the Ministry's special cases committee for pupils in public schools",
       headteacher: "principal",
     },
     context:
@@ -158,6 +163,8 @@ export const MIDDLE_EAST_CURRICULA: Curriculum[] = [
       curriculum: "the curriculum of the Oman Ministry of Education",
       stages: "Kindergarten (KG1 and KG2), Basic Education Cycle 1 (Grades 1 to 4), Cycle 2 (Grades 5 to 10) and Post-Basic Education (Grades 11 and 12)",
       exams: "the General Education Diploma at the end of Grade 12, with external Ministry examinations each semester",
+      inspection: "the School Performance Development System: each school evaluates its own school administration and its teaching and learning, led by the principal, with educational supervision by the Ministry of Education",
+      send: "special education programmes in schools: a learning difficulties programme and an integration programme for pupils with special needs",
       headteacher: "principal",
     },
     context:
@@ -181,6 +188,7 @@ export const MIDDLE_EAST_CURRICULA: Curriculum[] = [
       exams:
         "the BQA National Examinations: Grade 9 in Arabic, English, mathematics and science (government schools), and Grade 12 in Arabic, English and mathematical skills (compulsory in government schools, optional in private ones)",
       inspection: "school reviews by the Education and Training Quality Authority (BQA)",
+      send: "inclusive education: pupils with disabilities learn in regular classes, with remedial classes for learning difficulties, mild intellectual disabilities and autism, support teachers, and the Ministry of Education's Special Educational Needs Centre",
       headteacher: "principal",
     },
     context:
@@ -210,6 +218,8 @@ export const MIDDLE_EAST_CURRICULA: Curriculum[] = [
       exams:
         "the Tawjihi (General Secondary Education Certificate Examination), taken over Grades 11 and 12: the Grade 11 results count for about 30% and Grade 12 for about 70%",
       earlyYears: "the Ministry of Education's kindergarten curriculum",
+      inspection: "school reviews by the Education Quality and Accountability Unit, which rates schools after field visits, building on each school's self-assessment, with inspection and quality assurance sections in each education directorate",
+      send: "inclusive education under the 10-Year Strategy for Inclusive Education (2020 to 2030) and the 2017 Law on the Rights of Persons with Disabilities",
       headteacher: "principal",
     },
     context:
@@ -245,6 +255,8 @@ export const MIDDLE_EAST_CURRICULA: Curriculum[] = [
       exams:
         "the Basic Education Completion Certificate at the end of Preparatory 3, then either the Egyptian Baccalaureate (optional since 2025-26 and chosen by almost every student starting Secondary 1 in 2026-27; first examinations in 2027) or Thanaweya Amma (the General Secondary Certificate)",
       earlyYears: "the Education 2.0 kindergarten curriculum",
+      inspection: "accreditation of schools by the National Authority for Quality Assurance and Accreditation of Education (NAQAAE), set up by Law No. 82 of 2006",
+      send: "educational integration: pupils with mild disabilities learn in mainstream integrating schools, supported by learning resource rooms",
       headteacher: "principal",
     },
     context:
@@ -273,6 +285,8 @@ export const MIDDLE_EAST_CURRICULA: Curriculum[] = [
         "preprimary kindergarten (ages 3 to 6), primary school (Grades 1 to 6), lower secondary or middle school (Grades 7 to 9) and upper secondary or high school (Grades 10 to 12); some primary schools run Grades 1 to 8",
       exams: "the Bagrut (matriculation) examinations; the national Meitzav tests set by RAMA were suspended by the minister in 2026",
       earlyYears: "the Ministry of Education's kindergarten curriculum",
+      inspection: "supervision by the Ministry of Education's inspectors in each district: general inspectors for schools and subject inspectors",
+      send: "special education under the Special Education Law (1988): an eligibility committee decides, with the parents, whether a pupil receives special education services in a regular class or a place in a special education class or school",
       headteacher: "principal",
     },
     context:

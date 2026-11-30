@@ -23,7 +23,7 @@ import { admin, createTeacher, deleteTeacher, setPlan, signIn, type TestTeacher 
 const NAV = { timeout: 120_000 };
 const LIVE = { timeout: 420_000 };
 const OUT = join(process.cwd(), "docs", "screenshots", "2026-11-28-open-statements-live");
-// Asia and batch B (Japan, Taiwan), Europe and batch C (Norway, Sweden, France): put back after.
+// Asia and batch B (Japan, Taiwan), Europe and batch C (Norway, Sweden, France, Finland): put back after.
 const KEYS = ["curricula_asia", "curricula_s3_b", "curricula_europe", "curricula_s3_c"];
 const setSwitch = (key: string, value: unknown) => admin.from("app_settings").update({ value }).eq("key", key);
 
@@ -167,6 +167,52 @@ test("LIVE sweden: a worksheet aligned to Swedish central content is written in 
   expect(words(/\b(the|and|of|to|is)\b/gi)).toBeGreaterThan(20);
   // Letter-aware edges: \b does not treat the letters å, ä and ö as letters.
   expect(words(/(?<!\p{L})(och|att|är|som|för|med|det)(?!\p{L})/giu), "Swedish function words").toBeLessThan(3);
+  expect(text).not.toMatch(/Key Stage|\bKS[1-4]\b|\bYear [0-9]/);
+});
+
+test("LIVE finland: a worksheet aligned to a Finnish objective is written in English and teaches it", async ({ page }) => {
+  test.skip(process.env.LIVE_MODEL !== "1", "Live model run: set LIVE_MODEL=1 (spends real money on staging).");
+  test.setTimeout(600_000);
+  const t = await createTeacher("LvFiPops");
+  people.push(t);
+  await setPlan(t, "max", "paying");
+  for (const key of KEYS) await setSwitch(key, true);
+  await admin.from("profiles").update({ curriculum_id: "finland", curriculum_confirmed_at: new Date().toISOString() }).eq("id", t.id);
+  // The teacher chose English output: Finnish statements must not pull it into Finnish.
+  await page.addInitScript(() => localStorage.setItem("ll:language", JSON.stringify("en-GB")));
+  await page.route("**/api/suggest-subject", (route) => route.fulfill({ json: { subject: "", strand: "", statementIds: [] } }));
+
+  await signIn(page, t);
+  await page.goto("/tools/worksheet-generator", NAV);
+  await expect(page.getByLabel("Curriculum", { exact: true })).toHaveValue("Finnish National Core Curriculum", NAV);
+  await page.getByLabel("Year group", { exact: true }).selectOption("Grade 4");
+  await page.getByLabel("Subject", { exact: true }).fill("Maths");
+  await page.getByLabel("Learning objective", { exact: true }).fill("Properties of shapes");
+
+  const card = page.getByTestId("curriculum-alignment");
+  await card.getByRole("button", { name: /Align to curriculum/ }).click();
+  await card.getByLabel("Subject").selectOption("Mathematics", NAV);
+  await card.getByRole("checkbox", { name: /kuvailemaan kappaleiden ja kuvioiden geometrisia ominaisuuksia/ }).click();
+
+  const sentReq = page.waitForRequest((r) => r.url().includes("/api/worksheet-generator") && r.method() === "POST", NAV);
+  await page.locator("[data-jo-generate]").click();
+  const body = (await sentReq).postDataJSON();
+  expect(body.curriculumAlign.statements.map((s: { id: string }) => s.id)).toEqual(["fi-pops-469603"]);
+
+  await expect(page.getByTestId("sheet-document")).toHaveAttribute("data-ready", "true", LIVE);
+  const text = (await page.getByTestId("sheet-document").innerText()).replace(/\s+/g, " ");
+  await page.screenshot({ path: join(OUT, "finland-grade4-shapes.png"), fullPage: true });
+  results.push({ case: "finland-grade4-shapes", chars: text.length, excerpt: text.slice(0, 1200) });
+
+  expect(text.length).toBeGreaterThan(300);
+  // It teaches the ticked objective: the geometric properties of shapes and solids.
+  expect(text).toMatch(/shape|polygon|triangle|square|cube|prism|pyramid/i);
+  expect(text).toMatch(/side|edge|face|vert|corner|angle/i);
+  // In English: English function words, hardly any Finnish ones (Finnish
+  // names and places are fine), and not in England's framing.
+  const words = (re: RegExp) => (text.match(re) ?? []).length;
+  expect(words(/\b(the|and|of|to|is)\b/gi)).toBeGreaterThan(20);
+  expect(words(/(?<!\p{L})(ja|on|että|tai|kuin|mitä|ovat)(?!\p{L})/giu), "Finnish function words").toBeLessThan(3);
   expect(text).not.toMatch(/Key Stage|\bKS[1-4]\b|\bYear [0-9]/);
 });
 

@@ -216,6 +216,8 @@ export const ASIA_CURRICULA: Curriculum[] = [
       curriculum: "the national curriculum standards of the Ministry of Education",
       stages: "compulsory education (primary school, Grades 1 to 6, and junior secondary school, Grades 7 to 9) and senior high school (Senior High 1 to 3)",
       exams: "the zhongkao (senior high school entrance exam, end of Grade 9) and the gaokao (national college entrance exam, end of Senior High 3)",
+      inspection: "education supervision by the government's education supervision bodies, which check schools' compliance with the law, teaching quality and balanced development, with a named supervisor for each group of about five primary and secondary schools",
+      send: "special education: pupils with disabilities learn in regular classes at a nearby school with resource support, or in special education schools, with an individualized education plan",
       headteacher: "principal",
     },
     context:
@@ -245,6 +247,7 @@ export const ASIA_CURRICULA: Curriculum[] = [
       exams:
         "the National Assessment of Academic Ability (Elementary 6 and Junior High 3), high school entrance exams at the end of Junior High 3, and the Common Test for University Admissions",
       send: "special needs education: support in the regular class, resource rooms for some lessons, special support classes and special needs schools",
+      inspection: "no school inspectorate: school evaluation, with a yearly self-evaluation the school must publish and report to its board of education, an evaluation by school stakeholders such as parents and local residents, and an optional third-party evaluation",
       headteacher: "principal",
     },
     context:
@@ -275,6 +278,8 @@ export const ASIA_CURRICULA: Curriculum[] = [
       curriculum: "the 2022 Revised National Curriculum of the Ministry of Education",
       stages: "elementary school (Elementary 1 to 6), middle school (Middle 1 to 3) and high school (High 1 to 3), with the high school credit system in full from 2025",
       exams: "school achievement assessments, and the CSAT (College Scholastic Ability Test), which becomes an integrated exam with no humanities or science split from the 2028 admission year",
+      inspection: "school assessment by the Ministry of Education and the city or provincial superintendents of education, through written and on-site evaluation that takes in student and parent views, with results published",
+      send: "special education under the Act on Special Education for Persons with Disabilities: pupils eligible for special education are placed in regular classes, special classes in regular schools or special schools, supported by an individualized education support team and the special education support centre of the local office of education",
       headteacher: "principal",
     },
     context:
@@ -298,6 +303,8 @@ export const ASIA_CURRICULA: Curriculum[] = [
       stages: "elementary school (Grades 1 to 6), junior high school (Grades 7 to 9) and senior high or vocational high school (Grades 10 to 12)",
       exams:
         "the CAP (Comprehensive Assessment Program for Junior High School Students) at the end of Grade 9, and the GSAT (General Scholastic Ability Test) in January of Grade 12",
+      inspection: "unannounced visits by the city or county education bureau, by teams of school inspectors, academics, local advisers and teacher and parent representatives, which check that teaching follows the rules (every junior high school each year, a sample of elementary schools), plus each school's own self-check",
+      send: "special education under the Special Education Act: resource rooms (part of the day with special education, the rest in the regular class), special education classes and special schools, with an individualized education plan (IEP) written before term and reviewed every semester",
       headteacher: "principal",
     },
     context:
@@ -325,6 +332,8 @@ export const ASIA_CURRICULA: Curriculum[] = [
       stages:
         "primary school (Grades 1 to 5), lower secondary school (Grades 6 to 9) and upper secondary school (Grades 10 to 12); Grades 1 to 9 are basic education and Grades 10 to 12 career-oriented education",
       exams: "the national high school graduation examination at the end of Grade 12",
+      inspection: "school quality accreditation: the school's self-assessment, external evaluation by a licensed accreditation organisation, and recognition as a national standard school",
+      send: "inclusive education for pupils with disabilities: no more than two pupils with disabilities in an inclusive class as a rule, an individual education plan for each, and support from provincial centres for the development of inclusive education",
       headteacher: "principal",
     },
     context:
@@ -352,6 +361,8 @@ export const ASIA_CURRICULA: Curriculum[] = [
       curriculum: "the Basic Education Core Curriculum of the Office of the Basic Education Commission (OBEC)",
       stages: "primary school (Prathom 1 to 6), lower secondary (Mathayom 1 to 3) and upper secondary (Mathayom 4 to 6)",
       exams: "the O-NET national tests (Prathom 6, Mathayom 3 and Mathayom 6), and university admission through TCAS (TGAT, TPAT and A-Level tests)",
+      inspection: "external quality assessment by the Office for National Education Standards and Quality Assessment (ONESQA) at least once every five years, built on each school's own internal quality assurance and self-assessment report (SAR)",
+      send: "special education under the Education for Persons with Disabilities Act B.E. 2551 (2008): an individualized education program (IEP) for each student with a disability, in inclusive schools or special schools",
       headteacher: "school director",
     },
     context:
@@ -379,6 +390,8 @@ export const ASIA_CURRICULA: Curriculum[] = [
       stages:
         "SD (Grades 1 to 6), SMP (Grades 7 to 9) and SMA or SMK (Grades 10 to 12), in learning phases A (Grades 1 and 2), B (3 and 4), C (5 and 6), D (7 to 9), E (10) and F (11 and 12)",
       exams: "the TKA (academic ability test) in Grades 6, 9 and 12, which is not a graduation requirement and from 2026 also serves as the National Assessment",
+      inspection: "accreditation by the National Accreditation Board (BAN-PDM), mostly renewed automatically from the school's Rapor Pendidikan (education report card) data, with visits for a first accreditation or where the data flag a concern",
+      send: "inclusive education with reasonable accommodation: a school assesses each pupil with a disability and provides accommodations, supported by a Disability Service Unit (Unit Layanan Disabilitas), and special schools (SLB) for some pupils",
       headteacher: "principal",
     },
     context:
@@ -405,6 +418,8 @@ export const ASIA_CURRICULA: Curriculum[] = [
       curriculum: "the national curriculum developed by the National Institute of Education (NIE)",
       stages: "primary (Grades 1 to 5), junior secondary (Grades 6 to 9), senior secondary (Grades 10 and 11) and collegiate (Grades 12 and 13)",
       exams: "the Grade 5 Scholarship Examination, the G.C.E. Ordinary Level at the end of Grade 11 and the G.C.E. Advanced Level at the end of Grade 13",
+      inspection: "school quality evaluation: the school's internal (self) evaluation and an external evaluation by Ministry and zonal education office officials, who calculate a School Education Quality Index (SEQI)",
+      send: "special education units in mainstream schools, where pupils prepare for up to two years before joining a regular class, and special schools, overseen by the Ministry of Education's Non-Formal and Special Education Branch",
       headteacher: "principal",
     },
     context:
@@ -427,6 +442,7 @@ export const ASIA_CURRICULA: Curriculum[] = [
       stages: "basic education (Grades 1 to 8: primary 1 to 5, lower secondary 6 to 8) and secondary education (Grades 9 to 12, with streams in Grades 11 and 12)",
       exams:
         "the Basic Level Examination (Grade 8), the Secondary Education Examination (SEE, Grade 10) and the National Examinations Board Grade 12 examinations",
+      send: "inclusive and special education: pupils with disabilities learn in mainstream schools, in resource classes within mainstream schools, or in special schools",
     },
     context:
       "Schools teach in Nepali or English. The school year starts in mid-April. Use Nepali places, names and rupee amounts where a local example helps.",

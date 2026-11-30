@@ -75,8 +75,15 @@ export const FRAMEWORK_PERMITTED = {
   // on that route (owner, 2026-11-29). In MEC's Portuguese. Credited in
   // credits.ts.
   "br-bncc": true,
+  // Finland's core curriculum for basic education: no reuse terms are
+  // published (ePerusteet, Opintopolku and OPH, checked 2026-11-29). It is a
+  // national regulation issued by OPH ("valtakunnallinen määräys",
+  // 104/011/2014); Tekijänoikeuslaki 404/1961, 9 §, leaves regulations of
+  // authorities out of copyright. Built on that route (owner, 2026-11-29, as
+  // for Brazil). In OPH's Finnish. Credited in credits.ts.
+  "fi-pops": true,
 } as const satisfies Record<
-  "ccss-math" | "ccss-ela" | "ngss" | "ac9" | "cfe-early" | "cfe-first" | "cfe-second" | "cfe-third-fourth" | "nic-fs" | "nic-ks1" | "nic-ks2" | "nic-ks3" | "nic-ks4" | "jp-cos" | "tw-108-zh" | "tw-108-en" | "no-lk20" | "se-lgr22" | "se-gy25" | "fr-prog" | "br-bncc",
+  "ccss-math" | "ccss-ela" | "ngss" | "ac9" | "cfe-early" | "cfe-first" | "cfe-second" | "cfe-third-fourth" | "nic-fs" | "nic-ks1" | "nic-ks2" | "nic-ks3" | "nic-ks4" | "jp-cos" | "tw-108-zh" | "tw-108-en" | "no-lk20" | "se-lgr22" | "se-gy25" | "fr-prog" | "br-bncc" | "fi-pops",
   boolean
 >;
 

@@ -6,6 +6,7 @@
  */
 
 import { PLAN_CONFIG, TOOL_BANDS, TRIAL, type AccountPlan } from "@/app/lib/plan-config";
+import { cyberMondayYearly } from "@/app/lib/cyber-monday";
 
 export type Interval = "month" | "year";
 type Paid = "standard" | "pro" | "max";
@@ -166,6 +167,8 @@ export interface PricingCard {
   tagline: string;
   price: string;
   per: string;
+  /** Cyber Monday: the normal yearly price, struck beside the offer price. */
+  was?: string;
   note: string;
   cta: string;
   highlight: boolean;
@@ -205,7 +208,7 @@ function cardFeatures(id: ColumnId): PricingCard["features"] {
   return rows;
 }
 
-export function pricingCards(interval: Interval): PricingCard[] {
+export function pricingCards(interval: Interval, opts: { cyberMonday?: boolean } = {}): PricingCard[] {
   return (["free", "standard", "pro", "max"] as const).map((id) => {
     const base = {
       id,
@@ -220,6 +223,19 @@ export function pricingCards(interval: Interval): PricingCard[] {
     }
     const p = PLAN_CONFIG[id];
     const perMonth = yearlyPerMonth(p.yearly);
+    // Cyber Monday 2026 (app/lib/cyber-monday.ts): the first year at half
+    // price, the normal yearly price struck, and what it renews at.
+    if (interval === "year" && opts.cyberMonday) {
+      const cm = cyberMondayYearly(id);
+      return {
+        ...base,
+        price: gbp(cm.now),
+        per: "for your first year",
+        was: gbp(cm.normal),
+        note: `${gbp(cm.perMonth)} a month. Then ${gbp(cm.normal)} a year`,
+        cta: `Choose ${NAMES[id]}`,
+      };
+    }
     return {
       ...base,
       price: interval === "month" ? gbp(p.monthly) : gbp(perMonth),

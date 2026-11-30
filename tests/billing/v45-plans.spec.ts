@@ -262,7 +262,7 @@ test.describe("the plan picker", () => {
   });
   test.afterEach(async () => deleteTeacher(t));
 
-  test("opens on Pro, says what changes, and Continue sends Pro monthly", async ({ page }) => {
+  test("Choose Pro goes straight to checkout with Pro monthly, no Continue step", async ({ page }) => {
     await signIn(page, t);
     let sent: unknown = null;
     await page.route("**/api/stripe/checkout", async (route) => {
@@ -270,10 +270,10 @@ test.describe("the plan picker", () => {
       await route.fulfill({ json: { url: "/pricing?checkout=cancelled" } });
     });
     await page.goto("/pricing");
-    await expect(page.getByTestId("picker-diff")).toHaveText(
-      "Adds generated pictures, removes the Jooma mark and gives you 1,000 resources a month.",
-    );
-    await page.getByRole("button", { name: "Continue with Pro" }).click();
+    // One click on the card is the checkout: nothing to select, then confirm.
+    await expect(page.getByRole("button", { name: /^Continue with/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Selected" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Choose Pro", exact: true }).click();
     await expect.poll(() => sent).toEqual({ plan: "pro", interval: "month" });
   });
 });

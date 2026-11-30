@@ -296,6 +296,45 @@ test("a Sweden Grade 4 teacher aligns a worksheet to Lgr22 central content, in S
   expect(align.statements).toEqual([{ id: "se-lgr22-0f4fde44a3", text: "Tal i procentform och deras samband med tal i bråk- och decimalform." }]);
 });
 
+test("a Finland Grade 4 teacher aligns a worksheet to a core curriculum objective, in OPH's Finnish with its T code, a language note and credit", async ({ page }) => {
+  const t = await teacherOn("finland", "StdFinland");
+  await signIn(page, t);
+  const sent = await capture(page, "/api/worksheet-generator");
+  const asked = await noSuggestions(page);
+
+  await page.goto("/tools/worksheet-generator", NAV);
+  await expect(page.getByLabel("Curriculum", { exact: true })).toHaveValue("Finnish National Core Curriculum", NAV);
+  await page.getByLabel("Year group", { exact: true }).selectOption("Grade 4");
+  await page.getByLabel("Subject", { exact: true }).fill("matematiikka");
+  await page.getByLabel("Learning objective", { exact: true }).fill("Properties of 2D and 3D shapes");
+
+  const card = page.getByTestId("curriculum-alignment");
+  await card.getByRole("button", { name: /Align to curriculum/ }).click();
+  await expect(card.getByTestId("curriculum-alignment-name")).toContainText("Finland", NAV);
+  await expect.poll(() => asked.length, NAV).toBeGreaterThan(0);
+  expect(asked[0]).toMatchObject({ year: "Grade 4", curriculumId: "finland" });
+
+  const subject = card.getByLabel("Subject");
+  await expect(subject.locator("option")).toHaveText(["Select subject", "Finnish", "Mathematics", "Science", "English"], NAV);
+  await subject.selectOption("Mathematics");
+  const item = card.getByRole("checkbox", { name: /kuvailemaan kappaleiden ja kuvioiden geometrisia ominaisuuksia/ });
+  await item.click();
+  await expect(item).toHaveAttribute("aria-checked", "true");
+  await expect(item).toContainText("T11");
+
+  await expect(card.getByTestId("curriculum-language-note")).toContainText("Statements are shown in Finnish, as the Finnish National Agency for Education publishes them.");
+  await expect(card.getByTestId("curriculum-credits")).toContainText("Tekijänoikeuslaki 404/1961, 9 §");
+  await shot(page, "worksheet-finland-grade4-maths", card);
+
+  await page.locator("[data-jo-generate]").click();
+  await expect.poll(() => sent.length, NAV).toBeGreaterThan(0);
+  const align = sent[0].curriculumAlign as { curriculumName: string; countryName: string; year: string; statements: { id: string; text: string }[] };
+  expect(align).toMatchObject({ curriculumName: "National core curriculum for basic education (EDUFI)", countryName: "Finland", year: "Grade 4" });
+  expect(align.statements).toHaveLength(1);
+  expect(align.statements[0].id).toBe("fi-pops-469603");
+  expect(align.statements[0].text).toContain("ohjata oppilasta havainnoimaan ja kuvailemaan kappaleiden ja kuvioiden geometrisia ominaisuuksia");
+});
+
 test("a France CM1 teacher aligns a worksheet to the programmes, in the Ministry's French, with a language note and credit", async ({ page }) => {
   const t = await teacherOn("france", "StdFrance");
   await signIn(page, t);

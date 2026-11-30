@@ -1124,8 +1124,101 @@ function sweden() {
   console.log(`dashes replaced ${dashesReplaced}`);
 }
 
+// ── Finland ─────────────────────────────────────────────────────────────────
+//
+// The national core curriculum for basic education 2014 (Perusopetuksen
+// opetussuunnitelman perusteet 2014, OPH/EDUFI, 104/011/2014), from the
+// ePerusteet snapshot scripts/fetch-finland-eperusteet.mjs saves
+// (docs/standards/finland/eperusteet-snapshot.json). No licence is
+// published; the curriculum is a national regulation issued by OPH, which
+// Tekijänoikeuslaki 404/1961, 9 §, leaves out of copyright (owner,
+// 2026-11-29: build on that route, as for Brazil).
+//
+// What a statement is: one objective of instruction (opetuksen tavoite) of a
+// grade band, in OPH's Finnish: its number ("T6") is the code, the rest the
+// text. OPH's English edition is a paid book of the 2014 text, not the
+// amended text in force, so no English (official text only).
+//
+// Ages: from the band's grades (vuosiluokka_N), Grade N at age N + 6 (the
+// registry's Grade 1 is 7). Strand: the objective's area (kohdealue); for the
+// Grades 1 and 2 A1 foreign language syllabus, which names none, the content
+// area (sisältöalue) the objective links to. Biology, physics and chemistry
+// (Grades 7 to 9) put the subject's name first, so a typed discipline finds
+// its own strands; environmental studies (1 to 6) holds them together.
+// The Grades 1 and 2 A1 syllabus is the one every A1 language uses; Finnish
+// pupils' A1 language is mostly English, so it is listed as English (as
+// France's CP and CM1 language programme is).
+
+const FI_SNAPSHOT = "docs/standards/finland/eperusteet-snapshot.json";
+const FI_CREDIT =
+  "Perusopetuksen opetussuunnitelman perusteet 2014 (National core curriculum for basic education 2014), Finnish National Agency for Education (OPH/EDUFI), regulation 104/011/2014 as amended, from ePerusteet, https://eperusteet.opintopolku.fi/. Statements are the objectives of instruction for Finnish language and literature, mathematics, environmental studies, biology, physics, chemistry and English (A1), quoted from the official Finnish text and edited by Jooma into a list. Regulations issued by authorities are not protected by copyright in Finland (Tekijänoikeuslaki 404/1961, 9 §).";
+const FI_SUBJECT = { 466341: "Finnish", 466344: "Mathematics", 428820: "Science", 478970: "Science", 466346: "Science", 466347: "Science", 600171: "English", 6800072: "English" };
+const FI_PREFIXED = new Set(["478970", "466346", "466347"]);
+
+function finland() {
+  const snap = JSON.parse(readFileSync(FI_SNAPSHOT, "utf8"));
+  const problems = [];
+  const statements = [];
+  const bandGrades = new Map(snap.bands.map((b) => [String(b.id), b.vuosiluokat.map((v) => Number(v.replace("vuosiluokka_", ""))).sort((a, b) => a - b)]));
+  // In the card's subject order (an object with number keys would sort them).
+  const order = [466341, 466344, 428820, 478970, 466346, 466347, 6800072, 600171].map(String);
+  if (Object.keys(snap.syllabuses).sort().join() !== [...order].sort().join()) problems.push("the snapshot's syllabuses are not the eight expected");
+  for (const sylId of order) {
+    const syl = snap.syllabuses[sylId];
+    const subject = FI_SUBJECT[sylId];
+    if (!subject) problems.push(`${sylId}: no subject`);
+    const areas = new Map((syl.kohdealueet ?? []).map((k) => [String(k.id), tidy(k.nimi.fi)]));
+    for (const band of syl.vuosiluokkakokonaisuudet) {
+      const grades = bandGrades.get(String(band._vuosiluokkaKokonaisuus));
+      if (!grades?.length) {
+        problems.push(`${sylId}: unknown band ${band._vuosiluokkaKokonaisuus}`);
+        continue;
+      }
+      const ages = grades.map((g) => g + 6);
+      const contents = new Map(band.sisaltoalueet.map((s) => [String(s.id), tidy(s.nimi?.fi ?? "")]));
+      for (const t of band.tavoitteet) {
+        const where = `${syl.nimi.fi} ${grades.join(",")} ${t.id}`;
+        const full = tidy(t.tavoite?.fi ?? "");
+        const m = full.match(/^(T\d{1,2}) (.+)$/);
+        if (!m) {
+          problems.push(`${where}: no T code in "${full.slice(0, 40)}"`);
+          continue;
+        }
+        if (/<|&[a-z]+;/.test(m[2])) problems.push(`${where}: markup in text`);
+        let strand;
+        if (areas.size) {
+          const ids = t.kohdealueet ?? [];
+          if (ids.length !== 1) problems.push(`${where}: ${ids.length} objective areas`);
+          strand = areas.get(String(ids[0]));
+        } else {
+          const ids = t.sisaltoalueet ?? [];
+          if (ids.length !== 1) problems.push(`${where}: ${ids.length} content areas`);
+          strand = contents.get(String(ids[0]));
+        }
+        if (!strand) problems.push(`${where}: no strand`);
+        if (FI_PREFIXED.has(sylId)) strand = `${syl.nimi.fi}: ${strand}`;
+        statements.push({ id: `fi-pops-${t.id}`, code: m[1], subject, strand, ages, text: m[2] });
+      }
+    }
+  }
+  if (new Set(statements.map((s) => s.id)).size !== statements.length) problems.push("an objective is in two bands");
+  if (problems.length) {
+    console.error(problems.join("\n"));
+    throw new Error(`${problems.length} problems: nothing written`);
+  }
+  write("fi-pops", {
+    source: { title: `National core curriculum for basic education 2014 (OPH), ePerusteet snapshot of ${snap.fetched}`, file: FI_SNAPSHOT, url: "https://eperusteet.opintopolku.fi/#/fi/perusopetus/419550", licence: "https://finlex.fi/fi/lainsaadanto/1961/404", credit: FI_CREDIT },
+    statements,
+  });
+  const count = {};
+  for (const s of statements) for (const a of s.ages) count[`${s.subject} ${a}`] = (count[`${s.subject} ${a}`] ?? 0) + 1;
+  console.log(`fi-pops: ${statements.length} statements; dashes replaced ${dashesReplaced}`);
+  console.log(Object.entries(count).map(([k, v]) => `  ${k}: ${v}`).join("\n"));
+}
+
 if (country === "japan") await japan();
 else if (country === "taiwan") await taiwan();
 else if (country === "norway") norway();
 else if (country === "sweden") sweden();
-else throw new Error("Usage: --country=japan|taiwan|norway|sweden");
+else if (country === "finland") finland();
+else throw new Error("Usage: --country=japan|taiwan|norway|sweden|finland");

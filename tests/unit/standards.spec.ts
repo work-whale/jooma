@@ -339,6 +339,7 @@ test.describe("NGSS stays off until permission", () => {
       "se-gy25": true,
       "fr-prog": true,
       "br-bncc": true,
+      "fi-pops": true,
     });
   });
 

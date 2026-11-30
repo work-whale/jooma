@@ -72,6 +72,8 @@ export const EUROPE_CURRICULA: Curriculum[] = [
         "preschool, primary school (Grades 1 to 4), middle school (Grades 5 to 8) and high school (Grades 9 to 12, some with a preparatory year)",
       exams: "the LGS (high school entrance exam, end of Grade 8) and the YKS (university entrance exam); from 2028 their questions are skill-based and set in context",
       earlyYears: "the MEB preschool education programme",
+      inspection: "guidance and inspection by the Ministry of National Education's education inspectors, following its inspection guides for each school type",
+      send: "special education under the Special Education Services Regulation: inclusion in mainstream classes, special education classes and support education rooms, with an individualized education program (BEP) written by each school's BEP development unit",
       headteacher: "school principal",
     },
     context:
@@ -308,6 +310,7 @@ export const EUROPE_CURRICULA: Curriculum[] = [
     },
     context:
       "Schools teach in Finnish or Swedish. Education is compulsory until 18. Use Finnish places, names and euro amounts where a local example helps.",
+    alignment: { frameworks: ["fi-pops"], adapted: false },
     verifiedOn: "2026-11-27",
   },
   {

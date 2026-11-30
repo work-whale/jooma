@@ -4,7 +4,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { discountsForInterval } from "@/app/lib/ambassador-discount";
 import { createClient } from "@/app/lib/auth/server";
 import { supabaseAdmin } from "@/app/lib/supabase-admin";
-import { stripe, priceIdFor, isPaidPlanId } from "@/app/lib/stripe";
+import { stripe, priceIdFor, isPaidPlanId, cyberMondayPromotionCodeId } from "@/app/lib/stripe";
+import { CYBER_MONDAY, cyberMondayCheckoutApplies, cyberMondaySessionExpiry } from "@/app/lib/cyber-monday";
 import { isBillingInterval } from "@/app/lib/plans";
 import { recordAppEvent } from "@/app/lib/app-events";
 import { sourcePrompt } from "@/app/lib/app-event-rules";
@@ -294,6 +295,38 @@ export async function POST(req: NextRequest) {
           "[stripe/checkout] trial offer could not be applied, continuing without it",
           offerErr instanceof Error ? offerErr.message : offerErr,
         );
+      }
+    }
+
+    // CYBER MONDAY 2026 (app/lib/cyber-monday.ts): every YEARLY checkout until
+    // the deadline gets 50% off its first year, applied here so nobody has to
+    // paste a code (the yearly checkout has no box, see promoBox above). The
+    // first-month offers above are monthly only, so they never meet this. An
+    // ambassador's hidden yearly coupon is worth one month; half the year is
+    // more, so this wins, and the ambassador is still credited (markReferralPaid
+    // reads the referral row by user, not by the discount). If Stripe refuses
+    // it, carry on to the normal paths: never block a sale over a discount.
+    if (cyberMondayCheckoutApplies(interval)) {
+      const cmPromo = await cyberMondayPromotionCodeId();
+      if (cmPromo) {
+        try {
+          const expiry = cyberMondaySessionExpiry(Math.floor(Date.now() / 1000));
+          const session = await stripe.checkout.sessions.create({
+            ...base,
+            ...(expiry ? { expires_at: expiry } : {}),
+            discounts: [{ promotion_code: cmPromo }],
+            subscription_data: {
+              ...base.subscription_data,
+              metadata: { ...base.subscription_data.metadata, promo: CYBER_MONDAY.campaign },
+            },
+          });
+          return opened(session.url);
+        } catch (cmErr) {
+          console.warn(
+            "[stripe/checkout] Cyber Monday code could not be applied, continuing without it",
+            cmErr instanceof Error ? cmErr.message : cmErr,
+          );
+        }
       }
     }
 

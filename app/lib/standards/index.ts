@@ -97,6 +97,7 @@ export const FRAMEWORK_NAME: Record<FrameworkId, string> = {
   "se-gy25": "GY25 subject syllabuses (Skolverket)",
   "fr-prog": "Programmes scolaires (Éducation nationale)",
   "br-bncc": "Base Nacional Comum Curricular (MEC)",
+  "fi-pops": "National core curriculum for basic education (EDUFI)",
 };
 
 /** The ages each framework has statements for. */
@@ -144,6 +145,9 @@ export const FRAMEWORK_AGES: Record<FrameworkId, readonly number[]> = {
   // 2019 texts still in force elsewhere are a later build.
   "fr-prog": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
   "br-bncc": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+  // Finland: Grades 1 to 9 (ages 7 to 15), objectives for Grades 1 and 2, 3
+  // to 6 and 7 to 9. No pre-primary or upper secondary (owner, 2026-11-29).
+  "fi-pops": [7, 8, 9, 10, 11, 12, 13, 14, 15],
 };
 
 /** Load one framework's statements. Each file is its own chunk, fetched
@@ -192,6 +196,8 @@ export async function loadFramework(id: FrameworkId): Promise<FrameworkData> {
       return (await import("./data/fr-prog.json")).default as unknown as FrameworkData;
     case "br-bncc":
       return (await import("./data/br-bncc.json")).default as unknown as FrameworkData;
+    case "fi-pops":
+      return (await import("./data/fi-pops.json")).default as unknown as FrameworkData;
   }
 }
 

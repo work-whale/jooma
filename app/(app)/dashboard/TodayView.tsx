@@ -36,6 +36,7 @@ import { useStoredFlag } from "@/app/lib/useStoredFlag";
 import StartTrialButton from "@/app/components/billing/StartTrialButton";
 import { listWeek, mondayOf, nextUnplanned, upcomingDays, dayName, makeItHref, type LessonWithResource } from "@/app/lib/timetable";
 import ShareModal from "@/app/components/v2/ShareModal";
+import CyberMondayCard from "@/app/components/v2/CyberMondayCard";
 import type { ToolRun } from "@/app/lib/toolRuns";
 import type { CopyMap } from "@/app/lib/copy";
 import styles from "./TodayView.module.css";
@@ -310,6 +311,9 @@ export default function TodayView({
           </p>
         )}
       </div>
+
+      {/* Cyber Monday 2026: who sees what is decided by the server. */}
+      <CyberMondayCard />
 
       {/* In place of Ask Jo, which cannot run without a plan. */}
       {locked && access && (
