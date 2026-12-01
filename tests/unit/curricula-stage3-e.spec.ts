@@ -122,19 +122,19 @@ test.describe("Stage 3 batch E entries", () => {
   });
 
   // Terms read from official sources on 2026-12-02 (provenance notes name
-  // each). Zimbabwe's are not in yet: no official source could be reached.
+  // each). Zimbabwe has a send term only, tested below.
   const OFFICIAL: Record<"ethiopia" | "tanzania" | "zambia", { inspection: RegExp[]; send: RegExp[] }> = {
     ethiopia: {
-      inspection: [/General Education Proclamation of 2025/, /Education and Training Authority/, /school inspectors/, /without prior notice/, /three-year certificate/],
-      send: [/General Education Proclamation of 2025/, /alongside other students/, /Ministry of Education issues directives/, /national curriculum/],
+      inspection: [/General Education Proclamation of 2025/, /federal Education and Training Authority/, /school inspectors/, /regional states/],
+      send: [/General Education Proclamation of 2025/, /alongside other students/, /Ministry of Education directives/, /cannot attend an inclusive school/],
     },
     tanzania: {
-      inspection: [/School Quality Assurance Department of the Ministry of Education, Science and Technology/, /in each district/, /whole-school evaluations/, /special inspections/],
-      send: [/Education and Training Policy of 2014 \(2023 edition\)/, /Special Education Unit/, /National Inclusive Education Guideline in 2026/, /Tanzanian Sign Language/],
+      inspection: [/School Quality Assurance Department of the Ministry of Education, Science and Technology/, /district quality assurance officers/, /whole-school evaluations/, /special inspections/],
+      send: [/Education and Training Policy of 2014 \(2023 edition\)/, /Special Education Unit/, /National Inclusive Education Guideline of 2026/, /early identification/],
     },
     zambia: {
       inspection: [/education standards officers/, /Education Act of 2011/, /inspect schools/, /special inspections the Minister orders/],
-      send: [/Education Act of 2011/, /integrated into mainstream/, /exceptional degree of need/, /teacher resource centres at national, regional and district levels/],
+      send: [/Education Act of 2011/, /integrated into mainstream/, /exceptional need/, /teacher resource centres at national, regional and district levels/],
     },
   };
   const SEND_UK = "SEND, the SEND Code of Practice, EHCPs and the SENCO";
@@ -163,11 +163,38 @@ test.describe("Stage 3 batch E entries", () => {
     expect(PROVENANCE.rwanda.notes).not.toMatch(/Terms \(2026-12-02\): inspection from/);
   });
 
+  test("Zimbabwe gets a special-needs term only, from the ministry's handbook, and no inspection term", () => {
+    const terms = getCurriculum("zimbabwe")!.terms!;
+    expect(terms.inspection, "no official source was reachable, so none is written").toBeUndefined();
+    expect(lineFor("zimbabwe", "Ofsted"), "the prompt drops the UK inspection term").toBe("");
+    const send = lineFor("zimbabwe", SEND_UK);
+    expect(send, "zimbabwe has a SEND line").not.toBe("");
+    for (const re of [/Learner Welfare, Psychological Services and Special Needs Education Department/, /resource units/, /remedial tutors and educational psychologists/, /individualised educational plan/]) {
+      expect(send, `zimbabwe ${re}`).toMatch(re);
+    }
+    const note = PROVENANCE.zimbabwe.notes;
+    expect(note).toMatch(/ Terms \(2026-12-02\): send from [^;]+\(https:\/\/[^)\s]+\)[^;]*\.$/);
+    expect(note).not.toMatch(/Terms \(2026-12-02\): inspection from/);
+    for (const re of [/own Practical Inclusive Education Handbook/, /hosted by UNICEF/, /undated/, /draft awaiting Cabinet/, /7 October 2026/, /No inspection term/]) expect(note, `${re}`).toMatch(re);
+  });
+
+  test("every new term is at most 45 words", () => {
+    const NEW: [EId, "inspection" | "send"][] = [
+      ["ethiopia", "inspection"], ["ethiopia", "send"], ["tanzania", "inspection"], ["tanzania", "send"],
+      ["zambia", "inspection"], ["zambia", "send"], ["rwanda", "send"], ["zimbabwe", "send"],
+    ];
+    for (const [id, key] of NEW) {
+      const text = getCurriculum(id)!.terms![key]!;
+      expect(text.trim().split(/\s+/).length, `${id} ${key}`).toBeLessThanOrEqual(45);
+    }
+  });
+
   test("the new terms are English only: no non-English letters or words, no dashes", () => {
     const NON_ENGLISH = /[^\x20-\x7E]|\b(shule|elimu|wizara|wathibiti|uthibiti|ubora|jumuishi|maalum|mahitaji|kitengo|idara|sera|mwongozo|kiswahili|walimu|woreda|kebele|kinyarwanda|uburezi|amashuri|abarimu|akarere)\b/i;
-    for (const id of ["ethiopia", "tanzania", "zambia", "rwanda"] as const) {
+    for (const id of ["ethiopia", "tanzania", "zambia", "rwanda", "zimbabwe"] as const) {
       const terms = getCurriculum(id)!.terms!;
       for (const key of ["inspection", "send"] as const) {
+        if (key === "inspection" && (id === "rwanda" || id === "zimbabwe") && !terms[key]) continue;
         expect(terms[key], `${id} ${key} is written`).toBeTruthy();
         expect(terms[key], `${id} ${key}`).not.toMatch(NON_ENGLISH);
         expect(terms[key], `${id} ${key}`).not.toMatch(/[–—]/);

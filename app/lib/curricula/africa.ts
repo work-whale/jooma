@@ -175,8 +175,8 @@ export const AFRICA_CURRICULA: Curriculum[] = [
       curriculum: "the General Education Curriculum of the Ministry of Education, adapted by the teacher's regional state",
       stages: "pre-primary (two years), primary (Grades 1 to 6), middle school (Grades 7 and 8) and secondary (Grades 9 to 12)",
       exams: "the Grade 12 Secondary School Leaving Certificate Examination (the university entrance exam, covering Grades 9 to 12) set by the Educational Assessment and Examinations Service (EAES), and the exams at the end of primary and middle school",
-      inspection: "inspection and quality assurance of general education under the General Education Proclamation of 2025: the federal Education and Training Authority assures the standard and quality of general education and provides monitoring and inspection services, with school inspectors who may visit any general education school at any time without prior notice, alongside the bodies the regional states set up for this purpose, and the Ministry of Education issues a three-year certificate to schools that achieve satisfactory results",
-      send: "inclusive education under the General Education Proclamation of 2025: students with special needs learn alongside other students in general education schools, with adaptations to the curriculum, communication, teaching methods and school environment, and the Ministry of Education issues directives for those who cannot attend an inclusive school; the curriculum for students with special needs follows the national curriculum as far as possible, and girls with disabilities get special support",
+      inspection: "inspection and quality assurance of general education by the federal Education and Training Authority, with school inspectors, alongside the bodies the regional states set up, under the General Education Proclamation of 2025",
+      send: "inclusive education under the General Education Proclamation of 2025: students with special needs learn alongside other students in general schools, with an adapted curriculum, teaching and environment, and Ministry of Education directives for those who cannot attend an inclusive school",
     },
     context:
       "Regional states run primary schools, which teach in the regional mother tongue; English is the language of instruction later in school. Use Ethiopian places, names and birr amounts where a local example helps.",
@@ -198,7 +198,7 @@ export const AFRICA_CURRICULA: Curriculum[] = [
       stages: "nursery (three years), primary (P1 to P6), lower secondary (S1 to S3) and upper secondary (S4 to S6, in subject pathways)",
       exams: "the national examinations set by the National Examination and School Inspection Authority (NESA) at the end of P6, S3 and S6",
       inspection: "school inspection by NESA",
-      send: "special needs and inclusive education under the Ministry of Education's Special Needs and Inclusive Education Policy: learners are supported in special schools and in inclusive (child-friendly) ordinary schools, where Special Needs Education Coordinators (SNECOs) and itinerant teachers advise teachers and families and resource rooms give extra support, and the sector plan for 2024 to 2029 adds resource and assessment centres for children with disabilities",
+      send: "special needs and inclusive education under the Special Needs and Inclusive Education Policy: learners are supported in special schools and in inclusive (child-friendly) ordinary schools, where Special Needs Education Coordinators (SNECOs) and itinerant teachers advise staff, with resource rooms and resource and assessment centres",
     },
     context:
       "Schools teach in Kinyarwanda in the first primary years and in English after that. Use Rwandan places, names and franc amounts where a local example helps.",
@@ -225,8 +225,8 @@ export const AFRICA_CURRICULA: Curriculum[] = [
       curriculum: "the syllabuses of the Tanzania Institute of Education (TIE) for the improved curriculum",
       stages: "pre-primary (one year), primary (Standards I to VI, VII for the last old-curriculum classes), ordinary level secondary (Forms 1 to 4) and advanced level secondary (Forms 5 and 6)",
       exams: "the national examinations of the National Examinations Council of Tanzania (NECTA): the primary leaving examination, Form 2 and Form 4 (CSEE) and Form 6 (ACSEE)",
-      inspection: "school quality assurance by the School Quality Assurance Department of the Ministry of Education, Science and Technology, whose school quality assurance officers in each district carry out whole-school evaluations, follow-up visits and special inspections of schools and teacher colleges, give schools advice on what to improve, and use the schools' own self-assessments",
-      send: "inclusive education under the Education and Training Policy of 2014 (2023 edition), coordinated by the Special Education Unit of the Ministry of Education, Science and Technology, which sets guidelines on early identification, assessment, counselling and support for pupils with special needs; the ministry issued a National Inclusive Education Guideline in 2026, with guidelines on assistive technology, Tanzanian Sign Language and Braille, and it funds the training of special education teachers",
+      inspection: "school quality assurance by the School Quality Assurance Department of the Ministry of Education, Science and Technology: district quality assurance officers run whole-school evaluations, follow-up visits and special inspections, and advise schools",
+      send: "inclusive education under the Education and Training Policy of 2014 (2023 edition), coordinated by the Special Education Unit of the Ministry of Education, Science and Technology, with early identification, assessment and support for pupils with special needs, and a National Inclusive Education Guideline of 2026",
     },
     context:
       "Primary schools mostly teach in Kiswahili and secondary schools in English. Under the new structure, secondary education is moving to two pathways, general and vocational. Zanzibar runs its own education system; if the teacher names it, follow it. Use Tanzanian places, names and shilling amounts where a local example helps.",
@@ -264,8 +264,8 @@ export const AFRICA_CURRICULA: Curriculum[] = [
       curriculum: "the Competence-Based Curriculum of the Curriculum Development Centre (Zambia Education Curriculum Framework 2023)",
       stages: "early childhood education (ECE Levels 1 to 3), primary (Grades 1 to 6), ordinary secondary (Forms 1 to 4) and advanced secondary (Forms 5 and 6); classes still on the 2013 curriculum keep Grade 7 and Grades 10 to 12",
       exams: "the Examinations Council of Zambia (ECZ) examinations: competence-based exams at primary, School Certificate and Advanced Level, and the last 2013-curriculum Grade 7 and Grade 12 exams until 2028",
-      inspection: "education standards officers, public officers appointed under the Education Act of 2011 to monitor, evaluate and enforce standards of quality: they inspect schools and other educational institutions, advise on their management, review the performance of their boards, inspect private and community schools before they are registered, and carry out the special inspections the Minister orders",
-      send: "special education needs under the Education Act of 2011: learners with special education needs are integrated into mainstream (inclusive) schools as far as possible, and a learner with an exceptional degree of need can move to a special education institution; a decentralised system, set up with the health ministry, identifies, diagnoses and assesses learners for placement, and teacher resource centres at national, regional and district levels support special education needs",
+      inspection: "education standards officers appointed under the Education Act of 2011, who inspect schools and other institutions, monitor and enforce standards of quality, advise on management, and carry out special inspections the Minister orders",
+      send: "special education needs under the Education Act of 2011: learners are integrated into mainstream (inclusive) schools as far as possible, or placed in a special education institution for exceptional need, with teacher resource centres at national, regional and district levels",
     },
     context:
       "Schools teach in a familiar local language in the early grades and in English after that. Use Zambian places, names and kwacha amounts where a local example helps.",
@@ -286,6 +286,7 @@ export const AFRICA_CURRICULA: Curriculum[] = [
       curriculum: "the Heritage-Based Curriculum of the Ministry of Primary and Secondary Education",
       stages: "early childhood development (ECD A and ECD B), primary (Grades 1 to 7), lower secondary (Forms 1 to 4, O level) and upper secondary (Forms 5 and 6, A level, in pathways such as STEM, Humanities and Commercials)",
       exams: "the ZIMSEC Grade 7, O level and A level examinations, with school-based projects counting as coursework",
+      send: "inclusive education coordinated by the Ministry of Primary and Secondary Education's Learner Welfare, Psychological Services and Special Needs Education Department: learners are supported in mainstream classes, resource units or special schools, with referral to remedial tutors and educational psychologists, and an individualised educational plan",
     },
     context:
       "Schools teach in English, with Shona, Ndebele or another local language in the early years. Use Zimbabwean places, names and US dollar or ZiG amounts where a local example helps.",
