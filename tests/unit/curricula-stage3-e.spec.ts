@@ -121,6 +121,66 @@ test.describe("Stage 3 batch E entries", () => {
     }
   });
 
+  // Terms read from official sources on 2026-12-02 (provenance notes name
+  // each). Zimbabwe's are not in yet: no official source could be reached.
+  const OFFICIAL: Record<"ethiopia" | "tanzania" | "zambia", { inspection: RegExp[]; send: RegExp[] }> = {
+    ethiopia: {
+      inspection: [/General Education Proclamation of 2025/, /Education and Training Authority/, /school inspectors/, /without prior notice/, /three-year certificate/],
+      send: [/General Education Proclamation of 2025/, /alongside other students/, /Ministry of Education issues directives/, /national curriculum/],
+    },
+    tanzania: {
+      inspection: [/School Quality Assurance Department of the Ministry of Education, Science and Technology/, /in each district/, /whole-school evaluations/, /special inspections/],
+      send: [/Education and Training Policy of 2014 \(2023 edition\)/, /Special Education Unit/, /National Inclusive Education Guideline in 2026/, /Tanzanian Sign Language/],
+    },
+    zambia: {
+      inspection: [/education standards officers/, /Education Act of 2011/, /inspect schools/, /special inspections the Minister orders/],
+      send: [/Education Act of 2011/, /integrated into mainstream/, /exceptional degree of need/, /teacher resource centres at national, regional and district levels/],
+    },
+  };
+  const SEND_UK = "SEND, the SEND Code of Practice, EHCPs and the SENCO";
+  const lineFor = (id: EId, uk: string) => curriculumInstruction(id).split("\n").find((l) => l.startsWith(`- instead of ${uk}:`)) ?? "";
+
+  test("Ethiopia, Tanzania and Zambia name their own inspection and special-needs terms, from official sources", () => {
+    for (const id of Object.keys(OFFICIAL) as (keyof typeof OFFICIAL)[]) {
+      expect(lineFor(id, "Ofsted"), `${id} has an inspection line`).not.toBe("");
+      expect(lineFor(id, SEND_UK), `${id} has a SEND line`).not.toBe("");
+      for (const re of OFFICIAL[id].inspection) expect(lineFor(id, "Ofsted"), `${id} ${re}`).toMatch(re);
+      for (const re of OFFICIAL[id].send) expect(lineFor(id, SEND_UK), `${id} ${re}`).toMatch(re);
+      // The note ends with the dated terms sentence, one source and URL per term.
+      expect(PROVENANCE[id].notes, id).toMatch(/ Terms \(2026-12-02\): inspection from [^;]+\(https:\/\/[^)\s]+\)[^;]*; send from [^;]+\(https:\/\/[^)\s]+\)[^;]*\.$/);
+    }
+  });
+
+  test("Rwanda gets a special-needs term only, and its NESA inspection term is unchanged", () => {
+    expect(getCurriculum("rwanda")!.terms!.inspection).toBe("school inspection by NESA");
+    expect(lineFor("rwanda", "Ofsted")).toContain("school inspection by NESA");
+    const send = lineFor("rwanda", SEND_UK);
+    expect(send, "rwanda has a SEND line").not.toBe("");
+    for (const re of [/Special Needs and Inclusive Education Policy/, /special schools/, /inclusive \(child-friendly\) ordinary schools/, /Special Needs Education Coordinators \(SNECOs\)/, /itinerant teachers/, /resource and assessment centres/]) {
+      expect(send, `rwanda ${re}`).toMatch(re);
+    }
+    expect(PROVENANCE.rwanda.notes).toMatch(/ Terms \(2026-12-02\): send from [^;]+\(https:\/\/[^)\s]+\)[^;]*\.$/);
+    expect(PROVENANCE.rwanda.notes).not.toMatch(/Terms \(2026-12-02\): inspection from/);
+  });
+
+  test("the new terms are English only: no non-English letters or words, no dashes", () => {
+    const NON_ENGLISH = /[^\x20-\x7E]|\b(shule|elimu|wizara|wathibiti|uthibiti|ubora|jumuishi|maalum|mahitaji|kitengo|idara|sera|mwongozo|kiswahili|walimu|woreda|kebele|kinyarwanda|uburezi|amashuri|abarimu|akarere)\b/i;
+    for (const id of ["ethiopia", "tanzania", "zambia", "rwanda"] as const) {
+      const terms = getCurriculum(id)!.terms!;
+      for (const key of ["inspection", "send"] as const) {
+        expect(terms[key], `${id} ${key} is written`).toBeTruthy();
+        expect(terms[key], `${id} ${key}`).not.toMatch(NON_ENGLISH);
+        expect(terms[key], `${id} ${key}`).not.toMatch(/[–—]/);
+      }
+    }
+  });
+
+  test("Ethiopia's inspection term names the Authority the 2025 law gives the job, not the old Ministry-only wording", () => {
+    const t = getCurriculum("ethiopia")!.terms!.inspection!;
+    expect(t).toMatch(/Education and Training Authority/);
+    expect(t).not.toMatch(/^the Ministry of Education and the regional education bureaus/);
+  });
+
   test("every one hides every UK-only tool and keeps a universal one", () => {
     const ukOnly = Object.entries(TOOL_SCOPE).filter(([, s]) => s === "uk-only").map(([k]) => k);
     for (const id of E_IDS) {
