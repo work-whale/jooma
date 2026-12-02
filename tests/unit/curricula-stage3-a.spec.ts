@@ -283,7 +283,10 @@ test.describe("the teaching language is context, not the output language", () =>
   // Turkish, half-mixed with English, because the curriculum message is the
   // last system message and its context says "Schools teach in Turkish", while
   // UK English adds no language message of its own.
-  const LINE = "This describes the school system only and does not change the output language. Write in the language the instructions above ask for; if they name no language other than English, write in English, even though schools here may teach in another language.";
+  // Found by the live SMART targets run (2026-12-02): Chile wrote the pupil
+  // targets in Spanish, because "language a 4º básico pupil can read" made the
+  // model think a Chilean pupil reads Spanish. The line now covers pupil text.
+  const LINE = "This describes the school system only and does not change the output language. Write in the language the instructions above ask for; if they name no language other than English, write in English, even though schools here may teach in another language. This includes everything written for pupils, parents or carers to read.";
 
   test("every non-UK curriculum's instruction says so, after its context", () => {
     for (const c of CURRICULA_REGISTRY) {
