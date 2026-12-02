@@ -183,7 +183,8 @@ test.describe("Stage 3 batch B prompts", () => {
   });
 
   // Terms read from official sources on 2026-11-29 (provenance notes name each).
-  // Nepal has no current official source for inspection: no line is invented.
+  // Nepal's inspection line (2026-12-02) rests on the Local Government Operation Act 2074 (2017)
+  // and Schedule 8 of the Constitution, which give municipalities the monitoring and regulation of schools.
   const OFFICIAL: Record<BId, { inspection?: RegExp[]; send: RegExp[] }> = {
     china: { inspection: [/education supervision/, /about five primary and secondary schools/], send: [/regular classes/, /special education schools/, /individualized education plan/] },
     japan: { inspection: [/no school inspectorate/, /self-evaluation/, /school stakeholders/, /third-party/], send: [/resource rooms/, /special needs schools/] },
@@ -193,7 +194,7 @@ test.describe("Stage 3 batch B prompts", () => {
     thailand: { inspection: [/ONESQA/, /five years/, /self-assessment report \(SAR\)/], send: [/B\.E\. 2551/, /individualized education program \(IEP\)/] },
     indonesia: { inspection: [/BAN-PDM/, /Rapor Pendidikan/], send: [/reasonable accommodation/, /Unit Layanan Disabilitas/, /\bSLB\b/] },
     "sri-lanka": { inspection: [/internal \(self\) evaluation/, /zonal education office/, /\bSEQI\b/], send: [/special education units/, /Non-Formal and Special Education Branch/] },
-    nepal: { send: [/resource classes/, /special schools/] },
+    nepal: { inspection: [/monitoring and regulation of schools/, /municipality or rural municipality/, /Local Government Operation Act 2017/, /basic level examinations/], send: [/resource classes/, /special schools/] },
   };
   const SEND_UK = "SEND, the SEND Code of Practice, EHCPs and the SENCO";
 
@@ -207,6 +208,19 @@ test.describe("Stage 3 batch B prompts", () => {
       for (const re of want.send) expect(line(SEND_UK), `${id} ${re}`).toMatch(re);
       expect(PROVENANCE[id].notes, id).toMatch(/Terms \(2026-11-29\): /);
     }
+  });
+
+  test("Nepal's inspection term is at most 45 words, in English, with no dashes, and its provenance names the sources", () => {
+    const term = getCurriculum("nepal")!.terms!.inspection!;
+    expect(term.trim().split(/\s+/).length).toBeLessThanOrEqual(45);
+    expect(term).not.toMatch(/[–—]/);
+    expect(term).not.toMatch(/[^ -~]/);
+    const note = PROVENANCE.nepal.notes;
+    expect(note).toMatch(/ Terms \(2026-12-02\): inspection from /);
+    expect(note).toMatch(/faolex\.fao\.org\/docs\/pdf\/NEP209136_2017\.pdf/);
+    expect(note).toMatch(/Terms \(2026-11-29\): send from/);
+    expect(note).not.toMatch(/no inspection term/);
+    expect(note).not.toMatch(/[–—]/);
   });
 
   test("Japan and South Korea say when their school year starts; Japan names the 2030 revision", () => {
