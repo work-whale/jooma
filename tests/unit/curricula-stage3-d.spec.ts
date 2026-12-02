@@ -202,6 +202,68 @@ test.describe("Stage 3 batch D prompts", () => {
     expect(text).not.toMatch(/salas? de recursos/);
   });
 
+  // Terms read from official sources on 2026-12-02 (provenance notes name
+  // each); Brazil's were already in and are not touched.
+  const OFFICIAL: Record<(typeof SPANISH)[number], { inspection: RegExp[]; send: RegExp[] }> = {
+    mexico: {
+      inspection: [/school supervision/, /school zone/, /sector chief/, /SEP and the state education authorities/],
+      send: [/Regular Education Support Services Unit \(USAER\)/, /barriers to learning and participation/, /Multiple Attention Centres \(CAM\)/, /\(CAPEP\)/],
+    },
+    argentina: {
+      inspection: [/each province and the City of Buenos Aires/, /responsibility for supervising schools/, /inspectors/],
+      send: [/modality of the national system/, /Law 26,206/, /Federal Council of Education Resolution 311\/16/, /individual pedagogical project for inclusion \(PPI\)/, /each province/],
+    },
+    chile: {
+      inspection: [/Education Quality Agency/, /performance category/, /Education Superintendency/, /compliance with education rules/],
+      send: [/School Integration Programme \(PIE\)/, /Decree 170 of 2009/, /Decree 83 of 2015/, /individual curriculum adaptation plan \(PACI\)/],
+    },
+    colombia: {
+      inspection: [/Ministry of Education/, /governors and mayors of the certified departments, districts and municipalities/, /education supervisors/],
+      send: [/Decree 1421 of 2017/, /individual reasonable adjustments plan \(PIAR\)/, /pedagogical support teacher/, /annual report of competencies/],
+    },
+    peru: {
+      inspection: [/local education management unit \(UGEL\)/, /regional education directorate \(DRE\)/, /regulates and supervises schools/],
+      send: [/educational support service/, /\(CEBE\)/, /severe intellectual disability/, /personalised educational plan \(PEP\)/, /\bSAANEE\b/],
+    },
+  };
+  const SEND_UK = "SEND, the SEND Code of Practice, EHCPs and the SENCO";
+
+  test("the five Spanish-speaking countries name their own inspection and special-needs terms, from official sources", () => {
+    for (const id of SPANISH) {
+      const text = curriculumInstruction(id);
+      const line = (uk: string) => text.split("\n").find((l) => l.startsWith(`- instead of ${uk}:`)) ?? "";
+      expect(line("Ofsted"), `${id} has an inspection line`).not.toBe("");
+      expect(line(SEND_UK), `${id} has a SEND line`).not.toBe("");
+      for (const re of OFFICIAL[id].inspection) expect(line("Ofsted"), `${id} ${re}`).toMatch(re);
+      for (const re of OFFICIAL[id].send) expect(line(SEND_UK), `${id} ${re}`).toMatch(re);
+      // The note ends with the dated terms sentence, one source and URL per term.
+      expect(PROVENANCE[id].notes, id).toMatch(/ Terms \(2026-12-02\): inspection from [^;]+\(https:\/\/[^)\s]+\); send from [^;]+\(https:\/\/[^)\s]+\)\.$/);
+    }
+  });
+
+  test("the new terms are English only: no Spanish letters, and no body that has since been abolished", () => {
+    for (const id of SPANISH) {
+      const terms = getCurriculum(id)!.terms!;
+      for (const key of ["inspection", "send"] as const) {
+        expect(terms[key], `${id} ${key} is written`).toBeTruthy();
+        expect(terms[key], `${id} ${key}`).not.toMatch(/[áéíóúñãõçÁÉÍÓÚÑ¿¡]/);
+        expect(terms[key], `${id} ${key}`).not.toMatch(/[\u2013\u2014]/);
+      }
+    }
+    // Mejoredu was dissolved in 2025.
+    expect(getCurriculum("mexico")!.terms!.inspection).not.toMatch(/Mejoredu/i);
+    expect(getCurriculum("mexico")!.terms!.send).not.toMatch(/Mejoredu/i);
+    // Argentina's and Peru's systems are run below the national level.
+    expect(getCurriculum("argentina")!.terms!.inspection).toMatch(/province/);
+    expect(getCurriculum("peru")!.terms!.send).toMatch(/local education management unit|regional/i);
+  });
+
+  test("Brazil's own terms are left as they were", () => {
+    const t = getCurriculum("brazil")!.terms!;
+    expect(t.inspection).toMatch(/^supervision by the secretaria de educação/);
+    expect(t.send).toMatch(/^educação especial inclusiva/);
+  });
+
   test("no prompt names another batch D country's exam", () => {
     for (const id of D_IDS) {
       const text = curriculumInstruction(id);

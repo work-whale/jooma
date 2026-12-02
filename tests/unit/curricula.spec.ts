@@ -623,7 +623,7 @@ test.describe("the Africa curricula", () => {
   });
 
   test("only the systems with a confirmed attainment scale name one", () => {
-    const withScale = ["south-africa", "kenya"];
+    const withScale = ["south-africa", "kenya", "ghana", "uganda"];
     for (const id of AFRICA_IDS) {
       const text = curriculumInstruction(id);
       expect(getCurriculum(id)!.terms?.attainment !== undefined, id).toBe(withScale.includes(id));
@@ -633,9 +633,9 @@ test.describe("the Africa curricula", () => {
     }
     expect(curriculumInstruction("south-africa")).toContain("Level 7 (outstanding achievement, 80 to 100%)");
     expect(curriculumInstruction("kenya")).toContain("EE1 down to BE2");
-    for (const id of ["nigeria", "ghana", "uganda"]) {
-      for (const band of ["WTS", "EXS", "GDS"]) expect(curriculumInstruction(id), `${id} ${band}`).not.toContain(band);
-    }
+    expect(curriculumInstruction("ghana")).toContain("Approaching Proficiency (54 to 67%)");
+    expect(curriculumInstruction("uganda")).toContain("A (exceptional), B (outstanding), C (satisfactory), D (basic) and E (elementary)");
+    for (const band of ["WTS", "EXS", "GDS"]) expect(curriculumInstruction("nigeria"), `nigeria ${band}`).not.toContain(band);
     // Uganda has no teacher standards line: none was confirmed.
     expect(getCurriculum("uganda")!.terms?.teacherStandards).toBeUndefined();
     expect(curriculumInstruction("uganda")).not.toContain("instead of the Teachers' Standards");

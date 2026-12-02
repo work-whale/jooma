@@ -443,6 +443,8 @@ export const ASIA_CURRICULA: Curriculum[] = [
       exams:
         "the Basic Level Examination (Grade 8), the Secondary Education Examination (SEE, Grade 10) and the National Examinations Board Grade 12 examinations",
       send: "inclusive and special education: pupils with disabilities learn in mainstream schools, in resource classes within mainstream schools, or in special schools",
+      inspection:
+        "monitoring and regulation of schools by the municipality or rural municipality, which runs basic and secondary education under the Local Government Operation Act 2017, including approval of schools, their grants and basic level examinations",
     },
     context:
       "Schools teach in Nepali or English. The school year starts in mid-April. Use Nepali places, names and rupee amounts where a local example helps.",
