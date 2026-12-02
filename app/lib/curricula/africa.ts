@@ -176,7 +176,7 @@ export const AFRICA_CURRICULA: Curriculum[] = [
     terms: {
       curriculum: "the General Education Curriculum of the Ministry of Education, adapted by the teacher's regional state",
       stages: "pre-primary (two years), primary (Grades 1 to 6), middle school (Grades 7 and 8) and secondary (Grades 9 to 12)",
-      exams: "the Grade 12 Secondary School Leaving Certificate Examination (the university entrance exam, covering Grades 9 to 12) set by the Educational Assessment and Examinations Service (EAES), and the exams at the end of primary and middle school",
+      exams: "the Grade 12 Secondary School Leaving Certificate Examination (the university entrance exam, covering Grades 9 to 12) set by the Educational Assessment and Examinations Service (EAES), the Grade 6 final exam, run by regional education offices under their regional state's directives, and the Grade 8 final exam, whose standards the Ministry of Education sets and regional education offices prepare and run",
       inspection: "inspection and quality assurance of general education by the federal Education and Training Authority, with school inspectors, alongside the bodies the regional states set up, under the General Education Proclamation of 2025",
       send: "inclusive education under the General Education Proclamation of 2025: students with special needs learn alongside other students in general schools, with an adapted curriculum, teaching and environment, and Ministry of Education directives for those who cannot attend an inclusive school",
     },
@@ -231,7 +231,7 @@ export const AFRICA_CURRICULA: Curriculum[] = [
       send: "inclusive education under the Education and Training Policy of 2014 (2023 edition), coordinated by the Special Education Unit of the Ministry of Education, Science and Technology, with early identification, assessment and support for pupils with special needs, and a National Inclusive Education Guideline of 2026",
     },
     context:
-      "Primary schools mostly teach in Kiswahili and secondary schools in English. Under the new structure, secondary education is moving to two pathways, general and vocational. Zanzibar runs its own education system; if the teacher names it, follow it. Use Tanzanian places, names and shilling amounts where a local example helps.",
+      "Primary schools mostly teach in Kiswahili and secondary schools in English. Under the new structure, secondary education is moving to two pathways, general and vocational (the vocational stream is called Amali). Zanzibar runs its own education system; if the teacher names it, follow it. Use Tanzanian places, names and shilling amounts where a local example helps.",
     verifiedOn: "2026-11-28",
   },
   {

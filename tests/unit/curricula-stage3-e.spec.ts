@@ -257,10 +257,10 @@ test.describe("rollouts", () => {
     expect(at("tanzania", "2028-01-01")).not.toMatch(/Standard VII/);
   });
 
-  test("Tanzania's prompt names the general and vocational secondary pathways (two reports agree), but not the press-only Amali date", () => {
+  test("Tanzania's prompt names the general and vocational secondary pathways (two reports agree), but not the press-only pilot count or rollout year", () => {
     const text = ownText(curriculumInstruction("tanzania"));
     expect(text).toMatch(/general and vocational/);
-    expect(text).not.toMatch(/Amali|2028/);
+    expect(text).not.toMatch(/2028|\b39\b|pilot/);
     expect(PROVENANCE.tanzania.notes).toMatch(/press-sourced/);
   });
 
@@ -344,5 +344,37 @@ test.describe("batch E stays hidden until its switch is on", () => {
       expect(text, id).not.toMatch(/[^ -~]/);
       expect(text, id).not.toMatch(/[–—]/);
     }
+  });
+
+  // Ethiopia's exams, Rwanda's S6 and Tanzania's Amali name, checked on
+  // 2026-12-02 (provenance notes name each source).
+  test("Ethiopia names who sets the Grade 6 and Grade 8 exams, from Proclamation 1368/2025 article 43", () => {
+    const exams = getCurriculum("ethiopia")!.terms!.exams!;
+    expect(exams).toMatch(/Grade 12 Secondary School Leaving Certificate Examination/);
+    expect(exams).toMatch(/EAES/);
+    expect(exams).toMatch(/Grade 6 final exam, run by regional education offices/);
+    expect(exams).toMatch(/Grade 8 final exam, whose standards the Ministry of Education sets/);
+    expect(exams).toMatch(/regional education offices prepare and run/);
+    expect(exams, "the vague line is gone").not.toMatch(/the exams at the end of primary and middle school/);
+    const clause = exams.slice(exams.indexOf("the Grade 6 final exam"));
+    expect(clause.split(/\s+/).length).toBeLessThanOrEqual(45);
+    expect(exams).not.toMatch(/[^ -~]/);
+    expect(PROVENANCE.ethiopia.notes).toMatch(/ Facts \(2026-12-02\): [^;]*Grade 6[^;]*article 43[^;]*\(https:\/\/[^)\s]+\)/);
+    expect(PROVENANCE.ethiopia.notes).not.toMatch(/sources differ on which are regional or national/);
+  });
+
+  test("Rwanda keeps its exams line, and S6 stays out because the sources conflict", () => {
+    expect(getCurriculum("rwanda")!.terms!.exams).toBe("the national examinations set by the National Examination and School Inspection Authority (NESA) at the end of P6, S3 and S6");
+    expect(PROVENANCE.rwanda.notes).toMatch(/Still out \(2026-12-02\): [^.]*S6[^.]*conflict/);
+    expect(PROVENANCE.rwanda.notes).not.toMatch(/ Facts \(2026-12-02\): [^;]*S6/);
+  });
+
+  test("Tanzania names the vocational stream Amali, from the Minister's budget speech", () => {
+    const text = ownText(curriculumInstruction("tanzania"));
+    expect(text).toMatch(/general and vocational \(the vocational stream is called Amali\)/);
+    expect(PROVENANCE.tanzania.notes).toMatch(/ Facts \(2026-12-02\): [^;]*Amali[^;]*\(https:\/\/[^)\s]+\)/);
+    expect(PROVENANCE.tanzania.notes).not.toMatch(/the Amali name, the 39 pilot schools/);
+    expect(PROVENANCE.tanzania.notes).toMatch(/Still out \(2026-12-02\): [^.]*39 pilot schools/);
+    expect(PROVENANCE.tanzania.notes).toMatch(/press-sourced/);
   });
 });
