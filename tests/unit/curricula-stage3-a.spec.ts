@@ -285,8 +285,9 @@ test.describe("the teaching language is context, not the output language", () =>
   // UK English adds no language message of its own.
   // Found by the live SMART targets run (2026-12-02): Chile wrote the pupil
   // targets in Spanish, because "language a 4º básico pupil can read" made the
-  // model think a Chilean pupil reads Spanish. The line now covers pupil text.
-  const LINE = "This describes the school system only and does not change the output language. Write in the language the instructions above ask for; if they name no language other than English, write in English, even though schools here may teach in another language. This includes everything written for pupils, parents or carers to read.";
+  // model think a Chilean pupil reads Spanish. The line now covers pupil text, and (round 2) comes last in
+  // the message, after the terms list full of Spanish names, and covers titles.
+  const LINE = "This describes the school system only and does not change the output language. Write in the language the instructions above ask for; if they name no language other than English, write in English, even though schools here may teach in another language. This includes titles, headings and everything written for pupils, parents or carers to read.";
 
   test("every non-UK curriculum's instruction says so, after its context", () => {
     for (const c of CURRICULA_REGISTRY) {
@@ -294,6 +295,13 @@ test.describe("the teaching language is context, not the output language", () =>
       if (c.region === "uk") continue;
       expect(text, c.id).toContain(LINE);
       if (c.context) expect(text.indexOf(LINE), c.id).toBeGreaterThan(text.indexOf(c.context));
+    }
+  });
+
+  test("the English line is the last line of every non-UK instruction, after the terms list", () => {
+    for (const c of CURRICULA_REGISTRY) {
+      if (c.region === "uk") continue;
+      expect(curriculumInstruction(c.id).endsWith(LINE), c.id).toBe(true);
     }
   });
 
