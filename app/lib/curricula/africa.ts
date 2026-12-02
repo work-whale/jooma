@@ -125,6 +125,7 @@ export const AFRICA_CURRICULA: Curriculum[] = [
       send: "inclusive education under the Inclusive Education Policy, supported by the Special Education Division of the Ghana Education Service",
       teacherStandards: "the National Teachers' Standards for Ghana, set by the National Teaching Council",
       earlyYears: "the Kindergarten curriculum (KG 1 and 2) of the Standards-Based Curriculum",
+      attainment: "the Common Core Programme levels of proficiency in B7 to B9: Highly Proficient (80% and above), Proficient (68 to 79%), Approaching Proficiency (54 to 67%), Developing (40 to 53%) and Emerging (39% and below)",
       headteacher: "headteacher",
     },
     context: "Use Ghanaian places, names and cedi amounts where a local example helps.",
@@ -152,6 +153,7 @@ export const AFRICA_CURRICULA: Curriculum[] = [
       inspection: "the Directorate of Education Standards (DES) at the Ministry of Education and Sports",
       send: "special needs and inclusive education, with learners supported in mainstream and special schools",
       earlyYears: "the Learning Framework for Early Childhood Development (nursery: baby, middle and top class)",
+      attainment: "the UNEB achievement levels on the Uganda Certificate of Education at the end of S4: A (exceptional), B (outstanding), C (satisfactory), D (basic) and E (elementary)",
       headteacher: "headteacher",
     },
     context:

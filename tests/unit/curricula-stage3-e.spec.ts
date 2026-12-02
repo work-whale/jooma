@@ -309,4 +309,40 @@ test.describe("batch E stays hidden until its switch is on", () => {
     for (const id of E_IDS) expect(parseCurriculum(id), id).toBe(id);
     for (const junk of ["Ethiopia", "tanzania ", "zanzibar", "rwanda-reb", "zim", "zambia-ecz"]) expect(parseCurriculum(junk), junk).toBeNull();
   });
+
+  // Attainment scales read from official sources on 2026-12-02 (provenance
+  // notes name each). Nigeria's is not in: no official national scale found.
+  const ATTAIN_UK = "the WTS, EXS and GDS bands";
+  const lineFor = (id: string, uk: string) => curriculumInstruction(id).split("\n").find((l) => l.startsWith(`- instead of ${uk}:`)) ?? "";
+  const ATTAINMENT: Record<"ghana" | "uganda", RegExp[]> = {
+    ghana: [/Common Core Programme/, /B7 to B9/, /Highly Proficient \(80% and above\)/, /Proficient \(68 to 79%\)/, /Approaching Proficiency \(54 to 67%\)/, /Developing \(40 to 53%\)/, /Emerging \(39% and below\)/],
+    uganda: [/UNEB/, /Uganda Certificate of Education/, /A \(exceptional\)/, /B \(outstanding\)/, /C \(satisfactory\)/, /D \(basic\)/, /E \(elementary\)/],
+  };
+
+  test("Ghana and Uganda name their own attainment scale, from official sources", () => {
+    for (const id of Object.keys(ATTAINMENT) as (keyof typeof ATTAINMENT)[]) {
+      const line = lineFor(id, ATTAIN_UK);
+      expect(line, `${id} has an attainment line`).not.toBe("");
+      for (const re of ATTAINMENT[id]) expect(line, `${id} ${re}`).toMatch(re);
+      expect(PROVENANCE[id].notes, id).toMatch(/ Facts \(2026-12-02\): [^;]*attainment[^;]*\(https:\/\/[^)\s]+\)/);
+      expect(PROVENANCE[id].notes, id).not.toMatch(/No (teacher standards or )?attainment scale: /);
+    }
+    expect(PROVENANCE.uganda.notes).toMatch(/Still out \(2026-12-02\): [^.]*school report card/);
+  });
+
+  test("Nigeria still has no attainment scale, and says what was tried", () => {
+    expect(getCurriculum("nigeria")!.terms!.attainment).toBeUndefined();
+    expect(lineFor("nigeria", ATTAIN_UK)).toBe("");
+    expect(PROVENANCE.nigeria.notes).toMatch(/Still out \(2026-12-02\): attainment scale/);
+    expect(PROVENANCE.nigeria.notes).not.toMatch(/ Facts \(2026-12-02\): /);
+  });
+
+  test("the new attainment terms are at most 45 words, English only, no dashes", () => {
+    for (const id of ["ghana", "uganda"] as const) {
+      const text = getCurriculum(id)!.terms!.attainment!;
+      expect(text.trim().split(/\s+/).length, id).toBeLessThanOrEqual(45);
+      expect(text, id).not.toMatch(/[^ -~]/);
+      expect(text, id).not.toMatch(/[–—]/);
+    }
+  });
 });
