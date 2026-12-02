@@ -163,10 +163,14 @@ test.describe("Stage 3 batch E entries", () => {
     expect(PROVENANCE.rwanda.notes).not.toMatch(/Terms \(2026-12-02\): inspection from/);
   });
 
-  test("Zimbabwe gets a special-needs term only, from the ministry's handbook, and no inspection term", () => {
+  test("Zimbabwe gets a special-needs term from the ministry's handbook and an inspection term from the ministry's plan and the Auditor-General", () => {
     const terms = getCurriculum("zimbabwe")!.terms!;
-    expect(terms.inspection, "no official source was reachable, so none is written").toBeUndefined();
-    expect(lineFor("zimbabwe", "Ofsted"), "the prompt drops the UK inspection term").toBe("");
+    expect(terms.inspection, "an inspection term is written").toBeTruthy();
+    const inspection = lineFor("zimbabwe", "Ofsted");
+    expect(inspection, "the prompt names the Zimbabwean inspectors").not.toBe("");
+    for (const re of [/Ministry of Primary and Secondary Education's district schools inspectors/, /provincial schools inspectors/, /monitor and supervise schools/]) {
+      expect(inspection, `zimbabwe ${re}`).toMatch(re);
+    }
     const send = lineFor("zimbabwe", SEND_UK);
     expect(send, "zimbabwe has a SEND line").not.toBe("");
     for (const re of [/Learner Welfare, Psychological Services and Special Needs Education Department/, /resource units/, /remedial tutors and educational psychologists/, /individualised educational plan/]) {
@@ -175,13 +179,16 @@ test.describe("Stage 3 batch E entries", () => {
     const note = PROVENANCE.zimbabwe.notes;
     expect(note).toMatch(/ Terms \(2026-12-02\): send from [^;]+\(https:\/\/[^)\s]+\)[^;]*\.$/);
     expect(note).not.toMatch(/Terms \(2026-12-02\): inspection from/);
-    for (const re of [/own Practical Inclusive Education Handbook/, /hosted by UNICEF/, /undated/, /draft awaiting Cabinet/, /7 October 2026/, /No inspection term/]) expect(note, `${re}`).toMatch(re);
+    for (const re of [/own Practical Inclusive Education Handbook/, /hosted by UNICEF/, /undated/, /draft awaiting Cabinet/, /7 October 2026/]) expect(note, `${re}`).toMatch(re);
+    expect(note, "the old 'no inspection term' sentence is gone").not.toMatch(/No inspection term/);
+    expect(note, "the old 'suspended' claim is gone").not.toMatch(/ministry site \(mopse\.co\.zw\) is suspended/);
+    expect(note).toMatch(/ Facts \(2026-12-02\): .*inspection.*Education Sector Strategic Plan 2021-2025.*\(http:\/\/[^)\s]+\).*Auditor-General.*\(https:\/\/[^)\s]+\)/);
   });
 
   test("every new term is at most 45 words", () => {
     const NEW: [EId, "inspection" | "send"][] = [
       ["ethiopia", "inspection"], ["ethiopia", "send"], ["tanzania", "inspection"], ["tanzania", "send"],
-      ["zambia", "inspection"], ["zambia", "send"], ["rwanda", "send"], ["zimbabwe", "send"],
+      ["zambia", "inspection"], ["zambia", "send"], ["rwanda", "send"], ["zimbabwe", "send"], ["zimbabwe", "inspection"],
     ];
     for (const [id, key] of NEW) {
       const text = getCurriculum(id)!.terms![key]!;
@@ -194,7 +201,7 @@ test.describe("Stage 3 batch E entries", () => {
     for (const id of ["ethiopia", "tanzania", "zambia", "rwanda", "zimbabwe"] as const) {
       const terms = getCurriculum(id)!.terms!;
       for (const key of ["inspection", "send"] as const) {
-        if (key === "inspection" && (id === "rwanda" || id === "zimbabwe") && !terms[key]) continue;
+        if (key === "inspection" && id === "rwanda" && !terms[key]) continue;
         expect(terms[key], `${id} ${key} is written`).toBeTruthy();
         expect(terms[key], `${id} ${key}`).not.toMatch(NON_ENGLISH);
         expect(terms[key], `${id} ${key}`).not.toMatch(/[–—]/);
@@ -264,8 +271,20 @@ test.describe("rollouts", () => {
     expect(PROVENANCE.tanzania.notes).toMatch(/press-sourced/);
   });
 
-  test("Zimbabwe's continuous assessment weighting stays out: one outlet only, and another gives a different split", () => {
-    expect(ownText(curriculumInstruction("zimbabwe"))).not.toMatch(/\d+ ?(%|percent)/);
+  test("Zimbabwe's O level weighting is in (20% school-based projects, 80% ZIMSEC), from the ministry's syllabuses; Grade 7 and A level stay out", () => {
+    const exams = getCurriculum("zimbabwe")!.terms!.exams!;
+    expect(exams).toMatch(/the ZIMSEC Grade 7, O level and A level examinations/);
+    expect(exams).toMatch(/at O level the final mark is 20% school-based projects \(two, from Forms 3 and 4, 10% each\) and 80% ZIMSEC examination/);
+    const clause = exams.slice(exams.indexOf(", and at O level"));
+    expect(clause.trim().split(/\s+/).length).toBeLessThanOrEqual(45);
+    expect(exams).not.toMatch(/[^ -~]/);
+    // Exactly one weighting pair is written: nothing for Grade 7 or A level.
+    expect(ownText(curriculumInstruction("zimbabwe")).match(/\d+ ?(%|percent)/g)!.sort()).toEqual(["10%", "20%", "80%"]);
+    expect(exams).not.toMatch(/30%|40%|50%|60%|70%/);
+    const note = PROVENANCE.zimbabwe.notes;
+    expect(note).toMatch(/ Facts \(2026-12-02\): .*O level.*20%.*Revised Pure Mathematics Syllabus F3-4 MoPSE 2024-2030.*\(http:\/\/mopse\.gov\.zw\/[^)\s]+\)/);
+    expect(note).toMatch(/Still out \(2026-12-02\): [^.]*Grade 7[^.]*A level[^.]*/);
+    expect(note, "the old 'left out' sentence is gone").not.toMatch(/The continuous assessment weighting is left out/);
   });
 
   test("Zambia keeps the 2013 curriculum's last exams until 2028, then runs the new structure in full", () => {

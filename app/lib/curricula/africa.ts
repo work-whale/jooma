@@ -287,7 +287,8 @@ export const AFRICA_CURRICULA: Curriculum[] = [
     terms: {
       curriculum: "the Heritage-Based Curriculum of the Ministry of Primary and Secondary Education",
       stages: "early childhood development (ECD A and ECD B), primary (Grades 1 to 7), lower secondary (Forms 1 to 4, O level) and upper secondary (Forms 5 and 6, A level, in pathways such as STEM, Humanities and Commercials)",
-      exams: "the ZIMSEC Grade 7, O level and A level examinations, with school-based projects counting as coursework",
+      exams: "the ZIMSEC Grade 7, O level and A level examinations, with school-based projects counting as coursework, and at O level the final mark is 20% school-based projects (two, from Forms 3 and 4, 10% each) and 80% ZIMSEC examination",
+      inspection: "school supervision and inspection by the Ministry of Primary and Secondary Education's district schools inspectors and provincial schools inspectors, who monitor and supervise schools",
       send: "inclusive education coordinated by the Ministry of Primary and Secondary Education's Learner Welfare, Psychological Services and Special Needs Education Department: learners are supported in mainstream classes, resource units or special schools, with referral to remedial tutors and educational psychologists, and an individualised educational plan",
     },
     context:
