@@ -243,6 +243,67 @@ test.describe("Stage 3 batch C prompts", () => {
     }
   });
 
+  // Belgium's French Community (both terms) and German-speaking Community
+  // (inspection), read from official sources on 2026-12-02 (URLs in provenance.ts).
+  // The Flemish and German-speaking parts that were already there stay as they were.
+  const BELGIUM_NEW = {
+    inspection: {
+      french: [/General Inspection Service \(SGI\)/, /audits schools/, /laws and decrees/, /delegates to the contract of objectives \(DCO\)/, /steering plan/, /six-year contract of objectives/],
+      german: [/school inspection/, /approved curricula/, /attendance/, /external evaluation/, /university college \(AHS\)/, /every five years/],
+    },
+    send: {
+      french: [/reasonable accommodation protocol/, /mainstream school/, /psycho-medico-social \(PMS\) centre/, /territorial pole/, /specialised education in eight types/],
+    },
+  };
+  // One community's clause: from "in the <X> Community," up to the next "; in the" or the end.
+  const clause = (text: string, community: "Flemish" | "French" | "German-speaking") => {
+    const m = text.match(new RegExp(`in the ${community} Community, [^;]*`));
+    return m ? m[0] : "";
+  };
+
+  test("Belgium names the French Community's inspection and special-needs terms and the German-speaking Community's inspection", () => {
+    const text = curriculumInstruction("belgium");
+    const line = (uk: string) => text.split("\n").find((l) => l.startsWith(`- instead of ${uk}:`)) ?? "";
+    const insp = line("Ofsted");
+    const send = line(SEND);
+    for (const re of BELGIUM_NEW.inspection.french) expect(clause(insp, "French"), `French inspection ${re}`).toMatch(re);
+    for (const re of BELGIUM_NEW.inspection.german) expect(clause(insp, "German-speaking"), `German-speaking inspection ${re}`).toMatch(re);
+    for (const re of BELGIUM_NEW.send.french) expect(clause(send, "French"), `French send ${re}`).toMatch(re);
+    // Existing parts kept word for word.
+    expect(clause(insp, "Flemish")).toBe("in the Flemish Community, the Onderwijsinspectie, whose inspection (doorlichting) of a school ends in an inspection report");
+    expect(clause(send, "Flemish")).toBe("in the Flemish Community, learning support (leersteun) on the basis of a CLB report for the common curriculum (GC-verslag), or an IAC report for an individually adapted curriculum");
+    expect(send).toContain("in the German-speaking Community, a need diagnosed by Kaleido, with support staff from the Centre for Special Needs Education (ZFP)");
+    // Both inspection clauses sit in the combined line, after the Flemish one; the German-speaking send clause stays as it was.
+    expect(insp.indexOf("in the Flemish")).toBeLessThan(insp.indexOf("in the French"));
+  });
+
+  test("each new Belgian community clause is at most 45 words, English with only bracketed official names, no dashes", () => {
+    const terms = getCurriculum("belgium")!.terms!;
+    const NEW: [string, string][] = [
+      ["French inspection", clause(terms.inspection!, "French")],
+      ["German-speaking inspection", clause(terms.inspection!, "German-speaking")],
+      ["French send", clause(terms.send!, "French")],
+    ];
+    for (const [name, text] of NEW) {
+      expect(text, `${name} is written`).not.toBe("");
+      expect(text.trim().split(/\s+/).length, name).toBeLessThanOrEqual(45);
+      expect(text, name).not.toMatch(/[–—]/);
+      const unbracketed = text.replace(/\([^)]*\)/g, "");
+      expect(unbracketed, name).not.toMatch(/[^\x20-\x7E]/);
+      expect(unbracketed, name).not.toMatch(/\b(Schulinspektion|Externe|Hochschule|Gemeinschaft|Ministerium|Inspection générale|enseignement|pôle|plan de pilotage|aménagements?|contrat d'objectifs)\b/i);
+    }
+  });
+
+  test("Belgium's provenance gives the new terms their sources and no longer says they were left out", () => {
+    const note = PROVENANCE.belgium.notes;
+    expect(note).toMatch(/ Terms \(2026-12-02\): /);
+    for (const re of [/federation-wallonie-bruxelles\.be/, /ostbelgienbildung\.be/, /eurydice\.eacea\.ec\.europa\.eu\/eurypedia\/belgium-french-community\//]) expect(note, `${re}`).toMatch(re);
+    expect(note).not.toMatch(/Left out: the French Community's inspection and SEN terms/);
+    expect(note).not.toMatch(/German-speaking Community's inspection \(no official page read/);
+    expect(note).not.toMatch(/Eurydice rate-limited/);
+    expect(note).not.toMatch(/[–—]/);
+  });
+
   test("no prompt names another batch C country's exam", () => {
     for (const id of C_IDS) {
       const text = curriculumInstruction(id);
