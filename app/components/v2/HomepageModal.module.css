@@ -1,0 +1,121 @@
+/* The "Share with Jooma" dialog. The same look as the Library's other dialogs
+   (folders.module.css), kept here so a tool result can open it too. */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(29, 23, 48, 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 80;
+  padding: 20px;
+}
+
+.card {
+  background: var(--j-card);
+  border-radius: var(--j-r-xl);
+  padding: 28px;
+  width: 100%;
+  max-width: 460px;
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+}
+
+.title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--j-ink);
+  letter-spacing: -0.025em;
+  margin: 0 0 6px;
+}
+
+.sub {
+  font-size: 0.88rem;
+  color: var(--j-muted);
+  margin: 0 0 20px;
+}
+
+.body {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--j-body);
+}
+
+.foot {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.foot button {
+  flex: 1;
+  border-radius: var(--j-pill);
+  padding: 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.cancel {
+  background: var(--j-bg);
+  color: var(--j-body);
+  border-color: var(--j-line-2);
+}
+
+@media (hover: hover) {
+  .cancel:hover {
+    border-color: var(--j-lilac-2);
+    color: var(--j-deep);
+  }
+}
+
+.cancel:active {
+  border-color: var(--j-lilac-2);
+  color: var(--j-deep);
+}
+
+.save {
+  background: var(--j-purple);
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .save:hover {
+    background: var(--j-deep);
+  }
+}
+
+.save:active {
+  background: var(--j-deep);
+}
+
+.save:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Orange, as on the Library's destructive dialogs: withdrawing never looks
+   like the button that offers. */
+.danger {
+  background: var(--j-orange);
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .danger:hover {
+    background: var(--j-orange-ink);
+  }
+}
+
+.danger:active {
+  background: var(--j-orange-ink);
+}
+
+.danger:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

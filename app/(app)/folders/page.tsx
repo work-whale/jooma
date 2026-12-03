@@ -31,6 +31,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { useAppShell } from "@/app/components/v2/AppShellContext";
 import ShareModal from "@/app/components/v2/ShareModal";
+import HomepageModal from "@/app/components/v2/HomepageModal";
 import { ToolTile } from "@/app/components/v2/Squircle";
 import {
   listRecentRuns,
@@ -53,7 +54,6 @@ import {
 import { sharedRunsById, type Share } from "@/app/lib/colleagues";
 import {
   myShowcaseStatuses,
-  setShowcaseConsent,
   showcaseTarget,
   type ShowcaseStatus,
 } from "@/app/lib/showcaseShare";
@@ -1458,108 +1458,6 @@ function MoveModal({
         <button type="button" className={styles.modalCancel} onClick={onCancel}>
           Cancel
         </button>
-      </div>
-    </ModalShell>
-  );
-}
-
-/**
- * Offer a resource for the homepage's "Made with Jooma" row, or take it back.
- *
- * The same consent the after-generation prompt asks for, with the same words:
- * what other teachers will see, and that an admin checks it first. Once offered
- * it says where it stands, and withdrawing is always one click, whatever stage
- * it reached.
- */
-function HomepageModal({
-  run,
-  status,
-  onCancel,
-  onDone,
-}: {
-  run: ToolRun;
-  status: ShowcaseStatus | null;
-  onCancel: () => void;
-  onDone: (resourceId: string, status: ShowcaseStatus) => void;
-}) {
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const title = run.title?.trim() || "Untitled";
-  const live = status === "pending" || status === "approved";
-
-  const answer = async (consent: boolean) => {
-    const target = showcaseTarget(run);
-    if (!target) return;
-    setBusy(true);
-    setFailed(false);
-    try {
-      onDone(
-        target.resourceId,
-        await setShowcaseConsent(target.kind, target.resourceId, consent),
-      );
-    } catch {
-      setFailed(true);
-      setBusy(false);
-    }
-  };
-
-  return (
-    <ModalShell
-      title={
-        status === "approved"
-          ? "On the Jooma homepage"
-          : status === "pending"
-            ? "Waiting for review"
-            : "Share on the Jooma homepage?"
-      }
-      sub={title}
-      onCancel={onCancel}
-    >
-      <p className={styles.confirmBody}>
-        {status === "approved"
-          ? "Other teachers can see this in Made with Jooma on the homepage, with your name. You can take it down at any time."
-          : status === "pending"
-            ? "We check everything before it goes up. You can withdraw it at any time, before or after it is approved."
-            : "Other teachers would see it with your full name, subject, year group and country. We check everything before it goes up."}
-      </p>
-      {failed && (
-        <p className={styles.confirmBody} role="status">
-          That did not go through. Try again.
-        </p>
-      )}
-
-      <div className={styles.modalFoot}>
-        <button
-          type="button"
-          className={styles.modalCancel}
-          onClick={onCancel}
-          disabled={busy}
-        >
-          {live ? "Close" : "Cancel"}
-        </button>
-        {live ? (
-          <button
-            type="button"
-            className={styles.modalDanger}
-            onClick={() => answer(false)}
-            disabled={busy}
-          >
-            {busy
-              ? "Withdrawing..."
-              : status === "approved"
-                ? "Take it down"
-                : "Withdraw"}
-          </button>
-        ) : (
-          <button
-            type="button"
-            className={styles.modalSave}
-            onClick={() => answer(true)}
-            disabled={busy}
-          >
-            {busy ? "Sending..." : "Yes, share it"}
-          </button>
-        )}
       </div>
     </ModalShell>
   );

@@ -34,7 +34,8 @@ import SlideshowLoadingAnimation from "./SlideshowLoadingAnimation";
 import PresentationViewer from "./PresentationViewer";
 import ShareToHomePrompt from "@/app/components/guest/ShareToHomePrompt";
 import { EditorGuestContext, type EditorGuest } from "./EditorGuest";
-import { saveToolRun } from "@/app/lib/toolRuns";
+import { findDeckRunId, saveToolRun } from "@/app/lib/toolRuns";
+import { useShareResult } from "@/app/components/v2/useShareResult";
 import type { FrameShape } from "./frames";
 import MiniSlide from "./MiniSlide";
 import { SLIDE_W, SLIDE_H } from "./constants";
@@ -268,6 +269,20 @@ export default function Editor({ presentation, generationParams, guest }: Props)
   const [dropLoading, setDropLoading] = useState<{ x: number; y: number } | null>(null);
   const [generating, setGenerating] = useState<{ current: number; total: number; title?: string; slideTitles?: string[]; statusMessage?: string } | null>(
     generationParams ? { current: 0, total: generationParams.slideCount ?? 0 } : null,
+  );
+  // Share, and Share with Jooma, for a deck that is finished and not a guest's
+  // free try. A deck is shared by its presentation, and its Library row (the
+  // run Share works on) is found from that when Share is pressed. A Staff
+  // Slides deck can be shared with colleagues but never offered to the homepage
+  // (showcaseTarget decides by the tool).
+  const share = useShareResult(
+    {
+      runId: !guest && !generating && presentation.id ? presentation.id : null,
+      toolSlug: deckRunSlug(deckKindOf(savedGenParams?.deckKind ?? generationParams?.deckKind)),
+      title,
+      input: { presentationId: presentation.id },
+    },
+    { resolveRunId: () => findDeckRunId(presentation.id) },
   );
   // Brief "deck ready — click a slide to edit" banner shown the moment a
   // generation finishes, so the user knows the slides are now interactive.
@@ -3339,6 +3354,8 @@ export default function Editor({ presentation, generationParams, guest }: Props)
         onRedo={redo}
         onExport={guest ? () => guest.gate("export") : exportLock.guard(handleExport)}
         onPresent={guest ? () => guest.gate("present") : exportLock.guard(() => setPresenting(true))}
+        onShare={share.ready ? share.openShare : undefined}
+        onShareWithJooma={share.ready && share.canHomepage ? share.openHomepage : undefined}
         guest={guest ? { onSignUp: () => guest.gate(null), account: guest.account } : undefined}
         isExporting={isExporting}
         saveStatus={saveStatus}
@@ -4212,6 +4229,7 @@ export default function Editor({ presentation, generationParams, guest }: Props)
       )}
 
       {offerShare && <ShareToHomePrompt kind="slides" resourceId={presentation.id} />}
+      {share.dialogs}
 
       {editPromptOpen && savedGenParams && (
         <EditPromptModal

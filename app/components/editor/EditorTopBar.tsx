@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Undo2, Redo2, Download, ArrowLeft, Palette, Play, Pencil, ChevronDown, X, Menu, Lock, FileText, Presentation } from "lucide-react";
+import { Undo2, Redo2, Download, ArrowLeft, Palette, Play, Pencil, ChevronDown, X, Menu, Lock, FileText, Presentation, Share2, Globe } from "lucide-react";
 import DropdownMenu from "@/app/components/ui/DropdownMenu";
 import Wordmark from "@/app/components/v2/Wordmark";
 import ThemePicker from "@/app/components/slideshow/ThemePicker";
@@ -17,6 +17,12 @@ interface Props {
   /** Export the deck. PPTX rebuilds each shape natively; PDF rasterises slides. */
   onExport: (format: "pptx" | "pdf") => void;
   onPresent: () => void;
+  /** Share with colleagues or by link. Omitted until the deck is finished, and
+   *  for a guest's free try. */
+  onShare?: () => void;
+  /** Offer the deck to the Jooma homepage. Omitted for a deck that cannot go
+   *  there (Staff Slides) and for a guest. */
+  onShareWithJooma?: () => void;
   isExporting: boolean;
   saveStatus: "idle" | "saving" | "saved" | "error";
   /** When set, shows an "Edit prompt" button (re-open the original prompt and
@@ -49,6 +55,8 @@ export default function EditorTopBar({
   onRedo,
   onExport,
   onPresent,
+  onShare,
+  onShareWithJooma,
   isExporting,
   saveStatus,
   onEditPrompt,
@@ -216,6 +224,30 @@ export default function EditorTopBar({
             <Play className="w-4 h-4" />
             Present
           </button>
+          {onShare && (
+            <button
+              type="button"
+              onClick={onShare}
+              data-testid="share-result"
+              className="flex items-center gap-2 text-sm font-semibold px-3 py-2 rounded-lg border border-white/25 text-white hover:bg-white/10 transition-colors"
+              title="Share this deck"
+            >
+              <Share2 className="w-4 h-4" />
+              Share
+            </button>
+          )}
+          {onShareWithJooma && (
+            <button
+              type="button"
+              onClick={onShareWithJooma}
+              data-testid="share-with-jooma"
+              className="flex items-center gap-2 text-sm font-semibold px-3 py-2 rounded-lg border border-white/25 text-white hover:bg-white/10 transition-colors"
+              title="Offer this deck for the Jooma homepage"
+            >
+              <Globe className="w-4 h-4" />
+              Share with Jooma
+            </button>
+          )}
           {/* data-then: a guest who pressed Export on /create and then signed up
               lands here with ?then=export, and ThenAction opens this menu. */}
           <span data-then="export" className="contents">
@@ -331,6 +363,18 @@ export default function EditorTopBar({
                 <Play className="w-4 h-4" />
                 Present
               </button>
+              {onShare && (
+                <button type="button" className={menuRow} onClick={pick(onShare)}>
+                  <Share2 className="w-4 h-4" />
+                  Share
+                </button>
+              )}
+              {onShareWithJooma && (
+                <button type="button" className={menuRow} onClick={pick(onShareWithJooma)}>
+                  <Globe className="w-4 h-4" />
+                  Share with Jooma
+                </button>
+              )}
               <button type="button" className={menuRow} onClick={pick(() => onExport("pptx"))} disabled={isExporting}>
                 <Presentation className="w-4 h-4" />
                 {isExporting ? "Exporting..." : "Download PowerPoint (PPTX)"}
