@@ -42,18 +42,6 @@ export const SURFACES: Record<string, CopySurface> = {
     role: "sub",
     note: "The paragraph under the headline. One or two sentences.",
   },
-  "home.hero.cta": {
-    surface: "landing-hero",
-    region: "cta",
-    role: "button",
-    note: "The black button. Two or three words — it has to fit on one line.",
-  },
-  "home.hero.reassure": {
-    surface: "landing-hero",
-    region: "reassure",
-    role: "fine",
-    note: "The small grey line under the button. Says what a teacher gets without paying.",
-  },
   // pricing.headline and pricing.sub lived here until /pricing became a
   // redirect. The landing page carries its own pricing section, so those strings
   // rendered nowhere and are gone from CopyKey too.

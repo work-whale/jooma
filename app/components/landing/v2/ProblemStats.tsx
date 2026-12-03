@@ -39,7 +39,7 @@ export default function ProblemStats() {
       <div className={shared.shell}>
         <Reveal className={`${shared.secHead} ${shared.secHeadCentre}`}>
           <span className={shared.eyebrow}>What Jooma is</span>
-          <h2>Thirty five tools that do the jobs you take home.</h2>
+          <h2>Tools that do the jobs you take home.</h2>
           <p className={shared.lede}>
             Not a chatbot you have to coax. Each tool asks a few questions, then hands you
             something finished, editable and matched to your class.

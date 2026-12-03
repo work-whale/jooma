@@ -2,6 +2,10 @@ import { withSentryConfig } from "@sentry/nextjs";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // 75 is the default every other image uses; 90 is the landing dashboard
+  // picture (InsideJooma). Next 16 coerces any quality not listed here to the
+  // closest one that is, and refuses it outright on a direct /_next/image call.
+  images: { qualities: [75, 90] },
   // A second local build for E2E (NEXT_DIST_DIR=.next-e2e), so a test server
   // can run beside one already serving `.next`. Unset everywhere else.
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
