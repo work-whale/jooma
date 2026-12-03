@@ -5,6 +5,8 @@ import { Download, Pencil, Play, Palette, Share2, Loader2 } from "lucide-react";
 import MiniSlide from "@/app/components/editor/MiniSlide";
 import type { SlideJSON } from "@/app/lib/presentations";
 import type { GuestAction } from "@/app/lib/guest-actions";
+import { clampSlide } from "@/app/lib/swipe";
+import { scrollThumbIntoView, useSwipe } from "@/app/lib/useSwipe";
 import styles from "./guest.module.css";
 
 /**
@@ -35,6 +37,7 @@ export default function GuestDeckView({
   // on the first once it is done.
   const [picked, setPicked] = useState<number | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const thumbsRef = useRef<HTMLOListElement>(null);
   const [stageW, setStageW] = useState(720);
 
   useEffect(() => {
@@ -49,6 +52,17 @@ export default function GuestDeckView({
   const active = Math.min(picked ?? (generating ? slides.length - 1 : 0), Math.max(0, slides.length - 1));
   const current = slides[active];
   const ready = !generating && slides.length > 0;
+
+  // Swipe the big slide to move through the deck, stopping at either end.
+  useSwipe(stageRef, {
+    onNext: () => setPicked(clampSlide(active, 1, slides.length)),
+    onPrev: () => setPicked(clampSlide(active, -1, slides.length)),
+  });
+
+  // Keep the active thumbnail in view in the strip.
+  useEffect(() => {
+    scrollThumbIntoView(thumbsRef.current, active);
+  }, [active]);
 
   return (
     <section className={styles.deck} aria-label="Your deck" data-testid="guest-deck">
@@ -104,7 +118,7 @@ export default function GuestDeckView({
       </div>
 
       {slides.length > 0 && (
-        <ol className={styles.thumbs} aria-label="Slides">
+        <ol className={styles.thumbs} aria-label="Slides" ref={thumbsRef}>
           {slides.map((s, i) => (
             <li key={(s as { id?: string }).id ?? i}>
               <button

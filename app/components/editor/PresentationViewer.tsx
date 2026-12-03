@@ -5,6 +5,7 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import type { SlideJSON } from "@/app/lib/presentations";
 import MiniSlide from "./MiniSlide";
 import { SLIDE_W, SLIDE_H } from "./constants";
+import { useSwipe } from "@/app/lib/useSwipe";
 
 interface Props {
   slides: SlideJSON[];
@@ -17,6 +18,7 @@ export default function PresentationViewer({ slides, startIndex = 0, themeId, on
   const [index, setIndex] = useState(startIndex);
   const [size, setSize] = useState({ w: window.innerWidth, h: window.innerHeight });
 
+  const rootRef = useRef<HTMLDivElement>(null);
   const slide = slides[index];
   const total = slides.length;
 
@@ -27,6 +29,9 @@ export default function PresentationViewer({ slides, startIndex = 0, themeId, on
 
   const prev = useCallback(() => setIndex((i) => Math.max(0, i - 1)), []);
   const next = useCallback(() => setIndex((i) => Math.min(total - 1, i + 1)), [total]);
+
+  // Swipe left for the next slide, right for the previous one (touch and pen).
+  useSwipe(rootRef, { onNext: next, onPrev: prev });
 
   // Resize listener
   useEffect(() => {
@@ -74,7 +79,11 @@ export default function PresentationViewer({ slides, startIndex = 0, themeId, on
   }, []);
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    // Click on the left third → prev, right third → next, middle/slide → ignore
+    // Click on the left third → prev, right third → next, middle → ignore.
+    // The slide itself counts too, so a tap on a phone, where the slide fills
+    // the screen, still turns the page. Controls on the slide (audio, video)
+    // stop their own clicks, and any real button or link is left alone here.
+    if ((e.target as HTMLElement).closest("button, a, audio, video, input")) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const relX = e.clientX - rect.left;
     if (relX < rect.width * 0.3) prev();
@@ -85,15 +94,13 @@ export default function PresentationViewer({ slides, startIndex = 0, themeId, on
 
   return (
     <div
+      ref={rootRef}
       className="fixed inset-0 z-1000 flex items-center justify-center select-none"
       style={{ backgroundColor: "#000" }}
       onClick={handleBackdropClick}
     >
       {/* Slide canvas */}
-      <div
-        style={{ width: scaledW, height: scaledH, position: "relative", flexShrink: 0 }}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div style={{ width: scaledW, height: scaledH, position: "relative", flexShrink: 0 }}>
         {/* `live` makes the themed audio pill an actual playable control, so
             narration plays in the presentation without a separate native bar. */}
         <MiniSlide slide={slide} width={scaledW} themeId={themeId} live />
