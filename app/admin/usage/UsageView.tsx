@@ -19,6 +19,7 @@ import {
   EmptyState,
   Note,
   PLAN_TONE,
+  planLabel,
   PageHead,
   Stat,
   Table,
@@ -344,7 +345,7 @@ export default function UsageView({
                         </div>
                       </Td>
                       <Td>
-                        <Tag tone={PLAN_TONE[r.plan] ?? "plain"}>{r.plan}</Tag>
+                        <Tag tone={PLAN_TONE[r.plan] ?? "plain"}>{planLabel(r.plan)}</Tag>
                       </Td>
                       <Td align="right">
                         <div className="tabular-nums" style={{ color: C.ink }}>
