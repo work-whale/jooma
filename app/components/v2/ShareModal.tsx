@@ -12,6 +12,11 @@ import {
 } from "@/app/lib/colleagues";
 import { listRecentRuns, type ToolRun } from "@/app/lib/toolRuns";
 import { displayName, initialsOf } from "@/app/lib/colleagueDisplay";
+import {
+  summariseRecipientShare,
+  summariseResourceShare,
+  type ResourceShareItem,
+} from "@/app/lib/colleagueShare";
 import { v2ToolForSlug, toolSolid } from "@/app/lib/tools";
 import { typeLabel } from "@/app/lib/toolRunDisplay";
 import { isShareableSlug } from "@/app/lib/resource-links";
@@ -89,6 +94,18 @@ function ShareDialog({
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // What happened, when it is worth saying (someone already had it, or part of
+  // the batch failed). A clean share just closes. Setting this swaps the picker
+  // for the message and a Done button.
+  const [notice, setNotice] = useState<string | null>(null);
+
+  // The latest onClose, read through a ref. Parents pass an inline arrow, so a
+  // new identity arrives on every parent render; depending on it re-ran the
+  // focus effect below and pulled focus back to the heading each time.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
@@ -101,14 +118,14 @@ function ShareDialog({
     returnTo.current = document.activeElement as HTMLElement | null;
     headingRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") onCloseRef.current();
     };
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);
       returnTo.current?.focus?.();
     };
-  }, [onClose]);
+  }, []);
 
   // Scroll lock, matching TopUpModal and AppShellV2's drawer.
   useEffect(() => {
@@ -128,7 +145,8 @@ function ShareDialog({
         if (picking === "colleagues") setColleagues(rows as Colleague[]);
         else setRuns(rows as ToolRun[]);
       })
-      .catch(() => {
+      .catch((err) => {
+        console.error("Share list failed to load", err);
         if (!cancelled) setError("That list could not be loaded. Try again.");
       })
       .finally(() => {
@@ -154,17 +172,44 @@ function ShareDialog({
     setError(null);
     try {
       if (picking === "colleagues") {
-        await shareRun(runId!, [...selected]);
+        const result = await shareRun(runId!, [...selected]);
+        if (result.shared.length > 0) onShared?.(result.shared.length);
+        if (result.alreadyHad.length === 0) {
+          onClose();
+          return;
+        }
+        const nameOf = (id: string) => {
+          const c = colleagues.find((x) => x.user_id === id);
+          return c ? displayName(c) : "A colleague";
+        };
+        setNotice(summariseRecipientShare(result, nameOf));
+        setBusy(false);
       } else {
         // One resource at a time to a fixed colleague, so each share carries its
-        // own snapshot.
+        // own snapshot. A failure on one must not stop the rest, and the
+        // teacher is told which ones did not go, by title.
+        const items: ResourceShareItem[] = [];
         for (const id of selected) {
-          await shareRun(id, [recipient!.user_id]);
+          const title = runs.find((r) => r.id === id)?.title ?? null;
+          try {
+            const result = await shareRun(id, [recipient!.user_id]);
+            items.push({ title, status: result.shared.length > 0 ? "shared" : "had" });
+          } catch (err) {
+            console.error("Share failed for resource", id, err);
+            items.push({ title, status: "failed" });
+          }
         }
+        const sharedCount = items.filter((i) => i.status === "shared").length;
+        if (sharedCount > 0) onShared?.(sharedCount);
+        if (items.every((i) => i.status === "shared")) {
+          onClose();
+          return;
+        }
+        setNotice(summariseResourceShare(items, displayName(recipient!)));
+        setBusy(false);
       }
-      onShared?.(selected.size);
-      onClose();
-    } catch {
+    } catch (err) {
+      console.error("Share failed", err);
       setError("That could not be shared. Try again.");
       setBusy(false);
     }
@@ -226,7 +271,7 @@ function ShareDialog({
           </div>
         )}
 
-        {!onLink && (
+        {!onLink && !notice && (
           <p className={styles.sub}>
             They get a copy in their library. Yours stays untouched.
           </p>
@@ -236,6 +281,10 @@ function ShareDialog({
 
         {onLink ? (
           <ShareLinkPanel runId={runId!} title={runTitle?.trim() || "A resource"} />
+        ) : notice ? (
+          <p className={styles.state} role="status">
+            {notice}
+          </p>
         ) : loading ? (
           <p className={styles.state} role="status">
             <CircleNotch className={styles.spin} />
@@ -305,7 +354,7 @@ function ShareDialog({
           </p>
         ) : null}
 
-        {onLink ? (
+        {onLink || notice ? (
           <div className={styles.foot}>
             <button type="button" className={styles.cancel} onClick={onClose}>
               Done

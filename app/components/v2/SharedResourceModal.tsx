@@ -10,6 +10,7 @@ import { printableSheet, readableOutput } from "@/app/lib/printable";
 import { sheetOutline } from "@/app/lib/sheets/markdown";
 import { ToolTile } from "@/app/components/v2/Squircle";
 import { saveSharedToLibrary, type Share } from "@/app/lib/colleagues";
+import { shareSaveErrorMessage } from "@/app/lib/colleagueShare";
 import { displayName } from "@/app/lib/colleagueDisplay";
 import { getToolRun, type ToolRun } from "@/app/lib/toolRuns";
 import { isStructuredOutput, typeLabel } from "@/app/lib/toolRunDisplay";
@@ -216,8 +217,9 @@ function SharedResourceDialog({
       const run = await saveSharedToLibrary(view.share);
       setAdded(true);
       onAdded?.(run, view.share);
-    } catch {
-      setError("That could not be added. Try again.");
+    } catch (err) {
+      console.error("Adding a shared resource failed", err);
+      setError(shareSaveErrorMessage(err));
     } finally {
       setBusy(false);
     }
@@ -271,7 +273,7 @@ function SharedResourceDialog({
                 That resource could not be opened. It may have been deleted from your library.
               </p>
             ) : structured ? (
-              <StructuredNotice slug={slug} />
+              <StructuredNotice slug={slug} added={added} />
             ) : output === null ? (
               <p className={styles.loading} role="status">
                 Opening
@@ -341,7 +343,7 @@ function SharedResourceDialog({
  * Rendering slides or questions here would need MiniSlide, a theme and a
  * presentation shape. Separate piece of work.
  */
-function StructuredNotice({ slug }: { slug: string }) {
+function StructuredNotice({ slug, added }: { slug: string; added: boolean }) {
   const quiz = slug === "quiz-generator";
   return (
     <div className={styles.notice}>
@@ -349,8 +351,11 @@ function StructuredNotice({ slug }: { slug: string }) {
         {quiz ? "This one is a quiz." : "This one is a set of slides."}
       </p>
       <p className={styles.noticeBody}>
-        Add it to your library and open it in {typeLabel(slug)} to see
-        {quiz ? " and edit the questions." : " and edit the slides."}
+        {added
+          ? `Open it from your library in ${typeLabel(slug)} to see and edit ${quiz ? "the questions" : "the slides"}.`
+          : quiz
+            ? `Add it to your library and open it in ${typeLabel(slug)} to see and edit the questions.`
+            : "Save it to your library to open the slides."}
       </p>
     </div>
   );

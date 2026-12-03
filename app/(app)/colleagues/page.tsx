@@ -33,6 +33,7 @@ import {
   type ColleagueSearchResult,
   type Share,
 } from "@/app/lib/colleagues";
+import { shareSaveErrorMessage } from "@/app/lib/colleagueShare";
 import { displayName, initialsOf, metaLine, shortAge } from "@/app/lib/colleagueDisplay";
 import { levelForEarned } from "@/app/lib/badges";
 import { v2ToolForSlug, toolSolid } from "@/app/lib/tools";
@@ -244,8 +245,9 @@ export default function ColleaguesPage() {
     try {
       await saveSharedToLibrary(share);
       onAdded(share);
-    } catch {
-      setError("That could not be added. Try again.");
+    } catch (err) {
+      console.error("Adding a shared resource failed", err);
+      setError(shareSaveErrorMessage(err));
     } finally {
       setSavingId(null);
     }
