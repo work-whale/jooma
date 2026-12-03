@@ -39,11 +39,12 @@ import {
 } from "../ui";
 import ShareLinkBox from "./ShareLinkBox";
 import ReviewDrawer from "./ReviewDrawer";
-import ReferralsPanel, { reviewExpired } from "./ReferralsPanel";
+import ReferralsPanel from "./ReferralsPanel";
 import { CodeChip, GOLD, Person, ago, shortDate } from "./shared";
 import { AMB_RANGES, AMB_RANGE_LABEL, type AmbRange } from "./range";
 import styles from "./ambassadors.module.css";
-import { needsNewAgreement } from "@/app/lib/ambassador-agreement-status";
+import { needsNewAgreement, type Acceptance } from "@/app/lib/ambassador-agreement-status";
+import { ambassadorState } from "@/app/lib/ambassador-profile";
 
 export interface AmbassadorRow {
   id: string;
@@ -110,18 +111,6 @@ export interface CodeLive {
   usable: boolean;
 }
 
-/** Live, under review, paused, or ended (for inactivity, or at the end of the agreement). */
-function ambassadorState(a: AmbassadorRow): { label: string; tone: "ok" | "plain" | "warn" } {
-  if (a.status === "ended") return { label: "Ended for inactivity", tone: "warn" };
-  if (a.status !== "active") return { label: "Paused", tone: "plain" };
-  if (a.agreement_ends_at && new Date(a.agreement_ends_at).getTime() < Date.now()) {
-    return { label: "Ended", tone: "warn" };
-  }
-  if (reviewExpired(a)) return { label: "Review expired", tone: "warn" };
-  if (a.review_started_at) return { label: "Under review", tone: "warn" };
-  return { label: "Live", tone: "ok" };
-}
-
 /** Still running: everything ambassadorState() does not call paused or ended. */
 const isLive = (a: AmbassadorRow) => ["Live", "Under review", "Review expired"].includes(ambassadorState(a).label);
 
@@ -140,6 +129,7 @@ export default function AmbassadorsView({
   live,
   stripeError,
   agreementVersions = {},
+  acceptances = {},
 }: {
   range: AmbRange;
   rows: AmbassadorRow[];
@@ -151,6 +141,8 @@ export default function AmbassadorsView({
   stripeError: string | null;
   /** Application id to the agreement version in force (signed, or accepted later). */
   agreementVersions?: Record<string, string>;
+  /** Application id to every later agreement version they accepted, with name and date. */
+  acceptances?: Record<string, Acceptance[]>;
 }) {
   // On an older agreement than the current one, and not yet accepted the new.
   const olderAgreement = (applicationId: string | null) => {
@@ -163,6 +155,10 @@ export default function AmbassadorsView({
   const [q, setQ] = useState("");
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [reviewing, setReviewing] = useState<string | null>(null);
+  // The ambassador whose profile is open, and notes saved this visit (the
+  // server rows only catch up after the refresh).
+  const [profileOf, setProfileOf] = useState<string | null>(null);
+  const [savedNotes, setSavedNotes] = useState<Record<string, string | null>>({});
   const [proFor, setProFor] = useState<{ row: AmbassadorRow; revoke: boolean } | null>(null);
 
   const toggle = (id: string) =>
@@ -211,6 +207,10 @@ export default function AmbassadorsView({
   const worst = Math.max(...shares.map((r) => r.sharePct));
   const totalSubscribers = rows.reduce((a, r) => a + Number(r.active_subscribers), 0);
   const liveCount = rows.filter(isLive).length;
+  const profileBase = profileOf ? rows.find((r) => r.id === profileOf) : undefined;
+  const profileRow = profileBase
+    ? { ...profileBase, notes: profileBase.id in savedNotes ? savedNotes[profileBase.id] : profileBase.notes }
+    : undefined;
 
   const exportCsv = () => {
     const csv = toCsv(
@@ -569,6 +569,12 @@ export default function AmbassadorsView({
                             {olderAgreement(a.application_id) && (
                               <Tag tone="plain">On agreement {olderAgreement(a.application_id)}</Tag>
                             )}
+                            {/* The row toggles on click; this opens the profile instead. */}
+                            <span onClick={(e) => e.stopPropagation()}>
+                              <Btn size="sm" onClick={() => setProfileOf(a.id)}>
+                                View profile
+                              </Btn>
+                            </span>
                           </div>
                         </Td>
                       </Tr>
@@ -659,6 +665,21 @@ export default function AmbassadorsView({
         </Card>
       </div>
 
+      {profileRow && (
+        <ReviewDrawer
+          mode="profile"
+          applicationId={profileRow.application_id}
+          ambassador={profileRow}
+          codeInfo={live}
+          acceptances={profileRow.application_id ? (acceptances[profileRow.application_id] ?? []) : []}
+          onClose={() => setProfileOf(null)}
+          onDone={fire}
+          onNotesSaved={(id, notes) => {
+            setSavedNotes((prev) => ({ ...prev, [id]: notes }));
+            router.refresh();
+          }}
+        />
+      )}
       {reviewing && (
         <ReviewDrawer
           applicationId={reviewing}

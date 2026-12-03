@@ -4,6 +4,7 @@ import { stripe } from "@/app/lib/stripe";
 import { supabaseAdmin } from "@/app/lib/supabase-admin";
 import { sendTemplate } from "@/app/lib/email";
 import { isUndeliverable } from "@/app/lib/email-templates/broadcast";
+import { validateAdminNotes } from "@/app/lib/ambassador-profile";
 
 // Record ambassador payouts, pause or resume an ambassador, and end an
 // agreement for inactivity (agreement clauses 5 and 6).
@@ -33,11 +34,32 @@ export async function PATCH(req: NextRequest) {
     applicationId?: string;
     channel?: string;
     verified?: boolean;
+    notes?: unknown;
   };
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+  }
+
+  // The admin's private note on an ambassador (shown in their profile). Blank
+  // clears it. It never touches status, money or the agreement.
+  if (body.ambassadorId && "notes" in body) {
+    const checked = validateAdminNotes(body.notes);
+    if (!checked.ok) return NextResponse.json({ error: checked.error }, { status: 400 });
+    const { data: saved, error } = await gate.supabase
+      .from("ambassadors")
+      .update({ notes: checked.notes, updated_at: new Date().toISOString() })
+      .eq("id", body.ambassadorId)
+      .select("id");
+    if (error) {
+      console.error("[admin/ambassadors] note update failed", error.message);
+      return NextResponse.json({ error: "Could not save the note." }, { status: 400 });
+    }
+    if (!saved || saved.length === 0) {
+      return NextResponse.json({ error: "No such ambassador." }, { status: 404 });
+    }
+    return NextResponse.json({ ok: true, notes: checked.notes });
   }
 
   // A channel checked by hand, or unchecked. The RPC refuses a channel the
