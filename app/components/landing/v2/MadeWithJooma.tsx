@@ -5,12 +5,16 @@ import SheetDocument from "@/app/components/sheets/SheetDocument";
 import MarkdownResult from "@/app/components/MarkdownResult";
 import type { SlideJSON } from "@/app/lib/presentations";
 import type { ShowcasePreview } from "@/app/lib/landing/showcase-preview";
+import { showcaseKindLabel, type ShowcaseKind } from "@/app/lib/showcaseKind";
+import { toolSolid, v2ToolForSlug } from "@/app/lib/tools";
 import shared from "./landing.module.css";
 import styles from "./HeroV3.module.css";
 
 export interface ShowcaseCard {
   slug: string;
-  kind: "slides" | "comprehension" | "worksheet";
+  kind: ShowcaseKind;
+  /** The tool it was made with. Null on a card from before the column existed. */
+  tool_slug?: string | null;
   title: string;
   subject: string | null;
   year_label: string | null;
@@ -26,6 +30,18 @@ const KIND = {
   comprehension: { label: "Comprehension", icon: "book-open-text", solid: "var(--j-cat-pupil)" },
   worksheet: { label: "Worksheet", icon: "file-text", solid: "var(--j-cat-pupil)" },
 } as const;
+
+/** The label, icon and colour of a card's tag. A resource is tagged with its
+ *  own tool, from the same metadata the Make page uses. */
+function tagFor(item: ShowcaseCard): { label: string; icon: string; solid: string } {
+  if (item.kind !== "resource") return KIND[item.kind];
+  const tool = item.tool_slug ? v2ToolForSlug(item.tool_slug) : undefined;
+  return {
+    label: showcaseKindLabel("resource", item.tool_slug),
+    icon: tool?.icon ?? "file-text",
+    solid: toolSolid(tool),
+  };
+}
 
 function initials(name: string): string {
   return name
@@ -128,7 +144,7 @@ export default function MadeWithJooma({ items }: { items: ShowcaseCard[] }) {
         </div>
         <div className={styles.madeRow}>
           {items.map((item) => {
-            const k = KIND[item.kind];
+            const k = tagFor(item);
             const name = item.teacher_name ?? "A Jooma teacher";
             const meta = [item.subject, item.year_label, item.region].filter(Boolean).join(" · ");
             return (

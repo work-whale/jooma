@@ -3,7 +3,6 @@ import {
   admin,
   createTeacher,
   deleteTeacher,
-  seedResource,
   signIn,
   type TestTeacher,
 } from "../support/users";
@@ -12,8 +11,8 @@ import {
  * Offering a resource for the homepage's "Made with Jooma" row from the
  * Library, not only from the prompt after a generation.
  *
- * Only the kinds the row can show get the menu item (slides, comprehensions,
- * worksheets). Yes queues it for an admin exactly as the prompt does, through
+ * Only the classroom tools the row can show get the menu item; a report never
+ * does. Yes queues it for an admin exactly as the prompt does, through
  * set_showcase_consent, and the menu then says where it stands; withdrawing is
  * one click from there.
  *
@@ -52,8 +51,16 @@ test.beforeAll(async () => {
     .single();
   if (insErr) throw new Error(insErr.message);
   comprehensionId = data.id as string;
-  // A lesson plan: a kind the homepage row cannot show.
-  await seedResource(teacher, planTitle);
+  // A report: a tool that can hold a pupil's details, never offered to the
+  // homepage. (A lesson plan is offered now, since any classroom tool is.)
+  const { error: repErr } = await admin.from("tool_runs").insert({
+    user_id: teacher.id,
+    tool_slug: "report-writer",
+    title: planTitle,
+    input: {},
+    output: "Pupil names live here.",
+  });
+  if (repErr) throw new Error(repErr.message);
 });
 
 test.afterAll(async () => {

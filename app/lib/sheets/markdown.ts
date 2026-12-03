@@ -273,6 +273,13 @@ export function outputExcerpt(output: string): string {
     const first = set?.bands?.[0]?.output;
     return typeof first === "string" ? outputExcerpt(first) : "";
   }
+  // A quiz is JSON of its own: its title, then its questions.
+  if (output.trimStart().startsWith('{"kind":"jooma-quiz"')) {
+    const quiz = parsePartialJson(output) as { title?: unknown; questions?: { question?: unknown }[] } | null;
+    return [quiz?.title, ...(quiz?.questions ?? []).map((q) => q?.question)]
+      .filter((p): p is string => typeof p === "string" && p.trim() !== "")
+      .join(" · ");
+  }
   if (!isSheetOutput(output)) return output;
   const raw = parsePartialJson(output) as Partial<SheetDoc> | null;
   if (!raw) return "";

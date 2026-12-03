@@ -6,7 +6,7 @@
 // The landing page is the busiest page there is; a whole comprehension, with
 // its answers page and teacher notes, is a lot of markup for a thumbnail.
 import { primaryOutput } from "@/app/lib/bands";
-import { parseSheet } from "@/app/lib/sheets/normalize";
+import { printableSheet } from "@/app/lib/printable";
 import type { SheetDoc } from "@/app/lib/sheets/types";
 
 export type ShowcasePreview = { sheet: SheetDoc } | { markdown: string };
@@ -49,10 +49,15 @@ function trimMarkdown(text: string): string {
  * The preview for a saved output, or null when there is nothing to draw. Of a
  * set of differentiated versions, the first, as on the resource's own page.
  */
-export function showcasePreview(output: string | null | undefined): ShowcasePreview | null {
+export function showcasePreview(
+  output: string | null | undefined,
+  /** The tool, when known: a quiz is JSON of its own and draws as its printable
+   *  sheet. Without it, only a designed sheet or markdown is drawn. */
+  tool?: { slug: string; input?: Record<string, unknown> | null },
+): ShowcasePreview | null {
   const text = primaryOutput(output);
   if (!text || !text.trim()) return null;
-  const sheet = parseSheet(text);
+  const sheet = printableSheet(tool?.slug ?? "", text, tool?.input ?? undefined);
   if (sheet) return { sheet: trimSheet(sheet) };
   // A sheet that will not parse is not markdown either: show the placeholder.
   if (text.trimStart().startsWith("{")) return null;

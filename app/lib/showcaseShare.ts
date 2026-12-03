@@ -6,12 +6,14 @@
 // the client sends reaches the landing page except the yes or no.
 import { createClient } from "@/app/lib/auth/client";
 import type { ToolRun } from "@/app/lib/toolRuns";
-
-export type ShowcaseKind = "slides" | "comprehension" | "worksheet";
+import { isShareableSlug } from "@/app/lib/resource-links";
+import type { ShowcaseKind } from "@/app/lib/showcaseKind";
+export { showcaseKindLabel, type ShowcaseKind } from "@/app/lib/showcaseKind";
 export type ShowcaseStatus =
   "pending" | "approved" | "rejected" | "withdrawn" | "declined";
 
-/** The tools the row can show, by the slug a Library row carries. */
+/** The three tools that had their own kind first, by the slug a Library row
+ *  carries. They keep it: existing rows depend on it. */
 const KIND_BY_SLUG: Record<string, ShowcaseKind> = {
   slideshow: "slides",
   "comprehension-generator": "comprehension",
@@ -28,7 +30,7 @@ const KIND_BY_SLUG: Record<string, ShowcaseKind> = {
 export function showcaseTarget(
   run: Pick<ToolRun, "id" | "tool_slug" | "input">,
 ): { kind: ShowcaseKind; resourceId: string } | null {
-  const kind = KIND_BY_SLUG[run.tool_slug];
+  const kind = KIND_BY_SLUG[run.tool_slug] ?? (isShareableSlug(run.tool_slug) ? "resource" : null);
   if (!kind) return null;
   if (kind !== "slides") return { kind, resourceId: run.id };
   const presentationId = run.input?.presentationId;
