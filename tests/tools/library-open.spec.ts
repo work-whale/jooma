@@ -92,11 +92,15 @@ test("a shared resource in the library opens on the tool page, editable", async 
    */
   await page.getByRole("button", { name: /Alice's rivers lesson Lesson/ }).click();
 
+  // A click on a card shows the Library's preview first (tests/library/
+  // library-preview.spec.ts); Open is what goes on to the tool.
+  await page.getByRole("dialog").getByRole("button", { name: "Open", exact: true }).click();
+
   // The tool page, carrying the run id. This is the whole point: the same
   // route any other resource opens through.
   await page.waitForURL(`**/tools/lesson-planner?run=${savedRunId}`);
 
-  // No dialog. The read-only modal must not be what opened.
+  // No dialog on the tool page: the share reader must not be what opened.
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
   // The document arrived, and the panel around it is the editable one, with

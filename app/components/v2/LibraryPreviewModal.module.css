@@ -1,0 +1,217 @@
+/* The Library's preview: a read-only look at a resource before opening it.
+   Tokens live on :root (app/globals.css), so a portal inherits them. Shaped
+   like SharedResourceModal: a column with a bounded height whose body is the
+   only thing that scrolls. min-height: 0 on .body is what lets it shrink
+   instead of growing past the screen. */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(29, 23, 48, 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 80;
+  padding: 20px;
+}
+
+.modal {
+  background: var(--j-card);
+  border-radius: var(--j-r-xl);
+  width: 100%;
+  max-width: 900px;
+  height: min(88dvh, 900px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--j-line);
+}
+
+.headText {
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--j-ink);
+  margin: 0;
+  outline: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sub {
+  font-size: 0.83rem;
+  color: var(--j-muted);
+  margin: 2px 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.close {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--j-muted);
+  cursor: pointer;
+}
+
+/* A 48px tap target around the 32px button. */
+.close::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+@media (hover: hover) {
+  .close:hover {
+    background: var(--j-tint);
+    color: var(--j-deep);
+  }
+}
+
+.close:active {
+  background: var(--j-tint);
+  color: var(--j-deep);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 22px;
+  background: var(--j-bg);
+}
+
+.text {
+  background: var(--j-card);
+  border: 1px solid var(--j-line);
+  border-radius: var(--j-r-lg);
+  padding: 22px 26px;
+}
+
+.quiet {
+  font-size: 0.92rem;
+  color: var(--j-muted);
+  margin: 8px 0 0;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  padding: 14px 22px;
+  border-top: 1px solid var(--j-line);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.foot button {
+  border-radius: var(--j-pill);
+  padding: 10px 18px;
+  font-size: 0.87rem;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.ghost {
+  background: var(--j-card);
+  border-color: var(--j-line-2) !important;
+  color: var(--j-body);
+}
+
+@media (hover: hover) {
+  .ghost:hover {
+    border-color: var(--j-lilac-2) !important;
+    color: var(--j-deep);
+  }
+}
+
+.ghost:active {
+  border-color: var(--j-lilac-2) !important;
+  color: var(--j-deep);
+}
+
+.open {
+  background: var(--j-purple);
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .open:hover {
+    background: var(--j-deep);
+  }
+}
+
+.open:active {
+  background: var(--j-deep);
+}
+
+/* A phone: the whole screen, not a card floating in it. */
+@media (max-width: 640px) {
+  .scrim {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .modal {
+    max-width: none;
+    height: 100dvh;
+    border-radius: 0;
+  }
+
+  .head {
+    padding: 14px 16px;
+  }
+
+  .body {
+    padding: 12px;
+  }
+
+  .text {
+    padding: 16px;
+  }
+
+  .foot {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  /* Open first and full width: it is the one thing a teacher came to do. */
+  .open {
+    order: -1;
+    flex: 1 0 100%;
+  }
+
+  .spacer {
+    display: none;
+  }
+}

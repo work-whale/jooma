@@ -18,7 +18,7 @@ export const PREVIEW_PARAGRAPHS = 3;
 /** Characters kept of an older, markdown output. */
 export const PREVIEW_CHARS = 1200;
 
-function trimSheet(doc: SheetDoc): SheetDoc {
+export function trimSheet(doc: SheetDoc): SheetDoc {
   const first = doc.sections[0];
   return {
     ...doc,
@@ -38,7 +38,7 @@ function trimSheet(doc: SheetDoc): SheetDoc {
   };
 }
 
-function trimMarkdown(text: string): string {
+export function trimMarkdown(text: string): string {
   if (text.length <= PREVIEW_CHARS) return text;
   const cut = text.slice(0, PREVIEW_CHARS);
   const line = cut.lastIndexOf("\n");
