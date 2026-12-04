@@ -179,13 +179,13 @@ test("the backdrop closes it, and Share leaves the preview for the share dialog"
 test("a worksheet previews as its real pages and a deck as its slides", async ({ page }) => {
   await openLibrary(page);
 
-  await cardFor(page, SHEET).getByRole("button", { name: new RegExp(`^${SHEET} `) }).click();
+  await cardFor(page, SHEET).getByRole("button", { name: new RegExp(`^${SHEET} (?!menu$)`) }).click();
   const sheet = page.getByRole("dialog");
-  await expect(sheet.getByText("Which planet is closest to the Sun?")).toBeVisible(NAV);
+  await expect(sheet.getByText("Which planet is closest to the Sun?").first()).toBeVisible(NAV);
   await sheet.getByRole("button", { name: "Close preview" }).click();
   await expect(sheet).toBeHidden();
 
-  await cardFor(page, DECK).getByRole("button", { name: new RegExp(`^${DECK} `) }).click();
+  await cardFor(page, DECK).getByRole("button", { name: new RegExp(`^${DECK} (?!menu$)`) }).click();
   const deck = page.getByRole("dialog");
   await expect(deck.getByTestId("deck-stage")).toBeVisible(NAV);
   await expect(deck.getByRole("button", { name: "Slide 2" })).toBeVisible();
@@ -216,7 +216,7 @@ test("a resource with nothing to draw says so, and still opens", async ({ page }
   await openLibrary(page);
   const card = cardFor(page, `Empty ${STAMP}`);
   await expect(card.getByTestId("library-thumb")).toHaveAttribute("data-shown", "tile");
-  await card.getByRole("button", { name: new RegExp(`^Empty ${STAMP} `) }).click();
+  await card.getByRole("button", { name: new RegExp(`^Empty ${STAMP} (?!menu$)`) }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByText("No preview for this one. Open it to see it.")).toBeVisible();
   await dialog.getByRole("button", { name: "Open", exact: true }).click();
