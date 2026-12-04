@@ -31,10 +31,16 @@ export interface TrialFields {
 export function trialState(row: TrialFields, now: Date): TrialState {
   const isProTrial = row.plan === "pro_trial";
   const isLegacyTrialing = row.subscription_status === "trialing";
-  if (!isProTrial && !isLegacyTrialing) return null;
-
   const end = row.trial_ends_at ? new Date(row.trial_ends_at).getTime() : NaN;
   const hasEnd = Number.isFinite(end);
+
+  // An expired trial already moved to Free by my_resources() keeps its
+  // trial_ends_at: still a lapsed trial worth chasing.
+  if (!isProTrial && !isLegacyTrialing) {
+    const isFree = (row.plan ?? "free") === "free";
+    // A status of any kind means they had a subscription at some point.
+    return isFree && !row.subscription_status && hasEnd && end <= now.getTime() ? "ended" : null;
+  }
 
   if (isProTrial) return hasEnd && end > now.getTime() ? "live" : "ended";
   // Legacy Stripe trial.

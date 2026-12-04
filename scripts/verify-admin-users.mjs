@@ -59,6 +59,7 @@ const inDays = (n) => new Date(Date.now() + n * DAY).toISOString();
 const trialEnd = inDays(5);
 const legacyEnd = inDays(3);
 const staleEnd = inDays(2);
+const lapsedEnd = inDays(-3);
 
 const PEOPLE = {
   boss: { email: `verify-admin-${stamp}@jooma.test`, password: `pw-${stamp}-aaa`, patch: { is_admin: true } },
@@ -68,6 +69,16 @@ const PEOPLE = {
     email: `verify-legacy-${stamp}@jooma.test`,
     password: `pw-${stamp}-ddd`,
     patch: { plan: "pro", subscription_status: "trialing", current_period_end: legacyEnd },
+  },
+  lapsed: {
+    email: `verify-lapsed-${stamp}@jooma.test`,
+    password: `pw-${stamp}-fff`,
+    patch: { plan: "free", subscription_status: null, trial_ends_at: lapsedEnd },
+  },
+  quit: {
+    email: `verify-quit-${stamp}@jooma.test`,
+    password: `pw-${stamp}-ggg`,
+    patch: { plan: "free", subscription_status: "canceled", trial_ends_at: lapsedEnd },
   },
   paid: {
     email: `verify-paid-${stamp}@jooma.test`,
@@ -140,6 +151,14 @@ async function run() {
 
   const paid = byId.get(PEOPLE.paid.id);
   check("a paid account with a stale trial date returns null", !!paid && paid.trial_ends_at === null, JSON.stringify(paid));
+
+  const lapsed = byId.get(PEOPLE.lapsed.id);
+  check("a lapsed trial already moved to free still returns its end date",
+    !!lapsed && lapsed.trial_ends_at !== null && new Date(lapsed.trial_ends_at).getTime() === new Date(lapsedEnd).getTime(),
+    JSON.stringify(lapsed));
+
+  const quit = byId.get(PEOPLE.quit.id);
+  check("a free account that once subscribed (canceled) returns null", !!quit && quit.trial_ends_at === null, JSON.stringify(quit));
 
   const free = byId.get(PEOPLE.plain.id);
   check("a free teacher returns null", !!free && free.trial_ends_at === null, JSON.stringify(free));

@@ -12,7 +12,8 @@ import { matchesTeacherFilter, trialState, type FilterableTeacher } from "@/app/
  *   live   = (pro_trial or trialing) and an end that is still in the future,
  *            or a 'trialing' row with no known end (Stripe says it is a trial).
  *   ended  = pro_trial whose end has passed OR is missing (my_resources()
- *            treats a missing end as expired too).
+ *            treats a missing end as expired too), or a Free account with a
+ *            trial end in the past (an expired trial already moved to free).
  *   null   = everyone else: free, paid, canceled, past_due, and a stale
  *            'trialing' whose end has passed.
  */
@@ -64,6 +65,21 @@ test.describe("trialState", () => {
     expect(trialState({ plan: null, subscription_status: null, trial_ends_at: null }, NOW)).toBeNull();
     expect(trialState({ plan: "pro", subscription_status: "canceled", trial_ends_at: at(DAY) }, NOW)).toBeNull();
     expect(trialState({ plan: "pro", subscription_status: "past_due", trial_ends_at: at(DAY) }, NOW)).toBeNull();
+  });
+
+  test("a trial that ran out and already moved to Free is still ended (they never paid)", () => {
+    // my_resources() flips an expired pro_trial to free on their next visit and
+    // keeps trial_ends_at, so this is the shape most lapsed trials end up in.
+    expect(trialState({ plan: "free", subscription_status: null, trial_ends_at: at(-3 * DAY) }, NOW)).toBe("ended");
+    expect(trialState({ plan: null, subscription_status: null, trial_ends_at: at(-3 * DAY) }, NOW)).toBe("ended");
+  });
+
+  test("a Free teacher who paid once and cancelled is not a lapsed trial", () => {
+    expect(trialState({ plan: "free", subscription_status: "canceled", trial_ends_at: at(-90 * DAY) }, NOW)).toBeNull();
+  });
+
+  test("a Free teacher with a future trial end is not live (the plan says free)", () => {
+    expect(trialState({ plan: "free", subscription_status: null, trial_ends_at: at(DAY) }, NOW)).toBeNull();
   });
 
   test("a stale trial date on a paid plan does not make it a trial", () => {
