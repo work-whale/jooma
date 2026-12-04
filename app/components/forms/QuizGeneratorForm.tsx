@@ -1,5 +1,6 @@
 "use client";
 
+import ShareResultButtons from "@/app/components/v2/ShareResultButtons";
 import { useExportLock } from "@/app/components/guest/useExportLock";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -592,6 +593,10 @@ export default function QuizGeneratorForm({
                 >
                   <Presentation className="w-4 h-4" /> Present
                 </button>
+                <ShareResultButtons
+                  source={{ runId, toolSlug: TOOL_SLUG, title: quiz.title, input: formState }}
+                  className="flex items-center gap-2 border border-gray-900 text-gray-900 text-sm font-medium px-4 py-2 rounded-md hover:bg-gray-50 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+                />
                 <DownloadDropdown quiz={quiz} onNotice={setNotice} />
               </div>
             </div>

@@ -5,13 +5,9 @@ import { cache } from "react";
 import { supabase } from "@/app/lib/supabase";
 import type { SlideJSON } from "@/app/lib/presentations";
 import Wordmark from "@/app/components/v2/Wordmark";
-import MarkdownResult from "@/app/components/MarkdownResult";
-import SheetDocument from "@/app/components/sheets/SheetDocument";
-import { printableSheet, readableOutput } from "@/app/lib/printable";
-import { isStructuredOutput } from "@/app/lib/toolRunDisplay";
+import PublicResource from "@/app/components/public/PublicResource";
 import { isLinkToken } from "@/app/lib/resource-links";
 import { v2ToolForSlug } from "@/app/lib/tools";
-import MadeDeck from "@/app/made/[slug]/MadeDeck";
 import made from "@/app/made/[slug]/made.module.css";
 import styles from "./share.module.css";
 import SaveCopy from "./SaveCopy";
@@ -82,12 +78,6 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
   const tool = v2ToolForSlug(slug);
   const title = item.title?.trim() || kindOf(slug);
   const input = item.input ?? {};
-  const isDeck = slug === "slideshow";
-
-  // Of a set of differentiated versions, the first; a quiz as its printable
-  // version; a designed sheet as its pages; otherwise the text.
-  const sheet = isDeck ? null : printableSheet(slug, item.output, input);
-  const text = !isDeck && !sheet && item.output && !isStructuredOutput(slug, item.output) ? readableOutput(item.output) : null;
 
   const meta = [input.subject, input.yearGroup].filter((v): v is string => typeof v === "string" && !!v.trim()).join(" · ");
   const makeHref =
@@ -123,17 +113,13 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
         </div>
 
         <div className={made.body}>
-          {isDeck && item.slides?.length ? (
-            <MadeDeck slides={item.slides} />
-          ) : sheet ? (
-            <SheetDocument doc={sheet} anchors={false} />
-          ) : text ? (
-            <article className={made.doc}>
-              <MarkdownResult text={text} />
-            </article>
-          ) : (
-            <p className={made.by}>This resource cannot be shown here. Save a copy to open it in Jooma.</p>
-          )}
+          <PublicResource
+            slug={slug}
+            output={item.output}
+            input={input}
+            slides={item.slides}
+            emptyNotice="This resource cannot be shown here. Save a copy to open it in Jooma."
+          />
         </div>
 
         <section className={made.cta}>

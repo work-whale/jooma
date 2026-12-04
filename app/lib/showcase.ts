@@ -5,7 +5,7 @@
 // page there is and this changes only when an admin approves something, which
 // busts the tag (see app/api/admin/showcase/route.ts).
 //
-// Worksheets and Comprehensions carry no picture of their own, so each one's
+// Everything but a deck carries no picture of its own, so each one's
 // output is read through public_showcase_item(), the function /made/<slug>
 // uses, and cut down to the top of its first page for the card. At most a
 // handful of reads, inside the same short cache.
@@ -35,11 +35,11 @@ const load = unstable_cache(
     const cards = (data ?? []) as ShowcaseCard[];
     return Promise.all(cards.map(withPreview));
   },
-  ["public-showcase-v2"],
+  ["public-showcase-v3"],
   { tags: [SHOWCASE_TAG], revalidate: 300 },
 );
 
-/** A Worksheet or Comprehension with its preview. A failed read keeps the
+/** Anything but a deck, with its preview. A failed read keeps the
  *  drawn placeholder rather than losing the card. */
 async function withPreview(card: ShowcaseCard): Promise<ShowcaseCard> {
   if (card.kind === "slides") return card;
@@ -48,7 +48,8 @@ async function withPreview(card: ShowcaseCard): Promise<ShowcaseCard> {
       p_slug: card.slug,
     });
     if (error || !Array.isArray(data) || data.length === 0) return { ...card, preview: null };
-    return { ...card, preview: showcasePreview((data[0] as { output: string | null }).output) };
+    const row = data[0] as { output: string | null; input: Record<string, unknown> | null };
+    return { ...card, preview: showcasePreview(row.output, { slug: card.tool_slug ?? "", input: row.input }) };
   } catch {
     return { ...card, preview: null };
   }

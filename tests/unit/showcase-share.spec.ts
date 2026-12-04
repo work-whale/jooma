@@ -47,9 +47,15 @@ test.describe("offering a Library row for the homepage", () => {
     });
   });
 
-  test("other tools cannot go on the homepage yet", () => {
+  test("other classroom tools are offered by their run, as a resource", () => {
     expect(
       showcaseTarget({ id: "run-4", tool_slug: "lesson-planner", input: {} }),
+    ).toEqual({ kind: "resource", resourceId: "run-4" });
+  });
+
+  test("a tool that can hold a pupil's details cannot go on the homepage", () => {
+    expect(
+      showcaseTarget({ id: "run-5", tool_slug: "report-writer", input: {} }),
     ).toBeNull();
   });
 });

@@ -29,20 +29,13 @@ const ROOT = process.cwd();
 /**
  * Files this checks.
  *
- * The V2 landing page, the copy table behind it, and its demo content. That is
- * every string a visitor or a signed-out teacher reads.
- *
- * Deliberately NOT `app/components/landing` wholesale: the six V1 components
- * beside the v2 directory (HeroShowcase, SocialProof, HowItWorks, CtaBanner,
- * WhyJooma and the old Faq) are unreferenced since the rebuild and carry
- * eighteen violations between them. They are kept for one review cycle rather
- * than deleted with the rebuild. Delete them and this list can widen to the
- * whole directory.
+ * The whole landing directory, the copy table behind it, and the pages that
+ * share its brand lines. That is every string a visitor or a signed-out teacher
+ * reads.
  */
 const INCLUDE = [
   "app/page.tsx",
-  "app/components/landing/v2",
-  "app/components/landing/NavAuth.tsx",
+  "app/components/landing",
   "app/lib/copy.ts",
   "app/lib/landing",
   // The brand lines the homepage, its metadata and its social card share.

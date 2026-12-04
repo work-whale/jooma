@@ -6,9 +6,10 @@ import styles from "./ShowcaseVisuals.module.css";
 /**
  * The three showcase visuals.
  *
- * REAL JOOMA OUTPUT, like the hero demo. The slide and the passage below were
- * captured from the live generators on 17 September 2026; see the header of
- * app/lib/landing/demo-content.ts. The Ask Jo exchange is written to match what
+ * REAL JOOMA OUTPUT. The slide and the passage below were captured from the
+ * live generators on 17 September 2026 (scripts/capture-demo-output.mjs). The
+ * styles in DemoSlides.module.css and DemoComprehension.module.css are shared
+ * with nothing else now, hence their names. The Ask Jo exchange is written to match what
  * the assistant really does, checked against its prompt and its clarify
  * component rather than imagined.
  */

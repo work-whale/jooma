@@ -7,6 +7,7 @@ import {
   type ShowcasePreview,
 } from "@/app/lib/landing/showcase-preview";
 import { serializeBandSet } from "@/app/lib/bands";
+import { makeQuiz, serializeQuiz } from "@/app/lib/quiz/quiz";
 import { normalizeDraft, serializeSheet } from "@/app/lib/sheets/normalize";
 import { sheetContext } from "@/app/lib/sheets/context";
 import type { SheetBlock, SheetDoc, SheetSection } from "@/app/lib/sheets/types";
@@ -99,4 +100,32 @@ test("nothing to draw: null, empty, blank and a broken sheet", () => {
   // A sheet that will not parse is shown as the placeholder, never as raw JSON.
   expect(showcasePreview('{"kind":"jooma-sheet","sections":[')).toBeNull();
   expect(showcasePreview('{"some":"json"}')).toBeNull();
+});
+
+test("a quiz previews as its printable sheet, when the tool is named", () => {
+  const quiz = serializeQuiz(
+    makeQuiz({
+      title: "Fractions quiz",
+      subtitle: "Year 5 · Maths",
+      timeLimit: 30,
+      questions: [{ type: "single", question: "1/2 + 1/2?", options: ["1", "2"], answers: [0], explanation: "" }],
+    }),
+  );
+  const out = asSheet(showcasePreview(quiz, { slug: "quiz-generator" }));
+  expect(out.title).toBe("Fractions quiz");
+  expect(out.teacherNotes).toEqual([]);
+  // Without the tool it is JSON that is not a sheet: the placeholder.
+  expect(showcasePreview(quiz)).toBeNull();
+  // And a quiz's JSON under any other tool is never drawn as text.
+  expect(showcasePreview(quiz, { slug: "lesson-planner" })).toBeNull();
+});
+
+test("an old quiz array uses the run's input for its heading", () => {
+  const old = JSON.stringify([{ type: "single", question: "2+2?", options: ["3", "4"], answers: [1] }]);
+  const out = asSheet(showcasePreview(old, { slug: "quiz-generator", input: { topic: "Sums", subject: "Maths", yearGroup: "Year 3" } }));
+  expect(out.title).toBe("Sums");
+});
+
+test("a tool named, markdown still previews as markdown", () => {
+  expect(showcasePreview("# Plan\n\nBody.", { slug: "lesson-planner" })).toEqual({ markdown: "# Plan\n\nBody." });
 });

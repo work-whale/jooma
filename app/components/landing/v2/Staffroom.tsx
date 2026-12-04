@@ -3,11 +3,12 @@ import BadgeMedallion, { type BadgeTier } from "@/app/components/v2/BadgeMedalli
 import shared from "./landing.module.css";
 import styles from "./Staffroom.module.css";
 
-/** Illustrative colleagues. Not real people. */
-const COLLEAGUES = [
-  { initials: "SM", name: "Sarah M", detail: "Year 3, London", level: "Level 5" },
-  { initials: "DO", name: "Danny O", detail: "Secondary Science", level: "Level 4" },
-  { initials: "ML", name: "Mark L", detail: "Deputy Head", level: "Level 6" },
+/** What happens when you share, step by step. Nobody is named: it describes
+ *  the feature rather than showing invented users. */
+const SHARE_STEPS = [
+  { n: "1", title: "Pick a resource", detail: "Anything in your library" },
+  { n: "2", title: "Send it to a colleague", detail: "Straight to their library" },
+  { n: "3", title: "They get their own copy", detail: "Free to edit. Yours stays untouched" },
 ];
 
 /**
@@ -52,20 +53,15 @@ export default function Staffroom() {
               get their own copy to edit. Yours stays untouched.
             </p>
             <div className={styles.visual}>
-              {/* Said on the page, not just in the code: these read like
-                  named users, and an assistant summarising the page would
-                  otherwise quote them as real ones. */}
-              <span className={styles.example}>Example</span>
-              {COLLEAGUES.map((c) => (
-                <div key={c.initials} className={styles.colleague}>
-                  <span className={styles.avatar} aria-hidden="true">
-                    {c.initials}
+              {SHARE_STEPS.map((step) => (
+                <div key={step.n} className={styles.step}>
+                  <span className={styles.stepNo} aria-hidden="true">
+                    {step.n}
                   </span>
                   <span className={styles.meta}>
-                    <b>{c.name}</b>
-                    <span>{c.detail}</span>
+                    <b>{step.title}</b>
+                    <span>{step.detail}</span>
                   </span>
-                  <span className={styles.level}>{c.level}</span>
                 </div>
               ))}
             </div>

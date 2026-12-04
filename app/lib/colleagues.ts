@@ -3,6 +3,7 @@ import { streakFrom } from "@/app/lib/badgeCriteria";
 import { minutesSavedFor } from "@/app/lib/tools";
 import type { ToolRun } from "@/app/lib/toolRuns";
 import { fireToolRunSaved } from "@/app/lib/toolRuns";
+import { buildShareRows, partitionShared, type ShareResult } from "@/app/lib/colleagueShare";
 
 /*
  * Colleagues, connections and sharing. Persisted to colleague_requests,
@@ -365,10 +366,11 @@ export interface Share {
  * plain select instead of a function that reads the sender's rows.
  *
  * One row per recipient, unique on (sender, recipient, source run), so sharing
- * the same thing twice is a no-op rather than a doubled feed row.
+ * the same thing twice is a no-op rather than a doubled feed row. The result
+ * says who was new and who already had it, so the modal can say so.
  */
-export async function shareRun(runId: string, recipientIds: string[]): Promise<void> {
-  if (recipientIds.length === 0) return;
+export async function shareRun(runId: string, recipientIds: string[]): Promise<ShareResult> {
+  if (recipientIds.length === 0) return { shared: [], alreadyHad: [] };
 
   const supabase = createClient();
 
@@ -383,19 +385,23 @@ export async function shareRun(runId: string, recipientIds: string[]): Promise<v
   if (runError) throw runError;
   if (!run) throw new Error("That resource could not be found.");
 
-  const { error } = await supabase.from("shares").insert(
-    recipientIds.map((recipient_id) => ({
-      recipient_id,
-      source_run_id: run.id,
-      tool_slug: run.tool_slug,
-      title: run.title,
-      input: run.input ?? {},
-      output: run.output,
-    })),
+  const rows = buildShareRows(run, recipientIds);
+
+  // Duplicates are skipped by the database (on conflict do nothing) instead of
+  // failing the batch. A plain multi-row insert is all or nothing, so one
+  // colleague who already had this resource used to mean nobody got it, while
+  // the modal reported success. ignoreDuplicates needs the insert policy only,
+  // not update. The rows handed back are the ones that were actually new.
+  const { data, error } = await supabase
+    .from("shares")
+    .upsert(rows, { onConflict: "sender_id,recipient_id,source_run_id", ignoreDuplicates: true })
+    .select("recipient_id");
+  if (error) throw error;
+
+  return partitionShared(
+    rows.map((r) => r.recipient_id),
+    (data ?? []).map((r: { recipient_id: string }) => r.recipient_id),
   );
-  // Already shared with one of them. The teacher's intent is satisfied either
-  // way, and telling them off for it would be noise.
-  if (error && error.code !== "23505") throw error;
 }
 
 /**
@@ -449,38 +455,30 @@ export function newThisWeek(shares: Share[], now: Date): number {
 /**
  * Take the copy.
  *
- * Two writes, and both are the recipient's own: insert their tool_runs row from
- * the snapshot, then stamp the share. There is no definer function anywhere in
- * this path, which is the whole reason the copy happens here rather than at
- * share time. The insert is not into somebody else's library, so it needs no
- * privilege to be one.
+ * One definer function does it for every tool (save_shared_copy): it inserts
+ * the recipient's tool_runs row from the share's snapshot and stamps the share,
+ * in one transaction. It exists because a slideshow's run only POINTS at the
+ * sender's deck, which is owner-only; the function clones the deck for the
+ * recipient and re-points the new run. Every other tool is copied exactly as
+ * before. Calling it twice returns the same copy.
  *
- * The stamp is second and its failure is swallowed. If it does not land, the
- * teacher has their resource and the row stays in the feed, which is a visible
- * duplicate they can dismiss. The other order risks a share marked saved with
- * no resource behind it, which is a resource silently lost.
+ * Doing the insert and the stamp together also removes the old half-way state
+ * where the resource landed but the stamp failed and the row stayed in the feed.
  */
 export async function saveSharedToLibrary(share: Share): Promise<ToolRun> {
   const supabase = createClient();
 
-  const { data, error } = await supabase
-    .from("tool_runs")
-    .insert({
-      tool_slug: share.tool_slug,
-      title: share.title,
-      input: share.input ?? {},
-      output: share.output,
-    })
-    .select()
-    .single();
+  const { data: runId, error } = await supabase.rpc("save_shared_copy", { p_share_id: share.id });
   if (error) throw error;
 
-  const run = data as ToolRun;
+  const { data, error: readError } = await supabase
+    .from("tool_runs")
+    .select("*")
+    .eq("id", runId as string)
+    .single();
+  if (readError) throw readError;
 
-  await supabase
-    .from("shares")
-    .update({ saved_at: new Date().toISOString(), saved_run_id: run.id })
-    .eq("id", share.id);
+  const run = data as ToolRun;
 
   // Same hook saveToolRun fires, so badge progress re-evaluates and `received`
   // can be earned. A listener must never be able to fail this: the resource is

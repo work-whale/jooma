@@ -13,6 +13,7 @@ import {
   EmptyState,
   Meter,
   PLAN_TONE,
+  planLabel,
   PageHead,
   StatusTag,
   Tag,
@@ -425,7 +426,7 @@ export default function InboxView({
                     </div>
                     <div className="flex items-center gap-1 mt-1.5">
                       <StatusTag status={t.status} />
-                      <Tag tone={PLAN_TONE[t.plan] ?? "plain"}>{t.plan}</Tag>
+                      <Tag tone={PLAN_TONE[t.plan] ?? "plain"}>{planLabel(t.plan)}</Tag>
                       {/* Who the ball is with. The list is sorted by triage need,
                           so this is the fastest read of "does this need me?". */}
                       {t.status !== "closed" && t.last_direction === "inbound" && (

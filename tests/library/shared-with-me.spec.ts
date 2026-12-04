@@ -116,11 +116,11 @@ test.describe("Shared with me", () => {
     await expect(page.getByRole("button", { name: /shared with me/i })).toHaveCount(0);
   });
 
-  test("a shared resource opens the reader rather than navigating to the tool", async ({
+  test("a shared resource opens the preview first, and Open goes to the tool", async ({
     page,
   }) => {
     await connect(alice, bob);
-    await shareAndAccept(alice, bob, "Alice's rivers lesson", "# Rivers\n\nRIVERS BODY");
+    const runId = await shareAndAccept(alice, bob, "Alice's rivers lesson", "# Rivers\n\nRIVERS BODY");
 
     await signIn(page, bob);
     await page.goto("/folders?folder=shared");
@@ -130,17 +130,19 @@ test.describe("Shared with me", () => {
     // menu instead of the resource. The open target names the meta line too.
     await page.getByRole("button", { name: /Alice's rivers lesson Lesson Plan/ }).click();
 
-    // A dialog, and NOT a navigation: in this view a click reads it, and the
-    // row menu still carries Open for the editing route.
+    // The same preview every Library resource gets: a read-only look, and NOT
+    // a navigation. It is the teacher's own copy by now, so there is no
+    // add-or-dismiss decision here (that stays in the Colleagues feed).
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("heading", { name: "Alice's rivers lesson" })).toBeVisible();
+    await expect(dialog.getByText("RIVERS BODY")).toBeVisible();
     await expect(page).toHaveURL(/folder=shared/);
-    await expect(dialog.getByText(/shared by alice/i)).toBeVisible();
-
-    // Already in the library, so there is nothing left to add. The modal works
-    // this out from the share itself rather than from a prop.
-    await expect(dialog.getByText(/in your library/i)).toBeVisible();
     await expect(dialog.getByRole("button", { name: /add to library/i })).toHaveCount(0);
+
+    // Open is what goes to the tool, with the run id.
+    await dialog.getByRole("button", { name: "Open", exact: true }).click();
+    await page.waitForURL(`**/tools/lesson-planner?run=${runId}`);
   });
 
   test("filing a shared resource keeps it in the view", async ({ page }) => {

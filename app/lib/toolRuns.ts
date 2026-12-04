@@ -55,6 +55,25 @@ export function fireToolRunSaved(): void {
   }
 }
 
+/**
+ * The Library row of a deck: the run whose input names this presentation. A
+ * deck is edited by its presentation id, but shared as its run. Own rows only,
+ * by RLS. Null while the run is not recorded yet (it lands a moment after the
+ * deck finishes) or for a deck that never had one.
+ */
+export async function findDeckRunId(presentationId: string): Promise<string | null> {
+  const supabase = createClient();
+  const { data, error } = await supabase
+    .from("tool_runs")
+    .select("id")
+    .in("tool_slug", ["slideshow", "cpd-slideshow"])
+    .eq("input->>presentationId", presentationId)
+    .order("created_at", { ascending: false })
+    .limit(1);
+  if (error) throw error;
+  return (data?.[0]?.id as string | undefined) ?? null;
+}
+
 export async function saveToolRun(run: {
   toolSlug: string;
   title?: string | null;

@@ -11,6 +11,8 @@ import {
 } from "@/app/lib/ambassador-application";
 import { describeDiscount, yearlyEquivalentDiscount, type Discount } from "@/app/lib/ambassador-discount";
 import { agreementClauses, agreementIntro } from "@/app/lib/ambassador-agreement";
+import { agreementHistory, ambassadorState, validateAdminNotes, ADMIN_NOTES_MAX } from "@/app/lib/ambassador-profile";
+import type { Acceptance } from "@/app/lib/ambassador-agreement-status";
 import { planCardName } from "@/app/lib/plan-copy";
 import { asPlanId } from "@/app/lib/plans";
 import {
@@ -30,6 +32,7 @@ import {
   fieldStyle,
 } from "../ui";
 import { CodeChip, shortDate } from "./shared";
+import type { AmbassadorRow, CodeLive } from "./AmbassadorsView";
 import styles from "./ambassadors.module.css";
 
 /** The whole application, as admin_ambassador_application() returns it. */
@@ -253,19 +256,122 @@ export function PayoutDetails({ app }: { app: ApplicationDetail }) {
   );
 }
 
+/** The admin's private note on an ambassador: a textarea and Save, through the admin route. */
+function NotesEditor({
+  ambassadorId,
+  initial,
+  onSaved,
+}: {
+  ambassadorId: string;
+  initial: string | null;
+  onSaved: (notes: string | null) => void;
+}) {
+  const [text, setText] = useState(initial ?? "");
+  const [saved, setSaved] = useState(initial ?? "");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+
+  const checked = validateAdminNotes(text);
+  const dirty = text.trim() !== saved.trim();
+
+  const save = async () => {
+    if (!checked.ok) {
+      setError(checked.error);
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    setDone(false);
+    try {
+      const res = await fetch("/api/admin/ambassadors", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ambassadorId, notes: text }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setError(json.error ?? "Could not save the note.");
+        return;
+      }
+      const next = (json.notes ?? null) as string | null;
+      setText(next ?? "");
+      setSaved(next ?? "");
+      setDone(true);
+      onSaved(next);
+    } catch {
+      setError("Could not reach the server.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div data-testid="admin-notes">
+      <textarea
+        aria-label="Admin notes"
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          setDone(false);
+        }}
+        rows={4}
+        className={fieldClass}
+        style={fieldStyle}
+        placeholder="Only admins see this."
+      />
+      <div className="flex items-center gap-3 mt-2">
+        <Btn variant="primary" size="sm" onClick={save} disabled={busy || !dirty || !checked.ok}>
+          {busy ? "Saving…" : "Save note"}
+        </Btn>
+        <span className="text-xs" style={{ color: checked.ok ? C.muted : C.danger }}>
+          {text.trim().length} of {ADMIN_NOTES_MAX}
+        </span>
+        {done && !dirty && (
+          <span className="text-xs" role="status" style={{ color: C.ok }}>
+            Saved.
+          </span>
+        )}
+      </div>
+      {error && (
+        <p className="text-xs mt-1" role="alert" style={{ color: C.danger }}>
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
 /**
- * Review one application: everything they gave us, the checks, and the two
- * decisions. Approving mints their code in Stripe exactly as they asked for it.
+ * One application in the drawer. In the default "review" mode: everything they
+ * gave us, the checks, and the two decisions (approving mints their code in
+ * Stripe exactly as they asked for it). In "profile" mode, for an approved
+ * ambassador: the same record read-only, plus where they stand now, their code,
+ * the agreement history and a private admin note. No approve or decline there.
  */
 export default function ReviewDrawer({
+  mode: drawerMode = "review",
   applicationId,
+  ambassador,
+  codeInfo = {},
+  acceptances = [],
   onClose,
   onDone,
+  onNotesSaved,
 }: {
-  applicationId: string;
+  mode?: "review" | "profile";
+  /** Null for an ambassador added before applications existed (profile mode only). */
+  applicationId: string | null;
+  ambassador?: AmbassadorRow;
+  /** What Stripe says about each code, keyed by upper-case code. */
+  codeInfo?: Record<string, CodeLive>;
+  acceptances?: Acceptance[];
   onClose: () => void;
   onDone: (message: string) => void;
+  onNotesSaved?: (ambassadorId: string, notes: string | null) => void;
 }) {
+  const profile = drawerMode === "profile" && Boolean(ambassador);
+  const noApplication = profile && !applicationId;
   const [app, setApp] = useState<ApplicationDetail | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [mode, setMode] = useState<"view" | "decline">("view");
@@ -276,6 +382,7 @@ export default function ReviewDrawer({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!applicationId) return;
     let live = true;
     loadApplication(applicationId).then((a) => {
       if (!live) return;
@@ -299,6 +406,7 @@ export default function ReviewDrawer({
     setBusy(true);
     setError(null);
     try {
+      if (!applicationId) return;
       const res = await fetch(`/api/admin/ambassadors/applications/${applicationId}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -327,7 +435,16 @@ export default function ReviewDrawer({
     }
   };
 
-  const name = app ? `${app.first_name} ${app.last_name}` : "Application";
+  const name = app
+    ? `${app.first_name} ${app.last_name}`
+    : profile && ambassador
+      ? ambassador.full_name
+      : "Application";
+  const state = profile && ambassador ? ambassadorState(ambassador) : null;
+  const history = app ? agreementHistory(
+    { version: app.agreement_version, signature_name: app.signature_name, signed_at: app.signed_at },
+    acceptances,
+  ) : [];
   const allDeclared = app ? Object.values(app.declarations ?? {}).filter(Boolean).length >= 3 : false;
 
   return (
@@ -336,14 +453,23 @@ export default function ReviewDrawer({
         <>
           <DrawerHeader
             title={name}
-            sub={app?.email}
+            sub={app?.email ?? (profile ? ambassador?.email : undefined)}
             avatar={name}
             tags={
-              app && (
+              state && ambassador ? (
                 <>
-                  <Tag tone="brand">Awaiting review</Tag>
-                  {app.invite && app.invite.source !== "other" && <Tag>Found on {sourceLabel(app.invite.source)}</Tag>}
+                  <Tag tone={state.tone} dot>
+                    {state.label}
+                  </Tag>
+                  {ambassador.end_requested_at && <Tag tone="warn">Asked to end</Tag>}
                 </>
+              ) : (
+                app && (
+                  <>
+                    <Tag tone="brand">Awaiting review</Tag>
+                    {app.invite && app.invite.source !== "other" && <Tag>Found on {sourceLabel(app.invite.source)}</Tag>}
+                  </>
+                )
               )
             }
             onClose={close}
@@ -353,12 +479,100 @@ export default function ReviewDrawer({
               <p className="text-sm" style={{ color: C.danger }}>
                 Could not load this application.
               </p>
-            ) : !app ? (
+            ) : !app && !noApplication ? (
               <p className="text-sm" style={{ color: C.muted }}>
                 Loading…
               </p>
             ) : (
               <>
+                {profile && ambassador && (
+                  <>
+                    <Section title="Where they stand">
+                      <DL>
+                        <Row
+                          label="Status"
+                          value={
+                            <Tag tone={state!.tone} dot>
+                              {state!.label}
+                            </Tag>
+                          }
+                        />
+                        {app && <Row label="Applied" value={shortDate(app.submitted_at)} />}
+                        {app?.reviewed_at && <Row label="Approved" value={shortDate(app.reviewed_at)} />}
+                        {!app?.reviewed_at && ambassador.approved_at && (
+                          <Row label="Approved" value={shortDate(ambassador.approved_at)} />
+                        )}
+                        <Row
+                          label="Agreement ends"
+                          value={ambassador.agreement_ends_at ? shortDate(ambassador.agreement_ends_at) : "No agreement"}
+                        />
+                        {ambassador.pro_until && <Row label="Free Pro until" value={shortDate(ambassador.pro_until)} />}
+                        {ambassador.end_requested_at && (
+                          <Row label="Asked to end" value={shortDate(ambassador.end_requested_at)} />
+                        )}
+                        {ambassador.ended_at && <Row label="Ended" value={shortDate(ambassador.ended_at)} />}
+                        {ambassador.end_reason && <Row label="Reason for ending" value={ambassador.end_reason} />}
+                      </DL>
+                    </Section>
+
+                    <Section title="Their codes">
+                      {ambassador.codes.length === 0 ? (
+                        <p className="text-sm" style={{ color: C.muted }}>
+                          No code.
+                        </p>
+                      ) : (
+                        <div className="space-y-2">
+                          {ambassador.codes.map((code) => {
+                            const info = codeInfo[code.toUpperCase()];
+                            return (
+                              <div key={code} className="flex items-center gap-2 flex-wrap">
+                                <CodeChip code={code} />
+                                {info ? (
+                                  <>
+                                    <span className="text-xs" style={{ color: C.muted }}>
+                                      {info.offer}, used {info.redeemed} time{info.redeemed === 1 ? "" : "s"}
+                                    </span>
+                                    <Tag tone={info.usable ? "ok" : "warn"}>{info.usable ? "Usable in Stripe" : "Not usable"}</Tag>
+                                  </>
+                                ) : (
+                                  <span className="text-xs" style={{ color: C.muted }}>
+                                    Stripe status not available
+                                  </span>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </Section>
+                  </>
+                )}
+
+                {noApplication && ambassador && (
+                  <Section title="Details on file">
+                    <p className="text-sm mb-2" style={{ color: C.ink2 }} data-testid="no-application">
+                      No application on file. This ambassador was added before applications.
+                    </p>
+                    <DL>
+                      <Row label="Full name" value={ambassador.full_name} />
+                      <Row label="Email" value={ambassador.email} />
+                      {ambassador.source && <Row label="Found on" value={sourceLabel(ambassador.source)} />}
+                      <Row
+                        label="Paid by"
+                        value={
+                          ambassador.payout_method === "paypal"
+                            ? "PayPal"
+                            : ambassador.payout_method === "bank"
+                              ? "Bank transfer"
+                              : "Not recorded"
+                        }
+                      />
+                      <Row label="Added" value={shortDate(ambassador.created_at)} />
+                    </DL>
+                  </Section>
+                )}
+
+                {app && (<>
                 <Section title="Personal">
                   <DL>
                     <Row label="Full name" value={name} />
@@ -393,19 +607,21 @@ export default function ReviewDrawer({
                   </DL>
                 </Section>
 
-                <Section title="The code they asked for">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <CodeChip code={app.requested_code} />
-                    {app.checks.code_taken ? (
-                      <Tag tone="danger">Already taken</Tag>
-                    ) : (
-                      <Tag tone="ok">Free</Tag>
-                    )}
-                  </div>
-                  <p className="text-xs mt-2" style={{ color: C.muted }}>
-                    Created exactly as written when you approve, and permanent after that.
-                  </p>
-                </Section>
+                {!profile && (
+                  <Section title="The code they asked for">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <CodeChip code={app.requested_code} />
+                      {app.checks.code_taken ? (
+                        <Tag tone="danger">Already taken</Tag>
+                      ) : (
+                        <Tag tone="ok">Free</Tag>
+                      )}
+                    </div>
+                    <p className="text-xs mt-2" style={{ color: C.muted }}>
+                      Created exactly as written when you approve, and permanent after that.
+                    </p>
+                  </Section>
+                )}
 
                 <Section title="Agreement">
                   <DL>
@@ -416,6 +632,16 @@ export default function ReviewDrawer({
                     />
                     <Row label="IP" value={app.signed_ip ?? "Not recorded"} />
                     <Row label="Version" value={app.agreement_version} />
+                    {profile &&
+                      history
+                        .filter((e) => e.kind === "accepted")
+                        .map((e) => (
+                          <Row
+                            key={`${e.version}-${e.at}`}
+                            label={`Accepted version ${e.version}`}
+                            value={`${e.name || "Name not recorded"}, ${new Date(e.at).toLocaleString("en-GB")}`}
+                          />
+                        ))}
                     <Row
                       label="Declarations"
                       value={
@@ -504,7 +730,8 @@ export default function ReviewDrawer({
                       }
                     />
                   </DL>
-                  {app.account?.has_stripe_subscription &&
+                  {!profile &&
+                    app.account?.has_stripe_subscription &&
                     ["active", "trialing", "past_due"].includes(app.account.subscription_status ?? "") && (
                       <p className="text-xs mt-2" style={{ color: C.warn }}>
                         They pay through Stripe. Approving still works, but their free Pro can only be
@@ -513,7 +740,7 @@ export default function ReviewDrawer({
                     )}
                 </Section>
 
-                {mode === "view" ? (
+                {profile ? null : mode === "view" ? (
                   <Section title="Their discount">
                     <div className="grid gap-x-4 sm:grid-cols-2">
                       <Field label="Discount">
@@ -563,6 +790,18 @@ export default function ReviewDrawer({
                   </Section>
                 )}
 
+                </>)}
+
+                {profile && ambassador && (
+                  <Section title="Admin notes">
+                    <NotesEditor
+                      ambassadorId={ambassador.id}
+                      initial={ambassador.notes}
+                      onSaved={(notes) => onNotesSaved?.(ambassador.id, notes)}
+                    />
+                  </Section>
+                )}
+
                 {error && (
                   <p className="text-sm" role="alert" style={{ color: C.danger }}>
                     {error}
@@ -574,7 +813,16 @@ export default function ReviewDrawer({
           <DrawerFooter>
             <Btn onClick={close}>Close</Btn>
             <div className="flex-1" />
-            {app && mode === "view" && (
+            {profile && (app || ambassador) && (
+              <a
+                href={`mailto:${app?.email ?? ambassador?.email}`}
+                className="text-sm font-semibold rounded-lg border px-4 py-2 hover:bg-black/5"
+                style={{ borderColor: C.border, color: C.ink }}
+              >
+                Email them
+              </a>
+            )}
+            {app && !profile && mode === "view" && (
               <>
                 <a
                   href={`mailto:${app.email}?subject=${encodeURIComponent("Your Jooma Ambassador application")}`}
@@ -595,7 +843,7 @@ export default function ReviewDrawer({
                 </Btn>
               </>
             )}
-            {app && mode === "decline" && (
+            {app && !profile && mode === "decline" && (
               <>
                 <Btn onClick={() => setMode("view")} disabled={busy}>
                   Back

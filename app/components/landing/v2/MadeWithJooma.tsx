@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { ToolTile } from "@/app/components/v2/Squircle";
-import MiniSlide from "@/app/components/editor/MiniSlide";
-import SheetDocument from "@/app/components/sheets/SheetDocument";
-import MarkdownResult from "@/app/components/MarkdownResult";
+import ResourceThumb, { type ThumbContent } from "@/app/components/v2/ResourceThumb";
 import type { SlideJSON } from "@/app/lib/presentations";
 import type { ShowcasePreview } from "@/app/lib/landing/showcase-preview";
+import { showcaseKindLabel, type ShowcaseKind } from "@/app/lib/showcaseKind";
+import { toolSolid, v2ToolForSlug } from "@/app/lib/tools";
 import shared from "./landing.module.css";
 import styles from "./HeroV3.module.css";
 
 export interface ShowcaseCard {
   slug: string;
-  kind: "slides" | "comprehension" | "worksheet";
+  kind: ShowcaseKind;
+  /** The tool it was made with. Null on a card from before the column existed. */
+  tool_slug?: string | null;
   title: string;
   subject: string | null;
   year_label: string | null;
@@ -27,6 +29,18 @@ const KIND = {
   worksheet: { label: "Worksheet", icon: "file-text", solid: "var(--j-cat-pupil)" },
 } as const;
 
+/** The label, icon and colour of a card's tag. A resource is tagged with its
+ *  own tool, from the same metadata the Make page uses. */
+function tagFor(item: ShowcaseCard): { label: string; icon: string; solid: string } {
+  if (item.kind !== "resource") return KIND[item.kind];
+  const tool = item.tool_slug ? v2ToolForSlug(item.tool_slug) : undefined;
+  return {
+    label: showcaseKindLabel("resource", item.tool_slug),
+    icon: tool?.icon ?? "file-text",
+    solid: toolSolid(tool),
+  };
+}
+
 function initials(name: string): string {
   return name
     .split(/\s+/)
@@ -37,42 +51,29 @@ function initials(name: string): string {
 }
 
 /**
- * The real resource, small. Decorative: the card's link is named by its
- * heading, and a whole page of text would drown it.
- *
- * A sheet paginates and zooms to the card only once it has measured itself in
- * the browser, so it waits invisible over the drawn placeholder until then
- * (see .thumbSheet), rather than flash a full size page.
+ * The real resource, small, drawn by the same ResourceThumb the Library uses.
+ * Only what this row adds stays here: a drawn placeholder for a resource with
+ * nothing of its own to show, which also sits under a sheet while it measures.
  */
 function Thumb({ item }: { item: ShowcaseCard }) {
-  if (item.kind === "slides" && item.first_slide) {
-    return (
-      <div className={styles.thumbSlide} aria-hidden="true" inert>
-        <MiniSlide slide={item.first_slide} width={384} themeId={item.first_slide.themeId} thumbnailMode />
-      </div>
-    );
-  }
   const preview = item.preview;
-  if (preview && "sheet" in preview) {
-    return (
-      <>
-        <Placeholder kind={item.kind} />
-        <div className={styles.thumbSheet} aria-hidden="true" inert data-testid="made-preview">
-          <SheetDocument doc={preview.sheet} anchors={false} />
-        </div>
-      </>
-    );
-  }
-  if (preview && "markdown" in preview) {
-    return (
-      <div className={styles.thumbDoc} aria-hidden="true" inert data-testid="made-preview">
-        <div className={styles.thumbDocIn}>
-          <MarkdownResult text={preview.markdown} />
-        </div>
-      </div>
-    );
-  }
-  return <Placeholder kind={item.kind} />;
+  const content: ThumbContent | null =
+    item.kind === "slides" && item.first_slide
+      ? { slide: item.first_slide }
+      : preview && "sheet" in preview
+        ? { sheet: preview.sheet }
+        : preview && "markdown" in preview
+          ? { markdown: preview.markdown }
+          : null;
+  return (
+    <ResourceThumb
+      content={content}
+      placeholder={<Placeholder kind={item.kind} />}
+      slideWidth={384}
+      // Only the two document kinds carried this id before; a slide has none.
+      testId={content && !("slide" in content) ? "made-preview" : undefined}
+    />
+  );
 }
 
 /** The drawn thumbnail for a resource with nothing of its own to show. */
@@ -128,7 +129,7 @@ export default function MadeWithJooma({ items }: { items: ShowcaseCard[] }) {
         </div>
         <div className={styles.madeRow}>
           {items.map((item) => {
-            const k = KIND[item.kind];
+            const k = tagFor(item);
             const name = item.teacher_name ?? "A Jooma teacher";
             const meta = [item.subject, item.year_label, item.region].filter(Boolean).join(" · ");
             return (

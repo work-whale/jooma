@@ -12,6 +12,7 @@ import { cleanMathText } from "@/app/lib/math-text";
 import { isSheetOutput, parseSheet } from "@/app/lib/sheets/normalize";
 import SheetWorkspace, { type SaveState } from "@/app/components/sheets/SheetWorkspace";
 import ShareToHomePrompt from "@/app/components/guest/ShareToHomePrompt";
+import ShareResultButtons from "@/app/components/v2/ShareResultButtons";
 import { useMarkdownJoPanel } from "@/app/components/jo/useMarkdownJoPanel";
 import { v2ToolForSlug } from "@/app/lib/tools";
 import { useRestoredRun } from "@/app/lib/RestoredRunContext";
@@ -376,6 +377,10 @@ export default function ResultPanel({
 
   const joRunId = isBusy ? null : (savedRunId ?? runId ?? restoredId);
   const joDocRef = useMemo(() => (joRunId ? { kind: "tool_run" as const, id: joRunId } : null), [joRunId]);
+  // What Share and Share with Jooma work on: the saved run, once there is one.
+  const share = historyMeta
+    ? { runId: joRunId, toolSlug: historyMeta.toolSlug, title: historyMeta.title, input: historyMeta.input }
+    : null;
 
   // ── Ask Jo, for the text tools ──
   // Markdown results are otherwise saved once, when the generation finishes,
@@ -443,6 +448,7 @@ export default function ResultPanel({
           saveState={saveState}
           maxWidth={maxWidth}
           joDocRef={joDocRef}
+          share={share}
         />
         {savedRun && SHAREABLE[savedRun.slug] && (
           <ShareToHomePrompt key={savedRun.id} kind={SHAREABLE[savedRun.slug]} resourceId={savedRun.id} />
@@ -535,6 +541,12 @@ export default function ResultPanel({
               {copied ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
               <span className="hidden sm:inline">{copied ? "Copied!" : "Copy to clipboard"}</span>
             </button>
+            {share && (
+              <ShareResultButtons
+                source={share}
+                className="flex items-center justify-center gap-1.5 text-sm text-gray-600 border border-gray-300 rounded-md px-3 py-1.5 pointer-coarse:min-h-12 pointer-coarse:min-w-12 hover:bg-gray-50 active:bg-gray-100 transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+              />
+            )}
           </div>
         </div>
 

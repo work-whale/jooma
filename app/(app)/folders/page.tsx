@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
+import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   MagnifyingGlass,
@@ -31,7 +32,9 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { useAppShell } from "@/app/components/v2/AppShellContext";
 import ShareModal from "@/app/components/v2/ShareModal";
+import HomepageModal from "@/app/components/v2/HomepageModal";
 import { ToolTile } from "@/app/components/v2/Squircle";
+import LibraryThumb from "./LibraryThumb";
 import {
   listRecentRuns,
   moveRunToFolder,
@@ -53,7 +56,6 @@ import {
 import { sharedRunsById, type Share } from "@/app/lib/colleagues";
 import {
   myShowcaseStatuses,
-  setShowcaseConsent,
   showcaseTarget,
   type ShowcaseStatus,
 } from "@/app/lib/showcaseShare";
@@ -63,6 +65,13 @@ import { typeLabel, formatDate } from "@/app/lib/toolRunDisplay";
 import app from "@/app/components/v2/app.module.css";
 import styles from "./folders.module.css";
 import { useFocusTrap } from "@/app/lib/useFocusTrap";
+
+// The preview popup draws sheets, decks and text, so it loads only when a card
+// is first clicked.
+const LibraryPreviewModal = dynamic(
+  () => import("@/app/components/v2/LibraryPreviewModal"),
+  { ssr: false },
+);
 
 /*
  * Library.
@@ -399,16 +408,17 @@ function Library() {
   );
 
   /*
-   * One rule for every row: a click OPENS the resource in the tool that made
-   * it, editable, with history, export and refine.
+   * Opening a resource in the tool that made it: editable, with history,
+   * export and refine. A click on a card does NOT do this directly any more: it
+   * opens a read-only preview first (LibraryPreviewModal), so a teacher sees
+   * what they are opening, and that popup's Open button, like the row menu's
+   * Edit, comes here. Every row works this way, "Shared with me" included.
    *
    * "Shared with me" used to be the exception, reading its rows through
-   * SharedResourceModal instead. That modal exists so a teacher can judge an
-   * offer BEFORE accepting it, which is a decision that only exists in the
-   * Colleagues feed. By the time a share reaches this page it has been added,
-   * so it is the teacher's own copy and there is nothing left to decide; giving
-   * it a read-only view made it the one resource in the library they could not
-   * edit.
+   * SharedResourceModal. That modal exists so a teacher can judge an offer
+   * BEFORE accepting it, which only happens in the Colleagues feed. By the time
+   * a share reaches this page it is the teacher's own copy, so there is nothing
+   * to decide and the preview is the same one every other resource gets.
    *
    * The error branch below is what that modal was quietly covering. Because
    * v2ToolForSlug indexes on href.replace("/tools/", ""), a slug with no
@@ -983,6 +993,34 @@ function ResourceItem({
     onDragEnd,
   };
 
+  // The preview popup. Held here, on the card that opened it, so closing it can
+  // hand focus straight back to that card's face.
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const faceRef = useRef<HTMLButtonElement>(null);
+  const closePreview = () => {
+    setPreviewOpen(false);
+    // After the popup unmounts, so its focus trap has let go.
+    setTimeout(() => faceRef.current?.focus(), 0);
+  };
+  const preview = previewOpen ? (
+    <LibraryPreviewModal
+      run={run}
+      onClose={closePreview}
+      onOpen={() => {
+        setPreviewOpen(false);
+        onOpen();
+      }}
+      onShare={() => {
+        closePreview();
+        onShare();
+      }}
+      onDownload={() => {
+        closePreview();
+        void download();
+      }}
+    />
+  ) : null;
+
   // Raises this card above the rest of the grid while its menu is open. See the
   // note on `.cardMenuOpen` in folders.module.css for why the panel's own
   // z-index cannot do this.
@@ -1088,17 +1126,23 @@ function ResourceItem({
         {...dragProps}
       >
         <span className={styles.filecardMenu}>{menu}</span>
-        <button type="button" className={styles.filecardFace} onClick={onOpen}>
-          <ToolTile
+        <button
+          type="button"
+          ref={faceRef}
+          className={styles.filecardFace}
+          onClick={() => setPreviewOpen(true)}
+        >
+          <LibraryThumb
+            run={run}
             icon={tool?.icon ?? "folder"}
             solid={toolSolid(tool)}
-            size="md"
           />
           <span className={`${app.rowTitle} ${styles.filecardTitle}`}>
             {title}
           </span>
           <span className={styles.filecardMeta}>{meta}</span>
         </button>
+        {preview}
       </div>
     );
   }
@@ -1116,7 +1160,12 @@ function ResourceItem({
         size="sm"
       />
 
-      <button type="button" className={styles.fileMain} onClick={onOpen}>
+      <button
+        type="button"
+        ref={faceRef}
+        className={styles.fileMain}
+        onClick={() => setPreviewOpen(true)}
+      >
         <span className={`${app.rowTitle} ${styles.fileTitle}`}>{title}</span>
         <span className={styles.fileMeta}>{meta}</span>
       </button>
@@ -1124,6 +1173,7 @@ function ResourceItem({
       <span className={styles.fileWhen}>{formatDate(run.created_at)}</span>
 
       {menu}
+      {preview}
     </div>
   );
 }
@@ -1458,108 +1508,6 @@ function MoveModal({
         <button type="button" className={styles.modalCancel} onClick={onCancel}>
           Cancel
         </button>
-      </div>
-    </ModalShell>
-  );
-}
-
-/**
- * Offer a resource for the homepage's "Made with Jooma" row, or take it back.
- *
- * The same consent the after-generation prompt asks for, with the same words:
- * what other teachers will see, and that an admin checks it first. Once offered
- * it says where it stands, and withdrawing is always one click, whatever stage
- * it reached.
- */
-function HomepageModal({
-  run,
-  status,
-  onCancel,
-  onDone,
-}: {
-  run: ToolRun;
-  status: ShowcaseStatus | null;
-  onCancel: () => void;
-  onDone: (resourceId: string, status: ShowcaseStatus) => void;
-}) {
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const title = run.title?.trim() || "Untitled";
-  const live = status === "pending" || status === "approved";
-
-  const answer = async (consent: boolean) => {
-    const target = showcaseTarget(run);
-    if (!target) return;
-    setBusy(true);
-    setFailed(false);
-    try {
-      onDone(
-        target.resourceId,
-        await setShowcaseConsent(target.kind, target.resourceId, consent),
-      );
-    } catch {
-      setFailed(true);
-      setBusy(false);
-    }
-  };
-
-  return (
-    <ModalShell
-      title={
-        status === "approved"
-          ? "On the Jooma homepage"
-          : status === "pending"
-            ? "Waiting for review"
-            : "Share on the Jooma homepage?"
-      }
-      sub={title}
-      onCancel={onCancel}
-    >
-      <p className={styles.confirmBody}>
-        {status === "approved"
-          ? "Other teachers can see this in Made with Jooma on the homepage, with your name. You can take it down at any time."
-          : status === "pending"
-            ? "We check everything before it goes up. You can withdraw it at any time, before or after it is approved."
-            : "Other teachers would see it with your full name, subject, year group and country. We check everything before it goes up."}
-      </p>
-      {failed && (
-        <p className={styles.confirmBody} role="status">
-          That did not go through. Try again.
-        </p>
-      )}
-
-      <div className={styles.modalFoot}>
-        <button
-          type="button"
-          className={styles.modalCancel}
-          onClick={onCancel}
-          disabled={busy}
-        >
-          {live ? "Close" : "Cancel"}
-        </button>
-        {live ? (
-          <button
-            type="button"
-            className={styles.modalDanger}
-            onClick={() => answer(false)}
-            disabled={busy}
-          >
-            {busy
-              ? "Withdrawing..."
-              : status === "approved"
-                ? "Take it down"
-                : "Withdraw"}
-          </button>
-        ) : (
-          <button
-            type="button"
-            className={styles.modalSave}
-            onClick={() => answer(true)}
-            disabled={busy}
-          >
-            {busy ? "Sending..." : "Yes, share it"}
-          </button>
-        )}
       </div>
     </ModalShell>
   );

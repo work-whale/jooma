@@ -98,6 +98,23 @@ test.describe("sheet as text", () => {
     expect(outputExcerpt("# Plain markdown")).toBe("# Plain markdown");
   });
 
+  test("a preview of a cut-off stored quiz reads as its title and questions", () => {
+    const stored = JSON.stringify({
+      kind: "jooma-quiz",
+      version: 1,
+      title: "Fractions quiz",
+      subtitle: "Year 5",
+      timeLimit: 30,
+      questions: [
+        { type: "single", question: "What is 1/2 + 1/2?", options: ["1", "2"], answers: [0], explanation: "" },
+        { type: "single", question: "What is 1/4 of 8?", options: ["2", "4"], answers: [0], explanation: "" },
+      ],
+    });
+    const excerpt = outputExcerpt(stored.slice(0, 210));
+    expect(excerpt.startsWith("Fractions quiz · What is 1/2 + 1/2?")).toBe(true);
+    expect(excerpt).not.toContain("{");
+  });
+
   test("builds a Word document", async () => {
     const blob = await buildSheetDocx(sample());
     expect(blob.size).toBeGreaterThan(2000);

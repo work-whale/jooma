@@ -20,6 +20,8 @@ import {
 } from "lucide-react";
 import DropdownMenu, { type DropdownItem } from "@/app/components/ui/DropdownMenu";
 import Hint from "@/app/components/ui/Hint";
+import ShareResultButtons from "@/app/components/v2/ShareResultButtons";
+import type { ShareSource } from "@/app/components/v2/useShareResult";
 import { serializeSheet } from "@/app/lib/sheets/normalize";
 import { sheetToMarkdown } from "@/app/lib/sheets/markdown";
 import type { SheetDesign, SheetDoc } from "@/app/lib/sheets/types";
@@ -65,6 +67,7 @@ export default function SheetWorkspace({
   maxWidth = true,
   panelRef,
   joDocRef = null,
+  share = null,
 }: {
   value: string;
   doc: SheetDoc;
@@ -77,6 +80,9 @@ export default function SheetWorkspace({
   panelRef?: Ref<HTMLDivElement>;
   /** The saved run, where the conversation with Jo is kept. */
   joDocRef?: JoDocRef | null;
+  /** The saved run, for Share and Share with Jooma. Omitted where the sheet is
+   *  shown with no run of its own. */
+  share?: ShareSource | null;
 }) {
   const generating = isGenerating || isRefining;
 
@@ -281,6 +287,7 @@ export default function SheetWorkspace({
               <span className="hidden sm:inline">{copied ? "Copied!" : "Copy to clipboard"}</span>
             </button>
           </Hint>
+          {share && <ShareResultButtons source={share} className={btn} />}
         </div>
       </div>
 

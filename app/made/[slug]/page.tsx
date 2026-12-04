@@ -5,16 +5,15 @@ import { cache } from "react";
 import { supabase } from "@/app/lib/supabase";
 import type { SlideJSON } from "@/app/lib/presentations";
 import Wordmark from "@/app/components/v2/Wordmark";
-import MarkdownResult from "@/app/components/MarkdownResult";
-import SheetDocument from "@/app/components/sheets/SheetDocument";
-import { parseSheet } from "@/app/lib/sheets/normalize";
-import { primaryOutput } from "@/app/lib/bands";
-import MadeDeck from "./MadeDeck";
+import PublicResource from "@/app/components/public/PublicResource";
+import { showcaseKindLabel, showcaseToolSlug, type ShowcaseKind } from "@/app/lib/showcaseKind";
 import styles from "./made.module.css";
 
 interface Item {
   slug: string;
-  kind: "slides" | "comprehension" | "worksheet";
+  kind: ShowcaseKind;
+  /** The tool it was made with, read by the database: "slideshow" for a deck. */
+  tool_slug: string | null;
   title: string;
   subject: string | null;
   year_label: string | null;
@@ -22,6 +21,8 @@ interface Item {
   teacher_name: string | null;
   slides: SlideJSON[] | null;
   output: string | null;
+  /** Only the few keys a quiz needs to draw its heading. */
+  input: Record<string, unknown> | null;
 }
 
 /**
@@ -42,12 +43,6 @@ const getItem = cache(async (slug: string): Promise<Item | null> => {
   return data[0] as Item;
 });
 
-const KIND = {
-  slides: "Slides",
-  comprehension: "Comprehension",
-  worksheet: "Worksheet",
-} as const;
-
 export async function generateMetadata({
   params,
 }: {
@@ -59,7 +54,7 @@ export async function generateMetadata({
   const by = item.teacher_name ? ` by ${item.teacher_name}` : "";
   return {
     title: { absolute: `${item.title} | Made with Jooma` },
-    description: `${KIND[item.kind]}${by}${item.year_label ? `, ${item.year_label}` : ""}. Made with Jooma.`,
+    description: `${showcaseKindLabel(item.kind, item.tool_slug)}${by}${item.year_label ? `, ${item.year_label}` : ""}. Made with Jooma.`,
     alternates: { canonical: `/made/${item.slug}` },
   };
 }
@@ -77,10 +72,6 @@ export default async function MadePage({
   const item = await getItem(slug);
   if (!item) notFound();
 
-  // A designed Worksheet or Comprehension is drawn as its pages. Of a set of
-  // differentiated versions, the first.
-  const output = primaryOutput(item.output);
-  const sheet = parseSheet(output);
   const meta = [item.subject, item.year_label, item.region]
     .filter(Boolean)
     .join(" · ");
@@ -108,7 +99,7 @@ export default async function MadePage({
       </header>
 
       <main className={styles.shell}>
-        <p className={styles.eyebrow}>Made with Jooma · {KIND[item.kind]}</p>
+        <p className={styles.eyebrow}>Made with Jooma · {showcaseKindLabel(item.kind, item.tool_slug)}</p>
         <h1 className={styles.title}>{item.title}</h1>
         <p className={styles.by}>
           {item.teacher_name ?? "A Jooma teacher"}
@@ -116,19 +107,13 @@ export default async function MadePage({
         </p>
 
         <div className={styles.body}>
-          {item.kind === "slides" && item.slides?.length ? (
-            <MadeDeck slides={item.slides} />
-          ) : sheet ? (
-            <SheetDocument doc={sheet} anchors={false} />
-          ) : output ? (
-            <article className={styles.doc}>
-              <MarkdownResult text={output} />
-            </article>
-          ) : (
-            <p className={styles.by}>
-              This resource is not available any more.
-            </p>
-          )}
+          <PublicResource
+            slug={showcaseToolSlug(item.kind, item.tool_slug)}
+            output={item.output}
+            input={item.input}
+            slides={item.slides}
+            emptyNotice="This resource is not available any more."
+          />
         </div>
 
         <section className={styles.cta}>

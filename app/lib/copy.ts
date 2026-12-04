@@ -27,8 +27,10 @@ export const COPY_TAG = "public-copy";
 /**
  * Every key a surface actually renders.
  *
- * This union is deliberately the same nine keys that exist in `copy_blocks`
- * after 20260813000100_copy_seed_and_prune.sql. Keeping the two in step is the
+ * This union is deliberately the same keys that exist in `copy_blocks`
+ * after 20260813000100_copy_seed_and_prune.sql, less `home.hero.cta` and
+ * `home.hero.reassure`, which the hero no longer renders (it has the try box
+ * in place of a button and a reassurance line). Keeping the two in step is the
  * whole point: a key here with no row is harmless (DEFAULTS covers it), and a
  * row with no key here is a block an admin can edit that changes nothing —
  * which is exactly the problem that migration removed.
@@ -37,8 +39,6 @@ export type CopyKey =
   | "home.hero.eyebrow"
   | "home.hero.h1"
   | "home.hero.sub"
-  | "home.hero.cta"
-  | "home.hero.reassure"
   // pricing.headline and pricing.sub were removed when /pricing became a
   // redirect: the landing page carries its own pricing section and nothing
   // rendered those strings any more. Leaving them editable in /admin/copy would
@@ -66,8 +66,6 @@ export const DEFAULTS: CopyMap = {
   "home.hero.h1": "Think it, Teach it.",
   "home.hero.sub":
     "Teaching resources for UK teachers. Type a topic and year group and Jooma makes the slides, worksheet, lesson plan or report. Try it free here, no sign up.",
-  "home.hero.cta": "Start free trial",
-  "home.hero.reassure": "Ten days of Pro free. No card, nothing to cancel.",
   "dash.empty.title": "Nothing here yet",
   "dash.empty.body": "Pick a tool and make your first resource. It takes about a minute.",
 };

@@ -10,6 +10,7 @@ import AmbassadorsView, {
 } from "./AmbassadorsView";
 import { parseAmbRange, type AmbRange } from "./range";
 import { agreementInForce, type Acceptance } from "@/app/lib/ambassador-agreement-status";
+import { groupAcceptances, type AgreementRow } from "@/app/lib/ambassador-profile";
 
 export const dynamic = "force-dynamic";
 
@@ -30,14 +31,6 @@ function fromFor(range: AmbRange): string | null {
   if (range === "month") return now;
   if (range === "3m") return addMonths(now, -2);
   return null;
-}
-
-interface AgreementRow {
-  application_id: string;
-  signed_version: string;
-  version: string | null;
-  signature_name: string | null;
-  accepted_at: string | null;
 }
 
 /** Application id to the version in force: the signed one, or a newer acceptance. */
@@ -85,6 +78,7 @@ export default async function AdminAmbassadorsPage(props: {
 
   const ambassadors = (rows ?? []) as AmbassadorRow[];
   const agreementVersions = versionsInForce((agreementRows ?? []) as AgreementRow[]);
+  const acceptances = groupAcceptances((agreementRows ?? []) as AgreementRow[]);
   const summary = ((summaryRows ?? [])[0] ?? null) as ProgrammeSummary | null;
 
   // Live offer and redemption count per code, keyed by the code string. Only
@@ -148,6 +142,7 @@ export default async function AdminAmbassadorsPage(props: {
       live={live}
       stripeError={stripeError}
       agreementVersions={agreementVersions}
+      acceptances={acceptances}
     />
   );
 }

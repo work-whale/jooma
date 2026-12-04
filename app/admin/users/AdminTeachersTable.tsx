@@ -6,8 +6,9 @@ import { usePermissions } from "./usePermissions";
 import { PLANS, ADMIN_ASSIGNABLE_PLANS, asPlanId } from "@/app/lib/plans";
 import { downloadCsv, toCsv } from "@/app/lib/csv";
 import { FX_USD_TO_GBP, gbpFromUsd, nf } from "../format";
-import { AiChip, Meter, PLAN_TONE, Tag } from "../ui";
+import { AiChip, Meter, PLAN_TONE, planLabel, Tag } from "../ui";
 import TeacherDrawer from "./TeacherDrawer";
+import { matchesTeacherFilter, trialState, TRIAL_ENDED, TRIAL_LIVE } from "@/app/lib/admin/trial-state";
 
 export interface TeacherRow {
   id: string;
@@ -16,6 +17,8 @@ export interface TeacherRow {
   surname: string | null;
   plan: string | null;
   subscription_status: string | null;
+  /** End of the 10 day Pro trial, or of an older Stripe trial. Null otherwise. */
+  trial_ends_at: string | null;
   is_admin: boolean;
   created_at: string;
   generations: number;
@@ -48,7 +51,7 @@ const STATUS_STYLE: Record<string, { bg: string; color: string }> = {
   canceled: { bg: "#F1ECFC", color: "#6D6683" },
 };
 
-const STATUS_OPTIONS = ["active", "trialing", "past_due", "canceled"];
+const STATUS_OPTIONS = ["active", "past_due", "canceled"];
 
 /** Monthly revenue for this teacher, in GBP — list price of their plan. There's
  *  no billing-interval column yet to distinguish monthly vs. annual seats, so
@@ -69,7 +72,7 @@ function marginPct(plan: string, costUsd: number): number | null {
 
 const EXPORT_HEADERS = [
   "User ID", "Email", "First name", "Surname", "Plan", "Subscription status",
-  "School", "Joined", "Generations (all time)", "Generations this month",
+  "Trial ends", "School", "Joined", "Generations (all time)", "Generations this month",
   "Resource allowance", "Resource top-up", "AI images this month",
   "AI image allowance", "AI image top-up", "Cost this month (USD)",
   "Monthly revenue (GBP)", "Margin %",
@@ -92,6 +95,8 @@ function exportRow(u: TeacherRow): unknown[] {
     u.surname ?? "",
     plan,
     u.subscription_status ?? "",
+    // Only while the account is a trial; a paid plan can keep a stale date.
+    trialState(u, new Date()) && u.trial_ends_at ? new Date(u.trial_ends_at).toISOString().slice(0, 10) : "",
     u.school_name ?? "Individual",
     u.created_at ? new Date(u.created_at).toISOString().slice(0, 10) : "",
     u.generations,
@@ -132,20 +137,10 @@ export default function AdminTeachersTable({ rows }: { rows: TeacherRow[] }) {
   const { can } = usePermissions();
 
   const filtered = useMemo(() => {
-    const needle = q.trim().toLowerCase();
+    const now = new Date();
+    const filters = { q, plan, status, school };
     return rows.filter((u) => {
-      if (needle) {
-        const name = [u.first_name, u.surname].filter(Boolean).join(" ");
-        const hay = `${name} ${u.email} ${u.id}`.toLowerCase();
-        if (!hay.includes(needle)) return false;
-      }
-      if (plan && (u.plan ?? "free") !== plan) return false;
-      // Suspension isn't a subscription_status — it's a separate column — so it
-      // gets its own branch rather than being compared against one.
-      if (status === "suspended" && !u.suspended_at) return false;
-      if (status && status !== "suspended" && (u.subscription_status ?? "") !== status) return false;
-      if (school === "none" && u.school_id) return false;
-      if (school && school !== "none" && u.school_id !== school) return false;
+      if (!matchesTeacherFilter(u, filters, now)) return false;
       if (margin) {
         const m = marginPct(u.plan ?? "free", Number(u.cost_usd));
         if (margin === "low" && !(m !== null && m < 0.35)) return false;
@@ -271,6 +266,7 @@ export default function AdminTeachersTable({ rows }: { rows: TeacherRow[] }) {
                 {p.name}
               </option>
             ))}
+            <option value="pro_trial">Pro trial</option>
           </select>
           <select
             value={status}
@@ -280,6 +276,8 @@ export default function AdminTeachersTable({ rows }: { rows: TeacherRow[] }) {
           >
             <option value="">Any status</option>
             <option value="suspended">Suspended</option>
+            <option value={TRIAL_LIVE}>Trial live</option>
+            <option value={TRIAL_ENDED}>Trial ended</option>
             {STATUS_OPTIONS.map((s) => (
               <option key={s} value={s}>
                 {s.replace("_", " ")}
@@ -559,7 +557,7 @@ export default function AdminTeachersTable({ rows }: { rows: TeacherRow[] }) {
                       </td>
                       <td className="px-4 py-3">
                         <span className="capitalize">
-                          <Tag tone={PLAN_TONE[p] ?? "plain"}>{p}</Tag>
+                          <Tag tone={PLAN_TONE[p] ?? "plain"}>{planLabel(p)}</Tag>
                         </span>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap" style={{ color: "#3C3552" }}>

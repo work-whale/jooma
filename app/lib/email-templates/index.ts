@@ -18,6 +18,8 @@ import { ambassadorTaxSummaryTemplate } from "./ambassadorTaxSummary";
 import { ambassadorQuietMonthTemplate } from "./ambassadorQuietMonth";
 import { ambassadorUnderReviewTemplate } from "./ambassadorUnderReview";
 import { ambassadorEndedInactivityTemplate } from "./ambassadorEndedInactivity";
+import { ambassadorEndedNoticeTemplate } from "./ambassadorEndedNotice";
+import { ambassadorEndedBreachTemplate } from "./ambassadorEndedBreach";
 import { annualTrialStartedTemplate } from "./annualTrialStarted";
 
 export type EmailTemplateKey =
@@ -37,6 +39,8 @@ export type EmailTemplateKey =
   | "ambassador_quiet_month"
   | "ambassador_under_review"
   | "ambassador_ended_inactivity"
+  | "ambassador_ended_notice"
+  | "ambassador_ended_breach"
   | "annual_trial_started";
 
 export const TEMPLATES: Record<EmailTemplateKey, EmailRenderer> = {
@@ -56,5 +60,7 @@ export const TEMPLATES: Record<EmailTemplateKey, EmailRenderer> = {
   ambassador_quiet_month: ambassadorQuietMonthTemplate,
   ambassador_under_review: ambassadorUnderReviewTemplate,
   ambassador_ended_inactivity: ambassadorEndedInactivityTemplate,
+  ambassador_ended_notice: ambassadorEndedNoticeTemplate,
+  ambassador_ended_breach: ambassadorEndedBreachTemplate,
   annual_trial_started: annualTrialStartedTemplate,
 };

@@ -27,20 +27,9 @@
   margin-top: 20px;
 }
 
-/* ── Colleagues ──────────────────────────────────────────────────────────── */
+/* ── Sharing steps ───────────────────────────────────────────────────────── */
 
-/* Marks the colleagues as illustrative, quietly. */
-.example {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--j-faint);
-  margin-bottom: 4px;
-}
-
-.colleague {
+.step {
   display: flex;
   align-items: center;
   gap: 11px;
@@ -48,11 +37,11 @@
   border-bottom: 1px solid var(--j-line);
 }
 
-.colleague:last-child {
+.step:last-child {
   border-bottom: 0;
 }
 
-.avatar {
+.stepNo {
   width: 34px;
   height: 34px;
   border-radius: 50%;
@@ -60,7 +49,7 @@
   color: var(--j-deep);
   display: grid;
   place-items: center;
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 800;
   flex: none;
 }
@@ -80,16 +69,6 @@
 .meta span {
   font-size: 0.76rem;
   color: var(--j-faint);
-}
-
-.level {
-  background: #fbf3df;
-  color: #b8860b;
-  font-size: 0.68rem;
-  font-weight: 800;
-  padding: 4px 9px;
-  border-radius: var(--j-pill);
-  flex: none;
 }
 
 /* ── Badges ──────────────────────────────────────────────────────────────── */

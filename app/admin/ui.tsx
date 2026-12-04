@@ -237,9 +237,15 @@ export const PLAN_TONE: Record<string, Tone> = {
   free: "plain",
   standard: "warn",
   pro: "ok",
+  pro_trial: "brand",
   max: "ai",
   school: "brand",
 };
+
+/** The text on a plan badge. Raw ids read badly for pro_trial ("pro_trial"). */
+export function planLabel(plan: string): string {
+  return plan === "pro_trial" ? "Pro trial" : plan;
+}
 
 /** Subscription/record status → tone + label. */
 export const STATUS_TONE: Record<string, { tone: Tone; label: string }> = {

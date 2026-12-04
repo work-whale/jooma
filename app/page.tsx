@@ -206,7 +206,7 @@ export default async function LandingPage({
           bare
           eyebrow="Ask Jo"
           title="Say what you need. Jo opens the right tool."
-          lede="Thirty five tools is a lot to remember. Jo is the assistant built into Jooma. Tell it what you are teaching in plain English and it fills in the year group, the subject and the topic for you."
+          lede="There is a lot to choose from. Jo is the assistant built into Jooma. Tell it what you are teaching in plain English and it fills in the year group, the subject and the topic for you."
           points={[
             "No prompt writing and nothing to learn",
             "It asks a question back when something is unclear",

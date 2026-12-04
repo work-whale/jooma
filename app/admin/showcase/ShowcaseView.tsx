@@ -7,12 +7,15 @@ import { createClient } from "@/app/lib/auth/client";
 import MiniSlide from "@/app/components/editor/MiniSlide";
 import type { SlideJSON } from "@/app/lib/presentations";
 import { outputExcerpt } from "@/app/lib/sheets/markdown";
+import { showcaseKindLabel, type ShowcaseKind } from "@/app/lib/showcaseKind";
 import { fmtDateTime } from "../format";
 import { Btn, C, Card, EmptyState, FilterBar, Note, PageHead, Tag, useToast } from "../ui";
 
 export interface ShowcaseRow {
   id: string;
-  kind: "slides" | "comprehension" | "worksheet";
+  kind: ShowcaseKind;
+  /** The tool it was made with. Null on a row read before the column existed. */
+  tool_slug?: string | null;
   slug: string;
   title: string;
   subject: string | null;
@@ -36,8 +39,6 @@ const TABS = [
   { id: "rejected", label: "Turned down" },
   { id: "withdrawn", label: "Withdrawn by teacher" },
 ] as const;
-
-const KIND_LABEL = { slides: "Slides", comprehension: "Comprehension", worksheet: "Worksheet" };
 
 export default function ShowcaseView({
   status,
@@ -137,7 +138,7 @@ export default function ShowcaseView({
 
                 <div className="flex-1 min-w-[240px]">
                   <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <Tag tone="brand">{KIND_LABEL[row.kind]}</Tag>
+                    <Tag tone="brand">{showcaseKindLabel(row.kind, row.tool_slug)}</Tag>
                     <span className="text-xs" style={{ color: C.muted }}>
                       Offered {fmtDateTime(row.created_at)}
                     </span>

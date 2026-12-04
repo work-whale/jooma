@@ -1,0 +1,57 @@
+/*
+ * The inner pieces of a resource thumbnail, shared by the homepage's Made with
+ * Jooma row and the Library. Each fills its container (position: absolute,
+ * inset 0), so the container must be `position: relative` with `overflow:
+ * hidden` and a size of its own; the landing's `.thumb` and the Library's
+ * `.filecardThumb` are those.
+ */
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* A designed sheet: its first page, zoomed to the container by SheetDocument
+   and cropped by the container. Hidden over whatever sits below it until the
+   sheet has measured and zoomed itself, which happens only in the browser.
+   --rt-pad-top clears a tag over the top corner; the landing sets none. */
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: var(--rt-pad-top, 38px) 16px 0;
+  background: var(--j-bg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s var(--j-ease);
+}
+
+.sheet:has([data-ready="true"]) {
+  opacity: 1;
+}
+
+/* Text: the opening lines, at half size. */
+.doc {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: var(--rt-pad-top, 40px) 14px 0;
+  background: #fff;
+  pointer-events: none;
+}
+
+.docIn {
+  width: 200%;
+  transform: scale(0.5);
+  transform-origin: top left;
+  color: var(--j-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    transition: none;
+  }
+}

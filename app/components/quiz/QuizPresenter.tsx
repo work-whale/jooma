@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useMarkPresenting } from "@/app/lib/presenting";
 import { ChevronLeft, ChevronRight, Eye, Pause, Play, Timer, X } from "lucide-react";
 import type { QuizDoc } from "@/app/lib/quiz/quiz";
+import { useSwipe } from "@/app/lib/useSwipe";
 
 /*
  * A quiz on the classroom board: one question per screen, large enough to read
@@ -66,6 +67,10 @@ export default function QuizPresenter({ quiz, onClose }: { quiz: QuizDoc; onClos
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     };
   }, []);
+
+  // Swipe left or right for the next or previous question, like the arrow
+  // keys. It never reveals: that stays on Space, Enter and the button.
+  useSwipe(rootRef, { onNext: () => go(index + 1), onPrev: () => go(index - 1) });
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
