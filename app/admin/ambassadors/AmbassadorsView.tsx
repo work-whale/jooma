@@ -153,6 +153,8 @@ export default function AmbassadorsView({
   const pathname = usePathname();
   const [toastNode, fire] = useToast();
   const [q, setQ] = useState("");
+  // Current (live and paused) by default; ended agreements stay on record under Ended.
+  const [show, setShow] = useState<"current" | "ended" | "all">("current");
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [reviewing, setReviewing] = useState<string | null>(null);
   // The ambassador whose profile is open, and notes saved this visit (the
@@ -171,11 +173,13 @@ export default function AmbassadorsView({
 
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    if (!needle) return rows;
-    return rows.filter((a) =>
-      `${a.full_name} ${a.email} ${a.codes.join(" ")}`.toLowerCase().includes(needle),
-    );
-  }, [rows, q]);
+    return rows.filter((a) => {
+      const isEnded = ambassadorState(a).label === "Ended";
+      if (show === "current" && isEnded) return false;
+      if (show === "ended" && !isEnded) return false;
+      return !needle || `${a.full_name} ${a.email} ${a.codes.join(" ")}`.toLowerCase().includes(needle);
+    });
+  }, [rows, q, show]);
 
   const s = summary;
   const proPence = Math.round((PLANS.pro.priceMonthly ?? 0) * 100);
@@ -462,7 +466,18 @@ export default function AmbassadorsView({
       <div className="mb-4">
         <Card>
           <CardHeader>
-            <CardTitle>Active ambassadors</CardTitle>
+            <CardTitle>{show === "ended" ? "Ended ambassadors" : show === "all" ? "All ambassadors" : "Active ambassadors"}</CardTitle>
+            <select
+              value={show}
+              onChange={(e) => setShow(e.target.value as "current" | "ended" | "all")}
+              aria-label="Show"
+              className="text-sm rounded-lg border px-3 py-1.5"
+              style={{ borderColor: C.border }}
+            >
+              <option value="current">Current</option>
+              <option value="ended">Ended</option>
+              <option value="all">All</option>
+            </select>
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}

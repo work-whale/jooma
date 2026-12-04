@@ -15,6 +15,7 @@ import { Btn, C, PLAN_TONE, Table, Tag, Td, Th, Tr } from "../ui";
 import { shortDate as fmtDateShort } from "./shared";
 import { ChannelChecks, loadApplication, PayoutDetails, type ApplicationDetail } from "./ReviewDrawer";
 import type { AmbassadorRow } from "./AmbassadorsView";
+import { endOptions, endedImmediately } from "@/app/lib/ambassador-ending";
 
 export interface Commission {
   id: string;
@@ -93,7 +94,9 @@ export default function ReferralsPanel({
   const [payout, setPayout] = useState<PayoutFilter>("");
   const [showPayout, setShowPayout] = useState(false);
   const [app, setApp] = useState<ApplicationDetail | null>(null);
-  const [ending, setEnding] = useState(false);
+  // Which ending is being written: for inactivity (clause 5), with 30 days'
+  // notice (clause 3), or at once for a broken rule (clause 9).
+  const [ending, setEnding] = useState<null | "inactivity" | "notice" | "breach">(null);
   const [endReason, setEndReason] = useState("");
 
   // Which month the rows on screen belong to. A response for any other month
@@ -166,7 +169,9 @@ export default function ReferralsPanel({
   const owed = monthRows.filter((c) => c.status === "unpaid").reduce((a, c) => a + c.amount_pence, 0);
   const count = (fn: (r: ReferralRow) => boolean) => list.filter(fn).length;
   const paused = ambassador.status !== "active";
-  const endedForInactivity = ambassador.status === "ended";
+  const ended = ambassador.status === "ended";
+  const endedAtOnce = endedImmediately(ambassador);
+  const canEnd = endOptions(ambassador, new Date());
   const expired = reviewExpired(ambassador);
   const proLive = Boolean(ambassador.pro_until) && new Date(ambassador.pro_until!).getTime() > Date.now();
 
@@ -225,14 +230,14 @@ export default function ReferralsPanel({
             {ambassador.pro_until ? "Grant Pro again" : "Grant 12 months of Pro"}
           </Btn>
         )}
-        {!endedForInactivity && (
+        {!ended && (
           <Btn
             size="sm"
             disabled={busy !== null}
             onClick={() =>
               patch(
                 { ambassadorId: ambassador.id, ambassadorStatus: paused ? "active" : "paused" },
-                paused ? "Code resumed." : "Code paused. Nobody new can use it.",
+                paused ? "Code resumed and switched back on." : "Code paused and switched off. Nobody new can use it.",
                 "status",
               )
             }
@@ -240,9 +245,19 @@ export default function ReferralsPanel({
             {paused ? "Resume code" : "Pause code"}
           </Btn>
         )}
-        {expired && !ending && (
-          <Btn size="sm" variant="danger" onClick={() => setEnding(true)}>
+        {expired && !ended && !ending && (
+          <Btn size="sm" variant="danger" onClick={() => setEnding("inactivity")}>
             End for inactivity
+          </Btn>
+        )}
+        {canEnd.notice && !ending && (
+          <Btn size="sm" variant="danger" onClick={() => setEnding("notice")}>
+            End with 30 days&apos; notice
+          </Btn>
+        )}
+        {canEnd.breach && !ending && (
+          <Btn size="sm" variant="danger" onClick={() => setEnding("breach")}>
+            End now: broke clause 9
           </Btn>
         )}
         {ambassador.application_id && (
@@ -253,14 +268,23 @@ export default function ReferralsPanel({
       </div>
 
       {/* Keeping your place (agreement clause 5): where the review stands. */}
-      {endedForInactivity && (
+      {ended && (
         <p className="text-sm" style={{ color: C.ink2 }} data-testid="ended-inactivity">
-          Ended for inactivity on {fmtDateShort(ambassador.ended_at)}. Their existing subscribers keep earning
-          them commission until {fmtDateShort(ambassador.agreement_ends_at)}.
+          {endedAtOnce ? (
+            <>
+              Ended at once on {fmtDateShort(ambassador.ended_at)} for breaking clause 9. Commission has stopped and
+              their unpaid balance was forfeited.
+            </>
+          ) : (
+            <>
+              Ended on {fmtDateShort(ambassador.ended_at)}. Their code is off. Their existing subscribers keep earning
+              them commission until {fmtDateShort(ambassador.agreement_ends_at)}.
+            </>
+          )}
           {ambassador.end_reason && <> Reason given: {ambassador.end_reason}</>}
         </p>
       )}
-      {!endedForInactivity && ambassador.review_started_at && (
+      {!ended && ambassador.review_started_at && (
         <p className="text-sm" style={{ color: C.ink2 }} data-testid="review-state">
           Under review since {fmtDateShort(ambassador.review_started_at)}: no new subscriber in two full months.{" "}
           {expired
@@ -281,9 +305,12 @@ export default function ReferralsPanel({
               style={{ borderColor: C.border, color: C.ink, backgroundColor: C.surface }}
             />
           </label>
-          <p className="text-xs" style={{ color: C.muted }}>
-            Their code stops working, the crown comes off, and free Pro ends at the end of this month. Their existing
-            subscribers keep earning them commission until the agreement end date.
+          <p className="text-xs" style={{ color: C.muted }} data-testid="end-explainer">
+            {ending === "breach"
+              ? "Use this only when a clause 9 rule was broken. The agreement ends today, their code stops working, commission stops, any unpaid balance is forfeited, and free Pro ends now."
+              : ending === "notice"
+                ? "Clause 3: 30 days' written notice. Their code stops working today. Their existing subscribers keep earning them commission for the 30 days, then it stops. Free Pro ends by then. Their balance is still paid."
+                : "Their code stops working, the crown comes off, and free Pro ends at the end of this month. Their existing subscribers keep earning them commission until the agreement end date."}
           </p>
           <div className="flex gap-2">
             <Btn
@@ -292,15 +319,27 @@ export default function ReferralsPanel({
               disabled={!endReason.trim() || busy !== null}
               onClick={() =>
                 patch(
-                  { ambassadorId: ambassador.id, endForInactivity: true, reason: endReason.trim() },
-                  `Ended ${ambassador.full_name}'s agreement for inactivity.`,
+                  {
+                    ambassadorId: ambassador.id,
+                    reason: endReason.trim(),
+                    ...(ending === "breach"
+                      ? { endForBreach: true }
+                      : ending === "notice"
+                        ? { endWithNotice: true }
+                        : { endForInactivity: true }),
+                  },
+                  ending === "breach"
+                    ? `Ended ${ambassador.full_name}'s agreement at once.`
+                    : ending === "notice"
+                      ? `Gave ${ambassador.full_name} 30 days' notice.`
+                      : `Ended ${ambassador.full_name}'s agreement for inactivity.`,
                   "end",
-                ).then(() => setEnding(false))
+                ).then(() => setEnding(null))
               }
             >
-              {busy === "end" ? "Ending…" : "End agreement and send notice"}
+              {busy === "end" ? "Ending…" : ending === "breach" ? "End now and send notice" : "End agreement and send notice"}
             </Btn>
-            <Btn size="sm" variant="ghost" onClick={() => setEnding(false)}>
+            <Btn size="sm" variant="ghost" onClick={() => setEnding(null)}>
               Cancel
             </Btn>
           </div>

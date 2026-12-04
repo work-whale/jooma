@@ -19,9 +19,9 @@ export function reviewExpiredAt(a: Pick<StateFacts, "status" | "review_deadline"
   return a.status === "active" && Boolean(a.review_deadline) && new Date(a.review_deadline!).getTime() <= now.getTime();
 }
 
-/** Live, under review, paused, or ended (for inactivity, or at the end of the agreement). */
+/** Live, under review, paused, or ended (by an admin: inactivity, notice or clause 9; or at the end of the agreement). */
 export function ambassadorState(a: StateFacts, now: Date = new Date()): { label: string; tone: StateTone } {
-  if (a.status === "ended") return { label: "Ended for inactivity", tone: "warn" };
+  if (a.status === "ended") return { label: "Ended", tone: "warn" };
   if (a.status !== "active") return { label: "Paused", tone: "plain" };
   if (a.agreement_ends_at && new Date(a.agreement_ends_at).getTime() < now.getTime()) {
     return { label: "Ended", tone: "warn" };

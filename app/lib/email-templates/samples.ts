@@ -130,6 +130,19 @@ export const SAMPLE_PARAMS: Record<EmailTemplateKey, Record<string, string>> = {
     agreementEnds: "13 October 2027",
   },
 
+  // app/api/admin/ambassadors/route.ts, when an admin ends it with 30 days' notice.
+  ambassador_ended_notice: {
+    firstName: "Priya",
+    reason: "We are closing the programme in your area.",
+    agreementEnds: "3 January 2027",
+  },
+
+  // app/api/admin/ambassadors/route.ts, when an admin ends it at once (clause 9).
+  ambassador_ended_breach: {
+    firstName: "Priya",
+    reason: "Your code was used to sign up your own accounts.",
+  },
+
   // app/api/stripe/webhook/route.ts, when Checkout completes an annual trial.
   annual_trial_started: {
     firstName: "Priya",

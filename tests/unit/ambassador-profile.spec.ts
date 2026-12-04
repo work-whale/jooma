@@ -40,8 +40,8 @@ test.describe("the state of an ambassador", () => {
     expect(ambassadorState(live({ status: "something-else" }), NOW).label).toBe("Paused");
   });
 
-  test("is Ended for inactivity when ended, even with the agreement still running", () => {
-    expect(ambassadorState(live({ status: "ended" }), NOW)).toEqual({ label: "Ended for inactivity", tone: "warn" });
+  test("is Ended when ended, however it ended, even with the agreement still running", () => {
+    expect(ambassadorState(live({ status: "ended" }), NOW)).toEqual({ label: "Ended", tone: "warn" });
   });
 
   test("is Ended once the agreement date has passed, and Live on the date itself", () => {

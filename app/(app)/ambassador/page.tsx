@@ -20,6 +20,7 @@ import { Suspense } from "react";
 import { loadAmbassadorContext, loadLedger, loadReferrals, type MyReferral } from "./data";
 import AgreementBannerSlot from "./AgreementBannerSlot";
 import { Bars, Metric, Panel, PlanSwatch, SegLinks, longDate, shortDate } from "./parts";
+import { endedImmediately } from "@/app/lib/ambassador-ending";
 
 // Dashboard tab: this month, who is paying, the last twelve months, and the
 // most recent sign-ups. Referred teachers are never named here, only the plan
@@ -142,11 +143,18 @@ export default async function AmbassadorDashboard(props: {
       {a.status === "ended" ? (
         <div className={s.callout} data-testid="ambassador-ended" style={{ marginTop: 14 }}>
           <Info size={17} weight="fill" />
-          <span>
-            We ended your agreement on {longDate(a.ended_at ?? now)}. Everyone already on your code keeps paying you,
-            at the same rates, until {a.agreement_ends_at ? longDate(a.agreement_ends_at) : "your agreement's end date"}.
-            Your balance is paid in full at the next payout.
-          </span>
+          {endedImmediately(a) ? (
+            <span>
+              We ended your agreement on {longDate(a.ended_at ?? now)} under clause 9. No further commission is earned,
+              and any unpaid balance is forfeited. Your statements stay here.
+            </span>
+          ) : (
+            <span>
+              We ended your agreement on {longDate(a.ended_at ?? now)}. Everyone already on your code keeps paying you,
+              at the same rates, until {a.agreement_ends_at ? longDate(a.agreement_ends_at) : "your agreement's end date"}.
+              Your balance is paid in full.
+            </span>
+          )}
         </div>
       ) : (
         a.status === "active" &&
