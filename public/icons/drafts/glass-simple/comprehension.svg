@@ -1,0 +1,26 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gd-s-comprehension" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EC6924"/>
+      <stop offset="1" stop-color="#84381E"/>
+    </linearGradient>
+    <linearGradient id="gs-s-comprehension" x1="24" y1="0" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cd-s-comprehension"><rect width="48" height="48" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#cd-s-comprehension)">
+    <rect width="48" height="48" rx="14" fill="url(#gd-s-comprehension)"/>
+    <rect width="48" height="26" fill="url(#gs-s-comprehension)"/>
+    <path d="M9 16h11a4 4 0 0 1 4 4v16H13a4 4 0 0 0-4 4z" fill="#FFFFFF"/>
+    <path d="M39 16H28a4 4 0 0 0-4 4v16h11a4 4 0 0 1 4 4z" fill="#F8C5AA"/>
+    <rect x="12" y="21" width="9" height="2" rx="1" fill="#D3C1BD"/>
+    <rect x="12" y="26" width="9" height="2" rx="1" fill="#D3C1BD"/>
+    <rect x="12" y="31" width="6" height="2" rx="1" fill="#D3C1BD"/>
+    <rect x="34" y="30" width="3" height="9" rx="1.5" transform="rotate(-45 34 30)" fill="#FFFFFF"/>
+    <circle cx="31" cy="27" r="6.5" fill="#FFFFFF" fill-opacity="0.3"/>
+    <circle cx="31" cy="27" r="6.5" fill="none" stroke="#6B3022" stroke-width="2.5"/>
+    <rect x="0.5" y="0.5" width="47" height="47" rx="13.5" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  </g>
+</svg>

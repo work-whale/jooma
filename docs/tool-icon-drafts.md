@@ -88,6 +88,15 @@ glyph exactly and changes only the tile:
 - Drawn by `scripts/gen-glass-icons.mjs` from `public/icons/v2`, so a v2 change
   is one re-run away. Output: `public/icons/drafts/glass-deep/<v2 key>.svg`.
 
+## Direction H - Simple glass (2026-12-08)
+
+The CEO found G a bit cartoony, from the yellows, reds and greens inside the
+tiles. H is G with the artwork in two tones: white, and the tile's own colour
+mixed 62% toward the ink. Each shape is coloured by what it sits on, worked out
+in a browser by `scripts/gen-glass-simple.mjs`: on white it goes deep (pale
+detail lines go faint), on the tile or on a deep shape it goes white. Output:
+`public/icons/drafts/glass-simple/<v2 key>.svg`.
+
 (An earlier D to F round on new line glyphs was rejected and removed.)
 
 ## Recommendation (A to C)

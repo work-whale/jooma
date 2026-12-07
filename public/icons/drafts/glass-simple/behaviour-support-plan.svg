@@ -1,0 +1,20 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gd-s-behaviour-support-plan" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5F8927"/>
+      <stop offset="1" stop-color="#354A20"/>
+    </linearGradient>
+    <linearGradient id="gs-s-behaviour-support-plan" x1="24" y1="0" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cd-s-behaviour-support-plan"><rect width="48" height="48" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#cd-s-behaviour-support-plan)">
+    <rect width="48" height="48" rx="14" fill="url(#gd-s-behaviour-support-plan)"/>
+    <rect width="48" height="26" fill="url(#gs-s-behaviour-support-plan)"/>
+    <path d="M24 10l12 4.5v10c0 7.4-5.1 12.4-12 14.5-6.9-2.1-12-7.1-12-14.5v-10z" fill="#FFFFFF"/>
+    <path d="M18 24l4 4 8-8.5" stroke="#2F3D23" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="0.5" y="0.5" width="47" height="47" rx="13.5" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  </g>
+</svg>

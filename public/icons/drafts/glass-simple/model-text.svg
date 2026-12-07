@@ -1,0 +1,28 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gd-s-model-text" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#DD851F"/>
+      <stop offset="1" stop-color="#7B471B"/>
+    </linearGradient>
+    <linearGradient id="gs-s-model-text" x1="24" y1="0" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cd-s-model-text"><rect width="48" height="48" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#cd-s-model-text)">
+    <rect width="48" height="48" rx="14" fill="url(#gd-s-model-text)"/>
+    <rect width="48" height="26" fill="url(#gs-s-model-text)"/>
+    <rect x="12" y="12" width="22" height="27" rx="3" fill="#FFFFFF"/>
+    <rect x="16" y="17" width="9" height="3" rx="1.5" fill="#643B20"/>
+    <rect x="16" y="23" width="14" height="2.5" rx="1.25" fill="#D1C4BC"/>
+    <rect x="16" y="28" width="14" height="2.5" rx="1.25" fill="#D1C4BC"/>
+    <rect x="16" y="33" width="8" height="2.5" rx="1.25" fill="#D1C4BC"/>
+    <g transform="rotate(40 34 27)">
+      <rect x="31.5" y="17" width="5" height="16" rx="1" fill="#FFFFFF"/>
+      <rect x="31.5" y="17" width="5" height="4" rx="1" fill="#643B20"/>
+      <path d="M31.5 33 L34 37 L36.5 33 Z" fill="#643B20"/>
+    </g>
+    <rect x="0.5" y="0.5" width="47" height="47" rx="13.5" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  </g>
+</svg>

@@ -14,6 +14,7 @@ const DIRECTIONS: { id: string; label: string; path: IconPath }[] = [
   { id: "solid-duotone", label: "B - Solid duotone", path: (slug) => `/icons/drafts/solid-duotone/${slug}.svg` },
   { id: "glass-gradient", label: "C - Glass gradient", path: (slug) => `/icons/drafts/glass-gradient/${slug}.svg` },
   { id: "glass-deep", label: "G - Deep glass", path: (_slug, v2Icon) => `/icons/drafts/glass-deep/${v2Icon}.svg` },
+  { id: "glass-simple", label: "H - Simple glass", path: (_slug, v2Icon) => `/icons/drafts/glass-simple/${v2Icon}.svg` },
 ];
 
 const SAMPLE_TOOLS = [
@@ -62,16 +63,17 @@ export default function IconDraftsView() {
       </p>
 
       <section className="mb-10 border-b pb-8">
-        <h2 className="text-base font-semibold mb-1">G - Deep glass, every tool</h2>
+        <h2 className="text-base font-semibold mb-1">G and H - Deep glass, every tool</h2>
         <p className="text-sm mb-4" style={{ color: "#6b7280" }}>
-          The live v2 artwork on a glass tile deepened toward the dashboard ink. Drawn by{" "}
-          <code>scripts/gen-glass-icons.mjs</code>. Top row of each pair is live, bottom is the draft.
+          The live v2 artwork on a glass tile deepened toward the dashboard ink. Top to bottom: live, G (full colour),
+          H (simple two-tone). Drawn by <code>scripts/gen-glass-icons.mjs</code> and <code>scripts/gen-glass-simple.mjs</code>.
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-4">
           {ALL_V2.map((key) => (
             <div key={key} className="flex flex-col items-center gap-1">
               <img src={`/icons/v2/${key}.svg`} alt="" width={48} height={48} />
               <img src={`/icons/drafts/glass-deep/${key}.svg`} alt="" width={48} height={48} />
+              <img src={`/icons/drafts/glass-simple/${key}.svg`} alt="" width={48} height={48} />
               <span className="text-[10px]" style={{ color: "#6b7280" }}>
                 {key}
               </span>
