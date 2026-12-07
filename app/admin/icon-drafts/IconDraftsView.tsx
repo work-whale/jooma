@@ -13,6 +13,9 @@ const DIRECTIONS: { id: string; label: string; path: IconPath }[] = [
   { id: "refined-line", label: "A - Refined line", path: (slug) => `/icons/drafts/refined-line/${slug}.svg` },
   { id: "solid-duotone", label: "B - Solid duotone", path: (slug) => `/icons/drafts/solid-duotone/${slug}.svg` },
   { id: "glass-gradient", label: "C - Glass gradient", path: (slug) => `/icons/drafts/glass-gradient/${slug}.svg` },
+  { id: "deep-ink", label: "D - Deep ink", path: (slug) => `/icons/drafts/deep-ink/${slug}.svg` },
+  { id: "deep-purple", label: "E - Deep purple", path: (slug) => `/icons/drafts/deep-purple/${slug}.svg` },
+  { id: "ink-lavender", label: "F - Ink on lavender", path: (slug) => `/icons/drafts/ink-lavender/${slug}.svg` },
 ];
 
 const SAMPLE_TOOLS = [

@@ -74,7 +74,24 @@ single-colour glyph on top.
   gradient and highlight, which is also what keeps this direction visually distinct
   from A and B at a glance.
 
-## Recommendation
+## Directions D, E, F - Deep (dashboard palette), 2026-12-08
+
+Asked for after A to C: deeper, sleeker, built on the admin dashboard colours
+(`app/admin/ui.tsx` `C`: ink `#1D1730`, purple `#5B2ED6`, tint `#F1ECFC`,
+orange `#C2551F`). One glyph set drawn three ways by
+`scripts/gen-deep-icons.mjs`, so the other 29 tools only need a glyph added there.
+
+- **Shared:** 48 canvas, `rx="14"` tile, 1px rim, 1.75 round strokes, one filled
+  accent per icon. Every tool uses the same accent (one brand family, not a
+  colour per tool); Risk Assessment's warning sign uses the orange instead.
+  No gradients or shine bands.
+- **D - Deep ink:** tile `#1D1730`, lavender lines `#E4DDFA`, accent `#8E6CF7`.
+- **E - Deep purple:** tile `#4520B0` (deeper than the brand purple), white
+  lines, lavender accent `#C9B8FC`.
+- **F - Ink on lavender:** tile `#F1ECFC`, ink lines, brand purple accent. The
+  light partner to D, for light surfaces.
+
+## Recommendation (A to C)
 
 C reads the most "premium SaaS" at 40-64px, which is most of the places these
 render (cards, sidebar). A holds up best at the smallest size (28px, the
