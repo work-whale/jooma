@@ -1,0 +1,22 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gd-performance-management" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#89422A"/>
+      <stop offset="1" stop-color="#4D2221"/>
+    </linearGradient>
+    <linearGradient id="gs-performance-management" x1="24" y1="0" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cd-performance-management"><rect width="48" height="48" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#cd-performance-management)">
+    <rect width="48" height="48" rx="14" fill="url(#gd-performance-management)"/>
+    <rect width="48" height="26" fill="url(#gs-performance-management)"/>
+    <circle cx="24" cy="21" r="9" fill="#FFDC21"/>
+    <circle cx="24" cy="21" r="5.5" fill="#FFFFFF" fill-opacity="0.5"/>
+    <path d="M24 16.4l1.5 3.1 3.4.5-2.4 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4-2.4-2.4 3.4-.5z" fill="#EF233C"/>
+    <path d="M18 29l-2 10 8-4 8 4-2-10" fill="#FFFFFF"/>
+    <rect x="0.5" y="0.5" width="47" height="47" rx="13.5" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  </g>
+</svg>

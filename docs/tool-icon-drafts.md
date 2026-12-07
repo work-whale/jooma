@@ -74,22 +74,21 @@ single-colour glyph on top.
   gradient and highlight, which is also what keeps this direction visually distinct
   from A and B at a glance.
 
-## Directions D, E, F - Deep (dashboard palette), 2026-12-08
+## Direction G - Deep glass, all 35 tools (2026-12-08)
 
-Asked for after A to C: deeper, sleeker, built on the admin dashboard colours
-(`app/admin/ui.tsx` `C`: ink `#1D1730`, purple `#5B2ED6`, tint `#F1ECFC`,
-orange `#C2551F`). One glyph set drawn three ways by
-`scripts/gen-deep-icons.mjs`, so the other 29 tools only need a glyph added there.
+The owner liked C's glass tile but wanted it deeper, closer to the admin
+dashboard, and built on the icons teachers actually see (v2). G keeps every v2
+glyph exactly and changes only the tile:
 
-- **Shared:** 48 canvas, `rx="14"` tile, 1px rim, 1.75 round strokes, one filled
-  accent per icon. Every tool uses the same accent (one brand family, not a
-  colour per tool); Risk Assessment's warning sign uses the orange instead.
-  No gradients or shine bands.
-- **D - Deep ink:** tile `#1D1730`, lavender lines `#E4DDFA`, accent `#8E6CF7`.
-- **E - Deep purple:** tile `#4520B0` (deeper than the brand purple), white
-  lines, lavender accent `#C9B8FC`.
-- **F - Ink on lavender:** tile `#F1ECFC`, ink lines, brand purple accent. The
-  light partner to D, for light surfaces.
+- Tile: `rx="14"`, a gradient from the tool's v2 colour (10% lighter, top left)
+  to that colour mixed 50% with the dashboard ink `#1D1730` (bottom right).
+- The v2 long shadow is dropped; a soft white fade (18% to 0) over the top half
+  and a 1px white rim at 10% give the glass.
+- The v2 navy details (`#1E3C54`) become the dashboard ink.
+- Drawn by `scripts/gen-glass-icons.mjs` from `public/icons/v2`, so a v2 change
+  is one re-run away. Output: `public/icons/drafts/glass-deep/<v2 key>.svg`.
+
+(An earlier D to F round on new line glyphs was rejected and removed.)
 
 ## Recommendation (A to C)
 

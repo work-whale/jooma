@@ -1,0 +1,28 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gd-model-answer" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B166F8"/>
+      <stop offset="1" stop-color="#633694"/>
+    </linearGradient>
+    <linearGradient id="gs-model-answer" x1="24" y1="0" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cd-model-answer"><rect width="48" height="48" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#cd-model-answer)">
+    <rect width="48" height="48" rx="14" fill="url(#gd-model-answer)"/>
+    <rect width="48" height="26" fill="url(#gs-model-answer)"/>
+    <rect x="12" y="12" width="22" height="27" rx="3" fill="#FFFFFF"/>
+    <rect x="16" y="18" width="14" height="2.5" rx="1.25" fill="#E2CDFA"/>
+    <rect x="16" y="23" width="14" height="2.5" rx="1.25" fill="#E2CDFA"/>
+    <rect x="16" y="28" width="8" height="2.5" rx="1.25" fill="#E2CDFA"/>
+    <path d="M17 34.5l3 3 7-7.5" stroke="#22C55E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <g transform="rotate(40 34 26)">
+      <rect x="31.5" y="16" width="5" height="16" rx="1" fill="#FFDC21"/>
+      <rect x="31.5" y="16" width="5" height="4" rx="1" fill="#EA580C"/>
+      <path d="M31.5 32 L34 36 L36.5 32 Z" fill="#1D1730"/>
+    </g>
+    <rect x="0.5" y="0.5" width="47" height="47" rx="13.5" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  </g>
+</svg>

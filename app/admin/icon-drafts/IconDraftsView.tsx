@@ -13,9 +13,7 @@ const DIRECTIONS: { id: string; label: string; path: IconPath }[] = [
   { id: "refined-line", label: "A - Refined line", path: (slug) => `/icons/drafts/refined-line/${slug}.svg` },
   { id: "solid-duotone", label: "B - Solid duotone", path: (slug) => `/icons/drafts/solid-duotone/${slug}.svg` },
   { id: "glass-gradient", label: "C - Glass gradient", path: (slug) => `/icons/drafts/glass-gradient/${slug}.svg` },
-  { id: "deep-ink", label: "D - Deep ink", path: (slug) => `/icons/drafts/deep-ink/${slug}.svg` },
-  { id: "deep-purple", label: "E - Deep purple", path: (slug) => `/icons/drafts/deep-purple/${slug}.svg` },
-  { id: "ink-lavender", label: "F - Ink on lavender", path: (slug) => `/icons/drafts/ink-lavender/${slug}.svg` },
+  { id: "glass-deep", label: "G - Deep glass", path: (_slug, v2Icon) => `/icons/drafts/glass-deep/${v2Icon}.svg` },
 ];
 
 const SAMPLE_TOOLS = [
@@ -25,6 +23,16 @@ const SAMPLE_TOOLS = [
   { name: "Worksheets", slug: "worksheets", v2Icon: "worksheet" },
   { name: "Reports", slug: "reports", v2Icon: "report" },
   { name: "Risk Assessment", slug: "risk-assessment", v2Icon: "risk-assessment" },
+] as const;
+
+// Every icon in public/icons/v2, for the full-set comparison.
+const ALL_V2 = [
+  "assembly", "behaviour-support-plan", "comprehension", "cover-lesson", "cpd-slideshow", "ect-report",
+  "exam", "eyfs", "eyfs-action-plan", "homework", "inspection-prep", "intervention", "learning-walk",
+  "lesson-observation", "letter-writer", "medium-term", "meeting-planner", "model-answer", "model-text",
+  "newsletter", "one-page-profile", "performance-management", "phonics", "planner", "policy",
+  "presentation", "pupil-premium", "quiz", "report", "risk-assessment", "sensory", "sip",
+  "smart-targets", "topic", "worksheet",
 ] as const;
 
 function Swatch({ src, size, bg }: { src: string; size: number; bg: "light" | "dark" }) {
@@ -52,6 +60,25 @@ export default function IconDraftsView() {
         <code>public/icons/drafts/&lt;direction&gt;/&lt;slug&gt;.svg</code>, notes in{" "}
         <code>docs/tool-icon-drafts.md</code>.
       </p>
+
+      <section className="mb-10 border-b pb-8">
+        <h2 className="text-base font-semibold mb-1">G - Deep glass, every tool</h2>
+        <p className="text-sm mb-4" style={{ color: "#6b7280" }}>
+          The live v2 artwork on a glass tile deepened toward the dashboard ink. Drawn by{" "}
+          <code>scripts/gen-glass-icons.mjs</code>. Top row of each pair is live, bottom is the draft.
+        </p>
+        <div className="flex flex-wrap gap-x-6 gap-y-4">
+          {ALL_V2.map((key) => (
+            <div key={key} className="flex flex-col items-center gap-1">
+              <img src={`/icons/v2/${key}.svg`} alt="" width={48} height={48} />
+              <img src={`/icons/drafts/glass-deep/${key}.svg`} alt="" width={48} height={48} />
+              <span className="text-[10px]" style={{ color: "#6b7280" }}>
+                {key}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {SAMPLE_TOOLS.map((tool) => (
         <section key={tool.slug} className="mb-10 border-b pb-8 last:border-b-0">
