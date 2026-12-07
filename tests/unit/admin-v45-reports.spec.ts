@@ -41,13 +41,62 @@ test.describe("prompt results", () => {
   test("counts, checkouts by source, and paid within 7 days of a click", () => {
     const rows = promptResults(events);
     const p3 = rows.find((r) => r.id === "P3")!;
-    expect(p3).toEqual({ id: "P3", shown: 2, clicked: 2, dismissed: 1, checkouts: 1, paid: 1 });
+    expect(p3).toEqual({ id: "P3", shown: 2, clicked: 2, dismissed: 1, checkouts: 1, paid: 1, trialStarted: 0 });
     const p6 = rows.find((r) => r.id === "P6")!;
     expect(p6.paid).toBe(0);
   });
 
   test("every prompt id appears, in spec order, even with no events", () => {
     expect(promptResults([]).map((r) => r.id)).toEqual(["P1", "P2", "P3", "P3b", "P4", "P5", "P6", "P7", "P8", "P9", "P10", "P11", "P12"]);
+  });
+});
+
+test.describe("prompt trialStarted", () => {
+  // a clicks P3; b is only shown it; d clicks P6 (control).
+  const base = [
+    ev("a", "prompt_shown", "2026-11-01T09:00:00Z", { prompt: "P3" }),
+    ev("a", "prompt_clicked", "2026-11-01T10:00:00Z", { prompt: "P3" }),
+    ev("b", "prompt_shown", "2026-11-01T10:00:00Z", { prompt: "P3" }),
+    ev("d", "prompt_clicked", "2026-11-01T10:00:00Z", { prompt: "P6" }),
+  ];
+
+  test("a trial before the click is not counted", () => {
+    const events = [...base, ev("a", "trial_started", "2026-11-01T09:30:00Z")];
+    expect(promptResults(events).find((r) => r.id === "P3")!.trialStarted).toBe(0);
+  });
+
+  test("exactly 7 days after the click counts", () => {
+    const events = [...base, ev("a", "trial_started", "2026-11-08T10:00:00Z")];
+    expect(promptResults(events).find((r) => r.id === "P3")!.trialStarted).toBe(1);
+  });
+
+  test("7 days and 1 millisecond after the click does not count", () => {
+    const events = [...base, ev("a", "trial_started", "2026-11-08T10:00:00.001Z")];
+    expect(promptResults(events).find((r) => r.id === "P3")!.trialStarted).toBe(0);
+  });
+
+  test("shown but never clicked does not count", () => {
+    const events = [...base, ev("b", "trial_started", "2026-11-01T11:00:00Z")];
+    expect(promptResults(events).find((r) => r.id === "P3")!.trialStarted).toBe(0);
+  });
+
+  test("two clicks and one trial start count the teacher once", () => {
+    const events = [
+      ev("a", "prompt_clicked", "2026-11-01T10:00:00Z", { prompt: "P3" }),
+      ev("a", "prompt_clicked", "2026-11-02T10:00:00Z", { prompt: "P3" }),
+      ev("a", "trial_started", "2026-11-03T10:00:00Z"),
+    ];
+    expect(promptResults(events).find((r) => r.id === "P3")!.trialStarted).toBe(1);
+  });
+
+  test("a trial_started with a null user_id is ignored", () => {
+    const events = [...base, { ...ev("a", "trial_started", "2026-11-01T11:00:00Z"), user_id: null }];
+    expect(promptResults(events).find((r) => r.id === "P3")!.trialStarted).toBe(0);
+  });
+
+  test("a trial started by a teacher who never clicked that prompt does not count", () => {
+    const events = [...base, ev("z", "trial_started", "2026-11-01T11:00:00Z")];
+    expect(promptResults(events).find((r) => r.id === "P3")!.trialStarted).toBe(0);
   });
 });
 
@@ -62,8 +111,35 @@ test.describe("email results", () => {
 
   test("grouped by id, only real sends, paid within 7 days of the send", () => {
     const rows = emailResults(sent, events);
-    expect(rows.find((r) => r.id === "E9a")).toEqual({ id: "E9a", sent: 2, notSent: 1, paid: 1 });
-    expect(rows.find((r) => r.id === "E5")).toEqual({ id: "E5", sent: 1, notSent: 0, paid: 1 });
+    expect(rows.find((r) => r.id === "E9a")).toEqual({ id: "E9a", sent: 2, notSent: 1, paid: 1, trialStarted: 0 });
+    expect(rows.find((r) => r.id === "E5")).toEqual({ id: "E5", sent: 1, notSent: 0, paid: 1, trialStarted: 0 });
+  });
+});
+
+test.describe("email trialStarted", () => {
+  const sent: SentRow[] = [
+    { user_id: "a", key: "E9a:2026-11-01", sent_at: "2026-11-01T10:00:00Z", status: "sent" },
+    { user_id: "b", key: "E9a:2026-11-01", sent_at: "2026-11-01T10:00:00Z", status: "failed" },
+  ];
+
+  test("exactly 7 days after the send counts", () => {
+    const events = [ev("a", "trial_started", "2026-11-08T10:00:00Z")];
+    expect(emailResults(sent, events).find((r) => r.id === "E9a")!.trialStarted).toBe(1);
+  });
+
+  test("7 days and 1 millisecond after the send does not count", () => {
+    const events = [ev("a", "trial_started", "2026-11-08T10:00:00.001Z")];
+    expect(emailResults(sent, events).find((r) => r.id === "E9a")!.trialStarted).toBe(0);
+  });
+
+  test("a trial started by a teacher whose row was not_sent does not count", () => {
+    const events = [ev("b", "trial_started", "2026-11-01T11:00:00Z")];
+    expect(emailResults(sent, events).find((r) => r.id === "E9a")!.trialStarted).toBe(0);
+  });
+
+  test("a trial before the send is not counted", () => {
+    const events = [ev("a", "trial_started", "2026-10-31T10:00:00Z")];
+    expect(emailResults(sent, events).find((r) => r.id === "E9a")!.trialStarted).toBe(0);
   });
 });
 

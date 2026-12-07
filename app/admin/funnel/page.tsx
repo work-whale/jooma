@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { requireSection } from "../access";
 import { supabaseAdmin } from "@/app/lib/supabase-admin";
@@ -13,6 +14,7 @@ import {
 import { DEFAULT_IDEAS } from "@/app/lib/e10-ideas";
 import { C, Card, CardBody, CardHeader, CardTitle, Note, PageHead } from "../ui";
 import IdeasEditor, { type IdeaRow } from "./IdeasEditor";
+import IdHoverCard from "./IdHoverCard";
 
 /*
  * Jooma 4.5 admin reports (spec Step 9, Phase 2): Free back in the funnel,
@@ -89,7 +91,7 @@ export default async function PlansResultsPage({ searchParams }: { searchParams:
     <>
       <PageHead
         title="Plans results"
-        sub={`The last ${days} days of the 4.5 events. "Paid" means a first payment within ${PAID_WINDOW_DAYS} days of a click or a send: a link, not proof it caused the payment.`}
+        sub={`The last ${days} days of the 4.5 events. "Paid" means a first payment, and "Trial started" a trial begun, within ${PAID_WINDOW_DAYS} days of a click or a send: a link, not proof it caused either. Hover or focus a Prompt or Email id to see what it is.`}
       >
         {RANGES.map((d) => (
           <Link
@@ -163,8 +165,16 @@ export default async function PlansResultsPage({ searchParams }: { searchParams:
               P8 counts one &quot;shown&quot; per teacher a day. P11 is the cancel flow&apos;s first screen.
             </p>
             <Table
-              head={["Prompt", "Shown", "Clicked", "Not now", "Checkouts", "Paid"]}
-              rows={prompts.map((p) => [p.id, p.shown, cell(p.clicked, pct(p.clicked, p.shown)), p.dismissed, p.checkouts, p.paid])}
+              head={["Prompt", "Shown", "Clicked", "Not now", "Checkouts", "Paid", "Trial started"]}
+              rows={prompts.map((p) => [
+                <IdHoverCard key={p.id} id={p.id} />,
+                p.shown,
+                cell(p.clicked, pct(p.clicked, p.shown)),
+                p.dismissed,
+                p.checkouts,
+                p.paid,
+                cell(p.trialStarted, pct(p.trialStarted, p.clicked)),
+              ])}
             />
           </CardBody>
         </Card>
@@ -182,8 +192,14 @@ export default async function PlansResultsPage({ searchParams }: { searchParams:
               <Note>No lifecycle emails sent in this range.</Note>
             ) : (
               <Table
-                head={["Email", "Sent", "Not sent", "Paid"]}
-                rows={emails.map((e) => [e.id, e.sent, e.notSent, cell(e.paid, pct(e.paid, e.sent))])}
+                head={["Email", "Sent", "Not sent", "Paid", "Trial started"]}
+                rows={emails.map((e) => [
+                  <IdHoverCard key={e.id} id={e.id} />,
+                  e.sent,
+                  e.notSent,
+                  cell(e.paid, pct(e.paid, e.sent)),
+                  cell(e.trialStarted, pct(e.trialStarted, e.sent)),
+                ])}
               />
             )}
           </CardBody>
@@ -213,7 +229,7 @@ function cell(n: number, share: string) {
   return share ? `${n} (${share})` : String(n);
 }
 
-function Table({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
+function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">

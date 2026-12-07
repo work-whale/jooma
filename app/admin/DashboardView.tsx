@@ -79,18 +79,25 @@ export interface TrueMrr {
   error: string | null;
 }
 
+export interface LiveTrials {
+  live: number;
+  endingSoon: number;
+}
+
 export default function DashboardView({
   stats,
   attention,
   signups,
   costs,
   trueMrr,
+  liveTrials,
 }: {
   stats: DashboardStats | null;
   attention: NeedsAttentionRow[];
   signups: SignupRow[];
   costs: CostRow[];
   trueMrr?: TrueMrr;
+  liveTrials?: LiveTrials;
 }) {
   const month = new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 
@@ -169,6 +176,20 @@ export default function DashboardView({
           value={nf.format(paying)}
           foot={totalTeachers > 0 ? `${conversion.toFixed(1)}% of all teachers` : "—"}
         />
+        {/* Links to the same filter the Teachers page computes this count
+            from (trialState, unit tested), so the two numbers can never
+            disagree. */}
+        <Link href="/admin/users?status=trial_live" className="block">
+          <Stat
+            label="Live trials"
+            value={nf.format(liveTrials?.live ?? 0)}
+            foot={
+              (liveTrials?.endingSoon ?? 0) > 0
+                ? `${nf.format(liveTrials!.endingSoon)} end in 48h`
+                : "none ending soon"
+            }
+          />
+        </Link>
         <Stat
           label="MRR"
           value={gbp(mrr)}

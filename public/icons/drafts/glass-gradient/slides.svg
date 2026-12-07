@@ -1,0 +1,22 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g-slides" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5CD1F7"/>
+      <stop offset="1" stop-color="#0A7FB8"/>
+    </linearGradient>
+    <clipPath id="clip-slides"><rect width="48" height="48" rx="16"/></clipPath>
+    <mask id="m-slides">
+      <rect width="48" height="48" fill="#000"/>
+      <rect x="10" y="12" width="28" height="18" rx="3" fill="#FFF"/>
+      <rect x="16" y="35" width="16" height="2.5" rx="1.25" fill="#FFF"/>
+      <path d="M21 30h6l-1.4 4h-3.2z" fill="#FFF"/>
+      <path d="M20 17v9l8-4.5z" fill="#000"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#clip-slides)">
+    <rect width="48" height="48" rx="16" fill="url(#g-slides)"/>
+    <path d="M0 0h48v10a40 40 0 0 1-48 6z" fill="#FFFFFF" opacity="0.16"/>
+    <rect x="1" y="1" width="46" height="46" rx="15" stroke="#FFFFFF" stroke-opacity="0.22"/>
+    <rect width="48" height="48" fill="#FFFFFF" mask="url(#m-slides)"/>
+  </g>
+</svg>

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/app/lib/auth/client";
 import { fmtDate, gbp, nf } from "../format";
+import InvoiceDrawer from "./InvoiceDrawer";
 import {
   Btn,
   C,
@@ -96,6 +97,7 @@ export default function InvoicesView({
   const [type, setType] = useState("");
   const [raising, setRaising] = useState(false);
   const [portalBusy, setPortalBusy] = useState<string | null>(null);
+  const [opened, setOpened] = useState<{ id: string; reference: string } | null>(null);
   const [toastNode, fire] = useToast();
 
   /**
@@ -220,7 +222,9 @@ export default function InvoicesView({
                     </span>
                     <span style={{ color: C.ink2 }}>
                       {" "}
-                      · {i.reference} · {gbp(Number(i.amount_gbp))}
+                      ·{" "}
+                      <RefButton onClick={() => setOpened({ id: i.id, reference: i.reference })}>{i.reference}</RefButton>{" "}
+                      · {gbp(Number(i.amount_gbp))}
                     </span>
                     <div className="text-xs" style={{ color: C.muted }}>
                       {i.status === "failed"
@@ -303,9 +307,9 @@ export default function InvoicesView({
               {filtered.map((i) => (
                 <Tr key={i.id}>
                   <Td>
-                    <span className="font-mono text-xs" style={{ color: C.ink }}>
+                    <RefButton mono onClick={() => setOpened({ id: i.id, reference: i.reference })}>
                       {i.reference}
-                    </span>
+                    </RefButton>
                   </Td>
                   <Td>
                     <span className="font-medium" style={{ color: C.ink }}>
@@ -444,8 +448,26 @@ export default function InvoicesView({
           }}
         />
       )}
+      {opened && (
+        <InvoiceDrawer invoiceId={opened.id} reference={opened.reference} onClose={() => setOpened(null)} />
+      )}
       {toastNode}
     </>
+  );
+}
+
+/** A payment reference that opens the payment drawer. */
+function RefButton({ mono, onClick, children }: { mono?: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`underline decoration-dotted underline-offset-2 hover:decoration-solid ${mono ? "font-mono text-xs" : ""}`}
+      style={{ color: C.brand }}
+      title="Show payment details"
+    >
+      {children}
+    </button>
   );
 }
 
