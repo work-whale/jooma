@@ -1016,9 +1016,11 @@ export function waitForSheetFonts(themeId: string): Promise<void> {
   });
   const ready = sheetLoaded
     .then(() =>
-      Promise.all(
-        [theme.fonts.heading, theme.fonts.body].flatMap((f) => [document.fonts.load(`400 16px ${f}`), document.fonts.load(`700 16px ${f}`)]),
-      ),
+      Promise.all([
+        ...[theme.fonts.heading, theme.fonts.body].flatMap((f) => [document.fonts.load(`400 16px ${f}`), document.fonts.load(`700 16px ${f}`)]),
+        // The Clean themes' headings are a true semibold, not a synthetic one.
+        document.fonts.load(`600 16px ${theme.fonts.heading}`),
+      ]),
     )
     .then(() => document.fonts.ready)
     .then(() => undefined)

@@ -422,7 +422,7 @@ export async function buildSheetDocx(stored: SheetDoc, markArg?: string | null):
         ];
       }
       case "callout":
-        return [box([new Paragraph({ children: [tr(`${b.emoji}  ${b.label}  `, { bold: true, color: hex(c.heading) }), ...runs(b.text, { size })] })], hex(c.panel), hex(c.accent)), spacer()];
+        return [box([new Paragraph({ children: [tr(`${theme.look.section !== "rule" ? `${b.emoji}  ` : ""}${b.label}  `, { bold: true, color: hex(c.heading) }), ...runs(b.text, { size })] })], hex(c.panel), hex(c.accent)), spacer()];
       case "wordbank":
         return [wordBank(b.title, b.words), spacer()];
       case "passage":
