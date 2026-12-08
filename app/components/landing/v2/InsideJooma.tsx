@@ -7,16 +7,19 @@ import styles from "./InsideJooma.module.css";
  *
  * The picture is a screenshot of the actual signed-in Today page (a seeded
  * test teacher, no real names), so it must be retaken when Today changes. The
- * file is public/landing/inside-jooma.png, captured at twice the displayed size
- * (2880 x 1800, same 16:10 shape as the 1440 x 900 below) so a retina screen
- * gets a sharp copy.
+ * displayed box is about 1180 CSS px wide (the 1200px shell, minus the frame's
+ * 10px padding each side), so the file is captured at that width and twice the
+ * pixels: public/landing/inside-jooma.png is 2360 x 1476, the same 1.6 shape as
+ * the 1180 x 738 below. See tests/screens/inside-jooma-shot.spec.ts for how it
+ * was taken. A narrower box (not twice the pixels) is why earlier copies of
+ * this picture read as soft rather than sharp.
  *
  * width and height here are the intrinsic ratio only; CSS sets the displayed
  * size. quality 90 must be listed in images.qualities in next.config.ts, or
  * Next coerces it to the closest allowed value. With the default deviceSizes
- * (640, 750, 828, 1080, 1200, 1920, 2048, 3840) a 1200px wide slot on a 2x
- * screen needs 2400px, so the browser picks the 3840 candidate. The optimiser
- * never enlarges, so it serves the file's own 2880px.
+ * (640, 750, 828, 1080, 1200, 1920, 2048, 3840) a 1180px wide slot on a 2x
+ * screen needs 2360px, so the browser picks the 3840 candidate. The optimiser
+ * never enlarges, so it serves the file's own 2360px.
  */
 
 const RULES = [
@@ -49,8 +52,8 @@ export default function InsideJooma() {
           <Image
             src="/landing/inside-jooma.png"
             alt="The Jooma Today page: the sidebar with the resources meter, Ask Jo, and the most used tools with what each costs."
-            width={1440}
-            height={900}
+            width={1180}
+            height={738}
             sizes="(max-width: 1200px) 100vw, 1200px"
             quality={90}
             className={styles.shot}
