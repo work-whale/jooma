@@ -31,6 +31,12 @@ export function ambassadorState(a: StateFacts, now: Date = new Date()): { label:
   return { label: "Live", tone: "ok" };
 }
 
+/** Active, ended and total, for the totals line at the top of the admin page. */
+export function ambassadorCounts(rows: StateFacts[], now: Date = new Date()): { active: number; ended: number; all: number } {
+  const ended = rows.filter((r) => ambassadorState(r, now).label === "Ended").length;
+  return { active: rows.length - ended, ended, all: rows.length };
+}
+
 /** Longest admin note. The same limit as the database column's check. */
 export const ADMIN_NOTES_MAX = 2000;
 

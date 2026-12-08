@@ -44,7 +44,7 @@ import { CodeChip, GOLD, Person, ago, shortDate } from "./shared";
 import { AMB_RANGES, AMB_RANGE_LABEL, type AmbRange } from "./range";
 import styles from "./ambassadors.module.css";
 import { needsNewAgreement, type Acceptance } from "@/app/lib/ambassador-agreement-status";
-import { ambassadorState } from "@/app/lib/ambassador-profile";
+import { ambassadorCounts, ambassadorState } from "@/app/lib/ambassador-profile";
 
 export interface AmbassadorRow {
   id: string;
@@ -153,8 +153,6 @@ export default function AmbassadorsView({
   const pathname = usePathname();
   const [toastNode, fire] = useToast();
   const [q, setQ] = useState("");
-  // Current (live and paused) by default; ended agreements stay on record under Ended.
-  const [show, setShow] = useState<"current" | "ended" | "all">("current");
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [reviewing, setReviewing] = useState<string | null>(null);
   // The ambassador whose profile is open, and notes saved this visit (the
@@ -173,13 +171,13 @@ export default function AmbassadorsView({
 
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return rows.filter((a) => {
-      const isEnded = ambassadorState(a).label === "Ended";
-      if (show === "current" && isEnded) return false;
-      if (show === "ended" && !isEnded) return false;
-      return !needle || `${a.full_name} ${a.email} ${a.codes.join(" ")}`.toLowerCase().includes(needle);
-    });
-  }, [rows, q, show]);
+    return rows.filter(
+      (a) => !needle || `${a.full_name} ${a.email} ${a.codes.join(" ")}`.toLowerCase().includes(needle),
+    );
+  }, [rows, q]);
+  const activeRows = useMemo(() => filtered.filter((a) => ambassadorState(a).label !== "Ended"), [filtered]);
+  const endedRows = useMemo(() => filtered.filter((a) => ambassadorState(a).label === "Ended"), [filtered]);
+  const counts = useMemo(() => ambassadorCounts(rows), [rows]);
 
   const s = summary;
   const proPence = Math.round((PLANS.pro.priceMonthly ?? 0) * 100);
@@ -462,34 +460,31 @@ export default function AmbassadorsView({
         </Card>
       </div>
 
-      {/* ── Live ambassadors ── */}
+      {/* ── Ambassadors: totals, search, then active and ended tables ── */}
+      <div className="mb-4 flex items-center justify-between gap-3 flex-wrap">
+        <span className="text-sm" style={{ color: C.ink2 }}>
+          {nf.format(counts.active)} active, {nf.format(counts.ended)} ended, {nf.format(counts.all)} all time
+        </span>
+        <div className="flex items-center gap-3">
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Name, email or code"
+            className="text-sm rounded-lg border px-3 py-1.5"
+            style={{ borderColor: C.border, minWidth: 210 }}
+          />
+          <span className="text-xs" style={{ color: C.muted }}>
+            {nf.format(liveCount)} live · {nf.format(totalSubscribers)} subscribers between them
+          </span>
+        </div>
+      </div>
+
       <div className="mb-4">
         <Card>
           <CardHeader>
-            <CardTitle>{show === "ended" ? "Ended ambassadors" : show === "all" ? "All ambassadors" : "Active ambassadors"}</CardTitle>
-            <select
-              value={show}
-              onChange={(e) => setShow(e.target.value as "current" | "ended" | "all")}
-              aria-label="Show"
-              className="text-sm rounded-lg border px-3 py-1.5"
-              style={{ borderColor: C.border }}
-            >
-              <option value="current">Current</option>
-              <option value="ended">Ended</option>
-              <option value="all">All</option>
-            </select>
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Name, email or code"
-              className="text-sm rounded-lg border px-3 py-1.5"
-              style={{ borderColor: C.border, minWidth: 210 }}
-            />
-            <span className="text-xs" style={{ color: C.muted }}>
-              {nf.format(liveCount)} live · {nf.format(totalSubscribers)} subscribers between them
-            </span>
+            <CardTitle>Active ambassadors</CardTitle>
           </CardHeader>
-          {filtered.length === 0 ? (
+          {activeRows.length === 0 ? (
             <EmptyState
               title={rows.length === 0 ? "No ambassadors yet" : "Nothing matches that"}
               body={
@@ -499,128 +494,38 @@ export default function AmbassadorsView({
               }
             />
           ) : (
-            <Table>
-              <thead>
-                <tr className="text-left">
-                  <Th width="32px"> </Th>
-                  <Th>Ambassador</Th>
-                  <Th>Code</Th>
-                  <Th align="right">Subscribers</Th>
-                  <Th align="right">This month</Th>
-                  <Th align="right">All time</Th>
-                  <Th align="right">Owed</Th>
-                  <Th>Agreement ends</Th>
-                  <Th align="right">Status</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {filtered.map((a) => {
-                  const open = expanded.has(a.id);
-                  const state = ambassadorState(a);
-                  return (
-                    <Fragment key={a.id}>
-                      <Tr clickable onClick={() => toggle(a.id)}>
-                        <Td>
-                          <span style={{ color: C.muted }}>
-                            {open ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                          </span>
-                        </Td>
-                        <Td>
-                          <Person
-                            name={a.full_name}
-                            sub={a.source && a.source !== "other" ? `Ambassador · ${sourceLabel(a.source)}` : a.email}
-                            gold
-                          />
-                        </Td>
-                        <Td>
-                          {a.codes.length === 0 ? (
-                            <span className="text-xs" style={{ color: C.muted }}>
-                              No code
-                            </span>
-                          ) : (
-                            a.codes.map((code) => {
-                              const info = live[code.toUpperCase()];
-                              return (
-                                <div key={code} className="mb-0.5">
-                                  <CodeChip code={code} />
-                                  {info && (
-                                    <div className="text-xs mt-1" style={{ color: C.muted }}>
-                                      {info.offer}
-                                      {!info.usable && " · not usable"}
-                                    </div>
-                                  )}
-                                </div>
-                              );
-                            })
-                          )}
-                        </Td>
-                        <Td align="right" mono>
-                          {nf.format(Number(a.active_subscribers))}
-                        </Td>
-                        <Td align="right" mono>
-                          {gbp(Number(a.this_month_pence))}
-                        </Td>
-                        <Td align="right" mono>
-                          {gbp(Number(a.all_time_pence))}
-                        </Td>
-                        <Td align="right" mono>
-                          {Number(a.owed_pence) > 0 ? (
-                            <Tag tone="warn">{gbp(Number(a.owed_pence))}</Tag>
-                          ) : (
-                            <span style={{ color: C.muted }}>{gbp(0)}</span>
-                          )}
-                        </Td>
-                        <Td>
-                          <span className="text-xs">
-                            {a.agreement_ends_at ? shortDate(a.agreement_ends_at) : "No agreement"}
-                          </span>
-                        </Td>
-                        <Td align="right">
-                          <div className="flex flex-col items-end gap-1">
-                            <Tag tone={state.tone} dot>
-                              {state.label}
-                            </Tag>
-                            {a.end_requested_at && <Tag tone="warn">Asked to end</Tag>}
-                            {olderAgreement(a.application_id) && (
-                              <Tag tone="plain">On agreement {olderAgreement(a.application_id)}</Tag>
-                            )}
-                            {/* The row toggles on click; this opens the profile instead. */}
-                            <span onClick={(e) => e.stopPropagation()}>
-                              <Btn size="sm" onClick={() => setProfileOf(a.id)}>
-                                View profile
-                              </Btn>
-                            </span>
-                          </div>
-                        </Td>
-                      </Tr>
+            <AmbassadorTable
+              rows={activeRows}
+              expanded={expanded}
+              toggle={toggle}
+              live={live}
+              olderAgreement={olderAgreement}
+              onViewProfile={setProfileOf}
+              onFreePro={(row, revoke) => setProFor({ row, revoke })}
+              onToast={fire}
+            />
+          )}
+        </Card>
+      </div>
 
-                      {open && (
-                        <tr>
-                          {/* Set off by a tinted gutter and a top border, not a
-                              fill behind the rows, so the row separators stay
-                              visible and the text stays on the card surface. */}
-                          <td
-                            colSpan={9}
-                            style={{
-                              backgroundColor: C.surface,
-                              padding: 0,
-                              borderTop: `2px solid ${GOLD.main}`,
-                              boxShadow: `inset 4px 0 0 ${GOLD.bg}`,
-                            }}
-                          >
-                            <ReferralsPanel
-                              ambassador={a}
-                              onToast={fire}
-                              onFreePro={(revoke) => setProFor({ row: a, revoke })}
-                            />
-                          </td>
-                        </tr>
-                      )}
-                    </Fragment>
-                  );
-                })}
-              </tbody>
-            </Table>
+      <div className="mb-4">
+        <Card>
+          <CardHeader>
+            <CardTitle>Ended ambassadors</CardTitle>
+          </CardHeader>
+          {endedRows.length === 0 ? (
+            <EmptyState title="No ended ambassadors" body="Everyone on record is still active." />
+          ) : (
+            <AmbassadorTable
+              rows={endedRows}
+              expanded={expanded}
+              toggle={toggle}
+              live={live}
+              olderAgreement={olderAgreement}
+              onViewProfile={setProfileOf}
+              onFreePro={(row, revoke) => setProFor({ row, revoke })}
+              onToast={fire}
+            />
           )}
         </Card>
       </div>
@@ -723,6 +628,152 @@ export default function AmbassadorsView({
 
 function shortDayMonth(d: Date): string {
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+}
+
+/** One ambassador table, shared by the Active and Ended cards: only the rows differ. */
+function AmbassadorTable({
+  rows,
+  expanded,
+  toggle,
+  live,
+  olderAgreement,
+  onViewProfile,
+  onFreePro,
+  onToast,
+}: {
+  rows: AmbassadorRow[];
+  expanded: Set<string>;
+  toggle: (id: string) => void;
+  live: Record<string, CodeLive>;
+  olderAgreement: (applicationId: string | null) => string | null;
+  onViewProfile: (id: string) => void;
+  onFreePro: (row: AmbassadorRow, revoke: boolean) => void;
+  onToast: (msg: string) => void;
+}) {
+  return (
+    <Table>
+      <thead>
+        <tr className="text-left">
+          <Th width="32px"> </Th>
+          <Th>Ambassador</Th>
+          <Th>Code</Th>
+          <Th align="right">Subscribers</Th>
+          <Th align="right">This month</Th>
+          <Th align="right">All time</Th>
+          <Th align="right">Owed</Th>
+          <Th>Agreement ends</Th>
+          <Th align="right">Status</Th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((a) => {
+          const open = expanded.has(a.id);
+          const state = ambassadorState(a);
+          return (
+            <Fragment key={a.id}>
+              <Tr clickable onClick={() => toggle(a.id)}>
+                <Td>
+                  <span style={{ color: C.muted }}>
+                    {open ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                  </span>
+                </Td>
+                <Td>
+                  <Person
+                    name={a.full_name}
+                    sub={a.source && a.source !== "other" ? `Ambassador · ${sourceLabel(a.source)}` : a.email}
+                    gold
+                  />
+                </Td>
+                <Td>
+                  {a.codes.length === 0 ? (
+                    <span className="text-xs" style={{ color: C.muted }}>
+                      No code
+                    </span>
+                  ) : (
+                    a.codes.map((code) => {
+                      const info = live[code.toUpperCase()];
+                      return (
+                        <div key={code} className="mb-0.5">
+                          <CodeChip code={code} />
+                          {info && (
+                            <div className="text-xs mt-1" style={{ color: C.muted }}>
+                              {info.offer}
+                              {!info.usable && " · not usable"}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })
+                  )}
+                </Td>
+                <Td align="right" mono>
+                  {nf.format(Number(a.active_subscribers))}
+                </Td>
+                <Td align="right" mono>
+                  {gbp(Number(a.this_month_pence))}
+                </Td>
+                <Td align="right" mono>
+                  {gbp(Number(a.all_time_pence))}
+                </Td>
+                <Td align="right" mono>
+                  {Number(a.owed_pence) > 0 ? (
+                    <Tag tone="warn">{gbp(Number(a.owed_pence))}</Tag>
+                  ) : (
+                    <span style={{ color: C.muted }}>{gbp(0)}</span>
+                  )}
+                </Td>
+                <Td>
+                  <span className="text-xs">
+                    {a.agreement_ends_at ? shortDate(a.agreement_ends_at) : "No agreement"}
+                  </span>
+                </Td>
+                <Td align="right">
+                  <div className="flex flex-col items-end gap-1">
+                    <Tag tone={state.tone} dot>
+                      {state.label}
+                    </Tag>
+                    {a.end_requested_at && <Tag tone="warn">Asked to end</Tag>}
+                    {olderAgreement(a.application_id) && (
+                      <Tag tone="plain">On agreement {olderAgreement(a.application_id)}</Tag>
+                    )}
+                    {/* The row toggles on click; this opens the profile instead. */}
+                    <span onClick={(e) => e.stopPropagation()}>
+                      <Btn size="sm" onClick={() => onViewProfile(a.id)}>
+                        View profile
+                      </Btn>
+                    </span>
+                  </div>
+                </Td>
+              </Tr>
+
+              {open && (
+                <tr>
+                  {/* Set off by a tinted gutter and a top border, not a
+                      fill behind the rows, so the row separators stay
+                      visible and the text stays on the card surface. */}
+                  <td
+                    colSpan={9}
+                    style={{
+                      backgroundColor: C.surface,
+                      padding: 0,
+                      borderTop: `2px solid ${GOLD.main}`,
+                      boxShadow: `inset 4px 0 0 ${GOLD.bg}`,
+                    }}
+                  >
+                    <ReferralsPanel
+                      ambassador={a}
+                      onToast={onToast}
+                      onFreePro={(revoke) => onFreePro(a, revoke)}
+                    />
+                  </td>
+                </tr>
+              )}
+            </Fragment>
+          );
+        })}
+      </tbody>
+    </Table>
+  );
 }
 
 function FreeProModal({
