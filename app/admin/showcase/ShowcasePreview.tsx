@@ -6,6 +6,7 @@ import PublicResource from "@/app/components/public/PublicResource";
 import type { SlideJSON } from "@/app/lib/presentations";
 import { showcaseToolSlug } from "@/app/lib/showcaseKind";
 import { Btn, C, Drawer, DrawerBody, DrawerFooter, DrawerHeader } from "../ui";
+import ReviewActions from "./ReviewActions";
 import type { ShowcaseRow } from "./ShowcaseView";
 
 /** admin_showcase_item()'s row: the whole resource, no trimming. */
@@ -95,44 +96,15 @@ export default function ShowcasePreview({
           <DrawerFooter>
             <Btn onClick={close}>Close</Btn>
             <div className="flex-1" />
-            {row.status !== "withdrawn" && (
-              <label className="text-xs flex items-center gap-2" style={{ color: C.muted }}>
-                Position
-                <input
-                  type="number"
-                  min={1}
-                  className="w-16 text-sm rounded-lg border px-2 py-1"
-                  style={{ borderColor: C.border }}
-                  value={position}
-                  onChange={(e) => onPositionChange(e.target.value)}
-                />
-              </label>
-            )}
-            {row.status === "pending" && (
-              <>
-                <Btn variant="primary" disabled={busy} onClick={() => onReview("approved")}>
-                  Approve
-                </Btn>
-                <Btn variant="ghost" disabled={busy} onClick={() => onReview("rejected")}>
-                  Turn down
-                </Btn>
-              </>
-            )}
-            {row.status === "approved" && (
-              <>
-                <Btn disabled={busy} onClick={() => onReview("approved")}>
-                  Save position
-                </Btn>
-                <Btn variant="danger" disabled={busy} onClick={() => onReview("rejected")}>
-                  Take down
-                </Btn>
-              </>
-            )}
-            {row.status === "rejected" && (
-              <Btn disabled={busy} onClick={() => onReview("pending")}>
-                Reconsider
-              </Btn>
-            )}
+            <ReviewActions
+              status={row.status}
+              position={position}
+              onPositionChange={onPositionChange}
+              busy={busy}
+              onReview={(next) => {
+                void onReview(next);
+              }}
+            />
           </DrawerFooter>
         </>
       )}

@@ -10,6 +10,7 @@ import { outputExcerpt } from "@/app/lib/sheets/markdown";
 import { showcaseKindLabel, type ShowcaseKind } from "@/app/lib/showcaseKind";
 import { fmtDateTime } from "../format";
 import { Btn, C, Card, EmptyState, FilterBar, Note, PageHead, Tag, useToast } from "../ui";
+import ReviewActions from "./ReviewActions";
 import ShowcasePreview from "./ShowcasePreview";
 
 export interface ShowcaseRow {
@@ -178,49 +179,20 @@ export default function ShowcaseView({
                 </div>
 
                 <div className="flex flex-col items-end gap-2">
-                  {status !== "withdrawn" && (
-                    <label className="text-xs flex items-center gap-2" style={{ color: C.muted }}>
-                      Position
-                      <input
-                        type="number"
-                        min={1}
-                        className="w-16 text-sm rounded-lg border px-2 py-1"
-                        style={{ borderColor: C.border }}
-                        value={positionFor(row)}
-                        onChange={(e) => setPositions((p) => ({ ...p, [row.id]: e.target.value }))}
-                      />
-                    </label>
-                  )}
-                  <div className="flex gap-2">
-                    <Btn variant="ghost" onClick={() => setPreviewing(row)}>
-                      Preview
-                    </Btn>
-                    {status === "pending" && (
-                      <>
-                        <Btn variant="primary" disabled={busy === row.id} onClick={() => review(row, "approved")}>
-                          Approve
-                        </Btn>
-                        <Btn variant="ghost" disabled={busy === row.id} onClick={() => review(row, "rejected")}>
-                          Turn down
-                        </Btn>
-                      </>
-                    )}
-                    {status === "approved" && (
-                      <>
-                        <Btn disabled={busy === row.id} onClick={() => review(row, "approved")}>
-                          Save position
-                        </Btn>
-                        <Btn variant="danger" disabled={busy === row.id} onClick={() => review(row, "rejected")}>
-                          Take down
-                        </Btn>
-                      </>
-                    )}
-                    {status === "rejected" && (
-                      <Btn disabled={busy === row.id} onClick={() => review(row, "pending")}>
-                        Reconsider
+                  <ReviewActions
+                    status={status}
+                    position={positionFor(row)}
+                    onPositionChange={(value) => setPositions((p) => ({ ...p, [row.id]: value }))}
+                    busy={busy === row.id}
+                    onReview={(next) => {
+                      void review(row, next);
+                    }}
+                    leading={
+                      <Btn variant="ghost" onClick={() => setPreviewing(row)}>
+                        Preview
                       </Btn>
-                    )}
-                  </div>
+                    }
+                  />
                 </div>
               </li>
             ))}
