@@ -12,6 +12,7 @@
  *   - a signed-in plain teacher is refused (admin_require_section)
  *   - signed out is refused
  *   - an unknown id returns zero rows
+ *   - a withdrawn entry (the teacher took back consent) returns zero rows
  *
  * RUN IT ON STAGING (it reads .env.local). It creates and deletes users.
  */
@@ -151,6 +152,37 @@ async function run() {
     .single();
   if (siErr) throw new Error(`Could not insert slides showcase item: ${siErr.message}`);
 
+  // A second worksheet run and showcase item, standing in for a teacher who
+  // offered a resource and then changed their mind. Withdrawn means consent
+  // was taken back; the admin drawer must not be able to read it either.
+  const { data: withdrawnRun, error: wrErr } = await admin
+    .from("tool_runs")
+    .insert({
+      user_id: PEOPLE.boss.id,
+      tool_slug: "worksheet-generator",
+      title: `Verify withdrawn item ${stamp}`,
+      input: { topic: "Decimals" },
+      output: `Withdrawn output ${stamp}`,
+    })
+    .select("id")
+    .single();
+  if (wrErr) throw new Error(`Could not insert withdrawn tool run: ${wrErr.message}`);
+
+  const { data: withdrawnItem, error: wiErr } = await admin
+    .from("showcase_items")
+    .insert({
+      user_id: PEOPLE.boss.id,
+      kind: "resource",
+      tool_run_id: withdrawnRun.id,
+      slug: `verify-withdrawn-${stamp}`,
+      title: `Verify withdrawn item ${stamp}`,
+      consent: false,
+      status: "withdrawn",
+    })
+    .select("id")
+    .single();
+  if (wiErr) throw new Error(`Could not insert withdrawn showcase item: ${wiErr.message}`);
+
   try {
     section("Admin reads a resource entry in full");
     {
@@ -188,9 +220,15 @@ async function run() {
       const { data, error } = await boss.rpc("admin_showcase_item", { p_id: "00000000-0000-0000-0000-000000000000" });
       check("an unknown id returns zero rows, no error", !error && (data ?? []).length === 0, error?.message);
     }
+
+    section("Withdrawn consent");
+    {
+      const { data, error } = await boss.rpc("admin_showcase_item", { p_id: withdrawnItem.id });
+      check("a withdrawn entry returns zero rows, no error, even to an admin", !error && (data ?? []).length === 0, error?.message ?? JSON.stringify(data));
+    }
   } finally {
-    await admin.from("showcase_items").delete().in("id", [resourceItem.id, slidesItem.id]);
-    await admin.from("tool_runs").delete().eq("id", run.id);
+    await admin.from("showcase_items").delete().in("id", [resourceItem.id, slidesItem.id, withdrawnItem.id]);
+    await admin.from("tool_runs").delete().in("id", [run.id, withdrawnRun.id]);
     await admin.from("presentations").delete().eq("id", presentation.id);
   }
 }
