@@ -48,6 +48,13 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     if (awaiting > 0) badges["/admin/flags"] = awaiting;
   }
 
+  if (access.can("see_content")) {
+    // Entries teachers offered that nobody has approved or turned down yet.
+    const { data: showcase } = await supabase.rpc("admin_list_showcase", { p_status: "pending" });
+    const waiting = Array.isArray(showcase) ? showcase.length : 0;
+    if (waiting > 0) badges["/admin/showcase"] = waiting;
+  }
+
   return (
     <div className="flex min-h-screen" style={{ backgroundColor: "#FAF9FC" }}>
       <AdminSidebar badges={badges} permissions={access.permissions} />
