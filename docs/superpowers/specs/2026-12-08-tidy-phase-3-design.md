@@ -102,9 +102,9 @@ down; viewing alone does not clear it. No migration.
   thin borders, very light or no fills. Exact fonts and values are the
   builder's call, guided by the frontend-design skill, from fonts the sheet
   already loads where possible.
-- `DEFAULT_SHEET_THEME` stays per family. Staff tools (today hard-coded to Classic, which still has emoji and shadows:
-  group: appraisal, policy, meeting, SIP, risk assessment and the rest of the
-  staff set) start on `clean-navy`. Pupil tools keep the year rule: Year 1 to
+- `DEFAULT_SHEET_THEME` stays per family. Staff tools (today hard-coded to Classic,
+  which still has emoji and shadows: appraisal, policy, meeting, SIP, risk
+  assessment and the rest of the staff set) start on `clean-navy`. Pupil tools keep the year rule: Year 1 to
   6, Reception and Nursery playful; older years professional (Classic).
   Implementation: a pure function picks the starting theme from tool and year,
   unit tested.
@@ -125,7 +125,7 @@ viewport at the frame's real width (about 1180 CSS px) and
 - Rebuild the Ask Jo section: an animated mock, drawn in HTML and CSS, of a
   sheet with a Jo panel. The teacher's message "Make question 3 easier"
   appears, Jo replies, question 3 on the page visibly changes to a simpler
-  version. Loops gently; respects `prefers-reduced-motion` (shows the after
+  version. Plays once when scrolled into view, then holds; respects `prefers-reduced-motion` (shows the after
   state, no motion). Copy rewritten to match (no "AI", no dashes). Visual
   direction from the frontend-design skill, in the v2 landing look.
 - Page order becomes: hero, problem stats, Inside Jooma, Ask Jo, Staffroom,
