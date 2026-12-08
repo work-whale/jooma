@@ -46,6 +46,35 @@ test.describe("the header follows the page down", () => {
   });
 });
 
+test.describe("the Ask Jo demo", () => {
+  test("the old Jooma Slides showcase is gone, the Ask Jo one is there", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "The deck is the lesson." })).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", { name: "Ask for a change. Jo makes it on the page." }),
+    ).toBeVisible(NAV);
+  });
+
+  test("question 3 changes once it has scrolled into view", async ({ page }) => {
+    await page.goto("/");
+    const heading = page.getByRole("heading", { name: "Ask for a change. Jo makes it on the page." });
+    await heading.scrollIntoViewIfNeeded();
+    await expect(heading).toBeVisible(NAV);
+    // The sequence runs about six seconds from scrolling in; give it room.
+    await expect(page.getByText("Find 1/4 of 20.")).toBeVisible({ timeout: 10_000 });
+  });
+
+  test("reduced motion shows the edited question straight away", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/");
+    const heading = page.getByRole("heading", { name: "Ask for a change. Jo makes it on the page." });
+    await heading.scrollIntoViewIfNeeded();
+    await expect(page.getByText("Find 1/4 of 20.")).toBeVisible(NAV);
+    await context.close();
+  });
+});
+
 test.describe("pricing", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/#pricing");

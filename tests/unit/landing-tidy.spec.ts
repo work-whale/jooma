@@ -102,11 +102,33 @@ test.describe("dead code stays deleted", () => {
     }
   });
 
-  test("the showcase visuals still find their CSS", () => {
-    const visuals = read("app/components/landing/v2/ShowcaseVisuals.tsx");
-    for (const m of visuals.matchAll(/from "(\.\/[^"]+\.module\.css)"/g)) {
-      expect(existsSync(join(ROOT, "app/components/landing/v2", m[1])), m[1]).toBe(true);
+  test("the Jooma Slides and Comprehension showcases are gone from the landing page", () => {
+    const page = read("app/page.tsx");
+    expect(page).not.toContain('eyebrow="Jooma Slides"');
+    expect(page).not.toContain('eyebrow="Comprehension"');
+    expect(page).toContain("AskJoDemo");
+  });
+
+  test("the old showcase visuals and their demo CSS are gone", () => {
+    for (const rel of [
+      "app/components/landing/v2/ShowcaseVisuals.tsx",
+      "app/components/landing/v2/DemoSlides.module.css",
+      "app/components/landing/v2/DemoComprehension.module.css",
+    ]) {
+      expect(existsSync(join(ROOT, rel)), `${rel} is back`).toBe(false);
     }
+  });
+
+  test("Ask Jo sits between Inside Jooma and the Staffroom", () => {
+    const page = read("app/page.tsx");
+    const insideJooma = page.indexOf("<InsideJooma");
+    const askJo = page.indexOf("<AskJoDemo");
+    const staffroom = page.indexOf("<Staffroom");
+    expect(insideJooma).toBeGreaterThan(-1);
+    expect(askJo).toBeGreaterThan(-1);
+    expect(staffroom).toBeGreaterThan(-1);
+    expect(insideJooma).toBeLessThan(askJo);
+    expect(askJo).toBeLessThan(staffroom);
   });
 
   test("the unused hero button and reassure copy keys are gone from the code", () => {
