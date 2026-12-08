@@ -97,12 +97,12 @@ down; viewing alone does not clear it. No migration.
 - Four new themes in `app/lib/sheets/themes.ts`, family `professional`:
   `clean-navy`, `clean-forest`, `clean-charcoal`, `clean-burgundy`.
 - Shared look: white paper, dark ink, one dark accent per colour, a sober
-  sans for body, `section: "underline"`, `number: "plain"` or `"square"`,
+  sans for body, a new thin `section: "rule"` style, `number: "plain"`,
   `emoji: false`, `shadow: false`, `lines: "solid"`, small radius (4 or less),
   thin borders, very light or no fills. Exact fonts and values are the
   builder's call, guided by the frontend-design skill, from fonts the sheet
   already loads where possible.
-- `DEFAULT_SHEET_THEME` stays per family. Staff tools (those with no year
+- `DEFAULT_SHEET_THEME` stays per family. Staff tools (today hard-coded to Classic, which still has emoji and shadows:
   group: appraisal, policy, meeting, SIP, risk assessment and the rest of the
   staff set) start on `clean-navy`. Pupil tools keep the year rule: Year 1 to
   6, Reception and Nursery playful; older years professional (Classic).
