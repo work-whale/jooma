@@ -81,7 +81,6 @@ export default function AskJoDemo() {
     <div ref={ref} className={styles.wrap}>
       <div className={styles.sheet}>
         <h3 className={styles.sheetTitle}>Fractions of amounts, Year 4</h3>
-        <span className={styles.sheetRule} aria-hidden="true" />
         <ol className={styles.questions}>
           <li className={styles.q}>
             <span className={styles.qNum} aria-hidden="true">

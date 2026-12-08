@@ -114,6 +114,9 @@ test.describe("dead code stays deleted", () => {
       "app/components/landing/v2/ShowcaseVisuals.tsx",
       "app/components/landing/v2/DemoSlides.module.css",
       "app/components/landing/v2/DemoComprehension.module.css",
+      // Orphaned once DemoWorksheet.tsx went: nothing imported the CSS module
+      // on its own.
+      "app/components/landing/v2/DemoWorksheet.module.css",
     ]) {
       expect(existsSync(join(ROOT, rel)), `${rel} is back`).toBe(false);
     }
@@ -168,10 +171,15 @@ test.describe("the dashboard picture", () => {
     const image = read("app/components/landing/v2/InsideJooma.tsx");
     expect(image).toContain("quality={90}");
     expect(image).toContain("/landing/inside-jooma.png");
-    // Aspect ratio stays 16:10.
+    // The real asset is 2360x1476 (shot at its real width, 88af2cb); the
+    // dimensions below are that image halved, nominally 16:10. 2360/1476 is
+    // not an exact 1.6, so the ratio check uses a tolerance rather than
+    // demanding five-decimal precision against a nominal number.
     const w = Number(image.match(/width=\{(\d+)\}/)![1]);
     const h = Number(image.match(/height=\{(\d+)\}/)![1]);
-    expect(w / h).toBeCloseTo(1.6, 5);
+    expect(w).toBe(1180);
+    expect(h).toBe(738);
+    expect(w / h).toBeCloseTo(1.6, 2);
   });
 
   test("every quality used by an Image in the app is on the allowlist", () => {
