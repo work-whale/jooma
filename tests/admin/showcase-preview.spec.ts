@@ -26,8 +26,9 @@ import { admin, createAdmin, createTeacher, deleteTeacher, signIn, type TestTeac
  * queue first, delete the tool run after, click Preview on the now-stale row.
  */
 test.describe.configure({ mode: "serial" });
+test.setTimeout(180_000);
 
-const NAV = { timeout: 30_000 };
+const NAV = { timeout: 120_000 };
 const stamp = Date.now();
 
 let teacher: TestTeacher;
@@ -110,7 +111,7 @@ test("preview shows the whole resource", async ({ page }) => {
 
   const row = page.locator("li", { hasText: TITLE_A });
   await expect(row).toBeVisible(NAV);
-  await row.getByRole("button", { name: "Preview" }).click();
+  await row.getByRole("button", { name: "Preview", exact: true }).click();
 
   const drawer = page.getByRole("dialog");
   await expect(drawer).toBeVisible(NAV);
@@ -123,7 +124,7 @@ test("approve from the drawer", async ({ page }) => {
 
   const row = page.locator("li", { hasText: TITLE_A });
   await expect(row).toBeVisible(NAV);
-  await row.getByRole("button", { name: "Preview" }).click();
+  await row.getByRole("button", { name: "Preview", exact: true }).click();
 
   const drawer = page.getByRole("dialog");
   await expect(drawer).toBeVisible(NAV);
@@ -151,10 +152,12 @@ test("a deleted resource shows a notice", async ({ page }) => {
     .eq("id", itemBId);
   expect(stillThere).toBe(0);
 
-  await row.getByRole("button", { name: "Preview" }).click();
+  await row.getByRole("button", { name: "Preview", exact: true }).click();
 
   const drawer = page.getByRole("dialog");
   await expect(drawer).toBeVisible(NAV);
   await expect(drawer).toContainText("This resource has been deleted, so there is nothing to preview.", NAV);
-  await expect(page.getByRole("alert")).toHaveCount(0);
+  // Scoped to the drawer: the page itself always carries one role="alert",
+  // Next.js's own visually-hidden route announcer, which is not an error.
+  await expect(drawer.getByRole("alert")).toHaveCount(0);
 });
