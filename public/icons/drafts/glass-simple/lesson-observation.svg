@@ -1,0 +1,22 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gd-s-lesson-observation" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5526E"/>
+      <stop offset="1" stop-color="#892B47"/>
+    </linearGradient>
+    <linearGradient id="gs-s-lesson-observation" x1="24" y1="0" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cd-s-lesson-observation"><rect width="48" height="48" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#cd-s-lesson-observation)">
+    <rect width="48" height="48" rx="14" fill="url(#gd-s-lesson-observation)"/>
+    <rect width="48" height="26" fill="url(#gs-s-lesson-observation)"/>
+    <path d="M24 14c8 0 14 6.2 16 10-2 3.8-8 10-16 10S10 27.8 8 24c2-3.8 8-10 16-10z" fill="#FFFFFF"/>
+    <circle cx="24" cy="24" r="6.5" fill="#6F2641"/>
+    <circle cx="24" cy="24" r="2.8" fill="#FFFFFF"/>
+    <rect x="16" y="38" width="16" height="2.6" rx="1.3" fill="#FFFFFF" fill-opacity="0.6"/>
+    <rect x="0.5" y="0.5" width="47" height="47" rx="13.5" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  </g>
+</svg>

@@ -1,5 +1,14 @@
 import { test, expect } from "@playwright/test";
-import { matchesTeacherFilter, trialState, type FilterableTeacher } from "@/app/lib/admin/trial-state";
+import {
+  displayPlan,
+  liveTrialStats,
+  matchesTeacherFilter,
+  trialBadge,
+  trialStartedAt,
+  trialState,
+  type FilterableTeacher,
+  type TrialFields,
+} from "@/app/lib/admin/trial-state";
 
 /*
  * The admin Teachers page "Trial live" / "Trial ended" filters.
@@ -158,5 +167,184 @@ test.describe("matchesTeacherFilter", () => {
     expect(matchesTeacherFilter(sch, { ...none, school: "none" }, NOW)).toBe(false);
     expect(matchesTeacherFilter(free, { ...none, school: "none" }, NOW)).toBe(true);
     expect(matchesTeacherFilter(free, { ...none, school: "s1" }, NOW)).toBe(false);
+  });
+});
+
+test.describe("displayPlan", () => {
+  test("pro_trial reads as free, live or ended", () => {
+    expect(displayPlan({ plan: "pro_trial" })).toBe("free");
+  });
+  test("every other plan passes through unchanged", () => {
+    expect(displayPlan({ plan: "pro" })).toBe("pro");
+    expect(displayPlan({ plan: "standard" })).toBe("standard");
+  });
+  test("a null plan reads as free, same as everywhere else", () => {
+    expect(displayPlan({ plan: null })).toBe("free");
+  });
+});
+
+test.describe("trialBadge", () => {
+  test("4 days left", () => {
+    expect(
+      trialBadge({ plan: "pro_trial", subscription_status: null, trial_ends_at: at(4 * DAY) }, NOW),
+    ).toEqual({ state: "live", label: "Trialing, 4 days left" });
+  });
+
+  test("23h left reads as ending today, not 1 day left", () => {
+    expect(
+      trialBadge({ plan: "pro_trial", subscription_status: null, trial_ends_at: at(23 * 60 * 60 * 1000) }, NOW),
+    ).toEqual({ state: "live", label: "Trialing, ends today" });
+  });
+
+  test("exactly 24h left is '1 day left', not 'ends today'", () => {
+    expect(
+      trialBadge({ plan: "pro_trial", subscription_status: null, trial_ends_at: at(DAY) }, NOW),
+    ).toEqual({ state: "live", label: "Trialing, 1 day left" });
+  });
+
+  test("1 millisecond before the end still reads as ending today", () => {
+    expect(
+      trialBadge({ plan: "pro_trial", subscription_status: null, trial_ends_at: at(1) }, NOW),
+    ).toEqual({ state: "live", label: "Trialing, ends today" });
+  });
+
+  test("exactly at the end instant is Trial ended, not live", () => {
+    expect(
+      trialBadge({ plan: "pro_trial", subscription_status: null, trial_ends_at: at(0) }, NOW),
+    ).toEqual({ state: "ended", label: "Trial ended" });
+  });
+
+  test("ended pro_trial, and a lapsed trial already flipped to free, both read Trial ended", () => {
+    expect(
+      trialBadge({ plan: "pro_trial", subscription_status: null, trial_ends_at: at(-DAY) }, NOW),
+    ).toEqual({ state: "ended", label: "Trial ended" });
+    expect(
+      trialBadge({ plan: "free", subscription_status: null, trial_ends_at: at(-3 * DAY) }, NOW),
+    ).toEqual({ state: "ended", label: "Trial ended" });
+  });
+
+  test("legacy trialing with a future end gets a days-left label too", () => {
+    expect(
+      trialBadge({ plan: "pro", subscription_status: "trialing", trial_ends_at: at(2 * DAY) }, NOW),
+    ).toEqual({ state: "live", label: "Trialing, 2 days left" });
+  });
+
+  test("legacy trialing with no known end just reads Trialing", () => {
+    expect(
+      trialBadge({ plan: "standard", subscription_status: "trialing", trial_ends_at: null }, NOW),
+    ).toEqual({ state: "live", label: "Trialing" });
+  });
+
+  test("a pro_trial with no end date is ended (matches my_resources()), never live", () => {
+    expect(
+      trialBadge({ plan: "pro_trial", subscription_status: null, trial_ends_at: null }, NOW),
+    ).toEqual({ state: "ended", label: "Trial ended" });
+  });
+
+  test("no badge for a paying, free, canceled or converted account", () => {
+    expect(trialBadge({ plan: "pro", subscription_status: "active", trial_ends_at: null }, NOW)).toBeNull();
+    expect(trialBadge({ plan: "free", subscription_status: null, trial_ends_at: null }, NOW)).toBeNull();
+    expect(trialBadge({ plan: "pro", subscription_status: "canceled", trial_ends_at: at(DAY) }, NOW)).toBeNull();
+    // Converted from trial to paid: plan pro, status active, the old trial
+    // date is still sitting on the row. Must not resurrect a badge.
+    expect(trialBadge({ plan: "pro", subscription_status: "active", trial_ends_at: at(DAY) }, NOW)).toBeNull();
+  });
+});
+
+const trialRow = (over: Partial<TrialFields>): TrialFields => ({
+  plan: "pro_trial",
+  subscription_status: null,
+  trial_ends_at: at(2 * DAY),
+  ...over,
+});
+
+test.describe("trialStartedAt", () => {
+  test("profiles.free_trial_started_at wins outright", () => {
+    expect(
+      trialStartedAt({
+        row: trialRow({}),
+        profileStartedAt: "2026-11-24T10:00:00.000Z",
+        earliestEventAt: "2026-11-20T10:00:00.000Z",
+      }),
+    ).toEqual({ at: "2026-11-24T10:00:00.000Z", estimated: false });
+  });
+
+  test("falls back to the earliest trial_started event when the profile column is empty", () => {
+    expect(
+      trialStartedAt({
+        row: trialRow({}),
+        profileStartedAt: null,
+        earliestEventAt: "2026-11-20T10:00:00.000Z",
+      }),
+    ).toEqual({ at: "2026-11-20T10:00:00.000Z", estimated: false });
+  });
+
+  test("falls back to trial_ends_at minus 10 days, marked estimated, for a pro_trial shape", () => {
+    const row = trialRow({ trial_ends_at: at(4 * DAY) });
+    const result = trialStartedAt({ row, profileStartedAt: null, earliestEventAt: null });
+    expect(result?.estimated).toBe(true);
+    expect(result?.at).toBe(new Date(new Date(at(4 * DAY)).getTime() - 10 * DAY).toISOString());
+  });
+
+  test("the estimate also applies to a lapsed trial already flipped to free", () => {
+    const row = trialRow({ plan: "free", subscription_status: null, trial_ends_at: at(-3 * DAY) });
+    const result = trialStartedAt({ row, profileStartedAt: null, earliestEventAt: null });
+    expect(result?.estimated).toBe(true);
+    expect(result?.at).toBe(new Date(new Date(at(-3 * DAY)).getTime() - 10 * DAY).toISOString());
+  });
+
+  test("a legacy Stripe trial with nothing recorded is null, not guessed from current_period_end", () => {
+    const row = trialRow({ plan: "pro", subscription_status: "trialing", trial_ends_at: at(2 * DAY) });
+    expect(trialStartedAt({ row, profileStartedAt: null, earliestEventAt: null })).toBeNull();
+  });
+
+  test("a pro_trial with no end date and nothing recorded is null (nothing to subtract from)", () => {
+    const row = trialRow({ trial_ends_at: null });
+    expect(trialStartedAt({ row, profileStartedAt: null, earliestEventAt: null })).toBeNull();
+  });
+
+  test("an account with no trial shape and nothing recorded is null", () => {
+    const row = trialRow({ plan: "pro", subscription_status: "active", trial_ends_at: null });
+    expect(trialStartedAt({ row, profileStartedAt: null, earliestEventAt: null })).toBeNull();
+  });
+});
+
+test.describe("liveTrialStats", () => {
+  const H = 60 * 60 * 1000;
+
+  test("counts only live trials, both shapes", () => {
+    const rows: TrialFields[] = [
+      trialRow({ trial_ends_at: at(5 * DAY) }), // live pro_trial
+      trialRow({ plan: "pro", subscription_status: "trialing", trial_ends_at: at(5 * DAY) }), // live legacy
+      trialRow({ trial_ends_at: at(-DAY) }), // ended pro_trial
+      trialRow({ plan: "pro", subscription_status: "active", trial_ends_at: null }), // not a trial
+    ];
+    expect(liveTrialStats(rows, NOW)).toEqual({ live: 2, endingSoon: 0 });
+  });
+
+  test("endingSoon is inclusive of exactly 48 hours left", () => {
+    const rows: TrialFields[] = [trialRow({ trial_ends_at: at(48 * H) })];
+    expect(liveTrialStats(rows, NOW)).toEqual({ live: 1, endingSoon: 1 });
+  });
+
+  test("48 hours and 1 millisecond left is not ending soon", () => {
+    const rows: TrialFields[] = [trialRow({ trial_ends_at: at(48 * H + 1) })];
+    expect(liveTrialStats(rows, NOW)).toEqual({ live: 1, endingSoon: 0 });
+  });
+
+  test("ended trials are never counted, even toward endingSoon", () => {
+    const rows: TrialFields[] = [trialRow({ trial_ends_at: at(-1) })];
+    expect(liveTrialStats(rows, NOW)).toEqual({ live: 0, endingSoon: 0 });
+  });
+
+  test("legacy trialing with no known end counts as live but never endingSoon", () => {
+    const rows: TrialFields[] = [
+      trialRow({ plan: "standard", subscription_status: "trialing", trial_ends_at: null }),
+    ];
+    expect(liveTrialStats(rows, NOW)).toEqual({ live: 1, endingSoon: 0 });
+  });
+
+  test("an empty list is zero, zero", () => {
+    expect(liveTrialStats([], NOW)).toEqual({ live: 0, endingSoon: 0 });
   });
 });

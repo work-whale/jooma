@@ -9,7 +9,8 @@ import { admin, createAdmin, createTeacher, deleteTeacher, signIn, type TestTeac
  * Today's 10 day trial is plan pro_trial with a null subscription_status, which
  * the old "trialing" option never matched. An expired one still reads pro_trial
  * until the teacher next opens the app, so it must show under "Trial ended" and
- * never under "Trial live". The badge says "Pro trial", not "pro_trial".
+ * never under "Trial live". The Plan column says Free; the trial is the Status
+ * badge, never the raw "pro_trial".
  *
  * Each check searches for one teacher's email, so other rows never interfere.
  */
@@ -69,13 +70,19 @@ test("Trial live and Trial ended split today's 10 day trials correctly", async (
   await expect(await find(free!)).toHaveCount(0);
 
   // The plan filter has a Pro trial option (live and ended both hold it, so
-  // they are not lost from every plan filter), and the badge reads as words.
+  // they are not lost from every plan filter).
   await status.selectOption("");
   await plan.selectOption("pro_trial");
   await expect(await find(live!)).toBeVisible();
   await expect(await find(ended!)).toBeVisible();
   await expect(await find(free!)).toHaveCount(0);
+  // Plan column says what they pay (Free); the trial shows as the status
+  // badge, never as the raw value.
   await search.fill(live!.email);
-  await expect(rowFor(live!).getByText("Pro trial", { exact: true })).toBeVisible();
+  await expect(rowFor(live!).getByText(/^free$/i)).toBeVisible();
+  await expect(rowFor(live!).getByText(/^Trialing/)).toBeVisible();
+  await expect(rowFor(live!).getByText("Pro trial", { exact: true })).toHaveCount(0);
   await expect(page.getByText("pro_trial", { exact: true })).toHaveCount(0);
+  await search.fill(ended!.email);
+  await expect(rowFor(ended!).getByText("Trial ended", { exact: true })).toBeVisible();
 });

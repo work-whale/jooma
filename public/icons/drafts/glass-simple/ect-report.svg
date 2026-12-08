@@ -1,0 +1,24 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gd-s-ect-report" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E4345A"/>
+      <stop offset="1" stop-color="#7F1A3C"/>
+    </linearGradient>
+    <linearGradient id="gs-s-ect-report" x1="24" y1="0" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cd-s-ect-report"><rect width="48" height="48" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#cd-s-ect-report)">
+    <rect width="48" height="48" rx="14" fill="url(#gd-s-ect-report)"/>
+    <rect width="48" height="26" fill="url(#gs-s-ect-report)"/>
+    <rect x="12" y="12" width="22" height="27" rx="3" fill="#FFFFFF"/>
+    <rect x="16" y="17" width="14" height="2.5" rx="1.25" fill="#D1BAC4"/>
+    <rect x="16" y="22" width="14" height="2.5" rx="1.25" fill="#D1BAC4"/>
+    <path d="M16 32c2.5-3.5 4 2 6.5-1.5s4 1 6.5-3" stroke="#671939" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <circle cx="34" cy="33" r="7" fill="#671939"/>
+    <path d="M34 29.3l1.1 2.3 2.5.4-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.4z" fill="#FFFFFF"/>
+    <rect x="0.5" y="0.5" width="47" height="47" rx="13.5" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  </g>
+</svg>

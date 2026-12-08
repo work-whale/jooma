@@ -1,0 +1,24 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gd-s-sensory" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#74AC25"/>
+      <stop offset="1" stop-color="#415D1F"/>
+    </linearGradient>
+    <linearGradient id="gs-s-sensory" x1="24" y1="0" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cd-s-sensory"><rect width="48" height="48" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#cd-s-sensory)">
+    <rect width="48" height="48" rx="14" fill="url(#gd-s-sensory)"/>
+    <rect width="48" height="26" fill="url(#gs-s-sensory)"/>
+    <path d="M24 12c5.5 0 10 4.3 10 9.6 0 3.6-1.9 5.6-3.4 7.4-1.1 1.3-1.6 2.3-1.6 3.5v.5H19v-.5c0-1.2-.5-2.2-1.6-3.5-1.5-1.8-3.4-3.8-3.4-7.4C14 16.3 18.5 12 24 12z" fill="#FFFFFF"/>
+    <rect x="19" y="34" width="10" height="2.6" rx="1.3" fill="#FFFFFF"/>
+    <rect x="20.5" y="38" width="7" height="2.4" rx="1.2" fill="#FFFFFF"/>
+    <circle cx="21" cy="21" r="2.4" fill="#384C23"/>
+    <circle cx="27" cy="21" r="2.4" fill="#384C23"/>
+    <circle cx="24" cy="26" r="2.4" fill="#384C23"/>
+    <rect x="0.5" y="0.5" width="47" height="47" rx="13.5" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  </g>
+</svg>

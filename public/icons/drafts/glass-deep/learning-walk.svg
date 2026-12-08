@@ -1,0 +1,26 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gd-learning-walk" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A92A4D"/>
+      <stop offset="1" stop-color="#5E1535"/>
+    </linearGradient>
+    <linearGradient id="gs-learning-walk" x1="24" y1="0" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cd-learning-walk"><rect width="48" height="48" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#cd-learning-walk)">
+    <rect width="48" height="48" rx="14" fill="url(#gd-learning-walk)"/>
+    <rect width="48" height="26" fill="url(#gs-learning-walk)"/>
+    <ellipse cx="18" cy="17.5" rx="5.5" ry="6.5" fill="#FFFFFF"/>
+    <circle cx="14" cy="24.5" r="2.3" fill="#FFFFFF"/>
+    <circle cx="19" cy="26" r="2.3" fill="#FFFFFF"/>
+    <circle cx="23.5" cy="24.5" r="2.3" fill="#FFFFFF"/>
+    <ellipse cx="30" cy="30.5" rx="5.5" ry="6.5" fill="#FFDC21"/>
+    <circle cx="26" cy="37.5" r="2.3" fill="#FFDC21"/>
+    <circle cx="31" cy="39" r="2.3" fill="#FFDC21"/>
+    <circle cx="35.5" cy="37.5" r="2.3" fill="#FFDC21"/>
+    <rect x="0.5" y="0.5" width="47" height="47" rx="13.5" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  </g>
+</svg>

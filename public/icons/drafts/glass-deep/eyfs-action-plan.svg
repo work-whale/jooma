@@ -1,0 +1,26 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gd-eyfs-action-plan" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1EA178"/>
+      <stop offset="1" stop-color="#11574D"/>
+    </linearGradient>
+    <linearGradient id="gs-eyfs-action-plan" x1="24" y1="0" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cd-eyfs-action-plan"><rect width="48" height="48" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#cd-eyfs-action-plan)">
+    <rect width="48" height="48" rx="14" fill="url(#gd-eyfs-action-plan)"/>
+    <rect width="48" height="26" fill="url(#gs-eyfs-action-plan)"/>
+    <rect x="13" y="14" width="22" height="25" rx="3" fill="#FFFFFF"/>
+    <rect x="19" y="10" width="10" height="7" rx="2" fill="#1D1730"/>
+    <path d="M17 23l2 2 3.5-3.8" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="24" y="22" width="8" height="2.5" rx="1.25" fill="#A7E3CE"/>
+    <path d="M17 30l2 2 3.5-3.8" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="24" y="29" width="8" height="2.5" rx="1.25" fill="#A7E3CE"/>
+    <circle cx="19" cy="35.5" r="2.2" fill="#FFDC21"/>
+    <rect x="24" y="34.5" width="8" height="2.5" rx="1.25" fill="#A7E3CE"/>
+    <rect x="0.5" y="0.5" width="47" height="47" rx="13.5" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  </g>
+</svg>

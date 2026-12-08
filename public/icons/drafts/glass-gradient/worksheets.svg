@@ -1,0 +1,28 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g-worksheets" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A989F7"/>
+      <stop offset="1" stop-color="#5E1FC9"/>
+    </linearGradient>
+    <clipPath id="clip-worksheets"><rect width="48" height="48" rx="16"/></clipPath>
+    <mask id="m-worksheets">
+      <rect width="48" height="48" fill="#000"/>
+      <rect x="13" y="10" width="18" height="26" rx="2.5" fill="#FFF"/>
+      <rect x="17" y="16" width="5" height="5" rx="1.25" fill="#000"/>
+      <rect x="24" y="17.5" width="6" height="2" rx="1" fill="#000"/>
+      <rect x="17" y="25" width="5" height="5" rx="1.25" fill="#000"/>
+      <rect x="24" y="26.5" width="6" height="2" rx="1" fill="#000"/>
+      <rect x="17" y="32" width="12" height="2" rx="1" fill="#000"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#clip-worksheets)">
+    <rect width="48" height="48" rx="16" fill="url(#g-worksheets)"/>
+    <path d="M0 0h48v10a40 40 0 0 1-48 6z" fill="#FFFFFF" opacity="0.16"/>
+    <rect x="1" y="1" width="46" height="46" rx="15" stroke="#FFFFFF" stroke-opacity="0.22"/>
+    <rect width="48" height="48" fill="#FFFFFF" mask="url(#m-worksheets)"/>
+    <g transform="rotate(45 34 15)">
+      <rect x="31.5" y="5" width="5" height="15" rx="1.25" fill="#FFFFFF"/>
+      <path d="M31.5 20l2.5 3.5 2.5-3.5z" fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>

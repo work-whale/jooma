@@ -36,20 +36,38 @@ const WINDOW_MS = PAID_WINDOW_DAYS * DAY_MS;
 const t = (iso: string) => new Date(iso).getTime();
 const prop = (e: AppEventRow, k: string) => (e.props ?? {})[k];
 
-/** Every payment time, per teacher. */
-function paymentsByUser(events: readonly AppEventRow[]): Map<string, number[]> {
+/** Every moment a named event happened for a user_id row, per teacher. Events
+ *  with a null user_id are ignored: nobody to credit them to. */
+function momentsByUser(events: readonly AppEventRow[], name: string): Map<string, number[]> {
   const m = new Map<string, number[]>();
   for (const e of events) {
-    if (e.name !== "subscribed" || !e.user_id) continue;
+    if (e.name !== name || !e.user_id) continue;
     m.set(e.user_id, [...(m.get(e.user_id) ?? []), t(e.created_at)]);
   }
   return m;
 }
 
+/** Every payment time, per teacher. */
+function paymentsByUser(events: readonly AppEventRow[]): Map<string, number[]> {
+  return momentsByUser(events, "subscribed");
+}
+
+/** Every trial_started time, per teacher. */
+function trialStartsByUser(events: readonly AppEventRow[]): Map<string, number[]> {
+  return momentsByUser(events, "trial_started");
+}
+
+/** Any of `later` happened within the window AFTER any of `moments` (the
+ *  window is inclusive of its end, exclusive of anything past it). Used both
+ *  for "paid" and "trial started", after a click or a send. */
+function withinWindowAfter(later: number[] | undefined, moments: number[]): boolean {
+  if (!later) return false;
+  return later.some((p) => moments.some((m) => p >= m && p - m <= WINDOW_MS));
+}
+
 /** Paid within the window after any of these moments. */
 function paidAfter(payments: number[] | undefined, moments: number[]): boolean {
-  if (!payments) return false;
-  return payments.some((p) => moments.some((m) => p >= m && p - m <= WINDOW_MS));
+  return withinWindowAfter(payments, moments);
 }
 
 /* ── Prompts ────────────────────────────────────────────────────────────── */
@@ -65,12 +83,15 @@ export interface PromptResult {
   checkouts: number;
   /** Teachers who paid within 7 days of clicking it. */
   paid: number;
+  /** Teachers who started a trial within 7 days of clicking it. */
+  trialStarted: number;
 }
 
 export function promptResults(events: readonly AppEventRow[]): PromptResult[] {
   const payments = paymentsByUser(events);
+  const trialStarts = trialStartsByUser(events);
   const rows = new Map<string, PromptResult>(
-    PROMPT_ORDER.map((id) => [id, { id, shown: 0, clicked: 0, dismissed: 0, checkouts: 0, paid: 0 }]),
+    PROMPT_ORDER.map((id) => [id, { id, shown: 0, clicked: 0, dismissed: 0, checkouts: 0, paid: 0, trialStarted: 0 }]),
   );
   const clicks = new Map<string, Map<string, number[]>>();
   for (const e of events) {
@@ -96,7 +117,10 @@ export function promptResults(events: readonly AppEventRow[]): PromptResult[] {
   }
   for (const [id, byUser] of clicks) {
     const r = rows.get(id)!;
-    for (const [user, moments] of byUser) if (paidAfter(payments.get(user), moments)) r.paid += 1;
+    for (const [user, moments] of byUser) {
+      if (paidAfter(payments.get(user), moments)) r.paid += 1;
+      if (withinWindowAfter(trialStarts.get(user), moments)) r.trialStarted += 1;
+    }
   }
   return [...rows.values()];
 }
@@ -110,14 +134,17 @@ export interface EmailResult {
   notSent: number;
   /** Teachers who paid within 7 days of being sent it. */
   paid: number;
+  /** Teachers who started a trial within 7 days of being sent it. */
+  trialStarted: number;
 }
 
 export function emailResults(sent: readonly SentRow[], events: readonly AppEventRow[]): EmailResult[] {
   const payments = paymentsByUser(events);
+  const trialStarts = trialStartsByUser(events);
   const rows = new Map<string, EmailResult & { sends: Map<string, number[]> }>();
   for (const s of sent) {
     const id = s.key.split(":")[0];
-    const r = rows.get(id) ?? { id, sent: 0, notSent: 0, paid: 0, sends: new Map<string, number[]>() };
+    const r = rows.get(id) ?? { id, sent: 0, notSent: 0, paid: 0, trialStarted: 0, sends: new Map<string, number[]>() };
     if (s.status === "sent") {
       r.sent += 1;
       r.sends.set(s.user_id, [...(r.sends.get(s.user_id) ?? []), t(s.sent_at)]);
@@ -129,8 +156,12 @@ export function emailResults(sent: readonly SentRow[], events: readonly AppEvent
   const out: EmailResult[] = [];
   for (const r of rows.values()) {
     let paid = 0;
-    for (const [user, moments] of r.sends) if (paidAfter(payments.get(user), moments)) paid += 1;
-    out.push({ id: r.id, sent: r.sent, notSent: r.notSent, paid });
+    let trialStarted = 0;
+    for (const [user, moments] of r.sends) {
+      if (paidAfter(payments.get(user), moments)) paid += 1;
+      if (withinWindowAfter(trialStarts.get(user), moments)) trialStarted += 1;
+    }
+    out.push({ id: r.id, sent: r.sent, notSent: r.notSent, paid, trialStarted });
   }
   const order = (id: string) => [Number(id.replace(/\D/g, "")), id] as const;
   return out.sort((a, b) => order(a.id)[0] - order(b.id)[0] || a.id.localeCompare(b.id));

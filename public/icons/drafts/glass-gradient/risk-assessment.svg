@@ -1,0 +1,25 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g-risk-assessment" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E08A3C"/>
+      <stop offset="1" stop-color="#8A3F06"/>
+    </linearGradient>
+    <clipPath id="clip-risk-assessment"><rect width="48" height="48" rx="16"/></clipPath>
+    <mask id="m-risk-assessment">
+      <rect width="48" height="48" fill="#000"/>
+      <rect x="11" y="13" width="20" height="25" rx="2.5" fill="#FFF"/>
+      <rect x="18" y="9" width="6" height="5" rx="1.25" fill="#FFF"/>
+      <rect x="15" y="19" width="10" height="2" rx="1" fill="#000"/>
+      <rect x="15" y="24" width="7" height="2" rx="1" fill="#000"/>
+      <path d="M30 23l9.5 16.5h-19z" fill="#FFF"/>
+      <rect x="29.3" y="27.5" width="2" height="6" rx="1" fill="#000"/>
+      <circle cx="30.3" cy="36" r="1.1" fill="#000"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#clip-risk-assessment)">
+    <rect width="48" height="48" rx="16" fill="url(#g-risk-assessment)"/>
+    <path d="M0 0h48v10a40 40 0 0 1-48 6z" fill="#FFFFFF" opacity="0.16"/>
+    <rect x="1" y="1" width="46" height="46" rx="15" stroke="#FFFFFF" stroke-opacity="0.22"/>
+    <rect width="48" height="48" fill="#FFFFFF" mask="url(#m-risk-assessment)"/>
+  </g>
+</svg>

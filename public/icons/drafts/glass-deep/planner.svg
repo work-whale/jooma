@@ -1,0 +1,29 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gd-planner" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B73ED"/>
+      <stop offset="1" stop-color="#213D8E"/>
+    </linearGradient>
+    <linearGradient id="gs-planner" x1="24" y1="0" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cd-planner"><rect width="48" height="48" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#cd-planner)">
+    <rect width="48" height="48" rx="14" fill="url(#gd-planner)"/>
+    <rect width="48" height="26" fill="url(#gs-planner)"/>
+    <rect x="11" y="14" width="26" height="23" rx="3" fill="#FFFFFF"/>
+    <path d="M11 17a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v3H11z" fill="#1D1730"/>
+    <rect x="16" y="11" width="3" height="6" rx="1.5" fill="#1D1730"/>
+    <rect x="29" y="11" width="3" height="6" rx="1.5" fill="#1D1730"/>
+    <rect x="15" y="24" width="6" height="5" rx="1.5" fill="#FFDC21"/>
+    <rect x="24" y="24" width="4" height="2" rx="1" fill="#C9D6EC"/>
+    <rect x="30" y="24" width="4" height="2" rx="1" fill="#C9D6EC"/>
+    <rect x="24" y="28" width="4" height="2" rx="1" fill="#C9D6EC"/>
+    <rect x="30" y="28" width="4" height="2" rx="1" fill="#C9D6EC"/>
+    <rect x="15" y="32" width="4" height="2" rx="1" fill="#C9D6EC"/>
+    <rect x="21" y="32" width="4" height="2" rx="1" fill="#C9D6EC"/>
+    <rect x="0.5" y="0.5" width="47" height="47" rx="13.5" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  </g>
+</svg>
