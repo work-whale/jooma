@@ -902,6 +902,7 @@ export default function SheetDocument({ doc: stored, edit = false, onChange, str
       style={{ ...vars, position: "relative" }}
       data-section={theme.look.section}
       data-number={theme.look.number}
+      data-titlebar={theme.look.titleBar ? "true" : undefined}
       data-mode={editing ? "edit" : "read"}
       data-paranum={doc.design.lineNumbers ? "on" : "off"}
       data-contrast={highContrast ? "high" : undefined}
