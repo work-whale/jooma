@@ -51,3 +51,7 @@ Two E2E tests already fail on `staging` and are unrelated:
 - An ambassador on their free Pro year who subscribes **yearly** this week gets 50% off the first paid year after it.
 - A monthly subscriber switching to a **cheaper** yearly plan waits for renewal (after the offer), so that path shows normal prices.
 - On screens shorter than 800px the sidebar nudge hides, so it cannot squeeze the plan block.
+
+## Closed
+
+Offer code removed on 2026-12-09 (tidy phase 3, Task 8). The Stripe coupon `CYBERMONDAY-2026` and the code `CYBERMONDAY` are left in place, both expired. One guard stays in `app/api/stripe/switch-interval/route.ts`: a subscription still carrying the coupon (an ambassador or trial yearly signup not yet charged) has it taken off if it moves to monthly, so the first monthly charge is never halved. `tests/unit/offer-cleanup.spec.ts` keeps the offer from creeping back.

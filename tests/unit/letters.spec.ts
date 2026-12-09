@@ -217,7 +217,7 @@ test.describe("the letter on the page", () => {
     const doc = parseSheet(finishSheet("letter", streamed, { letter: TRIP }))!;
     expect(doc.tool).toBe("letter");
     expect(doc.letter).toMatchObject({ salutation: "Dear Parents and Carers,", signOff: "Yours sincerely,", senderName: "Mrs J Patel" });
-    expect(doc.design).toMatchObject({ themeId: "classic", answers: false, nameDate: false });
+    expect(doc.design).toMatchObject({ themeId: "clean-navy", answers: false, nameDate: false });
     const md = sheetToMarkdown(doc);
     expect(md).not.toMatch(/^# |\n# /);
     expect(md).toContain("Dear Parents and Carers,");

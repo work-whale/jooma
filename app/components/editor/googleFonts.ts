@@ -81,7 +81,9 @@ let injected = false;
 export function injectGoogleFonts() {
   if (injected || typeof document === "undefined") return;
   injected = true;
-  const families = GOOGLE_FONTS.map((f) => `family=${f.name.replace(/ /g, "+")}:wght@400;700`).join("&");
+  // Source Sans 3 also carries a 600 (semibold): the Clean sheet themes set
+  // their headings at that weight rather than a full 700 bold.
+  const families = GOOGLE_FONTS.map((f) => `family=${f.name.replace(/ /g, "+")}:wght@400;${f.name === "Source Sans 3" ? "600;" : ""}700`).join("&");
   const url = `https://fonts.googleapis.com/css2?${families}&display=swap`;
   const link = document.createElement("link");
   link.rel = "stylesheet";

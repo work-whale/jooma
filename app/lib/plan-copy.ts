@@ -21,11 +21,7 @@ import {
   type PlanLimits,
 } from "./plans";
 import { discountedPence, type Discount } from "./ambassador-discount";
-import { CYBER_MONDAY, cyberMondayYearly, type CyberMondayPlan } from "@/app/lib/cyber-monday";
 import { PLAN_CONFIG } from "./plan-config";
-
-const isOfferPlan = (plan: PlanId): plan is CyberMondayPlan =>
-  plan === "standard" || plan === "pro" || plan === "max";
 
 /** The short name on a card. PLANS holds "Pro Teacher" / "Standard Teacher",
  *  which is right for an admin console and too long for a pricing card. "free"
@@ -132,12 +128,8 @@ export function planChargeLine(
   plan: PlanId,
   interval: BillingInterval = "month",
   discount?: Discount | null,
-  opts: { cyberMonday?: boolean } = {},
 ): string | null {
   const yearly = interval === "year" ? PLANS[plan].priceYearly : null;
-  if (yearly && opts.cyberMonday && isOfferPlan(plan)) {
-    return `You will be charged ${gbp(cyberMondayYearly(plan).now)} today, then ${gbp(yearly)} a year`;
-  }
   if (yearly) return `You will be charged ${gbp(yearly)} today, then ${gbp(yearly)} a year`;
   const price = PLANS[plan].priceMonthly;
   if (!price) return null;
@@ -270,21 +262,8 @@ export function planCardPricing(
   plan: PlanId,
   interval: BillingInterval,
   discount?: Discount | null,
-  opts: { cyberMonday?: boolean } = {},
 ): { price: string; per: string; was?: string; saving?: string; note?: string } {
   const monthly = { price: planCardPrice(plan), per: planCardPer(plan) };
-  // Cyber Monday 2026: the first year at half price, applied at checkout or on
-  // the switch by the server (app/lib/cyber-monday.ts).
-  if (interval === "year" && opts.cyberMonday && isOfferPlan(plan)) {
-    const cm = cyberMondayYearly(plan);
-    return {
-      price: gbp(cm.now),
-      per: "for your first year",
-      was: gbp(cm.normal),
-      saving: `${CYBER_MONDAY.percentOff}% off`,
-      note: `Then ${gbp(cm.normal)} a year`,
-    };
-  }
   // An ambassador code on monthly: the first payment, with the full price
   // struck beside it and what follows underneath. Yearly is left as it is:
   // the code's yearly value is a twelfth, and the yearly card already leads

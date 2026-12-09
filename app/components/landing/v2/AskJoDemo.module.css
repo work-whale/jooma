@@ -1,0 +1,242 @@
+/*
+ * The Ask Jo demo: a Clean Navy sheet with a Jo panel overlapping its corner.
+ *
+ * The one memorable moment is question 3 changing in front of you, so
+ * everything else here stays quiet: one rule under the title, plain numerals,
+ * no shadow on the sheet itself. The panel gets a soft lift because it reads
+ * as sitting on top of the paper, not as a card among cards.
+ *
+ * Clean Navy's own values (app/lib/sheets/themes.ts), not the v2 palette:
+ * this is meant to look like real Jooma output, pasted onto the page.
+ */
+
+.wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  align-items: start;
+  column-gap: 0;
+}
+
+.sheet {
+  --sheet-heading: #14264A;
+  --sheet-accent: #1F3A6B;
+  --sheet-ink: #1A1D23;
+  --sheet-muted: #5A606B;
+  --sheet-line: #D6DAE0;
+
+  grid-column: 1 / -1;
+  grid-row: 1;
+  background: #FFFFFF;
+  border: 1px solid var(--sheet-line);
+  border-radius: 2px;
+  padding: 30px 32px 26px;
+  min-width: 0;
+  /* Room on the right for the panel overlapping this corner. */
+  padding-right: 148px;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+/* `.sheet .sheetTitle`, not `.sheetTitle` alone: the page's own `.page h3`
+   reset (landing.module.css) is one class plus one element, which beats a
+   single class on specificity regardless of source order. Two classes clears
+   it, matching the house rule on CSS specificity traps in this codebase. */
+.sheet .sheetTitle {
+  margin: 0 0 22px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--sheet-heading);
+}
+
+.questions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.q {
+  display: flex;
+  gap: 10px;
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: var(--sheet-ink);
+}
+
+.qNum {
+  flex: none;
+  font-weight: 700;
+  color: var(--sheet-accent);
+}
+
+.qBody {
+  position: relative;
+  min-width: 0;
+}
+
+/* The question text that changes. Both versions occupy the same box so the
+   cross-fade does not reflow the two questions below it. */
+.qSwap {
+  position: relative;
+  display: grid;
+}
+
+.qBefore,
+.qAfter {
+  grid-area: 1 / 1;
+  transition: opacity 0.6s var(--j-ease, ease);
+}
+
+.qBefore {
+  opacity: 1;
+}
+
+.qSwap.editing .qBefore {
+  opacity: 0;
+}
+
+.qAfter {
+  opacity: 0;
+  color: var(--sheet-ink);
+}
+
+.qSwap.editing .qAfter {
+  opacity: 1;
+}
+
+/* A soft highlight behind the new text, there for a beat then gone. Colour
+   only, no layout: the before/after swap already carries the attention. */
+.qSwap.editing .qAfter::before {
+  content: "";
+  position: absolute;
+  inset: -4px -8px;
+  background: #EDF1F7;
+  border-radius: 4px;
+  z-index: -1;
+  animation: askjo-highlight 1.3s ease-out forwards;
+}
+
+@keyframes askjo-highlight {
+  0% { opacity: 1; }
+  60% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ── the Jo panel ──────────────────────────────────────────────────────── */
+
+.panel {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  margin-top: 44px;
+  margin-right: -36px;
+  width: 272px;
+  background: var(--j-card);
+  border: 1px solid var(--j-line);
+  border-radius: var(--j-r-lg);
+  box-shadow: 0 22px 46px -28px rgba(29, 23, 48, 0.45);
+  padding: 16px 18px;
+  z-index: 1;
+  min-width: 0;
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.panelGlyph {
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  background: var(--j-purple);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.panelGlyph svg {
+  width: 13px;
+  height: 13px;
+}
+
+.panelName {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--j-ink);
+}
+
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 108px;
+}
+
+.bubble {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  border-radius: 10px;
+  padding: 9px 11px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s var(--j-ease, ease), transform 0.4s var(--j-ease, ease);
+}
+
+.bubble.shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bubbleYou {
+  background: var(--j-tint);
+  color: var(--j-deep);
+  align-self: flex-end;
+  max-width: 92%;
+}
+
+.bubbleJo {
+  background: var(--j-bg);
+  border: 1px solid var(--j-line);
+  color: var(--j-body);
+  max-width: 96%;
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheet {
+    grid-row: 1;
+    padding: 24px 20px;
+    padding-right: 20px;
+  }
+
+  .panel {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    margin: 16px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qBefore,
+  .qAfter,
+  .bubble {
+    transition: none;
+  }
+
+  .qSwap.editing .qAfter::before {
+    animation: none;
+    opacity: 0;
+  }
+}

@@ -21,11 +21,7 @@ import HeroV3 from "@/app/components/landing/v2/HeroV3";
 import InsideJooma from "@/app/components/landing/v2/InsideJooma";
 import ProblemStats from "@/app/components/landing/v2/ProblemStats";
 import Showcase from "@/app/components/landing/v2/Showcase";
-import {
-  JoChat,
-  ReadingPreview,
-  SlidePreview,
-} from "@/app/components/landing/v2/ShowcaseVisuals";
+import AskJoDemo from "@/app/components/landing/v2/AskJoDemo";
 import Staffroom from "@/app/components/landing/v2/Staffroom";
 import ToolsGrid from "@/app/components/landing/v2/ToolsGrid";
 import ValueBand from "@/app/components/landing/v2/ValueBand";
@@ -33,8 +29,6 @@ import Pricing from "@/app/components/landing/v2/Pricing";
 import Faq from "@/app/components/landing/v2/Faq";
 import ClosingCta from "@/app/components/landing/v2/ClosingCta";
 import SiteFooter from "@/app/components/landing/v2/SiteFooter";
-import CyberMondayBar from "@/app/components/landing/v2/CyberMondayBar";
-import { cyberMondayActive } from "@/app/lib/cyber-monday";
 import styles from "@/app/components/landing/v2/landing.module.css";
 
 /* The canonical is load bearing, not decoration. The apex 307s to www, so
@@ -114,8 +108,6 @@ export default async function LandingPage({
     isAdmin = profile?.is_admin ?? false;
   }
 
-  const cyberMonday = cyberMondayActive();
-
   // `jooma-v2` is the token scope: every --j-* custom property is declared
   // against that class in globals.css, so without it on the wrapper the whole
   // page renders with unresolved variables and no styling at all.
@@ -166,56 +158,19 @@ export default async function LandingPage({
 
         <Showcase
           alt
-          eyebrow="Jooma Slides"
-          title="The deck is the lesson."
-          lede="Most tools hand you a plan and leave you to build the slides. Jooma builds the thing you actually stand up and teach from, then lets you edit every word of it."
-          // Checked against the slideshow pipeline: 5 to 14 content slides
-          // plus two activity pairs makes 9 to 18. Google Slides export is
-          // built but switched off in the editor, hence "coming soon".
-          points={[
-            "Nine to eighteen slides from one line",
-            "Activities embedded in the deck, not bolted on",
-            "Pictures, video and listening clips where they help",
-            "Themes from clean and plain to full illustration",
-            "Present from Jooma or download PowerPoint, with Google Slides coming soon",
-          ]}
-          cta={{ href: "/signup", label: "Build a deck" }}
-        >
-          <SlidePreview />
-        </Showcase>
-
-        <Showcase
-          reverse
-          eyebrow="Comprehension"
-          title="One topic. Pitched for the room in front of you."
-          lede="Give it a topic and a year group, and Jooma writes the passage and the questions together. Pitch the same topic simpler for the children who need it, or harder for the ones who need stretching, without hunting for a second worksheet at ten to nine."
-          points={[
-            "Original texts, not scraped from anywhere",
-            "Simple, standard or challenging, for any year group",
-            "Questions tagged to the reading content domains",
-            "Marks on every question, and an answer key with it",
-            "Print ready as PDF or Word, with Google Docs coming soon",
-          ]}
-          cta={{ href: "/signup", label: "Make a comprehension" }}
-        >
-          <ReadingPreview />
-        </Showcase>
-
-        <Showcase
-          alt
           bare
           eyebrow="Ask Jo"
-          title="Say what you need. Jo opens the right tool."
-          lede="There is a lot to choose from. Jo is the assistant built into Jooma. Tell it what you are teaching in plain English and it fills in the year group, the subject and the topic for you."
+          title="Ask for a change. Jo makes it on the page."
+          lede="Once a resource is made, tell Jo what you want different in plain English. Easier, harder, shorter, a new question. Jo edits the page in front of you and you can undo any change."
           points={[
-            "No prompt writing and nothing to learn",
-            "It asks a question back when something is unclear",
-            "It opens the right tool with the details already filled in",
-            "Every answer can be saved to your library or shared",
+            "Change one question or the whole sheet",
+            "Works on sheets, slides and documents",
+            "Every change can be undone",
+            "No prompts to learn",
           ]}
           cta={{ href: "/signup", label: "Try Jo" }}
         >
-          <JoChat />
+          <AskJoDemo />
         </Showcase>
 
         <Staffroom />
@@ -230,9 +185,8 @@ export default async function LandingPage({
 
         <ValueBand />
 
-        {/* Jooma 4.5: four plans from plan-config (pricing-view). While Cyber
-            Monday runs, yearly shows the half price first year. */}
-        <Pricing cyberMonday={cyberMonday} />
+        {/* Jooma 4.5: four plans from plan-config (pricing-view). */}
+        <Pricing />
 
         <Faq />
 
@@ -240,10 +194,6 @@ export default async function LandingPage({
       </main>
 
       <SiteFooter />
-
-      {/* Cyber Monday 2026: the floating bar, until Sunday midnight. Checked
-          here on the server and again by the bar's own countdown. */}
-      {cyberMonday && <CyberMondayBar />}
     </div>
   );
 }

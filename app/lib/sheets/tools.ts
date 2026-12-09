@@ -14,6 +14,7 @@ import type { ExamMeta, LessonMeta, LetterMeta, QuestionType, SheetDesign, UnitM
 import type { UnitField } from "./unit";
 import type { ThemeFamily } from "@/app/lib/slideshowThemes";
 import type { SheetRequestInfo } from "./context";
+import { STAFF_SHEET_THEME } from "./themes";
 import { templateById } from "./worksheet-templates";
 import { arrangeLesson, DEFAULT_LESSON_LAYOUT, isLessonLayout, lessonMinutes } from "./lesson";
 import { arrangeExam, EXAM_STYLES, examStyle, tierOf } from "./exam-styles";
@@ -166,8 +167,8 @@ const PUPIL_JO_RULES =
   "- The child this is about is written as [PUPIL]. Always write [PUPIL] where you would use their name, never a name, and never name other children or staff. Keep the pronouns the document already uses.\n";
 
 /** A unit plan starts landscape, for staff: no name lines, objective line,
- *  hook box or answers page. */
-const unitStartDesign = () => ({ landscape: true, nameDate: false, objective: false, intro: false, answers: false, pictures: false });
+ *  hook box or answers page, on the staff design rather than a pupil year's. */
+const unitStartDesign = () => ({ themeId: STAFF_SHEET_THEME, landscape: true, nameDate: false, objective: false, intro: false, answers: false, pictures: false });
 
 function lessonMetaFor(info: SheetRequestInfo): LessonMeta {
   return {
@@ -182,7 +183,7 @@ function lessonMetaFor(info: SheetRequestInfo): LessonMeta {
 
 /** A staff document about one child, printed plainly: no name lines,
  *  objective, hook, answers page or pictures. */
-const pupilDocDesign = () => ({ themeId: "classic", nameDate: false, objective: false, intro: false, answers: false, pictures: false });
+const pupilDocDesign = () => ({ themeId: STAFF_SHEET_THEME, nameDate: false, objective: false, intro: false, answers: false, pictures: false });
 
 /** Whether the teacher gave the child's first name (the name itself never
  *  leaves the browser). */
@@ -386,7 +387,7 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     subtitleLabel: null,
     ownPassage: false,
     // A letter is printed plainly: no name lines, objective, hook or answers.
-    startDesign: () => ({ themeId: "classic", nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
+    startDesign: () => ({ themeId: STAFF_SHEET_THEME, nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
     extraBlocks: ["list"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,
@@ -486,7 +487,7 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     subtitleLabel: "Behaviour Support Plan",
     ownPassage: false,
     // For staff, printed plainly.
-    startDesign: () => ({ themeId: "classic", nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
+    startDesign: () => ({ themeId: STAFF_SHEET_THEME, nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
     extraBlocks: ["list", "twocol"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,
@@ -519,7 +520,8 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     lineNumbers: false,
     subtitleLabel: "One page profile",
     ownPassage: false,
-    startDesign: () => ({ nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
+    // For every adult who works with the pupil, not the pupil to read alone.
+    startDesign: () => ({ themeId: STAFF_SHEET_THEME, nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
     extraBlocks: ["list", "twocol"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,
@@ -789,7 +791,7 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     lineNumbers: false,
     subtitleLabel: "Pupil premium",
     ownPassage: false,
-    startDesign: (info) => ({ ...unitStartDesign(), themeId: "classic", hidden: [...PP_START_HIDDEN, ...(info.hiddenParts ?? [])] }),
+    startDesign: (info) => ({ ...unitStartDesign(), themeId: STAFF_SHEET_THEME, hidden: [...PP_START_HIDDEN, ...(info.hiddenParts ?? [])] }),
     extraBlocks: ["list"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,
@@ -822,7 +824,7 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     lineNumbers: false,
     subtitleLabel: "EYFS action plan",
     ownPassage: false,
-    startDesign: () => ({ ...unitStartDesign(), themeId: "classic" }),
+    startDesign: () => ({ ...unitStartDesign(), themeId: STAFF_SHEET_THEME }),
     extraBlocks: ["list"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,
@@ -857,7 +859,7 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     subtitleLabel: "Risk assessment",
     ownPassage: false,
     // Smaller type: six columns of controls are a lot of words on one page.
-    startDesign: () => ({ ...unitStartDesign(), themeId: "classic", fontScale: "s" }),
+    startDesign: () => ({ ...unitStartDesign(), themeId: STAFF_SHEET_THEME, fontScale: "s" }),
     extraBlocks: ["list"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,
@@ -890,7 +892,7 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     lineNumbers: false,
     subtitleLabel: null,
     ownPassage: false,
-    startDesign: () => ({ nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
+    startDesign: () => ({ themeId: STAFF_SHEET_THEME, nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
     extraBlocks: ["list", "twocol"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,
@@ -955,7 +957,7 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     lineNumbers: false,
     subtitleLabel: "ECT induction",
     ownPassage: false,
-    startDesign: () => ({ themeId: "classic", nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
+    startDesign: () => ({ themeId: STAFF_SHEET_THEME, nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
     extraBlocks: ["list"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,
@@ -989,7 +991,7 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     subtitleLabel: "Appraisal",
     ownPassage: false,
     // Smaller type, as Risk Assessment: six columns are a lot of words to a page.
-    startDesign: () => ({ ...unitStartDesign(), themeId: "classic", fontScale: "s" }),
+    startDesign: () => ({ ...unitStartDesign(), themeId: STAFF_SHEET_THEME, fontScale: "s" }),
     extraBlocks: ["list"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,
@@ -1022,7 +1024,7 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     lineNumbers: false,
     subtitleLabel: "Lesson observation",
     ownPassage: false,
-    startDesign: () => ({ themeId: "classic", nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
+    startDesign: () => ({ themeId: STAFF_SHEET_THEME, nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
     extraBlocks: ["list"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,
@@ -1054,7 +1056,7 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     lineNumbers: false,
     subtitleLabel: "Learning walk",
     ownPassage: false,
-    startDesign: () => ({ themeId: "classic", nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
+    startDesign: () => ({ themeId: STAFF_SHEET_THEME, nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
     extraBlocks: ["list"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,
@@ -1088,7 +1090,7 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     subtitleLabel: "School improvement plan",
     ownPassage: false,
     // Smaller type: seven columns to a priority.
-    startDesign: () => ({ ...unitStartDesign(), themeId: "classic", fontScale: "s" }),
+    startDesign: () => ({ ...unitStartDesign(), themeId: STAFF_SHEET_THEME, fontScale: "s" }),
     extraBlocks: ["list"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,
@@ -1121,7 +1123,7 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     lineNumbers: false,
     subtitleLabel: "Inspection preparation",
     ownPassage: false,
-    startDesign: () => ({ themeId: "classic", nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
+    startDesign: () => ({ themeId: STAFF_SHEET_THEME, nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
     extraBlocks: ["list"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,
@@ -1154,7 +1156,7 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     lineNumbers: false,
     subtitleLabel: "School policy",
     ownPassage: false,
-    startDesign: () => ({ themeId: "classic", nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
+    startDesign: () => ({ themeId: STAFF_SHEET_THEME, nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
     extraBlocks: ["list"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,
@@ -1186,7 +1188,7 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     lineNumbers: false,
     subtitleLabel: "Meeting",
     ownPassage: false,
-    startDesign: () => ({ themeId: "classic", nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
+    startDesign: () => ({ themeId: STAFF_SHEET_THEME, nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
     extraBlocks: ["list"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,
@@ -1221,7 +1223,7 @@ export const SHEET_TOOL_PROFILES: Record<SheetTool, SheetToolProfile> = {
     lineNumbers: false,
     subtitleLabel: "Assembly",
     ownPassage: false,
-    startDesign: () => ({ themeId: "classic", nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
+    startDesign: () => ({ themeId: STAFF_SHEET_THEME, nameDate: false, objective: false, intro: false, answers: false, pictures: false }),
     extraBlocks: ["list"],
     answersTitle: "Answers",
     answersNote: ANSWERS_NOTE,

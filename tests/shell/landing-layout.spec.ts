@@ -1,8 +1,4 @@
 import { test, expect, type Page } from "@playwright/test";
-import { cyberMondayActive } from "@/app/lib/cyber-monday";
-
-// Cyber Monday 2026: the cards open on Yearly with the offer until the deadline.
-const CM = cyberMondayActive();
 
 /*
  * The landing page's layout, signed out: the header that follows the page down,
@@ -43,6 +39,35 @@ test.describe("the header follows the page down", () => {
     await page.goto("/create?tool=slides");
     await expect(page.getByRole("heading", { name: "Make a deck, free" })).toBeVisible(NAV);
     expect(Math.abs(await headerTopAfterScroll(page, 600))).toBeLessThan(1);
+  });
+});
+
+test.describe("the Ask Jo demo", () => {
+  test("the old Jooma Slides showcase is gone, the Ask Jo one is there", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "The deck is the lesson." })).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", { name: "Ask for a change. Jo makes it on the page." }),
+    ).toBeVisible(NAV);
+  });
+
+  test("question 3 changes once it has scrolled into view", async ({ page }) => {
+    await page.goto("/");
+    const heading = page.getByRole("heading", { name: "Ask for a change. Jo makes it on the page." });
+    await heading.scrollIntoViewIfNeeded();
+    await expect(heading).toBeVisible(NAV);
+    // The sequence runs about six seconds from scrolling in; give it room.
+    await expect(page.getByText("Find 1/4 of 20.")).toBeVisible({ timeout: 10_000 });
+  });
+
+  test("reduced motion shows the edited question straight away", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/");
+    const heading = page.getByRole("heading", { name: "Ask for a change. Jo makes it on the page." });
+    await heading.scrollIntoViewIfNeeded();
+    await expect(page.getByText("Find 1/4 of 20.")).toBeVisible(NAV);
+    await context.close();
   });
 });
 
@@ -107,15 +132,6 @@ test.describe("pricing", () => {
     // The table opens on monthly; the radio itself is visually hidden.
     await page.locator('#pricing label[data-option="year"]').click();
     const standard = card(page, "Standard");
-    if (CM) {
-      // Cyber Monday: the half price first year leads, the normal year struck.
-      await expect(standard.getByText("£23.99", { exact: true })).toBeVisible();
-      await expect(standard.getByText("for your first year", { exact: true })).toBeVisible();
-      await expect(standard.getByText("£1.99 a month. Then £47.99 a year")).toBeVisible();
-      await expect(card(page, "Pro").getByText("£35.99", { exact: true })).toBeVisible();
-      await expect(card(page, "Max").getByText("£71.99", { exact: true })).toBeVisible();
-      return;
-    }
     await expect(standard.getByText("£3.99", { exact: true })).toBeVisible();
     await expect(standard.getByText("a month", { exact: true })).toBeVisible();
     await expect(standard.getByText("£47.99 billed yearly")).toBeVisible();
@@ -125,9 +141,7 @@ test.describe("pricing", () => {
   });
 
   test("monthly shows the monthly price, with the yearly option under it (Step 4.5)", async ({ page }) => {
-    // The table opens on monthly, so no click is needed (on yearly while Cyber
-    // Monday runs, so then it is one click back).
-    if (CM) await page.locator('#pricing label[data-option="month"]').click();
+    // The table opens on monthly, so no click is needed.
     const standard = card(page, "Standard");
     await expect(standard.getByText("£4.99", { exact: true })).toBeVisible();
     await expect(standard.getByText(/billed yearly/)).toHaveCount(0);

@@ -28,6 +28,11 @@ export const SHEET_CSS = `
 .js-namedate i { display: inline-block; border-bottom: 1.5px solid var(--js-ink); width: 180px; height: 1.1em; }
 .js-namedate span + span i { width: 120px; }
 .js-title { font-family: var(--js-font-heading); color: var(--js-heading); font-size: 2.05em; line-height: 1.12; font-weight: 700; margin: 2px 0 0; letter-spacing: -.01em; }
+/* The Clean themes' one mark: a bar down the left of the title block only. */
+.js-sheet[data-titlebar="true"] .js-title { border-left: 3px solid var(--js-heading); padding-left: 16px; }
+/* Clean headings carry the hierarchy by weight, not fill: a true semibold
+   (Source Sans 3's own 600 face) rather than every other theme's bold. */
+.js-sheet[data-section="rule"] .js-title, .js-sheet[data-section="rule"] .js-section-title { font-weight: 600; }
 .js-subtitle { font-size: .78em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--js-muted); }
 .js-objective { display: flex; gap: 10px; align-items: flex-start; background: var(--js-soft); border-radius: var(--js-radius); padding: 10px 14px; font-weight: 600; }
 .js-objective b { color: var(--js-heading); }
@@ -39,6 +44,9 @@ export const SHEET_CSS = `
 .js-callout[data-variant="remember"] { border-color: #E2457A; }
 .js-callout[data-variant="tip"] { border-color: #2F80ED; }
 .js-callout[data-variant="challenge"] { border-color: #F2A900; }
+/* A Clean theme keeps its one accent for the title bar only: callouts take
+   the quiet line colour instead of a variant's bright brand colour. */
+.js-sheet[data-section="rule"] .js-callout { border-color: var(--js-line); }
 
 /* Sections */
 .js-section-head { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
@@ -49,6 +57,7 @@ export const SHEET_CSS = `
 .js-sheet[data-section="tab"] .js-section-head { border-bottom: 2px solid var(--js-accent); }
 .js-sheet[data-section="tab"] .js-section-title { background: var(--js-accent); color: var(--js-on-accent); padding: 5px 14px; border-radius: var(--js-radius) var(--js-radius) 0 0; }
 .js-sheet[data-section="plain"] .js-section-head { border-bottom: 1.5px solid var(--js-line); padding-bottom: 4px; }
+.js-sheet[data-section="rule"] .js-section-head { border-bottom: 1px solid var(--js-line); padding-bottom: 6px; }
 .js-sheet[data-section="band"][data-contrast="high"] .js-section-head { background: #000; }
 .js-sheet[data-section="band"][data-contrast="high"] .js-section-title { color: #fff; }
 .js-instructions { color: var(--js-muted); font-style: italic; margin-top: -6px; }

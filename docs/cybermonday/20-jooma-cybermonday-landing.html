@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jooma, Cyber Monday landing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#F7F5FC; --card:#FFFFFF; --line:#ECE8F4; --line-2:#DED8EE;
+  --ink:#1D1730; --body:#453E5E; --muted:#5F5876; --faint:#8E87A4;
+  --res:#5B2ED6; --res-soft:#F0EBFD; --deep:#3A1C8F; --mid:#8B6AE8;
+  --lilac:#CDBCF7; --lilac-2:#B7A6EC; --tint:#F1ECFC; --chrome:#1E1138;
+  --pic:#C2551F; --ok:#0F8A63; --ok-soft:#E7F5EF;
+  --r:12px; --r-lg:18px; --r-xl:26px; --pill:999px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --nav-h:70px;
+  --bar-h:0px;            /* set by JS so the page can never hide behind the bar */
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--body);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;padding-bottom:var(--bar-h)}
+h1,h2,h3{margin:0;color:var(--ink);font-weight:800;letter-spacing:-.034em;line-height:1.1}
+p{margin:0} svg{display:block} ul{margin:0;padding:0;list-style:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid var(--res);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.shell{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ───────────────────────── nav ───────────────────────── */
+.nav{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:24px;
+  position:sticky;top:0;z-index:30;background:rgba(247,245,252,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);min-width:0}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .m{width:34px;height:34px;flex:none}
+.brand svg.wm{height:17px;width:auto;color:var(--ink)}
+.nav .links{display:flex;gap:26px;font-size:.92rem;font-weight:600;color:var(--muted)}
+.nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--res);color:#fff;font-weight:800;
+  padding:12px 22px;border-radius:var(--pill);font-size:.95rem;transition:background .16s}
+.btn:hover{background:var(--deep)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line-2)}
+.btn.ghost:hover{background:var(--card);border-color:var(--res)}
+.btn svg{width:17px;height:17px}
+@media(max-width:860px){.nav .links{display:none}}
+
+/* ───────────────────────── hero ───────────────────────── */
+.hero{padding:58px 0 20px}
+.flash{display:inline-flex;align-items:center;gap:10px;background:var(--chrome);color:#fff;
+  font-size:.82rem;font-weight:800;padding:9px 8px 9px 16px;border-radius:var(--pill);margin-bottom:24px}
+.flash svg{width:16px;height:16px;color:var(--lilac-2)}
+.flash .tick{background:rgba(255,255,255,.14);padding:4px 11px;border-radius:var(--pill);
+  font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.hero h1{font-size:clamp(2.3rem,6vw,4rem);max-width:15ch;text-wrap:balance}
+.hero h1 .half{color:var(--res)}
+.hero .lede{font-size:1.14rem;color:var(--muted);margin-top:22px;max-width:52ch;line-height:1.6}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:32px}
+.hero .fine{font-size:.86rem;color:var(--faint);margin-top:18px}
+
+/* ───────── the three tiers, the actual breakdown he asked for ───────── */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px;padding-bottom:70px}
+.tier{background:var(--card);border:1px solid var(--line-2);border-radius:var(--r-xl);padding:28px;
+  position:relative;display:flex;flex-direction:column}
+.tier.feature{border-color:var(--res);box-shadow:0 24px 54px -34px rgba(91,46,214,.5)}
+.tier .pop{position:absolute;top:-11px;left:28px;background:var(--res);color:#fff;font-size:.7rem;
+  font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:5px 12px;border-radius:var(--pill)}
+.tier h3{font-size:1.16rem}
+.tier .was{margin-top:16px;font-size:.92rem;color:var(--faint)}
+.tier .was s{text-decoration-thickness:1.5px}
+.tier .now{display:flex;align-items:baseline;gap:7px;margin-top:4px}
+.tier .now .n{font-size:2.5rem;font-weight:800;color:var(--ink);letter-spacing:-.045em;line-height:1}
+.tier .now .u{font-size:.92rem;color:var(--muted);font-weight:600}
+.tier .pm{margin-top:14px;background:var(--res-soft);color:var(--deep);border-radius:var(--r);
+  padding:11px 14px;font-size:.92rem;font-weight:800}
+.tier .pm span{display:block;font-weight:400;color:var(--muted);font-size:.84rem;margin-top:2px}
+.tier .save{display:flex;align-items:flex-start;gap:9px;margin-top:16px;font-size:.92rem;color:var(--ok);
+  font-weight:600}
+.tier .save svg{width:17px;height:17px;margin-top:4px;flex:none}
+.tier .cta{margin-top:auto;padding-top:22px}
+.tier .cta .btn{width:100%;justify-content:center}
+@media(max-width:900px){.tiers{grid-template-columns:1fr;gap:16px}}
+
+/* ═══════════════ the floating bar ═══════════════ */
+.cmbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--chrome);color:#fff;
+  border-top:1px solid rgba(255,255,255,.1);box-shadow:0 -18px 50px -24px rgba(29,23,48,.6);
+  transform:translateY(0);transition:transform .34s var(--ease)}
+.cmbar[hidden]{display:none}          /* [hidden] loses to display:flex without this */
+.cmbar.out{transform:translateY(110%)}
+.cmbar-in{max-width:1180px;margin:0 auto;padding:14px 56px 14px 24px;
+  display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+
+.cmbar .say{flex:1 1 230px;min-width:0}
+.cmbar .say b{display:block;font-size:1rem;font-weight:800;letter-spacing:-.02em}
+.cmbar .say span{display:block;font-size:.86rem;color:var(--lilac);margin-top:2px}
+
+/* the countdown is the one loud thing in here. everything else stays quiet */
+.cd{display:flex;align-items:center;gap:6px;flex:none}
+.cd .u{min-width:52px;text-align:center;background:rgba(255,255,255,.1);border-radius:10px;padding:7px 6px}
+.cd .u b{display:block;font-size:1.26rem;font-weight:800;line-height:1.1;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cd .u span{display:block;font-size:.6rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--lilac-2);margin-top:2px}
+.cd .sep{font-size:1.1rem;font-weight:800;color:rgba(255,255,255,.3);margin-top:-10px}
+
+.code{display:inline-flex;align-items:center;gap:9px;flex:none;background:rgba(255,255,255,.1);
+  border:1.5px dashed rgba(205,188,247,.5);border-radius:10px;padding:9px 14px;
+  font-weight:800;font-size:.95rem;letter-spacing:.06em;transition:background .16s}
+.code:hover{background:rgba(255,255,255,.18)}
+.code svg{width:15px;height:15px;color:var(--lilac-2)}
+.code .done{color:#8FE3C0}
+
+.cmbar .go{flex:none;background:#fff;color:var(--chrome);font-weight:800;padding:12px 22px;
+  border-radius:var(--pill);font-size:.95rem;display:inline-flex;align-items:center;gap:8px;
+  transition:transform .16s var(--ease)}
+.cmbar .go:hover{transform:translateY(-1px)}
+.cmbar .go svg{width:16px;height:16px}
+
+.cmbar .shut{position:absolute;top:10px;right:12px;width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;color:var(--lilac-2);transition:background .16s,color .16s}
+.cmbar .shut:hover{background:rgba(255,255,255,.14);color:#fff}
+.cmbar .shut svg{width:16px;height:16px}
+
+@media(max-width:780px){
+  .cmbar-in{padding:14px 18px 16px;gap:13px;align-items:stretch}
+  .cmbar .say{flex:1 1 100%;padding-right:34px}
+  .cd{justify-content:space-between;flex:1 1 100%}
+  .cd .u{flex:1}
+  .code{flex:1 1 auto;justify-content:center}
+  .cmbar .go{flex:1 1 auto;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <nav class="nav">
+    <a class="brand" href="/">
+      <svg class="m" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><clipPath id="sq" clipPathUnits="objectBoundingBox">
+          <path d="M0,0.5 C0,0.115 0.115,0 0.5,0 C0.885,0 1,0.115 1,0.5 C1,0.885 0.885,1 0.5,1 C0.115,1 0,0.885 0,0.5 Z"/>
+        </clipPath></defs>
+        <g clip-path="url(#sq)"><rect width="100" height="100" fill="#5B2ED6"/>
+          <path d="M62 24v34c0 11-8 18-19 18-9 0-16-5-18-13l11-4c1 4 4 6 7 6 4 0 6-3 6-7V33H41V24z" fill="#fff"/></g>
+      </svg>
+      <svg class="wm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3036 967" role="img" aria-label="Jooma"><g transform="translate(65,745) scale(1,-1)" fill="currentColor"><path transform="translate(0,0)" d="M-11 -222Q-26 -222 -40.5 -220.5Q-55 -219 -65 -217V-89Q-48 -92 -31 -92Q12 -92 33.5 -74.0Q55 -56 55 -20V546H205V-20Q205 -84 179.5 -129.5Q154 -175 105.5 -198.5Q57 -222 -11 -222ZM55 595V745H205V595Z"/><path transform="translate(248,0)" d="M326 -12Q245 -12 178.5 25.0Q112 62 72.5 126.5Q33 191 33 273Q33 356 72.5 420.0Q112 484 178.5 521.0Q245 558 326 558Q407 558 473.0 521.0Q539 484 578.5 420.0Q618 356 618 273Q618 191 578.5 126.5Q539 62 473.0 25.0Q407 -12 326 -12ZM326 123Q367 123 397.5 142.0Q428 161 445.5 195.0Q463 229 463 273Q463 317 445.5 350.5Q428 384 397.5 403.5Q367 423 326 423Q285 423 254.0 403.5Q223 384 205.5 350.5Q188 317 188 273Q188 229 205.5 195.0Q223 161 254.0 142.0Q285 123 326 123Z"/><path transform="translate(887,0)" d="M326 -12Q245 -12 178.5 25.0Q112 62 72.5 126.5Q33 191 33 273Q33 356 72.5 420.0Q112 484 178.5 521.0Q245 558 326 558Q407 558 473.0 521.0Q539 484 578.5 420.0Q618 356 618 273Q618 191 578.5 126.5Q539 62 473.0 25.0Q407 -12 326 -12ZM326 123Q367 123 397.5 142.0Q428 161 445.5 195.0Q463 229 463 273Q463 317 445.5 350.5Q428 384 397.5 403.5Q367 423 326 423Q285 423 254.0 403.5Q223 384 205.5 350.5Q188 317 188 273Q188 229 205.5 195.0Q223 161 254.0 142.0Q285 123 326 123Z"/><path transform="translate(1526,0)" d="M55 0V546H195V413L180 435Q192 498 238.0 528.0Q284 558 348 558Q416 558 467.5 523.5Q519 489 532 431L489 427Q516 494 566.0 526.0Q616 558 683 558Q742 558 787.5 532.0Q833 506 859.0 459.5Q885 413 885 351V0H735V319Q735 351 723.5 374.0Q712 397 691.0 410.0Q670 423 640 423Q611 423 589.5 410.0Q568 397 556.5 374.0Q545 351 545 319V0H395V319Q395 351 383.5 374.0Q372 397 351.0 410.0Q330 423 300 423Q271 423 249.5 410.0Q228 397 216.5 374.0Q205 351 205 319V0Z"/><path transform="translate(2443,0)" d="M224 -12Q165 -12 122.0 7.0Q79 26 56.0 61.5Q33 97 33 146Q33 192 54.0 227.5Q75 263 118.5 287.0Q162 311 227 321L394 348V238L254 213Q222 207 205.0 192.5Q188 178 188 151Q188 126 207.0 112.0Q226 98 254 98Q291 98 319.0 114.0Q347 130 362.5 157.5Q378 185 378 218V360Q378 391 353.5 412.0Q329 433 287 433Q247 433 216.5 411.0Q186 389 172 353L52 410Q68 456 103.0 489.0Q138 522 187.0 540.0Q236 558 294 558Q363 558 416.0 533.0Q469 508 498.5 463.5Q528 419 528 360V0H388V88L422 94Q398 58 369.0 34.5Q340 11 304.0 -0.5Q268 -12 224 -12Z"/></g></svg>
+    </a>
+    <div class="links">
+      <a href="#">Tools</a><a href="#">Slides</a><a href="#">Pricing</a><a href="#">Schools</a>
+    </div>
+    <a class="btn" href="#">Start free</a>
+  </nav>
+
+  <section class="hero">
+    <span class="flash">
+      <i data-i="lightning" aria-hidden="true"></i>
+      Cyber Monday, ends Sunday midnight
+      <span class="tick" id="heroTick">00d 00h 00m 00s</span>
+    </span>
+    <h1>Half price on every yearly plan. <span class="half">Until Sunday.</span></h1>
+    <p class="lede">Use the code <strong>CYBERMONDAY</strong> at checkout and every yearly plan drops
+      by 50 percent. Your ten day free trial still comes first, and you still get fourteen days to
+      change your mind after you pay.</p>
+    <div class="acts">
+      <a class="btn" href="#plans"><i data-i="sparkle" aria-hidden="true"></i> See the prices</a>
+      <a class="btn ghost" href="#">Try free for 10 days</a>
+    </div>
+    <p class="fine">No card needed to start. The discount applies to the first year.</p>
+  </section>
+
+  <ul class="tiers" id="plans"><!-- built by JS from PLANS so one edit changes every figure --></ul>
+</div>
+
+<!-- ══════════════════ FLOATING BAR ══════════════════ -->
+<aside class="cmbar" id="cmbar" hidden aria-label="Cyber Monday offer">
+  <div class="cmbar-in">
+    <div class="say">
+      <b>50% off every yearly plan</b>
+      <span>Ends Sunday at midnight. The code is applied at checkout.</span>
+    </div>
+
+    <div class="cd" id="cd" role="timer" aria-live="off">
+      <div class="u"><b data-cd="d">00</b><span>Days</span></div><span class="sep">:</span>
+      <div class="u"><b data-cd="h">00</b><span>Hrs</span></div><span class="sep">:</span>
+      <div class="u"><b data-cd="m">00</b><span>Min</span></div><span class="sep">:</span>
+      <div class="u"><b data-cd="s">00</b><span>Sec</span></div>
+    </div>
+
+    <button class="code" id="codeBtn" type="button" aria-label="Copy the discount code">
+      <i data-i="copy" aria-hidden="true"></i><span id="codeTxt">CYBERMONDAY</span>
+    </button>
+
+    <a class="go" href="#plans">Claim 50% off <i data-i="arrow-right" aria-hidden="true"></i></a>
+  </div>
+  <button class="shut" id="cmShut" type="button" aria-label="Close this offer">
+    <i data-i="x" aria-hidden="true"></i>
+  </button>
+</aside>
+
+<script>
+var I = {"sparkle":"<path d=\"M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z\"/>","lightning":"<path d=\"M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z\"/>","x":"<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM181.66,170.34a8,8,0,0,1-11.32,11.32L128,139.31,85.66,181.66a8,8,0,0,1-11.32-11.32L116.69,128,74.34,85.66A8,8,0,0,1,85.66,74.34L128,116.69l42.34-42.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>","check":"<path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM205.66,85.66l-96,96a8,8,0,0,1-11.32,0l-40-40a8,8,0,0,1,11.32-11.32L104,164.69l90.34-90.35a8,8,0,0,1,11.32,11.32Z\"/>","arrow-right":"<path d=\"M221.66,133.66l-72,72A8,8,0,0,1,136,200V136H40a8,8,0,0,1,0-16h96V56a8,8,0,0,1,13.66-5.66l72,72A8,8,0,0,1,221.66,133.66Z\"/>","copy":"<path d=\"M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32Zm-8,128H176V88a8,8,0,0,0-8-8H96V48H208Z\"/>"};
+function paintIcons(root){
+  (root||document).querySelectorAll('i[data-i]').forEach(function(el){
+    var d=I[el.getAttribute('data-i')]; if(!d) return;
+    var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('viewBox','0 0 256 256'); s.setAttribute('fill','currentColor');
+    s.setAttribute('aria-hidden','true');
+    if(el.className) s.setAttribute('class', el.className);   // class is lost unless copied
+    s.innerHTML=d; el.replaceWith(s);
+  });
+}
+
+/* ════════════ EVERY NUMBER AND DATE ON THE PAGE COMES FROM HERE ════════════ */
+var OFFER = {
+  code: 'CYBERMONDAY',
+  off : 0.5,
+  // The midnight that ENDS Sunday 6 December, i.e. Monday 00:00.
+  // The UK is on GMT in December so this is also UTC. Change this one line to move the deadline.
+  ends: '2026-12-07T00:00:00Z',
+  key : 'jooma_cm26_bar_dismissed'
+};
+var PLANS = [
+  { name:'Standard', monthly:4.99,  yearly:47.99,  blurb:'500 resources a month' },
+  { name:'Pro',      monthly:7.99,  yearly:71.99,  blurb:'1,000 resources a month', pop:'Most teachers' },
+  { name:'Max',      monthly:13.99, yearly:143.99, blurb:'2,500 resources a month' }
+];
+
+// Floor, never round up. 47.99/2 is 23.995 and showing 24.00 quotes a price above
+// the one charged. The 1e-9 stops binary float turning 71.99 into 71.98.
+function floor2(x){ return Math.floor(x * 100 + 1e-9) / 100 }
+function money(x){ return '£' + floor2(x).toFixed(2) }
+
+function priceOf(p){
+  var now = floor2(p.yearly * (1 - OFFER.off));
+  var twelve = floor2(p.monthly * 12);
+  return { now:now, perMonth:floor2(now / 12), twelve:twelve,
+           save:floor2(twelve - now), pct:Math.round((1 - now / twelve) * 100) };
+}
+
+/* ─── tiers ─── */
+(function(){
+  document.getElementById('plans').innerHTML = PLANS.map(function(p){
+    var c = priceOf(p);
+    return '<li class="tier' + (p.pop ? ' feature' : '') + '">' +
+      (p.pop ? '<span class="pop">' + p.pop + '</span>' : '') +
+      '<h3>' + p.name + '</h3>' +
+      '<p class="was">Normally <s>' + money(p.yearly) + '</s> a year</p>' +
+      '<p class="now"><span class="n">' + money(c.now) + '</span><span class="u">for the year</span></p>' +
+      '<p class="pm">' + money(c.perMonth) + ' a month' +
+        '<span>' + p.blurb + '</span></p>' +
+      '<p class="save"><i data-i="check" aria-hidden="true"></i><span>' +
+        money(c.save) + ' cheaper than paying ' + money(p.monthly) +
+        ' monthly for a year, which comes to ' + money(c.twelve) + '. That is ' + c.pct +
+        '% off.</span></p>' +
+      '<p class="cta"><a class="btn" href="#">Get ' + p.name + '</a></p></li>';
+  }).join('');
+  paintIcons();
+})();
+
+/* ─── countdown ─── */
+(function(){
+  var bar = document.getElementById('cmbar');
+  var ends = new Date(OFFER.ends).getTime();
+  var cells = {}; ['d','h','m','s'].forEach(function(k){
+    cells[k] = document.querySelector('[data-cd="' + k + '"]');
+  });
+  var heroTick = document.getElementById('heroTick');
+  function pad(n){ return (n < 10 ? '0' : '') + n }
+
+  function tick(){
+    var left = ends - Date.now();
+    if(left <= 0){
+      // the offer is over. hide the bar rather than count upward, and let the
+      // server be the real authority on this. a client clock can be wrong or changed.
+      bar.hidden = true;
+      if(heroTick) heroTick.textContent = 'Offer ended';
+      clearInterval(timer);
+      return;
+    }
+    var s = Math.floor(left / 1000);
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600),
+        m = Math.floor(s % 3600 / 60), ss = s % 60;
+    cells.d.textContent = pad(d); cells.h.textContent = pad(h);
+    cells.m.textContent = pad(m); cells.s.textContent = pad(ss);
+    if(heroTick) heroTick.textContent = pad(d)+'d '+pad(h)+'h '+pad(m)+'m '+pad(ss)+'s';
+  }
+  tick();
+  var timer = setInterval(tick, 1000);
+})();
+
+/* ─── show, dismiss, and keep the page clear of the bar ─── */
+(function(){
+  var bar = document.getElementById('cmbar');
+  // localStorage throws in a private window or with site data blocked, so every
+  // read and write is wrapped. the bar must still work when storage is unavailable.
+  function read(k){ try { return localStorage.getItem(k) } catch(e){ return null } }
+  function write(k,v){ try { localStorage.setItem(k,v) } catch(e){} }
+
+  if(read(OFFER.key) === '1' || new Date(OFFER.ends).getTime() <= Date.now()) return;
+
+  bar.hidden = false;
+  function measure(){
+    document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+  }
+  measure();
+  addEventListener('resize', measure);
+
+  document.getElementById('cmShut').addEventListener('click', function(){
+    bar.classList.add('out');
+    document.documentElement.style.setProperty('--bar-h', '0px');
+    write(OFFER.key, '1');
+    setTimeout(function(){ bar.hidden = true }, 360);
+  });
+
+  var btn = document.getElementById('codeBtn'), txt = document.getElementById('codeTxt');
+  btn.addEventListener('click', function(){
+    var restore = function(){ txt.textContent = OFFER.code; txt.className = '' };
+    function ok(){ txt.textContent = 'Copied'; txt.className = 'done'; setTimeout(restore, 1600) }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(OFFER.code).then(ok, function(){});
+    } else {
+      // older Safari and any page not served over https
+      var t = document.createElement('textarea');
+      t.value = OFFER.code; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.top='-99px';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); ok() } catch(e){}
+      document.body.removeChild(t);
+    }
+  });
+})();
+</script>
+</body>
+</html>

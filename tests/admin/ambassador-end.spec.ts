@@ -97,12 +97,13 @@ test.describe("Ending an ambassador", () => {
     expect(days).toBeGreaterThan(29.9);
     expect(days).toBeLessThan(30.1);
 
-    // Off the Current list, kept under Ended.
+    // Off the Active ambassadors table, kept in the Ended ambassadors table.
     await page.reload();
     await page.getByPlaceholder("Name, email or code").fill(amb.code);
-    await expect(page.getByText(amb.code)).toHaveCount(0);
-    await page.getByLabel("Show").selectOption("ended");
-    await expect(page.getByText(amb.code).first()).toBeVisible();
+    const activeCard = page.getByRole("heading", { name: "Active ambassadors" }).locator("../..");
+    await expect(activeCard.getByText(amb.code)).toHaveCount(0);
+    const endedCard = page.getByRole("heading", { name: "Ended ambassadors" }).locator("../..");
+    await expect(endedCard.getByText(amb.code).first()).toBeVisible();
   });
 
   test("ending for a clause 9 break ends the agreement today and forfeits the unpaid balance", async ({ page }) => {

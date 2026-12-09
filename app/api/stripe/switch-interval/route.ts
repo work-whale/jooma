@@ -24,7 +24,6 @@ import {
   usableProrationDate,
   type IntervalSwitchKind,
 } from "@/app/lib/interval-switch";
-import { CYBER_MONDAY, cyberMondaySwitchCoupon } from "@/app/lib/cyber-monday";
 
 // Moves an existing subscriber between monthly and yearly billing on the plan
 // they already have. Which way, and when, is decided by intervalSwitchKind in
@@ -191,24 +190,20 @@ function carriesAmbassadorDiscount(sub: Stripe.Subscription, ids: AmbassadorCode
  * whole year. Any OTHER code is a first-month discount that applies to monthly
  * billing only, so moving to yearly clears it, as before.
  *
- * CYBER MONDAY 2026 comes first: on the way to yearly before the deadline the
- * first year gets 50% off (app/lib/cyber-monday.ts), which is worth more than
- * any code it replaces, an ambassador's included.
+ * One leftover from the ended late-2026 yearly offer: a subscription that
+ * took its coupon before its first paid invoice still carries it. Moving to
+ * monthly takes that coupon off, or it would halve their first MONTHLY charge.
+ * Any other discount on the subscription is kept.
  */
 function discountChange(
   sub: Stripe.Subscription,
   to: BillingInterval,
   ambassador: AmbassadorCodeIds | null,
 ): { discounts: ReturnType<typeof discountsForInterval> | { discount: string }[] } | null {
-  const cyberMonday = cyberMondaySwitchCoupon(to);
-  if (cyberMonday) return { discounts: [{ coupon: cyberMonday }] };
-  // Back to monthly during the trial after taking the offer on yearly: the
-  // coupon must not come with them, or it would halve their first MONTHLY
-  // charge. Any other discount on the subscription is kept.
-  if (to === "month" && carriesCyberMondayCoupon(sub)) {
+  if (to === "month" && carriesEndedOfferCoupon(sub)) {
     const keep = (sub.discounts ?? [])
       .filter((d): d is Stripe.Discount => typeof d === "object" && d !== null)
-      .filter((d) => couponIdOf(d) !== CYBER_MONDAY.couponId)
+      .filter((d) => couponIdOf(d) !== ENDED_OFFER_COUPON)
       .map((d) => ({ discount: d.id }));
     return { discounts: keep.length ? keep : "" };
   }
@@ -236,25 +231,13 @@ function couponIdOf(d: Stripe.Discount): string | undefined {
   return typeof c === "string" ? c : c?.id;
 }
 
-function carriesCyberMondayCoupon(sub: Stripe.Subscription): boolean {
-  return (sub.discounts ?? []).some(
-    (d) => typeof d === "object" && d !== null && couponIdOf(d) === CYBER_MONDAY.couponId,
-  );
-}
+/** The ended yearly offer's Stripe coupon (50% off once). Expired, never applied again. */
+const ENDED_OFFER_COUPON = "CYBERMONDAY-2026";
 
-/**
- * After a DECLINED Cyber Monday switch: take the Cyber Monday coupon back off
- * the subscription, which is still monthly, so it cannot discount their next
- * monthly bill. Other discounts are left as they are. Measured in the sandbox
- * (2026-11-30): Stripe holds the discount inside pending_update on a decline,
- * so this is normally a no-op; it stays as a backstop.
- */
-async function removeCyberMondayDiscount(subscriptionId: string, couponId: string): Promise<void> {
-  const now = await stripe.subscriptions.retrieve(subscriptionId, { expand: ["discounts"] });
-  const all = (now.discounts ?? []).filter((d): d is Stripe.Discount => typeof d === "object" && d !== null);
-  if (!all.some((d) => couponIdOf(d) === couponId)) return;
-  const keep = all.filter((d) => couponIdOf(d) !== couponId).map((d) => ({ discount: d.id }));
-  await stripe.subscriptions.update(subscriptionId, { discounts: keep.length ? keep : "" });
+function carriesEndedOfferCoupon(sub: Stripe.Subscription): boolean {
+  return (sub.discounts ?? []).some(
+    (d) => typeof d === "object" && d !== null && couponIdOf(d) === ENDED_OFFER_COUPON,
+  );
 }
 
 function errorMessage(err: unknown): string | null {
@@ -307,11 +290,7 @@ export async function GET(req: NextRequest) {
     // "now". The proration date is stamped here and sent back with the POST,
     // so the charge is calculated at the same second as this figure.
     const prorationDate = Math.floor(Date.now() / 1000);
-    // Cyber Monday: the preview carries the same coupon the switch will, so the
-    // confirmation quotes the discounted charge (sandbox: Pro, £28.00).
-    const cyberMonday = cyberMondaySwitchCoupon(to);
     const preview = await stripe.invoices.createPreview({
-      ...(cyberMonday ? { discounts: [{ coupon: cyberMonday }] } : {}),
       subscription: sub.id,
       subscription_details: {
         items: [{ id: item.id, price: nextPriceId, quantity: item.quantity ?? 1 }],
@@ -397,13 +376,7 @@ export async function POST(req: NextRequest) {
     const prorationDate =
       usableProrationDate(body?.prorationDate, Math.floor(Date.now() / 1000)) ?? undefined;
 
-    // Cyber Monday: half off the yearly line of the proration invoice, so the
-    // charge today is half the year less the unused month. The coupon, not the
-    // code: Stripe refuses a minimum-amount promotion code on an update. It is
-    // accepted alongside pending_if_incomplete (measured in the sandbox).
-    const cyberMonday = cyberMondaySwitchCoupon(to);
     const updated = await stripe.subscriptions.update(sub.id, {
-      ...(cyberMonday ? { discounts: [{ coupon: cyberMonday }] } : {}),
       items: [{ id: item.id, price: nextPriceId, quantity }],
       proration_behavior: "always_invoice",
       payment_behavior: "pending_if_incomplete",
@@ -421,13 +394,6 @@ export async function POST(req: NextRequest) {
       if (invoiceId && open) {
         await stripe.invoices.voidInvoice(invoiceId).catch((err) => {
           console.error("[stripe/switch-interval] could not void declined invoice", err);
-        });
-      }
-      // A coupon that stayed on the still-monthly subscription would take 50%
-      // off their next MONTHLY bill. Put the discounts back as they were.
-      if (cyberMonday) {
-        await removeCyberMondayDiscount(sub.id, cyberMonday).catch((err) => {
-          console.error("[stripe/switch-interval] could not remove the Cyber Monday coupon after a decline", err);
         });
       }
       return NextResponse.json(

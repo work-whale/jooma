@@ -102,11 +102,36 @@ test.describe("dead code stays deleted", () => {
     }
   });
 
-  test("the showcase visuals still find their CSS", () => {
-    const visuals = read("app/components/landing/v2/ShowcaseVisuals.tsx");
-    for (const m of visuals.matchAll(/from "(\.\/[^"]+\.module\.css)"/g)) {
-      expect(existsSync(join(ROOT, "app/components/landing/v2", m[1])), m[1]).toBe(true);
+  test("the Jooma Slides and Comprehension showcases are gone from the landing page", () => {
+    const page = read("app/page.tsx");
+    expect(page).not.toContain('eyebrow="Jooma Slides"');
+    expect(page).not.toContain('eyebrow="Comprehension"');
+    expect(page).toContain("AskJoDemo");
+  });
+
+  test("the old showcase visuals and their demo CSS are gone", () => {
+    for (const rel of [
+      "app/components/landing/v2/ShowcaseVisuals.tsx",
+      "app/components/landing/v2/DemoSlides.module.css",
+      "app/components/landing/v2/DemoComprehension.module.css",
+      // Orphaned once DemoWorksheet.tsx went: nothing imported the CSS module
+      // on its own.
+      "app/components/landing/v2/DemoWorksheet.module.css",
+    ]) {
+      expect(existsSync(join(ROOT, rel)), `${rel} is back`).toBe(false);
     }
+  });
+
+  test("Ask Jo sits between Inside Jooma and the Staffroom", () => {
+    const page = read("app/page.tsx");
+    const insideJooma = page.indexOf("<InsideJooma");
+    const askJo = page.indexOf("<AskJoDemo");
+    const staffroom = page.indexOf("<Staffroom");
+    expect(insideJooma).toBeGreaterThan(-1);
+    expect(askJo).toBeGreaterThan(-1);
+    expect(staffroom).toBeGreaterThan(-1);
+    expect(insideJooma).toBeLessThan(askJo);
+    expect(askJo).toBeLessThan(staffroom);
   });
 
   test("the unused hero button and reassure copy keys are gone from the code", () => {
@@ -146,10 +171,15 @@ test.describe("the dashboard picture", () => {
     const image = read("app/components/landing/v2/InsideJooma.tsx");
     expect(image).toContain("quality={90}");
     expect(image).toContain("/landing/inside-jooma.png");
-    // Aspect ratio stays 16:10.
+    // The real asset is 2360x1476 (shot at its real width, 88af2cb); the
+    // dimensions below are that image halved, nominally 16:10. 2360/1476 is
+    // not an exact 1.6, so the ratio check uses a tolerance rather than
+    // demanding five-decimal precision against a nominal number.
     const w = Number(image.match(/width=\{(\d+)\}/)![1]);
     const h = Number(image.match(/height=\{(\d+)\}/)![1]);
-    expect(w / h).toBeCloseTo(1.6, 5);
+    expect(w).toBe(1180);
+    expect(h).toBe(738);
+    expect(w / h).toBeCloseTo(1.6, 2);
   });
 
   test("every quality used by an Image in the app is on the allowlist", () => {

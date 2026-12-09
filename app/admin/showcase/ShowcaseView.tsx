@@ -10,6 +10,8 @@ import { outputExcerpt } from "@/app/lib/sheets/markdown";
 import { showcaseKindLabel, type ShowcaseKind } from "@/app/lib/showcaseKind";
 import { fmtDateTime } from "../format";
 import { Btn, C, Card, EmptyState, FilterBar, Note, PageHead, Tag, useToast } from "../ui";
+import ReviewActions from "./ReviewActions";
+import ShowcasePreview from "./ShowcasePreview";
 
 export interface ShowcaseRow {
   id: string;
@@ -53,8 +55,11 @@ export default function ShowcaseView({
   const [toastNode, fire] = useToast();
   const [busy, setBusy] = useState<string | null>(null);
   const [positions, setPositions] = useState<Record<string, string>>({});
+  const [previewing, setPreviewing] = useState<ShowcaseRow | null>(null);
 
-  const review = async (row: ShowcaseRow, next: "approved" | "rejected" | "pending") => {
+  // Returns whether it saved, so the drawer (unlike the row's own buttons)
+  // can close itself on success and stay open to show the error otherwise.
+  const review = async (row: ShowcaseRow, next: "approved" | "rejected" | "pending"): Promise<boolean> => {
     setBusy(row.id);
     const raw = positions[row.id] ?? (row.position === null ? "" : String(row.position));
     const pos = raw.trim() === "" ? null : Number(raw);
@@ -67,7 +72,7 @@ export default function ShowcaseView({
     setBusy(null);
     if (error) {
       fire(error.message);
-      return;
+      return false;
     }
     // The landing page reads a cached list; this makes the change show now.
     // Awaited, so the landing page is fresh by the time the toast says so.
@@ -80,7 +85,11 @@ export default function ShowcaseView({
           : "Moved back to waiting.",
     );
     router.refresh();
+    return true;
   };
+
+  const positionFor = (row: ShowcaseRow) =>
+    positions[row.id] ?? (row.position === null ? "" : String(row.position));
 
   return (
     <div>
@@ -123,9 +132,12 @@ export default function ShowcaseView({
           <ul className="divide-y" style={{ borderColor: C.divider }}>
             {rows.map((row) => (
               <li key={row.id} className="flex flex-wrap gap-5 p-5">
-                <div
-                  className="w-[240px] h-[135px] rounded-lg overflow-hidden border shrink-0"
+                <button
+                  type="button"
+                  onClick={() => setPreviewing(row)}
+                  className="w-[240px] h-[135px] rounded-lg overflow-hidden border shrink-0 text-left"
                   style={{ borderColor: C.border, backgroundColor: C.divider }}
+                  aria-label={`Preview ${row.title}`}
                 >
                   {row.kind === "slides" && row.first_slide ? (
                     <MiniSlide slide={row.first_slide} width={240} themeId={row.first_slide.themeId} thumbnailMode />
@@ -134,7 +146,7 @@ export default function ShowcaseView({
                       {outputExcerpt(row.excerpt ?? "").slice(0, 260)}
                     </p>
                   )}
-                </div>
+                </button>
 
                 <div className="flex-1 min-w-[240px]">
                   <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -167,52 +179,40 @@ export default function ShowcaseView({
                 </div>
 
                 <div className="flex flex-col items-end gap-2">
-                  {status !== "withdrawn" && (
-                    <label className="text-xs flex items-center gap-2" style={{ color: C.muted }}>
-                      Position
-                      <input
-                        type="number"
-                        min={1}
-                        className="w-16 text-sm rounded-lg border px-2 py-1"
-                        style={{ borderColor: C.border }}
-                        value={positions[row.id] ?? (row.position === null ? "" : String(row.position))}
-                        onChange={(e) => setPositions((p) => ({ ...p, [row.id]: e.target.value }))}
-                      />
-                    </label>
-                  )}
-                  <div className="flex gap-2">
-                    {status === "pending" && (
-                      <>
-                        <Btn variant="primary" disabled={busy === row.id} onClick={() => review(row, "approved")}>
-                          Approve
-                        </Btn>
-                        <Btn variant="ghost" disabled={busy === row.id} onClick={() => review(row, "rejected")}>
-                          Turn down
-                        </Btn>
-                      </>
-                    )}
-                    {status === "approved" && (
-                      <>
-                        <Btn disabled={busy === row.id} onClick={() => review(row, "approved")}>
-                          Save position
-                        </Btn>
-                        <Btn variant="danger" disabled={busy === row.id} onClick={() => review(row, "rejected")}>
-                          Take down
-                        </Btn>
-                      </>
-                    )}
-                    {status === "rejected" && (
-                      <Btn disabled={busy === row.id} onClick={() => review(row, "pending")}>
-                        Reconsider
+                  <ReviewActions
+                    status={status}
+                    position={positionFor(row)}
+                    onPositionChange={(value) => setPositions((p) => ({ ...p, [row.id]: value }))}
+                    busy={busy === row.id}
+                    onReview={(next) => {
+                      void review(row, next);
+                    }}
+                    leading={
+                      <Btn variant="ghost" onClick={() => setPreviewing(row)}>
+                        Preview
                       </Btn>
-                    )}
-                  </div>
+                    }
+                  />
                 </div>
               </li>
             ))}
           </ul>
         )}
       </Card>
+      {previewing && (
+        <ShowcasePreview
+          key={previewing.id}
+          row={previewing}
+          position={positionFor(previewing)}
+          onPositionChange={(value) => setPositions((p) => ({ ...p, [previewing.id]: value }))}
+          busy={busy === previewing.id}
+          onClose={() => setPreviewing(null)}
+          onReview={async (next) => {
+            const ok = await review(previewing, next);
+            if (ok) setPreviewing(null);
+          }}
+        />
+      )}
       {toastNode}
     </div>
   );

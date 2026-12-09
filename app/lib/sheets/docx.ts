@@ -422,7 +422,7 @@ export async function buildSheetDocx(stored: SheetDoc, markArg?: string | null):
         ];
       }
       case "callout":
-        return [box([new Paragraph({ children: [tr(`${b.emoji}  ${b.label}  `, { bold: true, color: hex(c.heading) }), ...runs(b.text, { size })] })], hex(c.panel), hex(c.accent)), spacer()];
+        return [box([new Paragraph({ children: [tr(`${theme.look.section !== "rule" ? `${b.emoji}  ` : ""}${b.label}  `, { bold: true, color: hex(c.heading) }), ...runs(b.text, { size })] })], hex(c.panel), hex(c.accent)), spacer()];
       case "wordbank":
         return [wordBank(b.title, b.words), spacer()];
       case "passage":
@@ -686,7 +686,11 @@ export async function buildSheetDocx(stored: SheetDoc, markArg?: string | null):
         keepNext: true,
         spacing: { before: 280, after: 120 },
         shading: theme.look.section === "band" ? { type: ShadingType.CLEAR, color: "auto", fill: hex(c.soft) } : undefined,
-        border: theme.look.section === "band" ? undefined : { bottom: { style: BorderStyle.SINGLE, size: 12, color: hex(c.accent), space: 4 } },
+        border: theme.look.section === "band"
+          ? undefined
+          : theme.look.section === "rule"
+            ? { bottom: { style: BorderStyle.SINGLE, size: 4, color: hex(c.line), space: 4 } }
+            : { bottom: { style: BorderStyle.SINGLE, size: 12, color: hex(c.accent), space: 4 } },
         children: [new TextRun({ text: title, font: FONT, size: Math.round(size * 1.35), bold: true, color: hex(c.heading) })],
       }),
     );

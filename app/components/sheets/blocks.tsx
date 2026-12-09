@@ -28,6 +28,7 @@ import { EditableText, Rich } from "./rich";
 import { clockText, PHASE_FIELDS, phaseFieldLabel, stageLabel, type PhaseWording } from "@/app/lib/sheets/lesson";
 import { levelLabel, quoteMarks } from "@/app/lib/sheets/model-answers";
 import { LESSON_COLUMN_WEIGHT, UNIT_COLUMNS, type UnitColumn } from "@/app/lib/sheets/unit";
+import { getSheetTheme } from "@/app/lib/sheets/themes";
 
 /*
  * How each block looks on the page. The same components draw the page on
@@ -71,7 +72,7 @@ export function BlockView(props: BlockProps) {
     case "callout":
       return (
         <div className="js-callout" data-variant={block.variant}>
-          <span className="js-callout-emoji" aria-hidden="true">{block.emoji}</span>
+          {getSheetTheme(design.themeId).look.section !== "rule" && <span className="js-callout-emoji" aria-hidden="true">{block.emoji}</span>}
           <p>
             <EditableText className="js-callout-label" value={block.label} editable={edit} onChange={(label) => onPatch({ label })} label="callout label" />
             <EditableText value={block.text} editable={edit} multiline onChange={(text) => onPatch({ text })} label="callout" />

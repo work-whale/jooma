@@ -1,11 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import Stripe from "stripe";
 import { admin, createTeacher, deleteTeacher, signIn, type TestTeacher } from "../support/users";
-import { cyberMondayActive } from "@/app/lib/cyber-monday";
-
-// Cyber Monday 2026: the landing cards open on Yearly with the offer until the
-// deadline (tests/billing/cyber-monday.spec.ts).
-const CM = cyberMondayActive();
 
 /*
  * Yearly billing, Jooma 4.5.
@@ -79,17 +74,9 @@ test.describe("Yearly billing", () => {
     const pricing = page.locator("#pricing");
     const card = (id: string) => page.getByTestId(`pricing-${id}`);
 
-    // Cyber Monday: the cards open on Yearly, where the offer is. Back to
-    // Monthly first, then the rest of the test is the normal behaviour.
-    if (CM) {
-      await expect(pricing.getByRole("radio", { name: /Yearly/ })).toBeChecked();
-      await expect(pricing.getByText("Save up to 62%")).toBeVisible();
-      await expect(card("pro")).toContainText("£35.99");
-      await pricing.locator("label", { hasText: "Monthly" }).click();
-    }
     await expect(pricing.getByRole("radio", { name: "Monthly" })).toBeChecked();
     await expect(pricing.getByRole("radio", { name: /Yearly/ })).not.toBeChecked();
-    await expect(pricing.getByText(CM ? "Save up to 62%" : "Save up to 25%")).toBeVisible();
+    await expect(pricing.getByText("Save up to 25%")).toBeVisible();
     await expect(card("standard")).toContainText("£4.99");
     await expect(card("pro")).toContainText("£7.99");
     await expect(card("max")).toContainText("£13.99");
@@ -97,7 +84,7 @@ test.describe("Yearly billing", () => {
 
     await pricing.locator("label", { hasText: "Yearly" }).click();
     await expect(pricing.getByRole("radio", { name: /Yearly/ })).toBeChecked();
-    const billed = (y: string) => (CM ? `Then ${y} a year` : `${y} billed yearly`);
+    const billed = (y: string) => `${y} billed yearly`;
     await expect(card("standard")).toContainText(billed("£47.99"));
     await expect(card("pro")).toContainText(billed("£71.99"));
     await expect(card("max")).toContainText(billed("£143.99"));
@@ -116,10 +103,9 @@ test.describe("Yearly billing", () => {
     try {
       await page.goto("/#pricing");
       const pricing = page.locator("#pricing");
-      // Cyber Monday paints Yearly checked, with the offer price, before any JS.
-      await expect(pricing.getByRole("radio", { name: CM ? /Yearly/ : "Monthly" })).toBeChecked();
-      await expect(pricing.getByRole("radio", { name: CM ? "Monthly" : /Yearly/ })).not.toBeChecked();
-      await expect(page.getByTestId("pricing-max")).toContainText(CM ? "£71.99" : "£13.99");
+      await expect(pricing.getByRole("radio", { name: "Monthly" })).toBeChecked();
+      await expect(pricing.getByRole("radio", { name: /Yearly/ })).not.toBeChecked();
+      await expect(page.getByTestId("pricing-max")).toContainText("£13.99");
     } finally {
       await context.close();
     }
