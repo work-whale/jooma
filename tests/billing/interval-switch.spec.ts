@@ -1,12 +1,6 @@
 import { test, expect } from "@playwright/test";
 import Stripe from "stripe";
 import { admin, createTeacher, deleteTeacher, signIn, type TestTeacher } from "../support/users";
-import { cyberMondayActive } from "@/app/lib/cyber-monday";
-
-// Cyber Monday 2026: until the deadline, yearly is half price for the first
-// year (tests/billing/cyber-monday.spec.ts). Tests that pin normal pricing
-// expect the offer's figures while it runs.
-const CM = cyberMondayActive();
 
 /*
  * Switching a live subscription between monthly and yearly, against REAL
@@ -110,9 +104,8 @@ test.describe("Switching between monthly and yearly", () => {
     const pay = page.getByRole("button", { name: /^Pay £\d+\.\d{2} and switch$/ });
     await expect(pay).toBeVisible();
     const quoted = Number((await pay.textContent())!.match(/£(\d+\.\d{2})/)![1]);
-    // In the offer: £35.99 less the unused month.
-    expect(quoted).toBeGreaterThan(CM ? 27 : 60);
-    expect(quoted).toBeLessThan(CM ? 35.99 : 71.99);
+    expect(quoted).toBeGreaterThan(60);
+    expect(quoted).toBeLessThan(71.99);
     await expect(page.getByText(/then £71\.99 every year from/)).toBeVisible();
 
     await pay.click();
@@ -161,27 +154,17 @@ test.describe("Switching between monthly and yearly", () => {
 
     await expect(page.getByText(/Nothing to pay now/)).toBeVisible();
     await expect(page.getByText(/you.ll pay £71\.99 a year/)).toBeVisible();
-    // The first-month code would otherwise discount the whole first year. In
-    // the offer it is replaced by the Cyber Monday coupon, so nothing is lost.
-    if (!CM) await expect(page.getByText(/discount applies to monthly billing/)).toBeVisible();
+    // The first-month code would otherwise discount the whole first year.
+    await expect(page.getByText(/discount applies to monthly billing/)).toBeVisible();
 
     await page.getByRole("button", { name: "Confirm and switch" }).click();
-    // In the offer the first yearly payment shows halved, then the full year.
-    await expect(
-      page.getByText(CM ? /now £35\.99, then £71\.99 a year/ : /Then £71\.99 a year/),
-    ).toBeVisible();
+    await expect(page.getByText(/Then £71\.99 a year/)).toBeVisible();
 
     const after = await stripe.subscriptions.retrieve(sub.id, { expand: ["discounts"] });
     expect(priceOf(after)).toBe(PRO_YEARLY);
     expect(after.status).toBe("trialing");
     expect(after.trial_end).toBe(sub.trial_end);
-    if (CM) {
-      const ids = (after.discounts ?? []).map((d) => JSON.stringify(d));
-      expect(ids).toHaveLength(1);
-      expect(ids[0]).toContain("CYBERMONDAY-2026");
-    } else {
-      expect(after.discounts ?? []).toHaveLength(0);
-    }
+    expect(after.discounts ?? []).toHaveLength(0);
   });
 
   test("the annual trial email's link opens the switch to monthly, free during the trial", async ({
@@ -280,15 +263,9 @@ test.describe("Switching between monthly and yearly", () => {
     await expect(page.getByRole("button", { name: "Switch to Max" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Switch to Standard" })).toBeVisible();
     // Yearly pricing on the cards: the monthly price struck, the yearly total
-    // under it. In the offer their own plan's card shows the half price year.
-    if (CM) {
-      await expect(page.locator("s", { hasText: "£71.99" })).toBeVisible();
-      await expect(page.getByText("Then £71.99 a year")).toBeVisible();
-      await expect(page.getByText("£47.99 billed yearly")).toBeVisible();
-    } else {
-      await expect(page.locator("s", { hasText: "£7.99" })).toBeVisible();
-      await expect(page.getByText("£71.99 billed yearly")).toBeVisible();
-    }
+    // under it.
+    await expect(page.locator("s", { hasText: "£7.99" })).toBeVisible();
+    await expect(page.getByText("£71.99 billed yearly")).toBeVisible();
 
     await page.getByRole("button", { name: "Switch to yearly", exact: true }).click();
     // In a pop-up over the cards, not a panel below them that went unnoticed.
@@ -310,10 +287,10 @@ test.describe("Switching between monthly and yearly", () => {
     await expect(page.getByText(/resources go up to 1,000 straight away/)).toBeVisible();
     const pay = page.getByRole("button", { name: /^Pay £\d+\.\d{2} and switch$/ });
     await expect(pay).toBeVisible();
-    // £71.99 (in the offer £35.99) less the unused part of a £4.99 month.
+    // £71.99 less the unused part of a £4.99 month.
     const quoted = Number((await pay.textContent())!.match(/£(\d+\.\d{2})/)![1]);
-    expect(quoted).toBeGreaterThan(CM ? 30 : 66);
-    expect(quoted).toBeLessThan(CM ? 35.99 : 71.99);
+    expect(quoted).toBeGreaterThan(66);
+    expect(quoted).toBeLessThan(71.99);
 
     await pay.click();
     await expect(page.getByText("Switch to Pro, billed yearly?")).toHaveCount(0);

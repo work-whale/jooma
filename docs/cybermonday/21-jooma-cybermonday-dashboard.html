@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jooma, Cyber Monday inside the dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chrome:#1E1138; --chrome-2:#2B1A4D; --chrome-line:rgba(255,255,255,.09);
+  --on-chrome:#FFFFFF; --on-chrome-mid:#BFB2E4; --on-chrome-dim:#8B7FB5;
+  --canvas:#FAF9FC; --card:#FFFFFF; --line:#ECE8F4; --line-2:#DED8EE;
+  --ink:#1D1730; --body:#453E5E; --muted:#5F5876; --faint:#8E87A4;
+  --res:#5B2ED6; --res-soft:#F0EBFD; --res-on-dark:#9D82EF; --deep:#3A1C8F;
+  --pic:#C2551F; --pic-soft:#FDF0E8;
+  --make:#1D6FD0; --pupil:#0F8A63; --check:#0E7490; --support:#C43D6B; --adult:#4A5568;
+  --ok:#0F8A63; --lilac:#CDBCF7;
+  --r:12px; --r-lg:16px; --r-xl:22px; --pill:999px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--body);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;color:var(--ink);font-weight:800;letter-spacing:-.028em;line-height:1.15}
+p{margin:0} svg{display:block} ul{margin:0;padding:0;list-style:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid var(--res);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* prototype chrome. delete this whole block in production */
+.proto{background:#140C26;color:#C9BEE8;font-size:12px;height:38px;display:flex;align-items:center;
+  gap:10px;padding:0 14px;position:sticky;top:0;z-index:50;flex-wrap:wrap}
+.proto b{color:#fff;font-weight:800;letter-spacing:.03em}
+.proto button{background:rgba(255,255,255,.1);color:#C9BEE8;padding:4px 11px;border-radius:999px;
+  font-size:11.5px;font-weight:600}
+.proto button.on{background:#fff;color:#140C26;font-weight:800}
+.proto .sp{margin-left:auto;color:#6F6490}
+
+.app{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 38px)}
+.side{background:var(--chrome);color:var(--on-chrome);display:flex;flex-direction:column;
+  padding:18px 13px 13px;position:sticky;top:38px;height:calc(100vh - 38px);min-width:0;overflow:hidden}
+.main{min-width:0;display:flex;flex-direction:column}
+
+.sbrand{display:flex;align-items:center;gap:10px;padding:0 7px 18px}
+.sbrand .m{width:30px;height:30px;flex:none}
+.sbrand .wm{height:15px;width:auto;color:#fff}
+.sbrand .plan{margin-left:auto;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--on-chrome-mid);background:rgba(255,255,255,.1);padding:3px 8px;border-radius:999px}
+
+.snav{display:grid;gap:2px}
+.snav a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;
+  color:var(--on-chrome-mid);font-size:.92rem;font-weight:600}
+.snav a svg{width:18px;height:18px;flex:none}
+.snav a.on{background:rgba(255,255,255,.12);color:#fff}
+.snav a:hover:not(.on){background:rgba(255,255,255,.06);color:#fff}
+
+.meters{margin-top:auto;border-top:1px solid var(--chrome-line);padding:16px 10px 10px;display:grid;gap:14px}
+.mt .lab{display:flex;justify-content:space-between;font-size:.76rem;color:var(--on-chrome-mid);
+  font-weight:600;margin-bottom:6px}
+.mt .lab b{color:#fff;font-weight:800}
+.mt .bar{height:5px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+.mt .bar i{display:block;height:100%;border-radius:999px}
+.mt.res .bar i{background:var(--res-on-dark)}
+
+/* ═══ the sidebar nudge. small on purpose, it is the second ask not the first ═══ */
+/* Deliberately NOT purple. The resources meter sits a few pixels below this and purple
+   means resource cost there. Two purple blocks in one sidebar meaning different things
+   is exactly the collision the colour rule exists to stop. */
+.snudge{margin:14px 4px 0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
+  border-radius:14px;padding:13px 14px;position:relative;overflow:hidden}
+.snudge b{display:block;color:#fff;font-size:.84rem;font-weight:800;letter-spacing:-.01em}
+.snudge span{display:block;color:var(--on-chrome-mid);font-size:.76rem;margin-top:3px;line-height:1.45}
+.snudge .st{display:inline-block;margin-top:9px;background:#fff;color:var(--chrome);font-weight:800;
+  font-size:.76rem;padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums}
+
+.topbar{height:60px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;
+  gap:16px;padding:0 24px;position:sticky;top:38px;z-index:20}
+.topbar h1{font-size:1.04rem}
+.topbar .who{margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--res-soft);
+  color:var(--deep);display:grid;place-items:center;font-weight:800;font-size:.82rem}
+
+.page{padding:26px 24px 60px;max-width:1080px}
+.hello h2{font-size:1.5rem}
+.hello p{color:var(--muted);margin-top:5px}
+
+/* ═══ THE MAIN IN-PRODUCT CTA ═══ */
+.cmcard{margin-top:22px;background:var(--chrome);border-radius:var(--r-xl);padding:26px 28px;
+  color:#fff;position:relative;overflow:hidden}
+.cmcard::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(91,46,214,.55),transparent 68%);pointer-events:none}
+.cmcard[hidden]{display:none}
+.cmcard .in{position:relative;z-index:1;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.cmcard .txt{flex:1 1 300px;min-width:0}
+.cmcard .tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);
+  font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--lilac);
+  padding:5px 11px;border-radius:999px}
+.cmcard .tag svg{width:13px;height:13px}
+.cmcard h3{color:#fff;font-size:1.42rem;margin-top:13px;letter-spacing:-.03em}
+.cmcard .sub{color:var(--lilac);font-size:.95rem;margin-top:9px;max-width:46ch;line-height:1.55}
+.cmcard .sub b{color:#fff;font-weight:800}
+.cmcard .acts{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:18px}
+.cmcard .go{background:#fff;color:var(--chrome);font-weight:800;padding:11px 20px;border-radius:999px;
+  font-size:.93rem;display:inline-flex;align-items:center;gap:8px}
+.cmcard .go svg{width:15px;height:15px}
+.cmcard .later{color:var(--on-chrome-mid);font-size:.88rem;font-weight:600}
+.cmcard .later:hover{color:#fff}
+.cmcard .shut{position:absolute;top:13px;right:14px;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;color:var(--on-chrome-dim);z-index:2}
+.cmcard .shut:hover{background:rgba(255,255,255,.14);color:#fff}
+.cmcard .shut svg{width:15px;height:15px}
+
+/* the countdown block inside the card */
+.cmcd{flex:none;display:grid;gap:9px;text-align:center}
+.cmcd .row{display:flex;gap:6px}
+.cmcd .u{min-width:56px;background:rgba(255,255,255,.1);border-radius:11px;padding:9px 7px}
+.cmcd .u b{display:block;color:#fff;font-size:1.3rem;font-weight:800;line-height:1.1;
+  font-variant-numeric:tabular-nums}
+.cmcd .u span{display:block;font-size:.58rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--on-chrome-dim);margin-top:2px}
+.cmcd .ends{font-size:.76rem;color:var(--on-chrome-dim);font-weight:600}
+
+/* the already-on-annual state, so nobody gets sold what they have */
+.okcard{margin-top:22px;background:var(--card);border:1px solid var(--line-2);border-radius:var(--r-xl);
+  padding:20px 24px;display:flex;align-items:center;gap:14px}
+.okcard[hidden]{display:none}
+.okcard svg{width:22px;height:22px;color:var(--ok);flex:none}
+.okcard b{color:var(--ink);font-weight:800}
+.okcard p{font-size:.93rem;color:var(--muted);margin-top:2px}
+
+/* a little of the real page underneath so the CTA is seen in context */
+.sech{display:flex;align-items:baseline;gap:12px;margin:30px 0 13px}
+.sech h3{font-size:1.04rem}
+.sech span{font-size:.86rem;color:var(--faint)}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:13px}
+.les{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:15px 16px}
+.les .when{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.les h4{font-size:.98rem;margin-top:7px}
+.les .mt2{display:flex;align-items:center;gap:7px;margin-top:11px;font-size:.82rem;color:var(--muted)}
+.les .dot{width:7px;height:7px;border-radius:2px;flex:none}
+
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;flex-direction:row;align-items:center;gap:12px;overflow-x:auto;padding:12px}
+  .snav{grid-auto-flow:column;gap:6px} .snav a span{display:none}
+  .meters,.snudge{display:none}
+  .cmcard .in{gap:18px} .cmcd{flex:1 1 100%} .cmcd .row{justify-content:space-between}
+  .cmcd .u{flex:1}
+}
+</style>
+</head>
+<body>
+
+<div class="proto">
+  <b>Who is looking</b>
+  <button data-aud="free" class="on">Free plan</button>
+  <button data-aud="monthly">Paying monthly</button>
+  <button data-aud="annual">Already yearly</button>
+  <span class="sp">Prototype only. The real app picks this from the subscription record.</span>
+</div>
+
+<div class="app">
+  <aside class="side">
+    <div class="sbrand">
+      <svg class="m" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><clipPath id="sq" clipPathUnits="objectBoundingBox">
+          <path d="M0,0.5 C0,0.115 0.115,0 0.5,0 C0.885,0 1,0.115 1,0.5 C1,0.885 0.885,1 0.5,1 C0.115,1 0,0.885 0,0.5 Z"/>
+        </clipPath></defs>
+        <g clip-path="url(#sq)"><rect width="100" height="100" fill="#5B2ED6"/>
+          <path d="M62 24v34c0 11-8 18-19 18-9 0-16-5-18-13l11-4c1 4 4 6 7 6 4 0 6-3 6-7V33H41V24z" fill="#fff"/></g>
+      </svg>
+      <svg class="wm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3036 967" role="img" aria-label="Jooma"><g transform="translate(65,745) scale(1,-1)" fill="currentColor"><path transform="translate(0,0)" d="M-11 -222Q-26 -222 -40.5 -220.5Q-55 -219 -65 -217V-89Q-48 -92 -31 -92Q12 -92 33.5 -74.0Q55 -56 55 -20V546H205V-20Q205 -84 179.5 -129.5Q154 -175 105.5 -198.5Q57 -222 -11 -222ZM55 595V745H205V595Z"/><path transform="translate(248,0)" d="M326 -12Q245 -12 178.5 25.0Q112 62 72.5 126.5Q33 191 33 273Q33 356 72.5 420.0Q112 484 178.5 521.0Q245 558 326 558Q407 558 473.0 521.0Q539 484 578.5 420.0Q618 356 618 273Q618 191 578.5 126.5Q539 62 473.0 25.0Q407 -12 326 -12ZM326 123Q367 123 397.5 142.0Q428 161 445.5 195.0Q463 229 463 273Q463 317 445.5 350.5Q428 384 397.5 403.5Q367 423 326 423Q285 423 254.0 403.5Q223 384 205.5 350.5Q188 317 188 273Q188 229 205.5 195.0Q223 161 254.0 142.0Q285 123 326 123Z"/><path transform="translate(887,0)" d="M326 -12Q245 -12 178.5 25.0Q112 62 72.5 126.5Q33 191 33 273Q33 356 72.5 420.0Q112 484 178.5 521.0Q245 558 326 558Q407 558 473.0 521.0Q539 484 578.5 420.0Q618 356 618 273Q618 191 578.5 126.5Q539 62 473.0 25.0Q407 -12 326 -12ZM326 123Q367 123 397.5 142.0Q428 161 445.5 195.0Q463 229 463 273Q463 317 445.5 350.5Q428 384 397.5 403.5Q367 423 326 423Q285 423 254.0 403.5Q223 384 205.5 350.5Q188 317 188 273Q188 229 205.5 195.0Q223 161 254.0 142.0Q285 123 326 123Z"/><path transform="translate(1526,0)" d="M55 0V546H195V413L180 435Q192 498 238.0 528.0Q284 558 348 558Q416 558 467.5 523.5Q519 489 532 431L489 427Q516 494 566.0 526.0Q616 558 683 558Q742 558 787.5 532.0Q833 506 859.0 459.5Q885 413 885 351V0H735V319Q735 351 723.5 374.0Q712 397 691.0 410.0Q670 423 640 423Q611 423 589.5 410.0Q568 397 556.5 374.0Q545 351 545 319V0H395V319Q395 351 383.5 374.0Q372 397 351.0 410.0Q330 423 300 423Q271 423 249.5 410.0Q228 397 216.5 374.0Q205 351 205 319V0Z"/><path transform="translate(2443,0)" d="M224 -12Q165 -12 122.0 7.0Q79 26 56.0 61.5Q33 97 33 146Q33 192 54.0 227.5Q75 263 118.5 287.0Q162 311 227 321L394 348V238L254 213Q222 207 205.0 192.5Q188 178 188 151Q188 126 207.0 112.0Q226 98 254 98Q291 98 319.0 114.0Q347 130 362.5 157.5Q378 185 378 218V360Q378 391 353.5 412.0Q329 433 287 433Q247 433 216.5 411.0Q186 389 172 353L52 410Q68 456 103.0 489.0Q138 522 187.0 540.0Q236 558 294 558Q363 558 416.0 533.0Q469 508 498.5 463.5Q528 419 528 360V0H388V88L422 94Q398 58 369.0 34.5Q340 11 304.0 -0.5Q268 -12 224 -12Z"/></g></svg>
+      <span class="plan" id="planTag">Free</span>
+    </div>
+
+    <nav class="snav">
+      <a class="on" href="#"><i data-i="house" aria-hidden="true"></i><span>Today</span></a>
+      <a href="#"><i data-i="magic-wand" aria-hidden="true"></i><span>Make</span></a>
+      <a href="#"><i data-i="folder" aria-hidden="true"></i><span>Library</span></a>
+      <a href="#"><i data-i="calendar-blank" aria-hidden="true"></i><span>Timetable</span></a>
+      <a href="#"><i data-i="graduation-cap" aria-hidden="true"></i><span>Staffroom</span></a>
+      <a href="#"><i data-i="sparkle" aria-hidden="true"></i><span>Ask Jo</span></a>
+    </nav>
+
+    <!-- the sidebar nudge, the quiet second ask -->
+    <aside class="snudge" id="snudge">
+      <b>50% off yearly</b>
+      <span id="snudgeLine">Pro drops to £2.99 a month.</span>
+      <span class="st" id="snudgeTick">00d 00h 00m</span>
+    </aside>
+
+    <div class="meters">
+      <div class="mt res">
+        <div class="lab"><span>Resources</span><b id="meterTxt">38 of 50</b></div>
+        <div class="bar"><i style="width:76%"></i></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1>Today</h1>
+      <span class="who">AA</span>
+    </div>
+
+    <div class="page">
+      <div class="hello">
+        <h2>Afternoon, Ash</h2>
+        <p>Sunday 29 November. Two lessons tomorrow and nothing overdue.</p>
+      </div>
+
+      <!-- ═══════════ THE CTA ═══════════ -->
+      <section class="cmcard" id="cmcard">
+        <button class="shut" id="cmShut" type="button" aria-label="Hide this offer">
+          <i data-i="x" aria-hidden="true"></i></button>
+        <div class="in">
+          <div class="txt">
+            <span class="tag"><i data-i="lightning" aria-hidden="true"></i> Cyber Monday</span>
+            <h3 id="cmHead">Get a year of Pro for £35.99</h3>
+            <p class="sub" id="cmSub"></p>
+            <div class="acts">
+              <a class="go" href="#" id="cmGo">Claim 50% off <i data-i="arrow-right" aria-hidden="true"></i></a>
+              <button class="later" id="cmLater" type="button">Not now</button>
+            </div>
+          </div>
+          <div class="cmcd">
+            <div class="row">
+              <div class="u"><b data-cd="d">00</b><span>Days</span></div>
+              <div class="u"><b data-cd="h">00</b><span>Hrs</span></div>
+              <div class="u"><b data-cd="m">00</b><span>Min</span></div>
+              <div class="u"><b data-cd="s">00</b><span>Sec</span></div>
+            </div>
+            <p class="ends">Ends Sunday at midnight</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="okcard" id="okcard" hidden>
+        <i data-i="shield-check" aria-hidden="true"></i>
+        <div><b>You are already on a yearly plan</b>
+          <p>Nothing to do. You are on the lowest price Jooma offers, and we are not going to
+            sell you something you already have.</p></div>
+      </section>
+
+      <div class="sech"><h3>Tomorrow</h3><span>Monday 30 November</span></div>
+      <div class="lessons">
+        <article class="les"><p class="when">9:15, Maths</p><h4>Column subtraction with exchanging</h4>
+          <p class="mt2"><span class="dot" style="background:var(--make)"></span> Ready</p></article>
+        <article class="les"><p class="when">11:00, Literacy</p><h4>Persuasive openers</h4>
+          <p class="mt2"><span class="dot" style="background:var(--make)"></span> Ready</p></article>
+        <article class="les"><p class="when">13:30, Science</p><h4>States of matter, recap</h4>
+          <p class="mt2"><span class="dot" style="background:var(--faint)"></span> Not made yet</p></article>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+var I = {"house":"<path d=\"M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z\"/>","magic-wand":"<path d=\"M248,152a8,8,0,0,1-8,8H224v16a8,8,0,0,1-16,0V160H192a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,248,152ZM56,72H72V88a8,8,0,0,0,16,0V72h16a8,8,0,0,0,0-16H88V40a8,8,0,0,0-16,0V56H56a8,8,0,0,0,0,16ZM184,192h-8v-8a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16ZM219.31,80,80,219.31a16,16,0,0,1-22.62,0L36.68,198.63a16,16,0,0,1,0-22.63L176,36.69a16,16,0,0,1,22.63,0l20.68,20.68A16,16,0,0,1,219.31,80ZM208,68.69,187.31,48l-32,32L176,100.69Z\"/>","folder":"<path d=\"M216,72H131.31L104,44.69A15.88,15.88,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.41,15.41,0,0,0,39.39,216h177.5A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40Z\"/>","calendar-blank":"<path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,48H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z\"/>","sparkle":"<path d=\"M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z\"/>","lightning":"<path d=\"M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z\"/>","x":"<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM181.66,170.34a8,8,0,0,1-11.32,11.32L128,139.31,85.66,181.66a8,8,0,0,1-11.32-11.32L116.69,128,74.34,85.66A8,8,0,0,1,85.66,74.34L128,116.69l42.34-42.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>","arrow-right":"<path d=\"M221.66,133.66l-72,72A8,8,0,0,1,136,200V136H40a8,8,0,0,1,0-16h96V56a8,8,0,0,1,13.66-5.66l72,72A8,8,0,0,1,221.66,133.66Z\"/>","shield-check":"<path d=\"M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm-34.32,69.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z\"/>","graduation-cap":"<path d=\"M176,207.24a119,119,0,0,0,16-7.73V240a8,8,0,0,1-16,0Zm11.76-88.43-56-29.87a8,8,0,0,0-7.52,14.12L171,128l17-9.06Zm64-29.87-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V130.67L171,128l-43,22.93L43.83,106l0,0L25,96,128,41.07,231,96l-18.78,10-.06,0L188,118.94a8,8,0,0,1,4,6.93v73.64a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12Z\"/>"};
+function paintIcons(root){
+  (root||document).querySelectorAll('i[data-i]').forEach(function(el){
+    var d=I[el.getAttribute('data-i')]; if(!d) return;
+    var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('viewBox','0 0 256 256'); s.setAttribute('fill','currentColor');
+    s.setAttribute('aria-hidden','true');
+    if(el.className) s.setAttribute('class', el.className);
+    s.innerHTML=d; el.replaceWith(s);
+  });
+}
+paintIcons();
+
+/* ════════ one config, same figures as the landing page ════════ */
+var OFFER = { code:'CYBERMONDAY', off:0.5, ends:'2026-12-07T00:00:00Z', key:'jooma_cm26_dash_dismissed' };
+var PLANS = {
+  Standard:{ monthly:4.99,  yearly:47.99 },
+  Pro     :{ monthly:7.99,  yearly:71.99 },
+  Max     :{ monthly:13.99, yearly:143.99 }
+};
+function floor2(x){ return Math.floor(x*100 + 1e-9)/100 }
+function money(x){ return '£' + floor2(x).toFixed(2) }
+function deal(name){
+  var p = PLANS[name], now = floor2(p.yearly*(1-OFFER.off)), twelve = floor2(p.monthly*12);
+  return { now:now, pm:floor2(now/12), twelve:twelve, save:floor2(twelve-now),
+           saveVsYear:floor2(p.yearly-now) };
+}
+
+/* ════════ what each audience sees ════════
+   This is the part worth arguing about, not the styling. Somebody already paying
+   monthly gets the strongest pitch because the saving is real and immediate.
+   Somebody already on yearly gets no pitch at all.                                 */
+var AUD = {
+  free: function(){
+    var d = deal('Pro');
+    return { plan:'Free', meter:'38 of 50',
+      head:'Get a year of Pro for ' + money(d.now),
+      sub:'That is <b>' + money(d.pm) + ' a month</b>, with 1,000 resources every month instead of 50. '
+        + 'Normally ' + money(PLANS.Pro.yearly) + ' for the year, so you save ' + money(d.saveVsYear) + '.',
+      nudge:'Pro drops to ' + money(d.pm) + ' a month.' };
+  },
+  monthly: function(){
+    var d = deal('Pro');
+    return { plan:'Pro', meter:'612 of 1,000',
+      head:'You are paying ' + money(PLANS.Pro.monthly) + ' a month. Pay ' + money(d.pm) + ' instead.',
+      sub:'Switch to yearly Pro at half price and the next twelve months cost <b>' + money(d.now)
+        + '</b> instead of ' + money(d.twelve) + '. Same plan, same resources, <b>' + money(d.save)
+        + ' saved</b>.',
+      nudge:'Your plan drops to ' + money(d.pm) + ' a month.' };
+  },
+  annual: function(){ return { plan:'Pro', meter:'612 of 1,000', none:true }; }
+};
+
+(function(){
+  var card = document.getElementById('cmcard'), ok = document.getElementById('okcard'),
+      nudge = document.getElementById('snudge');
+
+  function apply(key){
+    var a = AUD[key]();
+    document.getElementById('planTag').textContent = a.plan;
+    document.getElementById('meterTxt').textContent = a.meter;
+    if(a.none){
+      card.hidden = true; nudge.style.display = 'none'; ok.hidden = false;
+      return;
+    }
+    ok.hidden = true; card.hidden = false; nudge.style.display = '';
+    document.getElementById('cmHead').textContent = a.head;
+    document.getElementById('cmSub').innerHTML = a.sub;
+    document.getElementById('snudgeLine').textContent = a.nudge;
+  }
+
+  document.querySelectorAll('.proto [data-aud]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.proto [data-aud]').forEach(function(x){ x.classList.remove('on') });
+      b.classList.add('on'); apply(b.dataset.aud);
+    });
+  });
+  apply('free');
+
+  // "Not now" and the X both hide it. In the real app, store the dismissal against the
+  // user, not the browser, so it does not reappear on their next device.
+  function hide(){ card.hidden = true; nudge.style.display = 'none';
+    try { localStorage.setItem(OFFER.key,'1') } catch(e){} }
+  document.getElementById('cmShut').addEventListener('click', hide);
+  document.getElementById('cmLater').addEventListener('click', hide);
+
+  /* countdown, shared shape with the landing page */
+  var ends = new Date(OFFER.ends).getTime();
+  var cells = {}; ['d','h','m','s'].forEach(function(k){ cells[k]=document.querySelector('[data-cd="'+k+'"]') });
+  var st = document.getElementById('snudgeTick');
+  function pad(n){ return (n<10?'0':'')+n }
+  function tick(){
+    var left = ends - Date.now();
+    if(left <= 0){ card.hidden = true; nudge.style.display='none'; clearInterval(t); return }
+    var s = Math.floor(left/1000), d = Math.floor(s/86400), h = Math.floor(s%86400/3600),
+        m = Math.floor(s%3600/60), ss = s%60;
+    cells.d.textContent=pad(d); cells.h.textContent=pad(h);
+    cells.m.textContent=pad(m); cells.s.textContent=pad(ss);
+    st.textContent = pad(d)+'d '+pad(h)+'h '+pad(m)+'m';
+  }
+  tick(); var t = setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>

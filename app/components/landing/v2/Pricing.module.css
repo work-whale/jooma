@@ -90,29 +90,10 @@
   letter-spacing: 0;
   color: var(--j-muted);
 }
-/* Cyber Monday: "for your first year" sits under the price on every card, so a
-   wrapped line on one card cannot push its button below the others. */
-.priceStack small {
-  display: block;
-  margin-top: 6px;
-}
 .cardPro .price {
   color: #fff;
 }
 .cardPro .price small {
-  color: var(--j-lilac);
-}
-
-/* Cyber Monday: the normal yearly price, struck, above the offer price. */
-.was {
-  margin: 16px 0 -8px;
-  font-size: 0.9rem;
-  color: var(--j-faint);
-}
-.was s {
-  text-decoration-thickness: 1.5px;
-}
-.cardPro .was {
   color: var(--j-lilac);
 }
 
@@ -121,11 +102,6 @@
   color: var(--j-faint);
   margin: 12px 0 0;
   min-height: 1.3em;
-}
-/* Cyber Monday's note ("£2.99 a month. Then £71.99 a year") can wrap to two
-   lines on a narrow card; every card keeps room for two so buttons line up. */
-.noteTall {
-  min-height: 2.6em;
 }
 .cardPro .note {
   color: var(--j-lilac);

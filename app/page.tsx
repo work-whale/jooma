@@ -29,8 +29,6 @@ import Pricing from "@/app/components/landing/v2/Pricing";
 import Faq from "@/app/components/landing/v2/Faq";
 import ClosingCta from "@/app/components/landing/v2/ClosingCta";
 import SiteFooter from "@/app/components/landing/v2/SiteFooter";
-import CyberMondayBar from "@/app/components/landing/v2/CyberMondayBar";
-import { cyberMondayActive } from "@/app/lib/cyber-monday";
 import styles from "@/app/components/landing/v2/landing.module.css";
 
 /* The canonical is load bearing, not decoration. The apex 307s to www, so
@@ -110,8 +108,6 @@ export default async function LandingPage({
     isAdmin = profile?.is_admin ?? false;
   }
 
-  const cyberMonday = cyberMondayActive();
-
   // `jooma-v2` is the token scope: every --j-* custom property is declared
   // against that class in globals.css, so without it on the wrapper the whole
   // page renders with unresolved variables and no styling at all.
@@ -189,9 +185,8 @@ export default async function LandingPage({
 
         <ValueBand />
 
-        {/* Jooma 4.5: four plans from plan-config (pricing-view). While Cyber
-            Monday runs, yearly shows the half price first year. */}
-        <Pricing cyberMonday={cyberMonday} />
+        {/* Jooma 4.5: four plans from plan-config (pricing-view). */}
+        <Pricing />
 
         <Faq />
 
@@ -199,10 +194,6 @@ export default async function LandingPage({
       </main>
 
       <SiteFooter />
-
-      {/* Cyber Monday 2026: the floating bar, until Sunday midnight. Checked
-          here on the server and again by the bar's own countdown. */}
-      {cyberMonday && <CyberMondayBar />}
     </div>
   );
 }

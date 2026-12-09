@@ -11,7 +11,6 @@ import AmbassadorCodeField from "@/app/account/billing/AmbassadorCodeField";
 import { trialOfferFor, type TrialOfferRow } from "@/app/lib/trial-offer";
 import { accountAccess, type AccessRow } from "@/app/lib/account-access";
 import { isBillingInterval } from "@/app/lib/plans";
-import { cyberMondayActive } from "@/app/lib/cyber-monday";
 import ChosenPlanScreen from "./ChosenPlanScreen";
 
 // Plans: every plan a teacher can be on, and the way to each one.
@@ -193,7 +192,6 @@ export default async function PricingPage({
             accountPlan={accountPlan}
             initialInterval={initialInterval}
             sourcePrompt={fromPrompt}
-            cyberMonday={cyberMondayActive()}
           />
         )}
 

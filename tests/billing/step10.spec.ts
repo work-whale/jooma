@@ -9,7 +9,6 @@ import { trialDateLong, trialDateShort } from "@/app/lib/account-plan";
 import { renderLifecycleEmail, type LifecycleVars } from "@/app/lib/lifecycle-emails";
 import { dueEmails, eventEmails } from "@/app/lib/lifecycle";
 import { offerEndsAt } from "@/app/lib/run-out-offer";
-import { cyberMondayActive } from "@/app/lib/cyber-monday";
 
 /*
  * Ash's Step 10 checklist (Jooma 4.5 build spec), run with real accounts on
@@ -501,10 +500,7 @@ test("6. run out a second time in a different week: P3b and E9b offer £3.99 onc
 
   // Stripe: the offer coupon on Pro monthly, and on nothing else.
   expect(await sessionDiscounts(page, "pro", "month")).toEqual(["coupon:PRO-HALF-FIRST-MONTH"]);
-  // Never on yearly. While Cyber Monday runs, yearly carries that code instead.
-  const yearly = await sessionDiscounts(page, "pro", "year");
-  expect(yearly).not.toContain("coupon:PRO-HALF-FIRST-MONTH");
-  expect(yearly).toEqual(cyberMondayActive() ? [expect.stringMatching(/^promo:promo_/)] : []);
+  expect(await sessionDiscounts(page, "pro", "year")).toEqual([]);
   expect(await sessionDiscounts(page, "standard", "month")).toEqual([]);
   expect(await sessionDiscounts(page, "max", "month")).toEqual([]);
 
