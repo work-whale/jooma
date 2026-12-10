@@ -117,3 +117,61 @@ test("the write-off route refuses support and teachers, and a payment that is no
   const { data } = await admin.from("invoices").select("status").eq("id", fresh!.id).single();
   expect(data?.status).toBe("failed");
 });
+
+/*
+ * Email teacher. No real email leaves: the first test cancels at the
+ * confirm box, the others are refused before sending. The send itself was
+ * checked once by hand on staging (handover).
+ */
+async function seedFailed(suffix: string, extra: Record<string, unknown> = {}) {
+  const reference = `${CARD}-${suffix}`;
+  const { data, error } = await admin
+    .from("invoices")
+    .insert({ reference, user_id: teacher.id, type: "card", amount_gbp: 7.99, status: "failed", attempt_count: 4, ...extra })
+    .select("id")
+    .single();
+  if (error) throw error;
+  ids[reference] = data.id as string;
+  return reference;
+}
+
+test("Email teacher names the come-back email when the plan has ended, and Cancel sends nothing", async ({ page }) => {
+  const ref = await seedFailed("MAIL");
+  await signIn(page, finance);
+  await page.goto("/admin/revenue");
+  await page.getByTestId(`actions-${ref}`).getByRole("button", { name: "Email teacher" }).click(NAV);
+
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("Moved to Free, come back any time", NAV);
+  await expect(dialog).toContainText("Your payment didn't go through");
+  await expect(dialog).toContainText(teacher.email);
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+
+  const { data } = await admin.from("invoices").select("last_emailed_at").eq("id", ids[ref]).single();
+  expect(data?.last_emailed_at).toBeNull();
+});
+
+test("Email teacher refuses a payment with no account, and a second email the same day", async ({ page }) => {
+  const orphan = await seedFailed("ORPHAN", { user_id: null });
+  const recent = await seedFailed("RECENT", { last_emailed_at: new Date(Date.now() - 60 * 60 * 1000).toISOString() });
+  await signIn(page, finance);
+  await page.goto("/admin/revenue");
+
+  await page.getByTestId(`actions-${orphan}`).getByRole("button", { name: "Email teacher" }).click(NAV);
+  await expect(page.getByText("No Jooma account is linked to this payment.")).toBeVisible(NAV);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.getByTestId(`actions-${recent}`).getByRole("button", { name: "Email teacher" }).click();
+  await expect(page.getByText("Already emailed today.")).toBeVisible(NAV);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("the email route refuses support and teachers", async ({ page }) => {
+  const ref = await seedFailed("MAIL2");
+  const url = `/api/admin/invoices/${ids[ref]}/email`;
+  await signIn(page, support);
+  expect((await page.request.post(url, { data: { dryRun: true } })).status()).toBe(403);
+  await page.context().clearCookies();
+  await signIn(page, teacher);
+  expect((await page.request.post(url, { data: { dryRun: true } })).status()).toBe(403);
+});

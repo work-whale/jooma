@@ -103,6 +103,8 @@ export default function InvoicesView({
   const [portalBusy, setPortalBusy] = useState<string | null>(null);
   const [opened, setOpened] = useState<{ id: string; reference: string } | null>(null);
   const [writingOff, setWritingOff] = useState<InvoiceRow | null>(null);
+  const [emailBusy, setEmailBusy] = useState<string | null>(null);
+  const [emailing, setEmailing] = useState<{ row: InvoiceRow; label: string; subject: string; to: string } | null>(null);
   const [toastNode, fire] = useToast();
 
   /** The buttons a row gets: Mark paid for school invoices only, Write off
@@ -123,8 +125,37 @@ export default function InvoicesView({
           </Btn>
         );
       }
+      if (a === "email") {
+        return (
+          <Btn key={a} size="sm" disabled={emailBusy === i.id} onClick={() => previewEmail(i)}>
+            Email teacher
+          </Btn>
+        );
+      }
       return null;
     });
+
+  /** Ask the route which email this payment would get, then confirm. */
+  const previewEmail = async (i: InvoiceRow) => {
+    setEmailBusy(i.id);
+    try {
+      const res = await fetch(`/api/admin/invoices/${i.id}/email`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ dryRun: true }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        fire(json.error ?? "Could not check this payment.");
+        return;
+      }
+      setEmailing({ row: i, label: json.label, subject: json.subject, to: json.to });
+    } catch {
+      fire("Could not check this payment.");
+    } finally {
+      setEmailBusy(null);
+    }
+  };
 
   /**
    * Mint a billing-portal link for a teacher whose card is failing, for the
@@ -473,6 +504,16 @@ export default function InvoicesView({
       {opened && (
         <InvoiceDrawer invoiceId={opened.id} reference={opened.reference} onClose={() => setOpened(null)} />
       )}
+      {emailing && (
+        <EmailTeacherModal
+          {...emailing}
+          onClose={() => setEmailing(null)}
+          onDone={(msg) => {
+            fire(msg);
+            router.refresh();
+          }}
+        />
+      )}
       {writingOff && (
         <WriteOffModal
           row={writingOff}
@@ -570,6 +611,96 @@ function WriteOffModal({
         Stripe will mark this invoice uncollectible, so nobody is chased for it. If the teacher pays it
         later, it turns to paid by itself.
       </Note>
+      {error && (
+        <p className="text-sm mt-2" style={{ color: C.danger }} role="alert">
+          {error}
+        </p>
+      )}
+    </Modal>
+  );
+}
+
+/**
+ * Confirm before emailing a teacher about a failed payment. The route already
+ * chose the email from the subscription's state in Stripe; this names it.
+ */
+function EmailTeacherModal({
+  row,
+  label,
+  subject,
+  to,
+  onClose,
+  onDone,
+}: {
+  row: InvoiceRow;
+  label: string;
+  subject: string;
+  to: string;
+  onClose: () => void;
+  onDone: (msg: string) => void;
+}) {
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const send = async () => {
+    setSending(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/admin/invoices/${row.id}/email`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(json.error ?? "Email not sent.");
+        return;
+      }
+      onDone(`Email sent to ${to}.`);
+      onClose();
+    } catch {
+      setError("Email not sent.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <Modal
+      title="Email the teacher"
+      onClose={onClose}
+      footer={
+        <>
+          <Btn onClick={onClose}>Cancel</Btn>
+          <Btn variant="primary" onClick={send} disabled={sending}>
+            {sending ? "Sending..." : "Send"}
+          </Btn>
+        </>
+      }
+    >
+      <div className="text-sm space-y-1.5" style={{ color: C.ink }}>
+        <div className="flex justify-between gap-4">
+          <span style={{ color: C.muted }}>Email</span>
+          <span className="font-semibold text-right">{label}</span>
+        </div>
+        <div className="flex justify-between gap-4">
+          <span style={{ color: C.muted }}>Subject</span>
+          <span className="text-right">{subject}</span>
+        </div>
+        <div className="flex justify-between gap-4">
+          <span style={{ color: C.muted }}>To</span>
+          <span className="text-right">{to}</span>
+        </div>
+        <div className="flex justify-between gap-4">
+          <span style={{ color: C.muted }}>Payment</span>
+          <span className="text-right">
+            {row.reference} · {gbp(Number(row.amount_gbp))}
+          </span>
+        </div>
+      </div>
+      <div className="mt-3">
+        <Note>Picked from the plan&apos;s state in Stripe. Once a day at most for each payment.</Note>
+      </div>
       {error && (
         <p className="text-sm mt-2" style={{ color: C.danger }} role="alert">
           {error}
