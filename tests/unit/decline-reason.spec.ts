@@ -81,7 +81,7 @@ test.describe("describeDecline", () => {
   });
 
   test("no reason contains an em or en dash", () => {
-    const cases: DeclineLike[] = [
+    const cases: (DeclineLike | null)[] = [
       { decline_code: "insufficient_funds", advice_code: "try_again_later" },
       { decline_code: "lost_card", advice_code: "do_not_try_again" },
       { decline_code: "stolen_card" },
