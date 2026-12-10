@@ -11,8 +11,9 @@ import { GOOGLE_FONTS, injectGoogleFonts } from "./googleFonts";
 import { listGeneratedImages, saveGeneratedImage, thumbUrl, type GeneratedImage } from "@/app/lib/generatedImages";
 import { useEditorGuest } from "./EditorGuest";
 import { useEditorLanguage } from "./EditorLanguage";
+import ThemePicker from "@/app/components/slideshow/ThemePicker";
 
-type TabId = "elements" | "text" | "activities" | "pictures" | "gif" | "audio" | "video";
+type TabId = "elements" | "text" | "activities" | "pictures" | "gif" | "audio" | "video" | "design";
 export type SidebarTabId = TabId;
 
 // Sub-tabs inside the consolidated "Pictures" tab.
@@ -110,6 +111,10 @@ interface Props {
    *  button opening the Pictures tab). The `nonce` makes repeated requests to
    *  the same tab re-fire. `subTab` optionally selects a Pictures sub-tab. */
   openSignal?: { tab: TabId; subTab?: PictureSubTab; nonce: number };
+  /** The deck's theme, for the Design tab. The tab only appears when
+   *  `onThemeChange` is given. */
+  themeId?: string;
+  onThemeChange?: (id: string) => void;
 }
 
 const AI_STYLES: { id: "photographic" | "illustration" | "storybook" | "painted" | "line-drawing" | "comic-book"; label: string }[] = [
@@ -121,15 +126,21 @@ const AI_STYLES: { id: "photographic" | "illustration" | "storybook" | "painted"
   { id: "comic-book", label: "Comic" },
 ];
 
-const ALL_TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
-  { id: "elements", label: "Elements", icon: <Shapes className="w-5 h-5" /> },
-  { id: "text", label: "Text", icon: <Type className="w-5 h-5" /> },
-  { id: "activities", label: "Activities", icon: <ListChecks className="w-5 h-5" /> },
-  { id: "pictures", label: "Pictures", icon: <ImageIcon className="w-5 h-5" /> },
-  { id: "gif", label: "GIFs", icon: <ImagePlay className="w-5 h-5" /> },
-  { id: "audio", label: "Audio", icon: <Headphones className="w-5 h-5" /> },
-  { id: "video", label: "Video", icon: <Film className="w-5 h-5" /> },
+// `group` is the dock's grouping: things you add to a slide, then activities,
+// then media. A thin line separates the groups.
+const ALL_TABS: { id: TabId; label: string; icon: React.ReactNode; group: number }[] = [
+  { id: "elements", label: "Elements", icon: <Shapes className="w-5 h-5" />, group: 0 },
+  { id: "text", label: "Text", icon: <Type className="w-5 h-5" />, group: 0 },
+  { id: "activities", label: "Activities", icon: <ListChecks className="w-5 h-5" />, group: 1 },
+  { id: "pictures", label: "Pictures", icon: <ImageIcon className="w-5 h-5" />, group: 2 },
+  { id: "gif", label: "GIFs", icon: <ImagePlay className="w-5 h-5" />, group: 2 },
+  { id: "audio", label: "Audio", icon: <Headphones className="w-5 h-5" />, group: 2 },
+  { id: "video", label: "Video", icon: <Film className="w-5 h-5" />, group: 2 },
 ];
+
+// The deck's look, last in the dock. Not in TABS: the phone menu lists TABS
+// under "Add to slide" and has its own Theme row.
+const DESIGN_TAB: (typeof ALL_TABS)[number] = { id: "design", label: "Design", icon: <Palette className="w-5 h-5" />, group: 3 };
 
 const TABS = ALL_TABS.filter((t) => t.id !== "gif" || GIF_ENABLED);
 
@@ -168,6 +179,8 @@ export default function Sidebar({
   onAddActivity,
   galleryRefreshTrigger = 0,
   openSignal,
+  themeId,
+  onThemeChange,
 }: Props) {
   // A signed out visitor on /create: the model calls below open the sign up
   // prompt instead. See EditorGuest.
@@ -467,6 +480,7 @@ export default function Sidebar({
     }
   };
   const sidebarRef = useRef<HTMLDivElement>(null);
+  const dockTabs = onThemeChange ? [...TABS, DESIGN_TAB] : TABS;
 
   // Track which sub-tabs have ever been opened. Graphics + Pictures keep their
   // own search/scroll state, so once the user opens them we KEEP them mounted
@@ -525,38 +539,58 @@ export default function Sidebar({
     <div
       ref={sidebarRef}
       className="flex shrink-0 relative z-20 [&_button]:cursor-pointer [&_a]:cursor-pointer [&_label]:cursor-pointer"
-      style={{ backgroundColor: "var(--j-editor-chrome)" }}
+      style={{ backgroundColor: "var(--j-editor-canvas)" }}
     >
-      {/* Vertical icon strip, on the editor's dark purple chrome. The flyout
-          panel beside it stays light: it is full of forms and thumbnails that
-          need to read as the page, not the frame. On a phone the strip gives
-          its width to the slide, and its tabs live in the top bar's menu. */}
+      {/* A floating dock of icons, deep purple on the stage's light purple. Its
+          buttons carry their name in aria-label and show it in a pill on hover
+          or keyboard focus. The flyout panel beside it stays light: it is full
+          of forms and thumbnails that need to read as the page, not the frame.
+          On a phone the dock gives its width to the slide, and its tabs live in
+          the top bar's menu. */}
       <div
         data-editor-chrome="rail"
-        className="hidden md:flex flex-col items-center py-3 gap-1 border-r"
-        style={{ borderColor: "var(--j-editor-chrome-line)", width: 72, backgroundColor: "var(--j-editor-chrome)" }}
+        className="hidden md:flex flex-col items-center self-start m-3 p-2 gap-1 rounded-2xl"
+        style={{
+          width: 56,
+          backgroundColor: "var(--j-editor-chrome)",
+          boxShadow: "0 8px 24px -6px rgba(29, 23, 48, 0.35), 0 2px 6px rgba(29, 23, 48, 0.2)",
+        }}
       >
-        {TABS.map((t) => {
+        {dockTabs.map((t, i) => {
           const isActive = active === t.id;
           const locked = !!guest && GUEST_LOCKED_TABS.includes(t.id);
+          const startsGroup = i > 0 && dockTabs[i - 1].group !== t.group;
           return (
-            <button
-              key={t.id}
-              onClick={() => handleClick(t.id)}
-              title={locked ? `${t.label}: ${guest?.account ? "choose a plan" : "sign up"} to use` : undefined}
-              data-locked={locked ? "" : undefined}
-              className={`relative w-14 flex flex-col items-center justify-center gap-1 py-2 rounded-lg text-[10px] font-medium transition-colors ${
-                isActive
-                  ? "bg-white text-stone-800"
-                  : locked
-                    ? "text-white/45 hover:bg-white/10 hover:text-white"
-                    : "text-white/85 hover:bg-white/10 hover:text-white"
-              }`}
-            >
-              {t.icon}
-              {t.label}
-              {locked && <Lock className="absolute top-1 right-1.5 w-2.5 h-2.5" aria-hidden="true" />}
-            </button>
+            <div key={t.id} className="contents">
+              {startsGroup && <div role="separator" className="w-6 h-px my-1 bg-white/20" />}
+              <div className="group relative">
+                <button
+                  type="button"
+                  onClick={() => handleClick(t.id)}
+                  aria-label={t.label}
+                  title={locked ? `${t.label}: ${guest?.account ? "choose a plan" : "sign up"} to use` : undefined}
+                  data-locked={locked ? "" : undefined}
+                  className={`relative w-10 h-10 flex items-center justify-center rounded-xl transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                    isActive
+                      ? "bg-white text-stone-800"
+                      : locked
+                        ? "text-white/45 hover:bg-white/10 hover:text-white"
+                        : "text-white/85 hover:bg-white/10 hover:text-white"
+                  }`}
+                >
+                  {t.icon}
+                  {locked && <Lock className="absolute top-1 right-1 w-2.5 h-2.5" aria-hidden="true" />}
+                </button>
+                <span
+                  role="tooltip"
+                  aria-hidden="true"
+                  className="pointer-events-none invisible absolute left-full top-1/2 z-50 ml-3 -translate-y-1/2 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-has-focus-visible:visible group-has-focus-visible:opacity-100"
+                  style={{ backgroundColor: "var(--j-ink)", color: "#fff" }}
+                >
+                  {t.label}
+                </span>
+              </div>
+            </div>
           );
         })}
       </div>
@@ -566,7 +600,7 @@ export default function Sidebar({
           search/scroll) survive close-and-reopen. */}
       <div
         data-testid="editor-sidebar-panel"
-        className="absolute top-0 bottom-0 left-0 md:left-[72px] w-72 max-w-[calc(100vw-3rem)] border-r shadow-lg flex flex-col"
+        className={`absolute top-0 bottom-0 left-0 md:left-20 ${active === "design" ? "w-88" : "w-72"} max-w-[calc(100vw-3rem)] border-r shadow-lg flex flex-col`}
         style={{
           borderColor: "#EAE6F5",
           backgroundColor: "#F7F5FC",
@@ -1309,6 +1343,10 @@ export default function Sidebar({
                   </div>
                 )}
               </div>
+            )}
+
+            {active === "design" && onThemeChange && (
+              <ThemePicker value={themeId ?? ""} onChange={onThemeChange} compact />
             )}
 
             {active === "text" && (
