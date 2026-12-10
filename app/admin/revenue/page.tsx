@@ -72,7 +72,7 @@ async function loadDunning(): Promise<{ rows: DunningRow[]; error: string | null
 }
 
 export default async function AdminRevenuePage() {
-  const { supabase } = await requireSection("see_money");
+  const { supabase, access } = await requireSection("see_money");
 
   const [{ data: invoices }, { data: summary }, { data: schools }, dunning] = await Promise.all([
     supabase.rpc("admin_invoices"),
@@ -92,6 +92,9 @@ export default async function AdminRevenuePage() {
         annual_value: s.annual_value,
       }))}
       dunning={dunning.rows}
+      // Writing off is a money action, like a refund. The database checks it
+      // again (admin_write_off_invoice); this only hides the button.
+      canWriteOff={access.can("issue_refunds")}
       // Doubles as the Stripe connectivity check on the Tax & company card:
       // null here means the API answered.
       stripeError={dunning.error}

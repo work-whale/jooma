@@ -87,7 +87,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
   const { data: inv, error } = await supabaseAdmin
     .from("invoices")
     .select(
-      "id, reference, type, status, amount_gbp, due_at, paid_at, method, po_number, attempt_count, failure_reason, created_at, updated_at, stripe_invoice_id, stripe_charge_id, user_id, schools(name)",
+      "id, reference, type, status, amount_gbp, due_at, paid_at, method, po_number, attempt_count, failure_reason, created_at, updated_at, stripe_invoice_id, stripe_charge_id, written_off_at, written_off_reason, user_id, schools(name)",
     )
     .eq("id", id)
     .maybeSingle();

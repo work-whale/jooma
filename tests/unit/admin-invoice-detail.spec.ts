@@ -179,6 +179,29 @@ test.describe("buildInvoiceDetail", () => {
     expect(d.dates.map((x) => x.label)).toEqual(["Raised", "Marked uncollectible", "Voided"]);
   });
 
+  test("a written off payment shows when and why, and the date only once", () => {
+    const d = buildInvoiceDetail(
+      row({ status: "written_off", paid_at: null, due_at: null, stripe_invoice_id: "in_1", failure_reason: "Insufficient funds.", written_off_at: "2026-12-10T10:00:00Z", written_off_reason: "plan_ended" }),
+      inv({ status_transitions: { finalized_at: null, paid_at: null, voided_at: null, marked_uncollectible_at: S("2026-12-10T09:59:58Z") } }),
+      null,
+      null,
+    );
+    expect(d.writtenOff).toEqual({ reason: "Plan already ended" });
+    expect(d.dates.map((x) => x.label)).toEqual(["Raised", "Written off"]);
+    expect(d.failureReason).toBe("Insufficient funds.");
+  });
+
+  test("written off in Stripe only (our row behind) still shows Stripe's date", () => {
+    const d = buildInvoiceDetail(
+      row({ status: "failed", paid_at: null, due_at: null, stripe_invoice_id: "in_1" }),
+      inv({ status_transitions: { finalized_at: null, paid_at: null, voided_at: null, marked_uncollectible_at: S("2026-12-10T09:59:58Z") } }),
+      null,
+      null,
+    );
+    expect(d.writtenOff).toBeNull();
+    expect(d.dates.map((x) => x.label)).toEqual(["Raised", "Marked uncollectible"]);
+  });
+
   test("unknown billing reason passes through readable, missing payer falls back", () => {
     const d = buildInvoiceDetail(row({ school_name: null, email: null }), inv({ billing_reason: "some_new_reason" }), null, null);
     expect(d.billingReason).toBe("Some new reason");

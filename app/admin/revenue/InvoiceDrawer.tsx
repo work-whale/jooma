@@ -97,6 +97,7 @@ function Body({ d }: { d: InvoiceDetail }) {
           {d.stripeNumber && <Row label="Stripe number" value={<span className="font-mono text-xs">{d.stripeNumber}</span>} />}
           {d.attempts > 0 && <Row label="Attempts" value={d.attempts} />}
           {d.failureReason && <Row label="Failure" value={<span style={{ color: C.danger }}>{d.failureReason}</span>} />}
+          {d.writtenOff && <Row label="Written off because" value={d.writtenOff.reason} />}
         </DL>
       </Section>
 

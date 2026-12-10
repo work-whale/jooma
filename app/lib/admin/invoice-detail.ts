@@ -10,6 +10,8 @@
  * Stripe amounts are pence; everything returned is pounds. Pure.
  */
 
+import { writeOffReasonLabel } from "./invoice-actions";
+
 export interface InvoiceDetailRow {
   id: string;
   reference: string;
@@ -28,6 +30,9 @@ export interface InvoiceDetailRow {
   stripe_charge_id: string | null;
   school_name: string | null;
   email: string | null;
+  /** Set when an admin wrote the payment off (migration 20261210000000). */
+  written_off_at?: string | null;
+  written_off_reason?: string | null;
 }
 
 /** The slice of Stripe.Invoice the drawer reads, flattened by the route. */
@@ -102,6 +107,8 @@ export interface InvoiceDetail {
   attempts: number;
   nextAttemptAt: string | null;
   failureReason: string | null;
+  /** Written off here, with the reason the admin picked. */
+  writtenOff: { reason: string } | null;
   links: {
     hostedInvoice: string | null;
     pdf: string | null;
@@ -154,7 +161,11 @@ export function buildInvoiceDetail(
   const paidAt = st?.paid_at ? fromUnix(st.paid_at) : row.paid_at ? iso(row.paid_at) : null;
   if (paidAt) dates.push({ label: "Paid", at: paidAt });
 
-  if (st?.marked_uncollectible_at) dates.push({ label: "Marked uncollectible", at: fromUnix(st.marked_uncollectible_at) });
+  // Our write-off and Stripe's "uncollectible" are the same event (the route
+  // does both), so show ours when we have it and Stripe's only when our row
+  // is behind (written off in the Stripe dashboard, webhook not ticked).
+  if (row.written_off_at) dates.push({ label: "Written off", at: iso(row.written_off_at) });
+  else if (st?.marked_uncollectible_at) dates.push({ label: "Marked uncollectible", at: fromUnix(st.marked_uncollectible_at) });
   if (st?.voided_at) dates.push({ label: "Voided", at: fromUnix(st.voided_at) });
 
   const refunds = (charge?.refunds ?? []).map((r) => ({
@@ -212,6 +223,7 @@ export function buildInvoiceDetail(
     attempts: Math.max(invoice?.attempt_count ?? 0, row.attempt_count ?? 0),
     nextAttemptAt: invoice?.next_payment_attempt ? fromUnix(invoice.next_payment_attempt) : null,
     failureReason: row.failure_reason,
+    writtenOff: row.written_off_at ? { reason: writeOffReasonLabel(row.written_off_reason) } : null,
     links: {
       hostedInvoice: invoice?.hosted_invoice_url ?? null,
       pdf: invoice?.invoice_pdf ?? null,
