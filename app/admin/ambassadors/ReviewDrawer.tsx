@@ -657,12 +657,15 @@ export default function ReviewDrawer({
                     <Disclosure title="Read what they signed">
                       <div className="text-sm space-y-3" style={{ color: C.ink2 }}>
                         <p>
-                          {agreementIntro({
-                            name,
-                            address: `${app.address_line}, ${app.town} ${app.postcode}`,
-                          })}
+                          {agreementIntro(
+                            {
+                              name,
+                              address: `${app.address_line}, ${app.town} ${app.postcode}`,
+                            },
+                            app.agreement_version,
+                          )}
                         </p>
-                        {agreementClauses({ name, code: app.requested_code }).map((c) => (
+                        {agreementClauses({ name, code: app.requested_code }, app.agreement_version).map((c) => (
                           <div key={c.heading}>
                             <p className="font-semibold" style={{ color: C.ink }}>
                               {c.heading}

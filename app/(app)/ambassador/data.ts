@@ -97,7 +97,7 @@ export const loadAmbassadorContext = cache(async () => {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return { user: null, ambassador: null, application: null, firstName: null, reviewTrialUntil: null };
+    return { user: null, ambassador: null, application: null, firstName: null, reviewTrialUntil: null, country: null };
   }
 
   const [{ data: me }, { data: app }, { data: profile }] = await Promise.all([
@@ -105,7 +105,7 @@ export const loadAmbassadorContext = cache(async () => {
     supabase.rpc("my_ambassador_application"),
     supabase
       .from("profiles")
-      .select("first_name, plan, subscription_status, stripe_subscription_id, current_period_end")
+      .select("first_name, plan, subscription_status, stripe_subscription_id, current_period_end, country")
       .eq("id", user.id)
       .maybeSingle(),
   ]);
@@ -132,6 +132,9 @@ export const loadAmbassadorContext = cache(async () => {
     firstName,
     plan: (profile?.plan as string | null) ?? null,
     reviewTrialUntil,
+    /** profiles.country: bank payouts, postcode and the agreement's address
+     *  follow it (app/lib/ambassador-country.ts). */
+    country: (profile?.country as string | null | undefined) ?? null,
   };
 });
 

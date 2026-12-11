@@ -14,11 +14,14 @@
 //   Two: Under review, with REVIEW_DAYS days to bring one in. An admin decides
 //   what happens after that; nothing here ends an agreement.
 //
-//   August does not count, in the months or in the review days. A new
-//   subscriber in August still closes a review, but nothing new starts.
+//   The summer holiday month does not count, in the months or in the review
+//   days: August, or January for an ambassador who teaches in the southern
+//   hemisphere (holidayMonth(), from profiles.country; none keeps August). A
+//   new subscriber in that month still closes a review, but nothing new starts.
 //
 //   More than EXEMPT_OVER active subscribers, or an agreement signed before
 //   MIN_VERSION (which had no such clause), and the clock does not apply.
+import { holidayMonth } from "./ambassador-country";
 import { periodOf } from "./ambassador-commission";
 
 /** The first agreement version with clause 5. Earlier signers are exempt. */
@@ -29,14 +32,13 @@ export const EXEMPT_OVER = 50;
 export const REVIEW_DAYS = 14;
 
 const DAY_MS = 86_400_000;
-const AUGUST = 8;
 
 /**
  * - exempt: clause 5 does not apply
  * - ok: a subscriber within the last full month
  * - quiet: one full month without one
  * - review: two or more
- * - hold: quiet, but it is August, so nothing moves
+ * - hold: quiet, but it is their holiday month, so nothing moves
  */
 export type ActivityStage = "exempt" | "ok" | "quiet" | "review" | "hold";
 
@@ -52,6 +54,8 @@ export interface ActivityFacts {
    * later: when they accepted. The clock starts no earlier (clauseFiveFrom()).
    */
   clauseFiveFrom?: Date | null;
+  /** profiles.country. Decides the holiday month; none means August. */
+  country?: string | null;
   now: Date;
 }
 
@@ -65,11 +69,13 @@ function monthIndex(at: Date): number {
   return y * 12 + (m - 1);
 }
 
-/** Full calendar months strictly between the anchor's month and now's, not counting August. */
-export function quietMonths(anchor: Date, now: Date): number {
+/** Full calendar months strictly between the anchor's month and now's, not
+ *  counting the holiday month for `country` (August when unknown). */
+export function quietMonths(anchor: Date, now: Date, country?: string | null): number {
+  const off = holidayMonth(country);
   let count = 0;
   for (let i = monthIndex(anchor) + 1; i < monthIndex(now); i++) {
-    if ((i % 12) + 1 !== AUGUST) count += 1;
+    if ((i % 12) + 1 !== off) count += 1;
   }
   return count;
 }
@@ -98,20 +104,22 @@ export function activityStage(f: ActivityFacts): ActivityStage {
   for (const d of [f.lastFirstPaidAt, f.clauseFiveFrom]) {
     if (d && d.getTime() > anchor.getTime()) anchor = d;
   }
-  const quiet = quietMonths(anchor, f.now);
+  const quiet = quietMonths(anchor, f.now, f.country);
 
   if (quiet === 0) return "ok";
-  if (londonMonth(f.now) === AUGUST) return "hold";
+  if (londonMonth(f.now) === holidayMonth(f.country)) return "hold";
   return quiet === 1 ? "quiet" : "review";
 }
 
-/** REVIEW_DAYS days from `start`, skipping any days that fall in August. */
-export function reviewDeadline(start: Date): Date {
+/** REVIEW_DAYS days from `start`, skipping any days in the holiday month for
+ *  `country` (August when unknown). */
+export function reviewDeadline(start: Date, country?: string | null): Date {
+  const off = holidayMonth(country);
   let at = start.getTime();
   let counted = 0;
-  // Bounded: at most REVIEW_DAYS plus one August.
+  // Bounded: at most REVIEW_DAYS plus one holiday month.
   while (counted < REVIEW_DAYS) {
-    if (londonMonth(new Date(at)) !== AUGUST) counted += 1;
+    if (londonMonth(new Date(at)) !== off) counted += 1;
     at += DAY_MS;
   }
   return new Date(at);

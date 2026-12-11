@@ -1,4 +1,6 @@
-import { button, escapeHtml, prose, siteUrl, DIVIDER, H1, P, SMALL, type RenderedEmail } from "./shared";
+// From ./markup, not ./shared, so the unit runner can load it.
+import { button, escapeHtml, prose, siteUrl, DIVIDER, H1, P, SMALL } from "./markup";
+import type { RenderedEmail } from "./shared";
 
 /**
  * Sent once when an ambassador goes one full calendar month with no new
@@ -14,6 +16,9 @@ export function ambassadorQuietMonthTemplate(
   const firstName = escapeHtml(params.firstName);
   const code = escapeHtml(params.code);
   const dashboardUrl = `${siteUrl()}/ambassador`;
+  // The month clause 5 does not count for them (holidayMonthName()): January
+  // in the southern hemisphere, August otherwise and when not passed.
+  const holiday = params.holidayMonth === "January" ? "January" : "August";
 
   const intro =
     prose(bodyOverride) ??
@@ -33,8 +38,8 @@ export function ambassadorQuietMonthTemplate(
       agreement says we will.</p>
 
     <p ${P}>If a second full month goes by with no new subscriber, your account
-      moves to Under review and you will have 14 days to bring one in. August
-      does not count.</p>
+      moves to Under review and you will have 14 days to bring one in.
+      ${holiday} does not count.</p>
 
     ${button("Open my dashboard", dashboardUrl)}
 

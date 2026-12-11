@@ -38,7 +38,7 @@ import styles from "@/app/components/landing/v2/landing.module.css";
  * page-level signal then attach to. Relative on purpose: it resolves against
  * metadataBase in app/layout.tsx, so the host is stated in exactly one place. */
 export const metadata: Metadata = {
-  title: "Jooma: UK teaching resources, made in about a minute",
+  title: "Jooma: teaching resources, made in about a minute",
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
 };

@@ -11,6 +11,7 @@ import {
   reachLabel,
   taxLabel,
 } from "@/app/lib/ambassador-application";
+import { bankPayoutAllowed, ukAddress } from "@/app/lib/ambassador-country";
 import s from "@/app/components/ambassador/programme.module.css";
 import type { MyDetails } from "../data";
 
@@ -24,7 +25,16 @@ type Section = "payout" | "personal" | "channels" | "tax";
  * account number is never sent back to the browser, so editing bank details
  * means typing them again.
  */
-export default function DetailsEditor({ details }: { details: MyDetails | null }) {
+export default function DetailsEditor({
+  details,
+  country,
+}: {
+  details: MyDetails | null;
+  /** profiles.country. Outside the UK only PayPal is offered and the postcode
+   *  is optional; the details route checks the same (ambassador-country.ts). */
+  country: string | null;
+}) {
+  const bankOk = bankPayoutAllowed(country);
   const router = useRouter();
   const [editing, setEditing] = useState<Section | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
@@ -48,7 +58,7 @@ export default function DetailsEditor({ details }: { details: MyDetails | null }
     setEditing(section);
     if (section === "payout") {
       setValues({
-        payout_method: details.payout_method,
+        payout_method: bankOk ? details.payout_method : "paypal",
         account_holder: details.account_holder,
         sort_code: details.sort_code ?? "",
         account_number: "",
@@ -190,7 +200,7 @@ export default function DetailsEditor({ details }: { details: MyDetails | null }
         {editing === "payout" ? (
           <>
             <div className={s.methods} role="radiogroup" aria-label="How we pay you">
-              {(["bank", "paypal"] as const).map((m) => (
+              {(bankOk ? (["bank", "paypal"] as const) : (["paypal"] as const)).map((m) => (
                 <button
                   key={m}
                   type="button"
@@ -257,7 +267,7 @@ export default function DetailsEditor({ details }: { details: MyDetails | null }
               {field("mobile", "Mobile", { type: "tel", autoComplete: "tel", inputMode: "tel" })}
               {field("address_line", "Address", { full: true, autoComplete: "street-address" })}
               {field("town", "Town or city", { autoComplete: "address-level2" })}
-              {field("postcode", "Postcode", { autoComplete: "postal-code" })}
+              {field("postcode", ukAddress(country) ? "Postcode" : "Postal code (if you have one)", { autoComplete: "postal-code" })}
               {field("school", "School or setting", { full: true })}
               {field("teaches", "What you teach", { full: true })}
             </div>

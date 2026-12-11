@@ -22,7 +22,7 @@ import styles from "./teacher-tools.module.css";
 export const metadata: Metadata = {
   title: "Teacher tools: slides, planning, worksheets, reports and more",
   description:
-    "Thirty five tools for UK teachers and school leaders, from lesson plans and worksheets to reports, behaviour plans and school policies.",
+    "Thirty five tools for teachers and school leaders, from lesson plans and worksheets to reports, behaviour plans and school policies.",
   alternates: { canonical: "/teacher-tools" },
 };
 
@@ -53,7 +53,7 @@ export default function TeacherToolsIndex() {
             <span className={`${shared.eyebrow} ${styles.eyebrowLight}`}>Teacher tools</span>
             <h1 className={styles.h1}>Thirty five tools for the jobs you take home</h1>
             <p className={styles.intro}>
-              Every tool in Jooma, for UK teachers and school leaders. Each one asks a few questions,
+              Every tool in Jooma, for teachers and school leaders. Each one asks a few questions,
               such as year group, subject and topic, and hands you something finished that you can
               edit, print or present.
             </p>

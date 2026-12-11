@@ -53,13 +53,11 @@ export function organization(): Node {
     logo: `${SITE_URL}/logo/Jooma-logo-v2-round-light-1024.png`,
     description: BRAND_DEFINITION,
     email: CONTACT_EMAIL,
-    areaServed: { "@type": "Country", name: "United Kingdom" },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
       email: CONTACT_EMAIL,
       url: `${SITE_URL}/contact`,
-      areaServed: "GB",
       availableLanguage: "en-GB",
     },
     ...(SAME_AS.length > 0 ? { sameAs: SAME_AS } : {}),

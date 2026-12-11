@@ -57,8 +57,8 @@ export default function AmbassadorLanding({ signedIn }: { signedIn: boolean }) {
             <span className={s.goldText}>Earn with Jooma.</span>
           </h1>
           <p className={s.bandSub}>
-            A small, invitation-only programme for UK teachers who already share what works. Twelve
-            months of Pro, a code of your own, and a share of every teacher you bring.
+            A small, invitation-only programme for teachers, wherever they teach, who already share
+            what works. Twelve months of Pro, a code of your own, and a share of every teacher you bring.
           </p>
           <div className={s.bandActs}>
             <Link href={cta} className={`${s.btn} ${s.btnGold} ${s.btnLg}`} data-testid="invite-cta">
@@ -175,7 +175,7 @@ export default function AmbassadorLanding({ signedIn }: { signedIn: boolean }) {
           </div>
           <div className={s.card} style={{ boxShadow: "none" }}>
             <Step colour="var(--j-purple)" icon={<IdentificationCard size={17} weight="fill" />} title="Tell us where you post" body="The accounts you would share your code from. Your name and contact details come from your Jooma account." />
-            <Step colour="#1D6FD0" icon={<Bank size={17} weight="fill" />} title="Tell us where to pay you, and pick your code" body="A UK bank account or PayPal in your own name, a few details for the agreement, and the code teachers will type." />
+            <Step colour="#1D6FD0" icon={<Bank size={17} weight="fill" />} title="Tell us where to pay you, and pick your code" body="PayPal in your own name, or a bank account if you are in the UK, a few details for the agreement, and the code teachers will type." />
             <Step colour="#0E7490" icon={<Signature size={17} weight="fill" />} title="Read and sign the agreement" body="Twelve months, plain English, no exclusivity." />
             <Step colour="#C08A1E" icon={<SealCheck size={17} weight="fill" />} title="We check it and switch you on" body="Usually within two working days, and you can use Jooma Standard free while we do. Your code and dashboard appear the moment we approve you." />
           </div>

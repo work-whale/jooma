@@ -61,7 +61,7 @@ export default function SiteFooter() {
               <Wordmark />
             </Link>
             <p className={styles.blurb}>
-              Teaching resources built around the UK curriculum.
+              Teaching resources built around your curriculum.
             </p>
           </div>
 

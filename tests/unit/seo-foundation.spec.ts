@@ -29,7 +29,8 @@ test("the meta description fits where Google cuts it", () => {
 
 test("the brand lines say who it is for and what it makes", () => {
   for (const line of [SITE_DESCRIPTION, BRAND_DEFINITION]) {
-    expect(line).toMatch(/UK teachers/);
+    expect(line).toMatch(/teachers/);
+    expect(line).not.toMatch(/UK teachers/);
     expect(line).toMatch(/slides/);
   }
 });

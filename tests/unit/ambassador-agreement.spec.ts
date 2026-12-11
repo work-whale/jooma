@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import {
   AGREEMENT_VERSION,
+  DECLARATIONS,
   agreementClauses,
   agreementFooter,
   agreementIntro,
@@ -35,13 +36,15 @@ test.describe("the ambassador agreement", () => {
     expect(earn).toContain("except as clause 6 says");
   });
 
-  test("keeps your place on first cleared payments, with August off and big codes exempt", () => {
+  test("keeps your place on first cleared payments, with the summer month off and big codes exempt", () => {
     const keep = text("5. Keeping your place");
     expect(keep).toContain("first cleared payment, not on a sign-up");
     expect(keep).toContain("one full calendar month");
     expect(keep).toContain("two full calendar months, your account moves to Under review");
     expect(keep).toContain("14 days to bring in one new subscriber");
-    expect(keep).toContain("August does not count");
+    // 0.6: the month off follows where they teach.
+    expect(keep).toContain("January if you teach in the southern hemisphere, and August everywhere else");
+    expect(keep).toContain("the country on your Jooma profile");
     expect(keep).toContain("more than 50 active subscribers");
   });
 
@@ -115,9 +118,86 @@ test.describe("the ambassador agreement", () => {
     );
   });
 
-  test("is version 0.5 of 20 November 2026 and not a draft", () => {
-    expect(AGREEMENT_VERSION).toBe("0.5");
-    expect(agreementFooter()).toBe("End of agreement. Version 0.5, 20 November 2026.");
+  test("is version 0.6 of 11 December 2026 and not a draft", () => {
+    expect(AGREEMENT_VERSION).toBe("0.6");
+    expect(agreementFooter()).toBe("End of agreement. Version 0.6, 11 December 2026.");
     expect(agreementFooter()).not.toContain("draft");
+  });
+
+  /*
+   * 0.6 (11 December 2026): ambassadors can live outside the UK. Nothing may
+   * read as if every ambassador is in the UK, but the UK terms stay true for
+   * those who are, and English law still governs.
+   */
+  test("does not assume the ambassador pays tax in the UK", () => {
+    const one = text("1.");
+    expect(one).toContain("responsible for your own tax");
+    expect(one).toContain("where you live");
+    expect(one).toContain("National Insurance in the UK");
+    const tax = DECLARATIONS.find((d) => d.key === "tax")!.label;
+    expect(tax).toContain("the tax authority where I live");
+    expect(tax).toContain("HMRC in the UK");
+    expect(tax).not.toMatch(/declaring it to HMRC is/);
+  });
+
+  test("states the rates are in pounds and pays non-UK ambassadors by PayPal", () => {
+    expect(text("4.")).toContain("pounds sterling (GBP)");
+    const pay = text("7.");
+    expect(pay).toContain("bank transfer to a UK account in your own name, if you live in the UK");
+    expect(pay).toContain("PayPal");
+    expect(pay).toContain("Any conversion into another currency is made by your bank or PayPal");
+  });
+
+  test("asks for disclosure under the rules where the ambassador lives", () => {
+    const d = text("10.");
+    expect(d).toContain("the advertising rules where you live");
+    expect(d).toContain("in the UK, the CAP Code and ASA guidance");
+  });
+
+  test("keeps records under UK tax law and English law still governs", () => {
+    expect(text("12.")).toContain("as UK tax law requires");
+    expect(text("15.")).toContain("law of England and Wales");
+  });
+
+  test("names the country in the address of an ambassador outside the UK only", () => {
+    expect(agreementIntro({ name: "Mia Chen", address: "12 Beach Rd, Sydney 2000", country: "AU" })).toContain(
+      "Mia Chen of 12 Beach Rd, Sydney 2000, Australia",
+    );
+    const uk = agreementIntro({ name: "Priya Raman", address: "42 Hartley Road, Leeds LS6 2JT", country: "GB" });
+    expect(uk).toContain("Priya Raman of 42 Hartley Road, Leeds LS6 2JT (");
+    expect(uk).not.toContain("United Kingdom");
+    expect(agreementIntro({ name: "Priya Raman", country: "AU" })).toContain("and Priya Raman (");
+  });
+
+  /*
+   * "What you signed" must show the words they signed. 17 ambassadors were on
+   * 0.5 when 0.6 went out, so 0.5's text is kept and shown to them until they
+   * accept 0.6.
+   */
+  test("still renders version 0.5 exactly as it was signed", () => {
+    const old = agreementClauses({ name: "Priya Raman", code: "PRIYA-4K2", country: "AU" }, "0.5");
+    const t = (h: string) => {
+      const c = old.find((x) => x.heading.startsWith(h))!;
+      return [...c.paragraphs, ...(c.bullets ?? []), ...(c.after ?? [])].join(" ");
+    };
+    expect(t("1.")).toContain("responsible for your own tax and National Insurance.");
+    expect(t("4.")).not.toContain("pounds sterling");
+    expect(t("5.")).toContain("August does not count. The clock stops over the summer holidays.");
+    expect(t("7.")).toContain("by bank transfer to a UK account in your own name or to your PayPal account");
+    expect(t("7.")).not.toContain("conversion");
+    expect(t("10.")).toContain("in line with the CAP Code and ASA guidance.");
+    expect(t("12.")).toContain("as HMRC requires");
+    expect(agreementIntro({ name: "Mia Chen", address: "12 Beach Rd", country: "AU" }, "0.5")).not.toContain("Australia");
+    expect(agreementFooter("0.5")).toBe("End of agreement. Version 0.5, 20 November 2026.");
+  });
+
+  test("versions before 0.5 were not kept, so their footer names the words shown, 0.5's", () => {
+    expect(agreementFooter("0.4")).toBe("End of agreement. Version 0.5, 20 November 2026.");
+    expect(agreementFooter("0.3")).toBe("End of agreement. Version 0.5, 20 November 2026.");
+  });
+
+  test("renders the current version by default", () => {
+    expect(agreementClauses({ name: "x" })).toEqual(agreementClauses({ name: "x" }, AGREEMENT_VERSION));
+    expect(agreementFooter()).toBe(agreementFooter(AGREEMENT_VERSION));
   });
 });

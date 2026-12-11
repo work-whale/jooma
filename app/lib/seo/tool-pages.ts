@@ -55,10 +55,10 @@ export const TOOL_PAGES: ToolPage[] = [
   {
     href: "/tools/report-writer",
     slug: "report-writer",
-    title: "AI Report Writer for UK Teachers",
+    title: "AI Report Writer for Teachers",
     h1: "AI report writer for school reports",
     description:
-      "Write end of term reports for your whole class from a quick grid: a judgement, effort and a short note for each pupil. Built for UK teachers.",
+      "Write end of term reports for your whole class from a quick grid: a judgement, effort and a short note for each pupil. Built around your curriculum.",
     intro:
       "Jooma's AI report writer turns a class grid into finished school reports. Add each pupil's first name, a judgement on your school's scale, their effort and a short note, and it writes a personal report and a next step for every pupil, ready for you to check, edit and copy into your school's system.",
     steps: [
@@ -75,8 +75,8 @@ export const TOOL_PAGES: ToolPage[] = [
       "Copy one at a time, or download the class as CSV or Word",
     ],
     uk: {
-      heading: "Written the way UK reports are read",
-      body: "Reports follow the shape parents expect from a UK school: what the pupil does well, what to work on, and a clear next step. Pupils' names stay in your browser: each pupil is sent as a number, and first names from your class are taken out of your notes first.",
+      heading: "Written the way parents read reports",
+      body: "Reports follow the shape parents expect from a school in the UK: what the pupil does well, what to work on, and a clear next step. Elsewhere they use your school system's own terms. Pupils' names stay in your browser: each pupil is sent as a number, and first names from your class are taken out of your notes first.",
     },
     faqs: [
       {
@@ -98,10 +98,10 @@ export const TOOL_PAGES: ToolPage[] = [
   {
     href: "/tools/lesson-planner",
     slug: "lesson-planner",
-    title: "AI Lesson Planner for UK Teachers",
-    h1: "AI lesson planner for UK teachers",
+    title: "AI Lesson Planner for Teachers",
+    h1: "AI lesson planner for teachers",
     description:
-      "Plan a full lesson from a topic and objective: success criteria, vocabulary, starter, activities, plenary and assessment. Built for UK teachers.",
+      "Plan a full lesson from a topic and objective: success criteria, vocabulary, starter, activities, plenary and assessment. Built around your curriculum.",
     intro:
       "Jooma's AI lesson planner builds a full lesson plan from your topic and learning objective. You get success criteria, key vocabulary, prior knowledge questions, a starter, the main input, activities and a plenary, matched to your year group and curriculum, ready to edit and print.",
     steps: [
@@ -119,8 +119,8 @@ export const TOOL_PAGES: ToolPage[] = [
       "Condensed, standard or detailed, depending on how much you need",
     ],
     uk: {
-      heading: "Planned for UK classrooms",
-      body: "Choose the 2014 National Curriculum, EYFS, Curriculum for Excellence, the Curriculum for Wales or the Northern Ireland curriculum, for any year from Nursery to Year 11. Plans are written with Ofsted's inspection framework and the Teachers' Standards in mind.",
+      heading: "Planned for your curriculum",
+      body: "Choose your curriculum, from the 2014 National Curriculum, EYFS, Curriculum for Excellence, the Curriculum for Wales or the Northern Ireland curriculum in the UK, to school systems across Europe, the Americas, Africa, Asia, the Middle East and Australasia, and international programmes. Year groups or grades follow your system. For schools in the UK, plans are written with Ofsted's inspection framework and the Teachers' Standards in mind.",
     },
     faqs: [
       {
@@ -143,7 +143,7 @@ export const TOOL_PAGES: ToolPage[] = [
     href: "/tools/worksheet-generator",
     slug: "worksheet-generator",
     guest: "ws",
-    title: "AI Worksheet Generator for UK Teachers",
+    title: "AI Worksheet Generator for Teachers",
     h1: "AI worksheet generator for any topic and year group",
     description:
       "Make a print ready worksheet for any topic and year group, with questions that build in difficulty, an answers page and versions for each ability band.",
@@ -163,8 +163,8 @@ export const TOOL_PAGES: ToolPage[] = [
       "Nine page themes, including Easy Read and High Contrast",
     ],
     uk: {
-      heading: "Pitched the way UK classrooms are",
-      body: "Differentiation uses the bands UK teachers already work with: Working Towards, Expected and Greater Depth, plus Working Below. Each version is written for the same objective, so the whole class is learning the same thing at the right level.",
+      heading: "Pitched for your class",
+      body: "For schools in the UK, differentiation uses the bands teachers already work with: Working Towards, Expected and Greater Depth, plus Working Below. Elsewhere it uses your school system's own terms. Each version is written for the same objective, so the whole class is learning the same thing at the right level.",
     },
     faqs: [
       tryFree("a worksheet"),
@@ -230,7 +230,7 @@ export const TOOL_PAGES: ToolPage[] = [
     title: "AI Quiz Generator for Teachers",
     h1: "AI quiz generator for retrieval practice",
     description:
-      "Make a multiple choice quiz on any topic, then export it to Kahoot, Blooket, Gimkit, Wayground, Google Forms or Microsoft Forms. Built for UK teachers.",
+      "Make a multiple choice quiz on any topic, then export it to Kahoot, Blooket, Gimkit, Wayground, Google Forms or Microsoft Forms. Built around your curriculum.",
     intro:
       "Jooma's AI quiz generator writes a multiple choice quiz on any topic for your year group. Every question has four options and one correct answer. Edit the questions, then export the quiz to Kahoot, Blooket, Gimkit or Wayground, or print it with an answer key.",
     steps: [
@@ -355,12 +355,12 @@ export const TOOL_PAGES: ToolPage[] = [
   {
     href: "/tools/policy-generator",
     slug: "policy-generator",
-    title: "AI School Policy Generator for UK Schools",
-    h1: "AI policy generator for UK schools",
+    title: "AI School Policy Generator",
+    h1: "AI policy generator for schools",
     description:
-      "Draft a school policy, or the section structure for one, for any area of school life, with numbered sections that reference UK law and guidance.",
+      "Draft a school policy, or the section structure for one, for any area of school life, with numbered sections and placeholders for your school's details.",
     intro:
-      "Jooma's AI policy generator drafts a school policy for any area of school life, from safeguarding and SEND to data protection and staffing. You get numbered sections that reference UK legislation and DfE guidance, with placeholders for your school's details, ready for you to adapt and approve.",
+      "Jooma's AI policy generator drafts a school policy for any area of school life, from safeguarding and SEND to data protection and staffing. You get numbered sections with placeholders for your school's details, ready for you to adapt and approve.",
     steps: [
       "Type the policy you need, or pick from presets across safeguarding, curriculum, SEND, behaviour, health and safety, staffing, data and governance.",
       "Add anything specific to your setting, and choose a full draft or just the section structure.",
@@ -369,19 +369,19 @@ export const TOOL_PAGES: ToolPage[] = [
     features: [
       "A full policy draft, or a section structure to write into yourself",
       "Numbered sections and sub sections",
-      "References to UK legislation and to DfE, Ofsted, ICO and HSE guidance where they apply",
+      "For schools in the UK, references to UK legislation and to DfE, Ofsted, ICO and HSE guidance where they apply",
       "An information block for your school name, owner, dates, approval and linked policies",
       "One click presets for common policies across eight areas of school life",
       "Changes to any section in a sentence",
     ],
     uk: {
       heading: "A starting point, not a finished policy",
-      body: "Every policy is a draft for your school to check, adapt and approve. It points to the UK legislation and guidance that usually applies, but your leaders and governors are responsible for the final version.",
+      body: "Every policy is a draft for your school to check, adapt and approve. For schools in the UK, it points to the UK legislation and DfE guidance that usually applies. Elsewhere it uses your school system's own terms. Your leaders and governors are responsible for the final version.",
     },
     faqs: [
       {
         q: "Is the policy legally checked?",
-        a: "No. It is a well structured draft that references the relevant UK law and guidance, but your school needs to check and adapt it before it is approved.",
+        a: "No. It is a well structured draft, and for schools in the UK it references the relevant UK law and guidance, but your school needs to check and adapt it before it is approved.",
       },
       {
         q: "Which policies can it write?",
@@ -419,13 +419,13 @@ export const TOOL_PAGES: ToolPage[] = [
       "Up to eight questions in one go, or straight from an exam paper",
     ],
     uk: {
-      heading: "Written for UK exam questions",
-      body: "Use it for GCSE, A level or any internal assessment. It follows the mark scheme or specification wording you paste in, so the answer matches what your exam board and your department are looking for.",
+      heading: "Written for your exam questions",
+      body: "Use it for any exam or internal assessment, such as GCSE and A level in the UK. It follows the mark scheme or specification wording you paste in, so the answer matches what your exam board and your department are looking for.",
     },
     faqs: [
       {
         q: "Does it know my exam board's mark scheme?",
-        a: "Paste the mark scheme or specification text into the content requirements and it writes to that. Without one, it follows general UK exam conventions.",
+        a: "Paste the mark scheme or specification text into the content requirements and it writes to that. Without one, it follows general exam conventions for your curriculum.",
       },
       {
         q: "Can it mark my pupils' answers?",
@@ -547,8 +547,8 @@ export const TOOL_PAGES: ToolPage[] = [
       "A signature table for parents and staff",
     ],
     uk: {
-      heading: "In line with UK SEND and behaviour guidance",
-      body: "Plans draw on the SEND Code of Practice and the DfE's behaviour in schools guidance, with a positive behaviour support approach that puts prevention before reaction.",
+      heading: "Guided by SEND and behaviour guidance",
+      body: "Plans use a positive behaviour support approach that puts prevention before reaction. For schools in the UK they also draw on the SEND Code of Practice and the DfE's behaviour in schools guidance. Elsewhere they use your school system's own terms.",
     },
     faqs: [
       {
@@ -632,7 +632,7 @@ export const TOOL_PAGES: ToolPage[] = [
       "Optional adaptation notes for different ability bands",
     ],
     uk: {
-      heading: "Uses the data UK schools already collect",
+      heading: "Uses the data you already collect",
       body: "Built for the data you already have, such as attitude surveys, cognitive ability scores and attainment, and informed by the approaches the EEF promotes. Use scores and groups rather than names.",
     },
     faqs: [
@@ -720,8 +720,8 @@ export const TOOL_PAGES: ToolPage[] = [
       "Works for trips and for activities in school, such as science practicals and DT workshops",
     ],
     uk: {
-      heading: "Built on UK health and safety law",
-      body: "Assessments reference the Health and Safety at Work Act, the Management of Health and Safety at Work Regulations and DfE and HSE guidance. They are a draft for your trip leader and educational visits coordinator to check and approve through your usual process.",
+      heading: "Built around health and safety",
+      body: "For schools in the UK, assessments reference the Health and Safety at Work Act, the Management of Health and Safety at Work Regulations and DfE and HSE guidance. Elsewhere they use your school system's own terms. They are a draft for your trip leader and educational visits coordinator to check and approve through your usual process.",
     },
     faqs: [
       {
@@ -758,13 +758,13 @@ export const TOOL_PAGES: ToolPage[] = [
       "Trip letters with a details table and a tear off consent slip",
       "Attendance and behaviour letters that stay factual and supportive",
       "Dear Parents and Carers, with the sign off to match",
-      "Dates and times written the British way",
+      "Dates and times written the British way, for schools in the UK",
       "Never invents a date, cost, time or name you did not give it",
       "Your name, role and school printed on every letter",
     ],
     uk: {
-      heading: "Written the way UK schools write home",
-      body: "Letters use the conventions parents expect from a UK school, from the date format to the sign off, and stick to the facts you give. A letter about one child never sends that child's name: it stays in your browser.",
+      heading: "Written the way schools write home",
+      body: "Letters use the conventions parents expect from a school in the UK, from the date format to the sign off, and stick to the facts you give. Elsewhere they use your school system's own terms. A letter about one child never sends that child's name: it stays in your browser.",
     },
     faqs: [
       {
@@ -808,8 +808,8 @@ export const TOOL_PAGES: ToolPage[] = [
       "A suggested image search for each slide",
     ],
     uk: {
-      heading: "Pitched for UK staff training",
-      body: "Decks reference the Teachers' Standards, Ofsted's inspection framework and DfE guidance where they are relevant. Quotes and statistics are drafted for you, so check them against their sources before you present.",
+      heading: "Pitched for staff training",
+      body: "For schools in the UK, decks reference the Teachers' Standards, Ofsted's inspection framework and DfE guidance where they are relevant. Elsewhere they use your school system's own terms. Quotes and statistics are drafted for you, so check them against their sources before you present.",
     },
     faqs: [
       {
@@ -834,7 +834,7 @@ export const TOOL_PAGES: ToolPage[] = [
   {
     href: "/tools/medium-term-planner",
     slug: "medium-term-planner",
-    title: "AI Medium Term Planner for UK Teachers",
+    title: "AI Medium Term Planner for Teachers",
     h1: "AI medium term planner for a whole topic",
     description:
       "Plan a topic lesson by lesson: a title, objective, summary and key knowledge for every lesson, in one clear table. Paste in your exam spec if you have one.",
@@ -953,7 +953,7 @@ export const TOOL_PAGES: ToolPage[] = [
   {
     href: "/tools/homework-generator",
     slug: "homework-generator",
-    title: "AI Homework Generator for UK Teachers",
+    title: "AI Homework Generator for Teachers",
     h1: "AI homework generator tied to your lesson",
     description:
       "Set homework that follows the lesson: eight task types, ten to thirty minutes of work, optional answers and a separate version for each ability band.",
@@ -1140,8 +1140,8 @@ export const TOOL_PAGES: ToolPage[] = [
       "Model answers for any question, in one click",
     ],
     uk: {
-      heading: "In the style of UK exams",
-      body: "Choose a GCSE board's style (AQA, Pearson Edexcel, OCR or WJEC Eduqas), the Key Stage 2 tests or a school test for any year. The questions are always new, so check them and the mark scheme against your board's specification.",
+      heading: "In the style of your exams",
+      body: "For schools in the UK, choose a GCSE board's style (AQA, Pearson Edexcel, OCR or WJEC Eduqas) or the Key Stage 2 tests. A school test works for any year in any school system. The questions are always new, so check them and the mark scheme against your board's specification.",
     },
     faqs: [
       {
@@ -1182,11 +1182,11 @@ export const TOOL_PAGES: ToolPage[] = [
       "Pupils' names stay on the page and are never sent",
       "A professional, warm or inspiring tone",
       "As many sections as you need",
-      "UK English throughout",
+      "UK English by default",
     ],
     uk: {
-      heading: "Written for UK families",
-      body: "Newsletters are written in UK English for parents and carers, and stick to the notes you give them. Add your own photos and layout when you send it home.",
+      heading: "Written for families",
+      body: "Newsletters are written in UK English by default, for parents and carers, and stick to the notes you give them. Add your own photos and layout when you send it home.",
     },
     faqs: [
       {
@@ -1347,8 +1347,8 @@ export const TOOL_PAGES: ToolPage[] = [
       "A table or a narrative, the narrative set out as intent, implementation and impact",
     ],
     uk: {
-      heading: "Built for UK school leaders",
-      body: "Plans reflect Ofsted's inspection framework, DfE school improvement guidance and EEF evidence. The more context you give, such as your last inspection and your data, the closer it fits. Check any references and figures before you share it.",
+      heading: "Built for school leaders",
+      body: "For schools in the UK, plans reflect Ofsted's inspection framework and DfE school improvement guidance, and they draw on EEF evidence. Elsewhere they use your school system's own terms. The more context you give, such as your last inspection and your data, the closer it fits. Check any references and figures before you share it.",
     },
     faqs: [
       {
@@ -1469,8 +1469,8 @@ export const TOOL_PAGES: ToolPage[] = [
       "Expectations pitched to the role and pay scale, from early career to leadership",
     ],
     uk: {
-      heading: "Linked to the Teachers' Standards",
-      body: "Targets draw on the Teachers' Standards, or leadership standards for senior roles, so they fit the appraisal process UK schools use. Agree them with the member of staff before they are finalised.",
+      heading: "Linked to the standards you work to",
+      body: "In the UK, targets draw on the Teachers' Standards, or leadership standards for senior roles, so they fit the appraisal process schools use. Elsewhere they use your school system's own terms. Agree them with the member of staff before they are finalised.",
     },
     faqs: [
       {

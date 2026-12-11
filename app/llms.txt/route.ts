@@ -46,13 +46,13 @@ export function GET() {
 
 > ${BRAND_DEFINITION}
 
-Jooma is a web app for teachers and school leaders in the UK. A teacher picks a tool, answers a few questions (year group, subject, topic) and gets a finished resource to edit, print or present. Documents download as PDF or Word; slideshows download as PowerPoint or PDF. It uses AI models from OpenAI and Anthropic to draft each resource; the teacher reviews and edits everything it makes. It has a built-in assistant called Jo that opens the right tool from a plain English request.
+Jooma is a web app for teachers and school leaders. A teacher picks a tool, answers a few questions (year group, subject, topic) and gets a finished resource to edit, print or present. Documents download as PDF or Word; slideshows download as PowerPoint or PDF. It uses AI models from OpenAI and Anthropic to draft each resource; the teacher reviews and edits everything it makes. It has a built-in assistant called Jo that opens the right tool from a plain English request.
 
 ${LEGAL_NAME ? `Made by ${LEGAL_NAME}. ` : ""}Website: ${SITE_URL}. About: ${SITE_URL}/about. Data protection for schools: ${SITE_URL}/trust
 
 ## Who it is for
 
-Classroom teachers, early years practitioners, SENCOs and school leaders in England, Scotland, Wales and Northern Ireland. Every tool is written around the UK national curricula, with year groups and key stages built in.
+Classroom teachers, early years practitioners, SENCOs and school leaders in the UK and around the world. Every tool is written around the curriculum the teacher chooses: the UK's four national curricula, school systems across Europe, the Americas, Africa, Asia, the Middle East and Australasia, and international programmes, with year groups or grades built in.
 
 ## Tools
 

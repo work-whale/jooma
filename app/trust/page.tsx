@@ -31,7 +31,7 @@ import styles from "../teacher-tools/teacher-tools.module.css";
 export const metadata: Metadata = {
   title: "Trust and data protection for schools",
   description:
-    "Where Jooma stores data, what it asks for, who processes it and how long it is kept. The plain English guide for UK schools and trusts.",
+    "Where Jooma stores data, what it asks for, who processes it and how long it is kept. The plain English guide for schools and trusts.",
   alternates: { canonical: "/trust" },
 };
 

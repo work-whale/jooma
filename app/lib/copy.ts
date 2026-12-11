@@ -62,10 +62,10 @@ export type CopyMap = Record<CopyKey, string>;
  * string stays plain prose an admin can edit without writing HTML.
  */
 export const DEFAULTS: CopyMap = {
-  "home.hero.eyebrow": "Built for the UK curriculum",
+  "home.hero.eyebrow": "Built for your curriculum, wherever you teach",
   "home.hero.h1": "Think it, Teach it.",
   "home.hero.sub":
-    "Teaching resources for UK teachers. Type a topic and year group and Jooma makes the slides, worksheet, lesson plan or report. Try it free here, no sign up.",
+    "Teaching resources for teachers, wherever you teach. Type a topic and year group and Jooma makes the slides, worksheet, lesson plan or report. Try it free here, no sign up.",
   "dash.empty.title": "Nothing here yet",
   "dash.empty.body": "Pick a tool and make your first resource. It takes about a minute.",
 };

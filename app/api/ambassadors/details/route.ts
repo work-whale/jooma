@@ -12,6 +12,7 @@ import {
   type PayoutInput,
   type PersonalInput,
 } from "@/app/lib/ambassador-application";
+import { ukAddress } from "@/app/lib/ambassador-country";
 
 // An ambassador editing their own details from the Payout details tab.
 //
@@ -31,6 +32,10 @@ export async function PATCH(req: NextRequest) {
 
   const body = await req.json().catch(() => null);
   const section = body?.section;
+  // Bank transfer and a required postcode are UK only (ambassador-country.ts).
+  // From the profile, never from the request.
+  const { data: profile } = await supabase.from("profiles").select("country").eq("id", user.id).maybeSingle();
+  const country = (profile?.country as string | null | undefined) ?? null;
   const v = (body?.values ?? {}) as Record<string, string>;
   let payload: Record<string, string | null>;
   let errors: Record<string, string> = {};
@@ -41,7 +46,9 @@ export async function PATCH(req: NextRequest) {
     if (!/^\+?\d{7,15}$/.test(String(p.mobile ?? "").replace(/[\s()-]/g, ""))) errors.mobile = "Enter a mobile number.";
     if (!String(p.address_line ?? "").trim()) errors.address_line = "Enter your address.";
     if (!String(p.town ?? "").trim()) errors.town = "Enter your town or city.";
-    if (String(p.postcode ?? "").trim().length < 2) errors.postcode = "Enter your postcode.";
+    const postcode = String(p.postcode ?? "").trim();
+    if (ukAddress(country) && postcode.length < 2) errors.postcode = "Enter your postcode.";
+    else if (postcode.length > 12) errors.postcode = "A postal code is 12 characters at most.";
     payload = {
       email: String(p.email ?? "").trim(),
       mobile: String(p.mobile ?? "").trim(),
@@ -66,7 +73,7 @@ export async function PATCH(req: NextRequest) {
     };
   } else if (section === "payout") {
     const p = v as unknown as PayoutInput;
-    errors = validatePayoutDetails(p);
+    errors = validatePayoutDetails(p, country);
     const bank = p.payout_method === "bank";
     payload = {
       payout_method: p.payout_method,

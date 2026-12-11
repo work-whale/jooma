@@ -36,6 +36,7 @@ import {
   type PersonalInput,
 } from "@/app/lib/ambassador-application";
 import { DECLARATIONS } from "@/app/lib/ambassador-agreement";
+import { bankPayoutAllowed, ukAddress } from "@/app/lib/ambassador-country";
 import AgreementText from "@/app/components/ambassador/AgreementText";
 import ApplicationStatus from "@/app/components/ambassador/ApplicationStatus";
 import { AppliedGuard, markApplied } from "@/app/components/ambassador/AlreadyApplied";
@@ -73,25 +74,33 @@ type CodeCheck = "idle" | "checking" | "free" | "taken" | "error";
  */
 export default function ApplyFlow({
   account,
+  country,
 }: {
   /** From their profile. `mobile` is empty when the account has no usable
    *  number, and then the About you block asks for one. */
   account: { first_name: string; last_name: string; email: string; mobile: string };
+  /** profiles.country. Outside the UK there is no bank option and the postcode
+   *  is optional (ambassador-country.ts); the server reads the same value. */
+  country: string | null;
 }) {
   return (
     <AppliedGuard>
-      <Flow account={account} />
+      <Flow account={account} country={country} />
     </AppliedGuard>
   );
 }
 
 function Flow({
   account,
+  country,
 }: {
   account: { first_name: string; last_name: string; email: string; mobile: string };
+  country: string | null;
 }) {
   const draftKey = DRAFT_KEY;
   const askMobile = !account.mobile;
+  const bankOk = bankPayoutAllowed(country);
+  const ukAddr = ukAddress(country);
   const [step, setStep] = useState(0);
   const [done, setDone] = useState<{ at: string; trialUntil: string | null } | null>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -121,7 +130,7 @@ function Flow({
     note: "",
   });
   const [payout, setPayout] = useState<PayoutInput>({
-    payout_method: "bank",
+    payout_method: bankOk ? "bank" : "paypal",
     account_holder: [account.first_name, account.last_name].filter(Boolean).join(" "),
     sort_code: "",
     account_number: "",
@@ -225,7 +234,7 @@ function Flow({
     const e =
       current === 0
         ? validateChannels(channels)
-        : { ...validateAboutYou(personal), ...validatePayout(payout) };
+        : { ...validateAboutYou(personal, new Date(), country), ...validatePayout(payout, country) };
     if (current === 1 && codeCheck === "taken") e.requested_code = "That code is already taken. Try another.";
     setErrors(e);
     if (Object.keys(e).length === 0) go(current + 1);
@@ -366,6 +375,7 @@ function Flow({
           </p>
           <div className={s.card}>
             <div className={s.methods} role="radiogroup" aria-label="How we pay you">
+              {bankOk && (
               <button
                 type="button"
                 role="radio"
@@ -379,6 +389,7 @@ function Flow({
                   <span>A UK account in your name</span>
                 </span>
               </button>
+              )}
               <button
                 type="button"
                 role="radio"
@@ -393,6 +404,11 @@ function Flow({
                 </span>
               </button>
             </div>
+            {!bankOk && (
+              <p className={s.muted} data-testid="paypal-only" style={{ margin: "0 0 14px" }}>
+                Outside the UK we pay by PayPal, in pounds sterling. PayPal converts it to your currency.
+              </p>
+            )}
 
             <div className={s.fgrid}>
               <Text full label="Account holder name" value={payout.account_holder} error={errors.account_holder} hint={payout.payout_method === "bank" ? "Exactly as your bank has it." : "The name on your PayPal account."} onChange={(v) => { setPayout({ ...payout, account_holder: v }); clearError("account_holder"); }} />
@@ -425,7 +441,7 @@ function Flow({
                 </div>
               )}
               <Text label="Date of birth" type="date" value={personal.date_of_birth} error={errors.date_of_birth} onChange={(v) => { setPersonal({ ...personal, date_of_birth: v }); clearError("date_of_birth"); }} autoComplete="bday" />
-              <Text label="Postcode" value={personal.postcode} error={errors.postcode} onChange={(v) => { setPersonal({ ...personal, postcode: v }); clearError("postcode"); }} autoComplete="postal-code" />
+              <Text label={ukAddr ? "Postcode" : "Postal code (if you have one)"} value={personal.postcode} error={errors.postcode} onChange={(v) => { setPersonal({ ...personal, postcode: v }); clearError("postcode"); }} autoComplete="postal-code" />
               <Text full label="Address" value={personal.address_line} error={errors.address_line} placeholder="Street" onChange={(v) => { setPersonal({ ...personal, address_line: v }); clearError("address_line"); }} autoComplete="street-address" />
               <Text full label="Town or city" value={personal.town} error={errors.town} onChange={(v) => { setPersonal({ ...personal, town: v }); clearError("town"); }} autoComplete="address-level2" />
             </div>
@@ -520,6 +536,7 @@ function Flow({
                 name: fullName || "the Ambassador",
                 address: [personal.address_line, personal.town, personal.postcode].filter(Boolean).join(", "),
                 code: code || undefined,
+                country,
               }}
             />
           </div>

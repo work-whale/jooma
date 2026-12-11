@@ -10,6 +10,7 @@ import {
   taxYearBounds,
 } from "@/app/lib/ambassador-commission";
 import { activityStage, reviewDeadline } from "@/app/lib/ambassador-activity";
+import { holidayMonthName } from "@/app/lib/ambassador-country";
 import { agreementInForce, clauseFiveFrom, type Acceptance } from "@/app/lib/ambassador-agreement-status";
 
 // Ends an ambassador's free Pro once their twelve months are up. Daily.
@@ -330,6 +331,7 @@ async function sendTaxSummaries(now: Date): Promise<number> {
 
 interface ActivityRow {
   id: string;
+  user_id: string;
   approved_at: string;
   application_id: string;
   quiet_notice_sent_at: string | null;
@@ -348,7 +350,7 @@ async function sendActivityNotices(now: Date): Promise<{ quiet: number; review: 
 
   const { data: rows, error } = await supabaseAdmin
     .from("ambassadors")
-    .select("id, approved_at, application_id, quiet_notice_sent_at, review_started_at")
+    .select("id, user_id, approved_at, application_id, quiet_notice_sent_at, review_started_at")
     .eq("status", "active")
     .not("approved_at", "is", null)
     .not("application_id", "is", null);
@@ -409,12 +411,33 @@ async function sendActivityNotices(now: Date): Promise<{ quiet: number; review: 
     }
   }
 
-  const toEmail: { id: string; template: "ambassador_quiet_month" | "ambassador_under_review"; deadline?: Date }[] = [];
+  // Where each ambassador teaches: the month clause 5 does not count is
+  // January in the southern hemisphere, August otherwise (ambassador-country).
+  // A failed read leaves everyone on August, the rule before 0.6.
+  const countryByUser = new Map<string, string | null>();
+  const ambassadorUserIds = [...new Set(ambassadors.map((a) => a.user_id))];
+  for (let i = 0; i < ambassadorUserIds.length; i += 500) {
+    const { data: countryRows, error: countryError } = await supabaseAdmin
+      .from("profiles")
+      .select("id, country")
+      .in("id", ambassadorUserIds.slice(i, i + 500));
+    if (countryError) console.error("[cron/ambassador-terms] could not read ambassador countries", countryError);
+    for (const r of countryRows ?? []) countryByUser.set(r.id as string, (r.country as string | null) ?? null);
+  }
+
+  const toEmail: {
+    id: string;
+    template: "ambassador_quiet_month" | "ambassador_under_review";
+    deadline?: Date;
+    country: string | null;
+  }[] = [];
 
   for (const a of ambassadors) {
     const mine = (referrals ?? []).filter((r) => r.ambassador_id === a.id);
     const last = mine.reduce<number>((max, r) => Math.max(max, new Date(r.first_paid_at as string).getTime()), 0);
+    const country = countryByUser.get(a.user_id) ?? null;
     const stage = activityStage({
+      country,
       approvedAt: new Date(a.approved_at),
       lastFirstPaidAt: last ? new Date(last) : null,
       activeSubscribers: mine.filter((r) => paying.has(r.user_id as string)).length,
@@ -439,11 +462,11 @@ async function sendActivityNotices(now: Date): Promise<{ quiet: number; review: 
         .eq("id", a.id)
         .is("quiet_notice_sent_at", null)
         .select("id");
-      if ((claimed ?? []).length > 0) toEmail.push({ id: a.id, template: "ambassador_quiet_month" });
+      if ((claimed ?? []).length > 0) toEmail.push({ id: a.id, template: "ambassador_quiet_month", country });
     } else if (stage === "review" && !a.review_started_at) {
       // Stamps the quiet notice too, so a first run that lands straight on
       // review does not send the one-month email afterwards.
-      const deadline = reviewDeadline(now);
+      const deadline = reviewDeadline(now, country);
       const { data: claimed } = await supabaseAdmin
         .from("ambassadors")
         .update({
@@ -454,9 +477,9 @@ async function sendActivityNotices(now: Date): Promise<{ quiet: number; review: 
         .eq("id", a.id)
         .is("review_started_at", null)
         .select("id");
-      if ((claimed ?? []).length > 0) toEmail.push({ id: a.id, template: "ambassador_under_review", deadline });
+      if ((claimed ?? []).length > 0) toEmail.push({ id: a.id, template: "ambassador_under_review", deadline, country });
     }
-    // "hold" (August) and a review already running change nothing.
+    // "hold" (their holiday month) and a review already running change nothing.
   }
 
   const contacts = await contactsFor(toEmail.map((e) => e.id));
@@ -465,7 +488,11 @@ async function sendActivityNotices(now: Date): Promise<{ quiet: number; review: 
     if (!c || isUndeliverable(c.email)) continue;
     const ok =
       e.template === "ambassador_quiet_month"
-        ? await sendTemplate("ambassador_quiet_month", c.email, { firstName: c.firstName, code: c.code })
+        ? await sendTemplate("ambassador_quiet_month", c.email, {
+            firstName: c.firstName,
+            code: c.code,
+            holidayMonth: holidayMonthName(e.country),
+          })
         : await sendTemplate("ambassador_under_review", c.email, {
             firstName: c.firstName,
             code: c.code,

@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AGREEMENT_VERSION } from "@/app/lib/ambassador-agreement";
-import { AGREEMENT_CHANGES } from "@/app/lib/ambassador-agreement-status";
+import { AGREEMENT_VERSION, type AgreementParty } from "@/app/lib/ambassador-agreement";
+import { changesSince } from "@/app/lib/ambassador-agreement-status";
+import AgreementText from "@/app/components/ambassador/AgreementText";
 import s from "@/app/components/ambassador/programme.module.css";
 
 /**
@@ -14,11 +15,14 @@ export default function AcceptAgreement({
   onVersion,
   fullName,
   bringsClauseFive,
+  party,
 }: {
   onVersion: string;
   fullName: string;
   /** They signed before clause 5 (keeping your place), so accepting brings it in. */
   bringsClauseFive: boolean;
+  /** Who it is with, for the new version's text. */
+  party: AgreementParty;
 }) {
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
@@ -55,15 +59,18 @@ export default function AcceptAgreement({
   return (
     <div data-testid="accept-agreement">
       <p className={s.muted} style={{ marginTop: 0 }}>
-        You signed version {onVersion}. Version {AGREEMENT_VERSION} is below. Accepting it is up to you: until you do,
-        version {onVersion} stays in force exactly as you signed it.
+        You signed version {onVersion}. Version {AGREEMENT_VERSION} is here to read. Accepting it is up to you: until
+        you do, version {onVersion} stays in force exactly as you signed it.
       </p>
       <p style={{ margin: "12px 0 6px", fontWeight: 600 }}>What changed</p>
-      <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 4 }}>
-        {AGREEMENT_CHANGES.map((c) => (
+      <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 4 }} data-testid="what-changed">
+        {changesSince(onVersion).map((c) => (
           <li key={c}>{c}</li>
         ))}
       </ul>
+      <div className={s.contract} style={{ maxHeight: 320, marginTop: 14 }} data-testid="new-agreement">
+        <AgreementText party={party} version={AGREEMENT_VERSION} />
+      </div>
       {bringsClauseFive && (
         <div className={`${s.callout} ${s.calloutWarn}`} data-testid="clause-five-note" style={{ marginTop: 14 }}>
           <span>

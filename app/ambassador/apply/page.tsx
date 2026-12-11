@@ -34,7 +34,7 @@ export default async function AmbassadorApplyPage() {
   const [{ data: existing }, { data: amb }, { data: profile }] = await Promise.all([
     supabase.rpc("my_ambassador_application"),
     supabase.rpc("my_ambassador"),
-    supabase.from("profiles").select("first_name, surname, dial_code, phone").eq("id", user.id).maybeSingle(),
+    supabase.from("profiles").select("first_name, surname, dial_code, phone, country").eq("id", user.id).maybeSingle(),
   ]);
   const app = Array.isArray(existing) ? existing[0] : null;
   const ambassador = Array.isArray(amb) ? amb[0] : null;
@@ -63,6 +63,7 @@ export default async function AmbassadorApplyPage() {
             email: user.email ?? "",
             mobile: isMobile(mobile) ? mobile : "",
           }}
+          country={(profile?.country as string | null | undefined) ?? null}
         />
       )}
     </main>

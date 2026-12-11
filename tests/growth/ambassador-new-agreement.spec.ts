@@ -1,13 +1,16 @@
 import { test, expect, type Page } from "@playwright/test";
 import { admin, createTeacher, deleteTeacher, signIn, type TestTeacher } from "../support/users";
+import { AGREEMENT_VERSION } from "@/app/lib/ambassador-agreement";
 
 /*
- * Accepting agreement 0.5 in place of an older one (20 November 2026).
+ * Accepting the current agreement in place of an older one (0.5 on 20
+ * November 2026, 0.6 on 11 December 2026).
  *
  * An ambassador on an older version sees a banner on every tab and an Accept
  * panel on My agreement. Accepting records a second dated signature and the
- * prompt goes away. Someone already on 0.5 never sees it. Someone on 0.3 is
- * told that clause 5 starts from the day they accept.
+ * prompt goes away. Someone already on the current version never sees it.
+ * Someone on 0.3 is told that clause 5 starts from the day they accept. What
+ * they signed keeps showing in their own version's words until they accept.
  *
  * Needs supabase/migrations/20261120000200_ambassador_agreement_acceptances.sql.
  */
@@ -85,24 +88,26 @@ test.describe("Accepting the new ambassador agreement", () => {
 
     await signIn(page, amb);
     await page.goto("/ambassador");
-    await expect(banner(page)).toContainText("version 0.5");
+    await expect(banner(page)).toContainText(`version ${AGREEMENT_VERSION}`);
     await expect(banner(page)).toContainText("You are on version 0.4 until you accept");
     await banner(page).getByRole("link", { name: "Read what changed and accept" }).click();
 
     await expect(page).toHaveURL(/\/ambassador\/agreement/);
     const panel = main(page).getByTestId("accept-agreement");
     await expect(panel).toContainText("version 0.4 stays in force");
-    await expect(panel).toContainText("17204207");
+    // Every change since 0.4: 0.5's company number and 0.6's PayPal outside the UK.
+    await expect(panel.getByTestId("what-changed")).toContainText("17204207");
+    await expect(panel.getByTestId("what-changed")).toContainText("anywhere else we pay by PayPal");
     // 0.4 already had clause 5, so there is nothing extra to warn about.
     await expect(main(page).getByTestId("clause-five-note")).toHaveCount(0);
 
-    const button = panel.getByRole("button", { name: "Accept version 0.5" });
+    const button = panel.getByRole("button", { name: `Accept version ${AGREEMENT_VERSION}` });
     await expect(button).toBeDisabled();
-    await panel.getByLabel("Type your full name to accept version 0.5").fill(`${amb.firstName} ${amb.surname}`);
+    await panel.getByLabel(`Type your full name to accept version ${AGREEMENT_VERSION}`).fill(`${amb.firstName} ${amb.surname}`);
     await button.click();
 
     await expect(main(page).getByTestId("accept-agreement")).toHaveCount(0);
-    await expect(main(page).getByTestId("accepted-note")).toContainText("You accepted version 0.5");
+    await expect(main(page).getByTestId("accepted-note")).toContainText(`You accepted version ${AGREEMENT_VERSION}`);
     await expect(main(page).getByTestId("accepted-note")).toContainText("first signature, on version 0.4, is kept");
     await expect(banner(page)).toHaveCount(0);
 
@@ -111,7 +116,7 @@ test.describe("Accepting the new ambassador agreement", () => {
       .select("version, signature_name, signed_ip")
       .eq("application_id", fx.applicationId);
     expect(rows).toHaveLength(1);
-    expect(rows![0].version).toBe("0.5");
+    expect(rows![0].version).toBe(AGREEMENT_VERSION);
     expect(rows![0].signature_name).toBe(`${amb.firstName} ${amb.surname}`);
 
     // The original signature is untouched.
@@ -135,10 +140,31 @@ test.describe("Accepting the new ambassador agreement", () => {
     await expect(main(page).getByTestId("clause-five-note")).toContainText("applies to you from the day you accept");
   });
 
-  test("an ambassador already on 0.5 is never prompted", async ({ page }) => {
-    const amb = await createTeacher("Pia");
+  test("an ambassador on 0.5 still reads their own 0.5 words, with 0.6 shown to accept", async ({ page }) => {
+    const amb = await createTeacher("Lena");
     people.push(amb);
     const fx = await makeAmbassador(amb, "0.5");
+    ambassadors.push(fx.ambassadorId!);
+
+    await signIn(page, amb);
+    await page.goto("/ambassador/agreement");
+    const signed = main(page).getByTestId("signed-agreement");
+    await expect(signed).toContainText("as HMRC requires");
+    await expect(signed).toContainText("End of agreement. Version 0.5, 20 November 2026.");
+    await expect(signed).not.toContainText("UK tax law");
+    const offered = main(page).getByTestId("new-agreement");
+    await expect(offered).toContainText("as UK tax law requires");
+    await expect(offered).toContainText(`End of agreement. Version ${AGREEMENT_VERSION}`);
+    // Only 0.6's changes: they already had 0.5's.
+    const changed = main(page).getByTestId("what-changed");
+    await expect(changed).toContainText("anywhere else we pay by PayPal");
+    await expect(changed).not.toContainText("17204207");
+  });
+
+  test("an ambassador already on the current version is never prompted", async ({ page }) => {
+    const amb = await createTeacher("Pia");
+    people.push(amb);
+    const fx = await makeAmbassador(amb, AGREEMENT_VERSION);
     ambassadors.push(fx.ambassadorId!);
 
     await signIn(page, amb);
@@ -148,7 +174,7 @@ test.describe("Accepting the new ambassador agreement", () => {
     await expect(main(page).getByTestId("accept-agreement")).toHaveCount(0);
   });
 
-  test("the route refuses someone who is not offered it: an ended agreement cannot accept 0.5", async ({ page }) => {
+  test("the route refuses someone who is not offered it: an ended agreement cannot accept the new one", async ({ page }) => {
     const amb = await createTeacher("Rhea");
     people.push(amb);
     const fx = await makeAmbassador(amb, "0.4");
@@ -160,7 +186,7 @@ test.describe("Accepting the new ambassador agreement", () => {
 
     await signIn(page, amb);
     const res = await page.request.post("/api/ambassadors/accept-agreement", {
-      data: { version: "0.5", signature_name: `${amb.firstName} ${amb.surname}` },
+      data: { version: AGREEMENT_VERSION, signature_name: `${amb.firstName} ${amb.surname}` },
     });
     expect(res.status()).toBe(403);
     expect((await res.json()).error).toBe("There is no new agreement for you to accept.");
