@@ -15,6 +15,7 @@ import { adsConsented, isReportablePurchase, metaIdentity, metaNameForInvoice, s
 import { annualTrialEmailParams, isTrialInvoice, startsAnnualTrial, startsTrial } from "@/app/lib/trial";
 import { sendTemplate } from "@/app/lib/email";
 import { claimGuestWork } from "@/app/lib/claimGuestWork";
+import { failureReasonFor, type DeclineLike } from "@/app/lib/billing/decline-reason";
 
 // Stripe → app sync. This is the ONLY place a user's plan is upgraded/downgraded
 // from payment state. It runs with the service-role key (no user session) and
@@ -1174,6 +1175,31 @@ async function chargeIdForInvoice(invoiceId: string | null | undefined): Promise
   }
 }
 
+/**
+ * Why the latest attempt to pay an invoice failed: the newest payment
+ * intent's `last_payment_error`. The invoice itself does not carry it, and
+ * `last_finalization_error` (read here until December 2026) is about
+ * finalising the invoice, not paying it, so every row said "Payment failed".
+ * Best effort: null on any error, and the row then says "Payment failed".
+ */
+async function declineForInvoice(invoiceId: string | null | undefined): Promise<DeclineLike | null> {
+  if (!invoiceId) return null;
+  try {
+    const payments = await stripe.invoicePayments.list({ invoice: invoiceId, limit: 10 });
+    const newest = [...payments.data]
+      .filter((p) => p.payment?.type === "payment_intent")
+      .sort((a, b) => b.created - a.created)[0];
+    const pi = newest?.payment?.payment_intent;
+    const piId = typeof pi === "string" ? pi : (pi?.id ?? null);
+    if (!piId) return null;
+    const intent = await stripe.paymentIntents.retrieve(piId);
+    return (intent.last_payment_error as DeclineLike | null) ?? null;
+  } catch (err) {
+    console.error("[stripe/webhook] could not read the decline for invoice", invoiceId, err);
+    return null;
+  }
+}
+
 /** Resolve the local profile id for a Stripe customer. */
 async function userIdForCustomer(customer: string | null): Promise<string | null> {
   if (!customer) return null;
@@ -1244,8 +1270,17 @@ async function syncInvoice(inv: Stripe.Invoice, status: string) {
     }
   }
 
+  // A write-off keeps the reason the payment failed for (undefined = leave
+  // the stored value alone, so the key is left out of the upsert).
+  const reason = failureReasonFor(status, status === "failed" ? await declineForInvoice(inv.id) : null);
+  const writtenOffAt = inv.status_transitions?.marked_uncollectible_at;
+
   const { error } = await supabaseAdmin.from("invoices").upsert(
     {
+      ...(reason !== undefined ? { failure_reason: reason } : {}),
+      ...(status === "written_off"
+        ? { written_off_at: new Date((writtenOffAt ?? Date.now() / 1000) * 1000).toISOString() }
+        : {}),
       stripe_invoice_id: inv.id,
       reference: inv.number ?? inv.id ?? "—",
       user_id: userId,
@@ -1257,11 +1292,6 @@ async function syncInvoice(inv: Stripe.Invoice, status: string) {
       method: describeInvoice(inv),
       stripe_charge_id: chargeId,
       attempt_count: inv.attempt_count ?? 0,
-      failure_reason:
-        status === "failed"
-          ? ((inv as unknown as { last_finalization_error?: { message?: string } })
-              .last_finalization_error?.message ?? "Payment failed")
-          : null,
       updated_at: new Date().toISOString(),
     },
     { onConflict: "stripe_invoice_id" },
@@ -1598,6 +1628,13 @@ export async function POST(req: NextRequest) {
       }
       case "invoice.voided": {
         await syncInvoice(event.data.object as Stripe.Invoice, "void");
+        break;
+      }
+      // Written off: from Admin, Payments & invoices (which marks it here
+      // first) or straight in the Stripe dashboard. If the teacher pays it
+      // later, invoice.paid above turns it paid.
+      case "invoice.marked_uncollectible": {
+        await syncInvoice(event.data.object as Stripe.Invoice, "written_off");
         break;
       }
       case "charge.refunded": {

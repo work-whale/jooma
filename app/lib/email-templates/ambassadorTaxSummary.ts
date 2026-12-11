@@ -1,11 +1,14 @@
-import { button, escapeHtml, prose, siteUrl, DIVIDER, H1, P, SMALL, type RenderedEmail } from "./shared";
+// From ./markup, not ./shared, so the unit runner can load it.
+import { button, escapeHtml, prose, siteUrl, DIVIDER, H1, P, SMALL } from "./markup";
+import type { RenderedEmail } from "./shared";
 
 /**
  * The yearly tax summary, sent each April for the UK tax year just ended to
  * every ambassador who was paid in it. Sent once per ambassador per tax year by
  * the daily ambassador-terms cron, which records it in ambassador_tax_summaries.
  *
- * A help for their self assessment, not a tax document, and it says so. The
+ * A help for their tax return, wherever they live, not a tax document, and it
+ * says so. Ambassadors outside the UK get it too, for the same UK tax year. The
  * admin override replaces the opening paragraph only.
  */
 export function ambassadorTaxSummaryTemplate(
@@ -24,7 +27,7 @@ export function ambassadorTaxSummaryTemplate(
     `
     <p ${P}>
       Hi ${firstName || "there"}, here is what we paid you as a Jooma Ambassador
-      in the ${taxYear} tax year, to make your self assessment a little easier.
+      in the ${taxYear} UK tax year, to make your tax return a little easier.
     </p>`;
 
   const row = (label: string, value: string) => `
@@ -51,8 +54,8 @@ export function ambassadorTaxSummaryTemplate(
     </table>
 
     <p ${P}>
-      Commission is paid gross, with nothing deducted, so declaring it to HMRC is
-      your responsibility. The total already allows for any refunds we took back
+      Commission is paid gross, with nothing deducted, so declaring it to
+      the tax authority where you live (HMRC in the UK) is your responsibility. The total already allows for any refunds we took back
       during the year. Every payment is listed month by month on your Statements
       tab, which you can download as a spreadsheet.
     </p>

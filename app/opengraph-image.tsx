@@ -9,7 +9,7 @@ import { ImageResponse } from "next/og";
 // Generated once at build time (no request-time APIs here), so it costs
 // nothing per share.
 
-export const alt = "Jooma: teaching resources for UK teachers, made in about a minute";
+export const alt = "Jooma: teaching resources for teachers, made in about a minute";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -35,7 +35,7 @@ export default async function OpengraphImage() {
         <img src={logoSrc} alt="" width={220} height={220} style={{ width: 220, height: "auto" }} />
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.05, letterSpacing: -1.5 }}>
-            Teaching resources for UK teachers, made in about a minute.
+            Teaching resources for teachers, made in about a minute.
           </div>
           <div style={{ fontSize: 30, opacity: 0.85 }}>
             Slides, worksheets, lesson plans and reports. Try it free at jooma.ai

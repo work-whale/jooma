@@ -6,13 +6,14 @@ import {
 } from "@/app/lib/ambassador-agreement";
 import s from "./programme.module.css";
 
-/** The agreement's text, from app/lib/ambassador-agreement.ts. */
-export default function AgreementText({ party }: { party: AgreementParty }) {
+/** The agreement's text, from app/lib/ambassador-agreement.ts, as `version`
+ *  worded it (the current version when not given). */
+export default function AgreementText({ party, version }: { party: AgreementParty; version?: string }) {
   return (
     <>
       <p className={s.contractTitle}>JOOMA LTD: AMBASSADOR AGREEMENT</p>
-      <p>{agreementIntro(party)}</p>
-      {agreementClauses(party).map((c) => (
+      <p>{agreementIntro(party, version)}</p>
+      {agreementClauses(party, version).map((c) => (
         <div key={c.heading}>
           <h3>{c.heading}</h3>
           {c.paragraphs.map((p) => (
@@ -30,7 +31,7 @@ export default function AgreementText({ party }: { party: AgreementParty }) {
           ))}
         </div>
       ))}
-      <p style={{ marginTop: 22, color: "var(--j-faint)", fontSize: ".82rem" }}>{agreementFooter()}</p>
+      <p style={{ marginTop: 22, color: "var(--j-faint)", fontSize: ".82rem" }}>{agreementFooter(version)}</p>
     </>
   );
 }

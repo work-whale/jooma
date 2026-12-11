@@ -39,9 +39,9 @@ export const COMPANY_NUMBER: string | null = null;
 /** The meta and social card description. Kept under 160 characters, which is
  *  roughly where Google cuts a description off. */
 export const SITE_DESCRIPTION =
-  "Teaching resources for UK teachers. Type a topic and a year group and Jooma makes the slides, worksheet, lesson plan or report you need in about a minute.";
+  "Teaching resources for teachers everywhere. Type a topic and year group and Jooma makes the slides, worksheet, lesson plan or report you need in about a minute.";
 
 /** The plain definition: the structured data description, and the sentence an
  *  answer engine can lift whole when someone asks what Jooma is. */
 export const BRAND_DEFINITION =
-  "Jooma makes teaching resources for UK teachers and school leaders. Type a topic and a year group and it builds the slides, worksheet, lesson plan or report you need, matched to the UK curriculum, in about a minute.";
+  "Jooma makes teaching resources for teachers and school leaders. Type a topic and a year group and it builds the slides, worksheet, lesson plan or report you need, matched to your curriculum, in about a minute.";

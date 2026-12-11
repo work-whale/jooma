@@ -8,6 +8,7 @@ import {
   validateApplication,
   validateChannels,
   validatePayout,
+  validatePayoutDetails,
   validatePersonal,
   validateTax,
   validateAboutYou,
@@ -240,5 +241,56 @@ test.describe("details from the account", () => {
   test("a mobile with country letters in front is not a number", () => {
     expect(isMobile("GB 0893 123456")).toBe(false);
     expect(isMobile("+44 7700 900412")).toBe(true);
+  });
+});
+
+/*
+ * Ambassadors outside the UK (11 December 2026). The country is the
+ * applicant's profiles.country, read on the server; the form gets the same
+ * value so the two agree. None keeps the UK rules.
+ */
+test.describe("an applicant outside the UK", () => {
+  const paypal = () => ({
+    ...good().payout,
+    payout_method: "paypal" as const,
+    sort_code: "",
+    account_number: "",
+    bank_name: "",
+    paypal_email: "mia@example.com",
+  });
+
+  test("cannot be paid by bank transfer", () => {
+    expect(validatePayout(good().payout, "AU").payout_method).toMatch(/PayPal/);
+    expect(validatePayoutDetails(good().payout, "AE").payout_method).toMatch(/PayPal/);
+  });
+
+  test("can be paid by PayPal", () => {
+    expect(validatePayout(paypal(), "AU")).toEqual({});
+  });
+
+  test("in the UK, the islands, or with no country, bank transfer still works", () => {
+    for (const c of ["GB", "JE", "IM", null, undefined]) expect(validatePayout(good().payout, c), String(c)).toEqual({});
+  });
+
+  test("needs no postcode, but one that is given has a sensible length", () => {
+    const p = { ...good().personal, postcode: "" };
+    expect(validatePersonal(p, NOW, "AE").postcode).toBeUndefined();
+    expect(validateAboutYou(p, NOW, "HK").postcode).toBeUndefined();
+    expect(validatePersonal({ ...p, postcode: "x".repeat(13) }, NOW, "AU").postcode).toBeTruthy();
+    expect(validatePersonal({ ...p, postcode: "2000" }, NOW, "AU").postcode).toBeUndefined();
+  });
+
+  test("in the UK a postcode is still required", () => {
+    const p = { ...good().personal, postcode: "" };
+    expect(validatePersonal(p, NOW, "GB").postcode).toBeTruthy();
+    expect(validatePersonal(p, NOW).postcode).toBeTruthy();
+  });
+
+  test("the whole application goes through with PayPal and no postcode", () => {
+    const input = { ...good(), personal: { ...good().personal, postcode: "" }, payout: paypal() };
+    const r = validateApplication(input, NOW, "AE");
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.payload.postcode).toBe("");
+    expect(validateApplication(good(), NOW, "AE").ok).toBe(false);
   });
 });

@@ -11,5 +11,5 @@ export default async function AmbassadorPayout() {
   const ctx = await loadAmbassadorContext();
   if (!ctx.ambassador) redirect("/ambassador");
   const details = await loadDetails();
-  return <DetailsEditor details={details} />;
+  return <DetailsEditor details={details} country={ctx.country} />;
 }

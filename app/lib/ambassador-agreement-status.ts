@@ -23,13 +23,44 @@ export interface AgreementInForce {
   signatureName: string | null;
 }
 
-/** What changed in the current version, in the words the prompt shows. */
-export const AGREEMENT_CHANGES = [
-  "Jooma Ltd is named by its company number, 17204207.",
-  "Your commission rates are fixed for the whole agreement. We cannot change them while it runs.",
-  "When your agreement ends, your account moves to the Free plan and you can keep creating. It no longer moves to no plan.",
-  "A new clause says your content is yours. You do not need our approval to post, and we ask before we reshare any of it.",
-] as const;
+/**
+ * What each version changed, in the words the prompt shows, oldest first.
+ * Someone offered the current version sees every change since the one they
+ * are on (changesSince), because some were still on 0.3 or 0.4 when 0.6 went
+ * out and never saw 0.5's list.
+ */
+export const AGREEMENT_CHANGES_BY_VERSION: readonly { version: string; changes: readonly string[] }[] = [
+  {
+    version: "0.5",
+    changes: [
+      "Jooma Ltd is named by its company number, 17204207.",
+      "Your commission rates are fixed for the whole agreement. We cannot change them while it runs.",
+      "When your agreement ends, your account moves to the Free plan and you can keep creating. It no longer moves to no plan.",
+      "A new clause says your content is yours. You do not need our approval to post, and we ask before we reshare any of it.",
+    ],
+  },
+  {
+    version: "0.6",
+    changes: [
+      "Written for ambassadors outside the UK too. Bank transfer is for UK accounts; anywhere else we pay by PayPal.",
+      "Commission is in pounds sterling. Any currency conversion is made by your bank or PayPal.",
+      "The month that does not count in clause 5 is your summer holiday: January if you teach in the southern hemisphere, August everywhere else.",
+      "Tax and disclosure follow the rules where you live: you declare commission to the tax authority where you live (HMRC in the UK), and follow your local advertising rules (the CAP Code in the UK).",
+    ],
+  },
+];
+
+/** What changed in the current version. */
+export const AGREEMENT_CHANGES: readonly string[] =
+  AGREEMENT_CHANGES_BY_VERSION.find((v) => v.version === AGREEMENT_VERSION)?.changes ?? [];
+
+/** Every change after `onVersion`, up to the current version, oldest first. */
+export function changesSince(onVersion: string | null): string[] {
+  if (!onVersion || !needsNewAgreement(onVersion)) return [];
+  return AGREEMENT_CHANGES_BY_VERSION.filter(
+    (v) => !versionAtLeast(onVersion, v.version) && versionAtLeast(AGREEMENT_VERSION, v.version),
+  ).flatMap((v) => [...v.changes]);
+}
 
 /** The newest version they have agreed to: the signed one, or a later acceptance. */
 export function agreementInForce(signedVersion: string, acceptances: Acceptance[]): AgreementInForce {

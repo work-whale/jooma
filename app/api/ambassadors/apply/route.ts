@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
 
   const { data: profile } = await supabaseAdmin
     .from("profiles")
-    .select("first_name, surname, dial_code, phone")
+    .select("first_name, surname, dial_code, phone, country")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -62,7 +62,9 @@ export async function POST(req: NextRequest) {
       email: user.email ?? null,
       mobile: profileMobile(profile?.dial_code, profile?.phone),
     });
-    result = validateApplication({ ...body.input, personal });
+    // The country decides whether bank transfer and a postcode apply
+    // (ambassador-country.ts), from the profile, never from the form.
+    result = validateApplication({ ...body.input, personal }, new Date(), profile?.country ?? null);
   } catch {
     return NextResponse.json({ error: "Something is missing from the form." }, { status: 400 });
   }

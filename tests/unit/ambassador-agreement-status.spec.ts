@@ -4,6 +4,7 @@ import { activityStage, type ActivityFacts } from "@/app/lib/ambassador-activity
 import {
   AGREEMENT_CHANGES,
   agreementInForce,
+  changesSince,
   clauseFiveFrom,
   needsNewAgreement,
   offerNewAgreement,
@@ -53,10 +54,11 @@ test.describe("the version in force", () => {
 
 test.describe("who needs the new agreement", () => {
   test("anyone on an older version than the current one", () => {
-    expect(AGREEMENT_VERSION).toBe("0.5");
+    expect(AGREEMENT_VERSION).toBe("0.6");
+    expect(needsNewAgreement("0.5")).toBe(true);
     expect(needsNewAgreement("0.4")).toBe(true);
     expect(needsNewAgreement("0.3")).toBe(true);
-    expect(needsNewAgreement("0.5")).toBe(false);
+    expect(needsNewAgreement("0.6")).toBe(false);
     expect(needsNewAgreement("0.10")).toBe(false);
   });
 
@@ -70,6 +72,7 @@ test.describe("who is offered it", () => {
   const live = { status: "active", agreement_ends_at: "2027-10-22T00:00:00Z" };
 
   test("a live ambassador on an older version", () => {
+    expect(offerNewAgreement({ ambassador: live, applicationStatus: "approved", inForceVersion: "0.5", now })).toBe(true);
     expect(offerNewAgreement({ ambassador: live, applicationStatus: "approved", inForceVersion: "0.4", now })).toBe(true);
     expect(offerNewAgreement({ ambassador: live, applicationStatus: "approved", inForceVersion: "0.3", now })).toBe(true);
   });
@@ -79,8 +82,8 @@ test.describe("who is offered it", () => {
   });
 
   test("never someone already on the current version", () => {
-    expect(offerNewAgreement({ ambassador: live, applicationStatus: "approved", inForceVersion: "0.5", now })).toBe(false);
-    expect(offerNewAgreement({ ambassador: null, applicationStatus: "pending", inForceVersion: "0.5", now })).toBe(false);
+    expect(offerNewAgreement({ ambassador: live, applicationStatus: "approved", inForceVersion: "0.6", now })).toBe(false);
+    expect(offerNewAgreement({ ambassador: null, applicationStatus: "pending", inForceVersion: "0.6", now })).toBe(false);
   });
 
   test("never an ended, paused or expired agreement, or a declined applicant", () => {
@@ -170,12 +173,45 @@ test.describe("accepting", () => {
 
 test.describe("what the prompt says changed", () => {
   test("names all four changes in plain words", () => {
-    const all = AGREEMENT_CHANGES.join(" ");
-    expect(AGREEMENT_CHANGES).toHaveLength(4);
+    const all = changesSince("0.4").join(" ");
+    expect(changesSince("0.4")).toHaveLength(4 + AGREEMENT_CHANGES.length);
     expect(all).toContain("17204207");
     expect(all).toContain("fixed for the whole agreement");
     expect(all).toContain("Free plan");
     expect(all).toContain("your content is yours");
     expect(all).not.toMatch(/[–—]/);
+  });
+});
+
+/*
+ * 0.6 (11 December 2026): written for ambassadors outside the UK too. Four
+ * approved ambassadors were still on 0.3 or 0.4 when it went out, so the
+ * prompt lists every change since the version they are on, oldest first.
+ */
+test.describe("what changed, since the version they are on", () => {
+  test("0.6 says what it changes for someone outside the UK", () => {
+    const all = AGREEMENT_CHANGES.join(" ");
+    expect(all).toMatch(/PayPal/);
+    expect(all).toMatch(/January/);
+    expect(all).toMatch(/tax authority where you live/);
+    expect(all).toMatch(/pounds sterling/);
+    expect(all).not.toMatch(/[–—]/);
+  });
+
+  test("a 0.5 signer sees only the 0.6 changes", () => {
+    expect(changesSince("0.5")).toEqual([...AGREEMENT_CHANGES]);
+  });
+
+  test("a 0.3 or 0.4 signer sees 0.5's changes first, then 0.6's", () => {
+    for (const v of ["0.3", "0.4"]) {
+      const list = changesSince(v);
+      expect(list[0]).toContain("17204207");
+      expect(list.slice(-AGREEMENT_CHANGES.length)).toEqual([...AGREEMENT_CHANGES]);
+    }
+  });
+
+  test("someone on the current version, or none, sees nothing", () => {
+    expect(changesSince("0.6")).toEqual([]);
+    expect(changesSince(null)).toEqual([]);
   });
 });

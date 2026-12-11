@@ -151,4 +151,10 @@ export const SAMPLE_PARAMS: Record<EmailTemplateKey, Record<string, string>> = {
     chargeDate: "29 October 2026",
     monthlyPrice: "£7.99",
   },
+
+  // app/api/admin/invoices/[id]/email/route.ts, "Email teacher" on a failed
+  // card payment whose plan has already ended.
+  payment_failed_plan_ended: {
+    firstName: "Priya",
+  },
 };

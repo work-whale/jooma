@@ -41,6 +41,12 @@ export default async function AmbassadorAgreement() {
   const reminder = ends ? new Date(ends.getTime() - 30 * 86_400_000) : null;
 
   const inForce = agreement.inForce;
+  const party = {
+    name,
+    address: details ? `${details.address_line}, ${details.town} ${details.postcode}`.trim() : undefined,
+    code: a?.codes[0],
+    country: ctx.country,
+  };
   const accepted = inForce?.acceptedAt ? inForce : null;
 
   return (
@@ -52,6 +58,7 @@ export default async function AmbassadorAgreement() {
               onVersion={inForce.version}
               fullName={name}
               bringsClauseFive={!versionAtLeast(inForce.version, MIN_VERSION)}
+              party={party}
             />
           </Panel>
         </div>
@@ -94,13 +101,8 @@ export default async function AmbassadorAgreement() {
         right={<span className={`${s.badge} ${s.bRev}`}>Version {inForce?.version ?? AGREEMENT_VERSION}</span>}
       >
         <div className={s.contract} style={{ maxHeight: 420 }} data-testid="signed-agreement">
-          <AgreementText
-            party={{
-              name,
-              address: details ? `${details.address_line}, ${details.town} ${details.postcode}` : undefined,
-              code: a?.codes[0],
-            }}
-          />
+          {/* The words they signed (or later accepted), not the newest. */}
+          <AgreementText party={party} version={inForce?.version ?? AGREEMENT_VERSION} />
         </div>
         {accepted && details && (
           <p className={s.muted} style={{ fontSize: ".82rem" }} data-testid="accepted-note">

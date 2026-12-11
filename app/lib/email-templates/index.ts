@@ -21,6 +21,7 @@ import { ambassadorEndedInactivityTemplate } from "./ambassadorEndedInactivity";
 import { ambassadorEndedNoticeTemplate } from "./ambassadorEndedNotice";
 import { ambassadorEndedBreachTemplate } from "./ambassadorEndedBreach";
 import { annualTrialStartedTemplate } from "./annualTrialStarted";
+import { paymentFailedPlanEndedTemplate } from "./paymentFailedPlanEnded";
 
 export type EmailTemplateKey =
   | "teacher_invite"
@@ -41,7 +42,8 @@ export type EmailTemplateKey =
   | "ambassador_ended_inactivity"
   | "ambassador_ended_notice"
   | "ambassador_ended_breach"
-  | "annual_trial_started";
+  | "annual_trial_started"
+  | "payment_failed_plan_ended";
 
 export const TEMPLATES: Record<EmailTemplateKey, EmailRenderer> = {
   teacher_invite: teacherInviteTemplate,
@@ -63,4 +65,5 @@ export const TEMPLATES: Record<EmailTemplateKey, EmailRenderer> = {
   ambassador_ended_notice: ambassadorEndedNoticeTemplate,
   ambassador_ended_breach: ambassadorEndedBreachTemplate,
   annual_trial_started: annualTrialStartedTemplate,
+  payment_failed_plan_ended: paymentFailedPlanEndedTemplate,
 };

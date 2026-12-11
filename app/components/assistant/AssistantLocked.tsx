@@ -29,7 +29,7 @@ export default function AssistantLocked() {
 
         <ul className="mt-6 sm:mt-8 space-y-3 text-left">
           {[
-            "Answers grounded in UK curriculum and classroom practice",
+            "Answers grounded in your curriculum and classroom practice",
             "Opens the right tool with the details already filled in",
             "Reads your own documents and works from them",
             "Every conversation saved and searchable",

@@ -50,8 +50,8 @@ export function faqQuestions(): FaqItem[] {
       a: `How we price the work. Bigger jobs such as a full teaching deck use more resources than a single worksheet. Pro gives you ${proCredits} resources a month and you can top up any time. Editing or refining something you have already made never uses any.`,
     },
     {
-      q: "Is it aligned to the UK curriculum?",
-      a: "Yes. Every tool is written around the national curriculum for England, Scotland, Wales and Northern Ireland. You choose your curriculum once and it applies everywhere, so year group and key stage are built in rather than bolted on.",
+      q: "Is it aligned to my curriculum?",
+      a: "Yes. You choose your curriculum once and every tool writes for it: the national curricula for England, Scotland, Wales and Northern Ireland, and school systems across Europe, the Americas, Africa, Asia, the Middle East and Australasia, plus international programmes. Year groups or grades, standards and assessments are built in rather than bolted on.",
     },
     {
       q: "Who is Jo?",

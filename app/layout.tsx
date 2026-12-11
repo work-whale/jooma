@@ -110,7 +110,7 @@ const archivoBlack = Archivo_Black({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.jooma.ai"),
   title: {
-    default: "Jooma: teaching resources for UK teachers",
+    default: "Jooma: teaching resources for teachers, built around your curriculum",
     template: "%s | Jooma",
   },
   description: SITE_DESCRIPTION,
@@ -124,12 +124,12 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Jooma",
     locale: "en_GB",
-    title: "Jooma: teaching resources for UK teachers",
+    title: "Jooma: teaching resources for teachers, built around your curriculum",
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jooma: teaching resources for UK teachers",
+    title: "Jooma: teaching resources for teachers, built around your curriculum",
     description: SITE_DESCRIPTION,
   },
 };

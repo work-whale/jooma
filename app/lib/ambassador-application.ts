@@ -8,6 +8,8 @@
 //
 // Pure, pinned by tests/unit/ambassador-application.spec.ts.
 
+import { bankPayoutAllowed, ukAddress } from "./ambassador-country";
+
 export const SOURCE_OPTIONS = [
   { value: "instagram", label: "Instagram" },
   { value: "tiktok", label: "TikTok" },
@@ -176,7 +178,9 @@ export function ageOn(dob: string, now: Date): number | null {
   return age;
 }
 
-export function validatePersonal(p: PersonalInput, now = new Date()): FieldErrors {
+/** `country` is profiles.country: outside the UK a postcode is optional,
+ *  because some countries have none. Unknown keeps the UK rule. */
+export function validatePersonal(p: PersonalInput, now = new Date(), country?: string | null): FieldErrors {
   const e: FieldErrors = {};
   required(p.first_name, 60, "Enter your first name.", e, "first_name");
   required(p.last_name, 60, "Enter your last name.", e, "last_name");
@@ -190,7 +194,11 @@ export function validatePersonal(p: PersonalInput, now = new Date()): FieldError
   required(p.address_line, 160, "Enter your address.", e, "address_line");
   required(p.town, 80, "Enter your town or city.", e, "town");
   const pc = String(p.postcode ?? "").trim();
-  if (pc.length < 2 || pc.length > 12) e.postcode = "Enter your postcode.";
+  if (ukAddress(country)) {
+    if (pc.length < 2 || pc.length > 12) e.postcode = "Enter your postcode.";
+  } else if (pc.length > 12) {
+    e.postcode = "A postal code is 12 characters at most.";
+  }
   if ((p.school ?? "").length > 160) e.school = "Keep this under 160 characters.";
   if ((p.teaches ?? "").length > 160) e.teaches = "Keep this under 160 characters.";
   return e;
@@ -201,8 +209,8 @@ export function validatePersonal(p: PersonalInput, now = new Date()): FieldError
 export const ABOUT_YOU_FIELDS = ["mobile", "date_of_birth", "address_line", "town", "postcode"] as const;
 
 /** validatePersonal, narrowed to the About you block. */
-export function validateAboutYou(p: PersonalInput, now = new Date()): FieldErrors {
-  const all = validatePersonal(p, now);
+export function validateAboutYou(p: PersonalInput, now = new Date(), country?: string | null): FieldErrors {
+  const all = validatePersonal(p, now, country);
   const e: FieldErrors = {};
   for (const k of ABOUT_YOU_FIELDS) if (all[k]) e[k] = all[k];
   return e;
@@ -247,10 +255,16 @@ export function validateChannels(c: ChannelsInput): FieldErrors {
 
 /** Where to pay them, and tax. The code is checked separately (codeProblem),
  *  because it lives on the same step but is not part of updating payout details. */
-export function validatePayoutDetails(p: Omit<PayoutInput, "tax_status" | "utr" | "requested_code">): FieldErrors {
+export function validatePayoutDetails(
+  p: Omit<PayoutInput, "tax_status" | "utr" | "requested_code">,
+  country?: string | null,
+): FieldErrors {
   const e: FieldErrors = {};
   required(p.account_holder, 120, "Enter the name on the account.", e, "account_holder");
-  if (p.payout_method === "bank") {
+  if (p.payout_method === "bank" && !bankPayoutAllowed(country)) {
+    // Sort codes are UK only (ambassador-country.ts).
+    e.payout_method = "Bank transfer is for UK accounts. Outside the UK we pay by PayPal.";
+  } else if (p.payout_method === "bank") {
     if (!/^\d{2}-\d{2}-\d{2}$/.test(normaliseSortCode(p.sort_code))) e.sort_code = "A sort code is 6 digits.";
     if (!/^\d{8}$/.test(normaliseAccountNumber(p.account_number))) e.account_number = "An account number is 8 digits.";
     required(p.bank_name, 120, "Enter your bank's name.", e, "bank_name");
@@ -270,8 +284,8 @@ export function validateTax(t: { tax_status: string; utr: string }): FieldErrors
   return e;
 }
 
-export function validatePayout(p: PayoutInput): FieldErrors {
-  const e = { ...validatePayoutDetails(p), ...validateTax(p) };
+export function validatePayout(p: PayoutInput, country?: string | null): FieldErrors {
+  const e = { ...validatePayoutDetails(p, country), ...validateTax(p) };
   const codeIssue = codeProblem(p.requested_code);
   if (codeIssue) e.requested_code = codeIssue;
   return e;
@@ -302,11 +316,15 @@ export type ValidationResult =
   | { ok: false; errors: FieldErrors };
 
 /** Check every step and produce the normalised payload. */
-export function validateApplication(input: ApplicationInput, now = new Date()): ValidationResult {
+export function validateApplication(
+  input: ApplicationInput,
+  now = new Date(),
+  country?: string | null,
+): ValidationResult {
   const errors = {
-    ...validatePersonal(input.personal, now),
+    ...validatePersonal(input.personal, now, country),
     ...validateChannels(input.channels),
-    ...validatePayout(input.payout),
+    ...validatePayout(input.payout, country),
     ...validateAgreement(input.agreement),
   };
   if (Object.keys(errors).length > 0) return { ok: false, errors };

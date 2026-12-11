@@ -24,7 +24,7 @@ import styles from "../teacher-tools/teacher-tools.module.css";
 export const metadata: Metadata = {
   title: "About Jooma",
   description:
-    "Why Jooma exists, what it makes and how it works: teaching resources for UK teachers and school leaders, built around the UK curriculum.",
+    "Why Jooma exists, what it makes and how it works: teaching resources for teachers and school leaders, built around your curriculum.",
   alternates: { canonical: "/about" },
 };
 
@@ -52,8 +52,8 @@ const BELIEFS = [
     body: "Each tool asks a few questions, such as year group, subject and topic, and hands you something finished. There is no prompt writing and nothing to learn.",
   },
   {
-    heading: "Built around the UK curriculum",
-    body: "Teaching tools work with the national curricula of England, Scotland, Wales and Northern Ireland, with year groups and key stages built in.",
+    heading: "Built around your curriculum",
+    body: "You choose your curriculum once and every tool writes for it, with year groups or grades built in. That includes the national curricula of England, Scotland, Wales and Northern Ireland, school systems across Europe, the Americas, Africa, Asia, the Middle East and Australasia, and international programmes.",
   },
   {
     heading: "The teacher stays in charge",

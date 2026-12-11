@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/app/lib/auth/client";
 import { fmtDate, gbp, nf } from "../format";
 import InvoiceDrawer from "./InvoiceDrawer";
+import { invoiceActions, WRITE_OFF_REASONS, type WriteOffReason } from "@/app/lib/admin/invoice-actions";
 import {
   Btn,
   C,
@@ -84,12 +85,15 @@ export default function InvoicesView({
   schools,
   dunning,
   stripeError,
+  canWriteOff,
 }: {
   rows: InvoiceRow[];
   summary: BillingSummary | null;
   schools: SchoolOption[];
   dunning: DunningRow[];
   stripeError: string | null;
+  /** issue_refunds: writing off is a money action, like a refund. */
+  canWriteOff: boolean;
 }) {
   const router = useRouter();
   const [q, setQ] = useState("");
@@ -98,7 +102,60 @@ export default function InvoicesView({
   const [raising, setRaising] = useState(false);
   const [portalBusy, setPortalBusy] = useState<string | null>(null);
   const [opened, setOpened] = useState<{ id: string; reference: string } | null>(null);
+  const [writingOff, setWritingOff] = useState<InvoiceRow | null>(null);
+  const [emailBusy, setEmailBusy] = useState<string | null>(null);
+  const [emailing, setEmailing] = useState<{ row: InvoiceRow; label: string; subject: string; to: string } | null>(null);
   const [toastNode, fire] = useToast();
+
+  /** The buttons a row gets: Mark paid for school invoices only, Write off
+   *  (and later Email) for failed card payments. See invoice-actions.ts. */
+  const actionButtons = (i: InvoiceRow) =>
+    invoiceActions(i).map((a) => {
+      if (a === "mark_paid") {
+        return (
+          <Btn key={a} size="sm" onClick={() => setInvoiceStatus(i.id, "paid", i.reference)}>
+            Mark paid
+          </Btn>
+        );
+      }
+      if (a === "write_off" && canWriteOff) {
+        return (
+          <Btn key={a} size="sm" onClick={() => setWritingOff(i)}>
+            Write off
+          </Btn>
+        );
+      }
+      if (a === "email") {
+        return (
+          <Btn key={a} size="sm" disabled={emailBusy === i.id} onClick={() => previewEmail(i)}>
+            Email teacher
+          </Btn>
+        );
+      }
+      return null;
+    });
+
+  /** Ask the route which email this payment would get, then confirm. */
+  const previewEmail = async (i: InvoiceRow) => {
+    setEmailBusy(i.id);
+    try {
+      const res = await fetch(`/api/admin/invoices/${i.id}/email`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ dryRun: true }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        fire(json.error ?? "Could not check this payment.");
+        return;
+      }
+      setEmailing({ row: i, label: json.label, subject: json.subject, to: json.to });
+    } catch {
+      fire("Could not check this payment.");
+    } finally {
+      setEmailBusy(null);
+    }
+  };
 
   /**
    * Mint a billing-portal link for a teacher whose card is failing, for the
@@ -209,7 +266,7 @@ export default function InvoicesView({
       {needsAction.length > 0 && (
         <Card className="mb-4">
           <CardHeader>
-            <CardTitle>Failed and overdue — act on these</CardTitle>
+            <CardTitle>Failed and overdue: act on these</CardTitle>
             <Tag tone="danger">{nf.format(needsAction.length)}</Tag>
           </CardHeader>
           <CardBody>
@@ -234,9 +291,9 @@ export default function InvoicesView({
                         : `Due ${fmtDate(i.due_at)}${i.po_number ? ` · ${i.po_number}` : ""}`}
                     </div>
                   </div>
-                  <Btn size="sm" onClick={() => setInvoiceStatus(i.id, "paid", i.reference)}>
-                    Mark paid
-                  </Btn>
+                  <div className="flex gap-2" data-testid={`actions-${i.reference}`}>
+                    {actionButtons(i)}
+                  </div>
                 </div>
               ))}
             </div>
@@ -260,9 +317,9 @@ export default function InvoicesView({
             style={inputStyle}
           >
             <option value="">Any status</option>
-            {["draft", "sent", "paid", "overdue", "failed", "refunded", "void"].map((s) => (
+            {["draft", "sent", "paid", "overdue", "failed", "written_off", "refunded", "void"].map((s) => (
               <option key={s} value={s}>
-                {s}
+                {s.replace("_", " ")}
               </option>
             ))}
           </select>
@@ -331,11 +388,7 @@ export default function InvoicesView({
                     <StatusTag status={i.status} />
                   </Td>
                   <Td align="right">
-                    {i.status !== "paid" && i.status !== "void" && (
-                      <Btn size="sm" onClick={() => setInvoiceStatus(i.id, "paid", i.reference)}>
-                        Mark paid
-                      </Btn>
-                    )}
+                    <div className="flex gap-2 justify-end">{actionButtons(i)}</div>
                   </Td>
                 </Tr>
               ))}
@@ -451,8 +504,209 @@ export default function InvoicesView({
       {opened && (
         <InvoiceDrawer invoiceId={opened.id} reference={opened.reference} onClose={() => setOpened(null)} />
       )}
+      {emailing && (
+        <EmailTeacherModal
+          {...emailing}
+          onClose={() => setEmailing(null)}
+          onDone={(msg) => {
+            fire(msg);
+            router.refresh();
+          }}
+        />
+      )}
+      {writingOff && (
+        <WriteOffModal
+          row={writingOff}
+          onClose={() => setWritingOff(null)}
+          onDone={(msg) => {
+            fire(msg);
+            router.refresh();
+          }}
+        />
+      )}
       {toastNode}
     </>
+  );
+}
+
+/**
+ * Write off a failed payment: Stripe marks the invoice uncollectible, our row
+ * becomes "Written off" with the reason picked here, and it leaves the at
+ * risk figure. Stays in the list and the audit log.
+ */
+function WriteOffModal({
+  row,
+  onClose,
+  onDone,
+}: {
+  row: InvoiceRow;
+  onClose: () => void;
+  onDone: (msg: string) => void;
+}) {
+  const [reason, setReason] = useState<WriteOffReason | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const submit = async () => {
+    if (!reason) return;
+    setSaving(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/admin/invoices/${row.id}/write-off`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reason }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(json.error ?? "Could not write this off.");
+        return;
+      }
+      onDone(`${row.reference} written off.`);
+      onClose();
+    } catch {
+      setError("Could not write this off.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Modal
+      title={`Write off ${row.reference}`}
+      onClose={onClose}
+      footer={
+        <>
+          <Btn onClick={onClose}>Cancel</Btn>
+          <Btn variant="primary" onClick={submit} disabled={saving || !reason}>
+            {saving ? "Writing off..." : "Write off"}
+          </Btn>
+        </>
+      }
+    >
+      <p className="text-sm mb-3" style={{ color: C.ink2 }}>
+        {row.payer} · {gbp(Number(row.amount_gbp))}
+        {row.failure_reason ? ` · ${row.failure_reason}` : ""}
+      </p>
+      <fieldset className="mb-3">
+        <legend className="text-sm font-semibold mb-2" style={{ color: C.ink }}>
+          Why?
+        </legend>
+        <div className="space-y-1.5">
+          {WRITE_OFF_REASONS.map((r) => (
+            <label key={r.id} className="flex items-center gap-2 text-sm cursor-pointer" style={{ color: C.ink }}>
+              <input
+                type="radio"
+                name="write-off-reason"
+                value={r.id}
+                checked={reason === r.id}
+                onChange={() => setReason(r.id)}
+              />
+              {r.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <Note>
+        Stripe will mark this invoice uncollectible, so nobody is chased for it. If the teacher pays it
+        later, it turns to paid by itself.
+      </Note>
+      {error && (
+        <p className="text-sm mt-2" style={{ color: C.danger }} role="alert">
+          {error}
+        </p>
+      )}
+    </Modal>
+  );
+}
+
+/**
+ * Confirm before emailing a teacher about a failed payment. The route already
+ * chose the email from the subscription's state in Stripe; this names it.
+ */
+function EmailTeacherModal({
+  row,
+  label,
+  subject,
+  to,
+  onClose,
+  onDone,
+}: {
+  row: InvoiceRow;
+  label: string;
+  subject: string;
+  to: string;
+  onClose: () => void;
+  onDone: (msg: string) => void;
+}) {
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const send = async () => {
+    setSending(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/admin/invoices/${row.id}/email`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(json.error ?? "Email not sent.");
+        return;
+      }
+      onDone(`Email sent to ${to}.`);
+      onClose();
+    } catch {
+      setError("Email not sent.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <Modal
+      title="Email the teacher"
+      onClose={onClose}
+      footer={
+        <>
+          <Btn onClick={onClose}>Cancel</Btn>
+          <Btn variant="primary" onClick={send} disabled={sending}>
+            {sending ? "Sending..." : "Send"}
+          </Btn>
+        </>
+      }
+    >
+      <div className="text-sm space-y-1.5" style={{ color: C.ink }}>
+        <div className="flex justify-between gap-4">
+          <span style={{ color: C.muted }}>Email</span>
+          <span className="font-semibold text-right">{label}</span>
+        </div>
+        <div className="flex justify-between gap-4">
+          <span style={{ color: C.muted }}>Subject</span>
+          <span className="text-right">{subject}</span>
+        </div>
+        <div className="flex justify-between gap-4">
+          <span style={{ color: C.muted }}>To</span>
+          <span className="text-right">{to}</span>
+        </div>
+        <div className="flex justify-between gap-4">
+          <span style={{ color: C.muted }}>Payment</span>
+          <span className="text-right">
+            {row.reference} · {gbp(Number(row.amount_gbp))}
+          </span>
+        </div>
+      </div>
+      <div className="mt-3">
+        <Note>Picked from the plan&apos;s state in Stripe. Once a day at most for each payment.</Note>
+      </div>
+      {error && (
+        <p className="text-sm mt-2" style={{ color: C.danger }} role="alert">
+          {error}
+        </p>
+      )}
+    </Modal>
   );
 }
 

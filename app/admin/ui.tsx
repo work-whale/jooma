@@ -267,6 +267,7 @@ export const STATUS_TONE: Record<string, { tone: Tone; label: string }> = {
   overdue: { tone: "danger", label: "Overdue" },
   failed: { tone: "danger", label: "Failed" },
   refunded: { tone: "plain", label: "Refunded" },
+  written_off: { tone: "plain", label: "Written off" },
   draft: { tone: "plain", label: "Draft" },
   retired: { tone: "plain", label: "Retired" },
   review: { tone: "warn", label: "Needs review" },
