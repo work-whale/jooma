@@ -5,35 +5,10 @@
 // The markup primitives themselves live in ./markup, which has no server
 // dependency so the browser preview and the unit runner can use them too.
 import "server-only";
-import { escapeHtml, P } from "./markup";
 
-export { siteUrl, escapeHtml, button, H1, P, SMALL, DIVIDER } from "./markup";
-
-/**
- * Turn an admin-written body override into the paragraph markup the templates
- * already use.
- *
- * This is the whole of what /admin/emails can change about an email body. The
- * heading, the button, the reason and reply blocks, the security footnotes and
- * the layout all stay in code — an admin edits prose, not HTML, and cannot
- * break the structure of a transactional email from a textarea.
- *
- * Escaping happens first, so anything typed into that textarea renders as
- * visible text rather than markup: the only <br> in the output is one this
- * function put there. Blank lines separate paragraphs, single newlines become
- * line breaks — the conventions someone writing in a box already expects.
- *
- * Returns null for empty or whitespace-only input, which is what makes each
- * template fall back to its own wording.
- */
-export function prose(text: string | null | undefined): string | null {
-  if (!text || !text.trim()) return null;
-  return text
-    .trim()
-    .split(/\n{2,}/)
-    .map((para) => `<p ${P}>${escapeHtml(para).replace(/\n/g, "<br />")}</p>`)
-    .join("\n");
-}
+// prose() lives in ./markup too (pure), so a template that must load in the
+// unit runner can import everything from there.
+export { siteUrl, escapeHtml, button, prose, H1, P, SMALL, DIVIDER } from "./markup";
 
 /** Every template renders to this shape. */
 export interface RenderedEmail {

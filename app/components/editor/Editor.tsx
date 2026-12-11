@@ -149,8 +149,8 @@ export default function Editor({ presentation, generationParams, guest }: Props)
   const [guestTrialId, setGuestTrialId] = useState<string | null>(guest ? presentation.id || null : null);
   const guestReadyRef = useRef(!!guest && !generationParams);
   const [title, setTitle] = useState(presentation.title);
-  // The params this deck was generated from (if any), powering the "Edit prompt"
-  // button → reopen the prompt and regenerate over this same presentation.
+  // The params this deck was generated from (if any), powering the "Change the brief"
+  // menu item → reopen the prompt and regenerate over this same presentation.
   const savedGenParams = (presentation.generation_params ?? null) as Record<string, unknown> | null;
   // The deck's output language (lib/languages): UK English for older decks.
   const deckLanguage = parseLanguage(savedGenParams?.language ?? generationParams?.language);
@@ -3379,6 +3379,8 @@ export default function Editor({ presentation, generationParams, guest }: Props)
           onAddActivity={addActivitySlide}
           galleryRefreshTrigger={galleryRefreshTrigger}
           openSignal={sidebarOpenSignal}
+          themeId={slides[0]?.themeId ?? DEFAULT_THEME_ID}
+          onThemeChange={handleThemeChange}
           onAddAudioActivity={(audio) => {
             // If an audio clip is selected, REPLACE it in place (new clip +
             // metadata) rather than adding a new slide — this is how the sidebar

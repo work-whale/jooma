@@ -28,7 +28,7 @@ export default function EditPromptModal({ initialTopic, initialInstructions, onC
             <Pencil className="w-5 h-5" style={{ color: "#fff" }} />
           </div>
           <div className="flex-1 min-w-0">
-            <h2 className="font-bold text-gray-900">Edit prompt & regenerate</h2>
+            <h2 className="font-bold text-gray-900">Change the brief</h2>
             <p className="text-sm text-gray-500 mt-0.5">
               Adjust the topic or instructions and rebuild the deck. Your theme, image, and audio
               settings are kept.
