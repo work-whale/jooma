@@ -177,7 +177,7 @@ export const SLIDESHOW_THEMES: SlideshowTheme[] = [
   },
   {
     id: "light",
-    name: "Light",
+    name: "Daylight",
     description: "Clean and crisp",
     category: "classic", family: "basic",
     backgroundArt: "/scenes/light.png",
@@ -214,7 +214,7 @@ export const SLIDESHOW_THEMES: SlideshowTheme[] = [
   },
   {
     id: "dark",
-    name: "Dark",
+    name: "Night Sky",
     description: "For the night owls",
     category: "classic", family: "professional",
     backgroundArt: "/scenes/dark.png",
@@ -288,7 +288,7 @@ export const SLIDESHOW_THEMES: SlideshowTheme[] = [
   },
   {
     id: "bold",
-    name: "Bold",
+    name: "Poster",
     description: "Make a statement",
     category: "classic", family: "playful",
     retired: true,
@@ -525,7 +525,7 @@ export const SLIDESHOW_THEMES: SlideshowTheme[] = [
   // renders on every surface and survives PPTX export for free.
   {
     id: "math",
-    name: "Math",
+    name: "Numbers",
     description: "Indigo geometry: rulers, compass and shapes",
     category: "math", family: "professional",
     backgroundArt: "/scenes/math.png",
@@ -562,7 +562,7 @@ export const SLIDESHOW_THEMES: SlideshowTheme[] = [
   },
   {
     id: "science",
-    name: "Science",
+    name: "Lab",
     description: "Teal lab: atoms, molecules and beakers",
     category: "science", family: "professional",
     backgroundArt: "/scenes/science.png",

@@ -191,3 +191,25 @@ test("the wizard's theme default follows the year's age in Northern Ireland", ()
   expect(defaultFamilyForYear(englandYearFor("northern-ireland", "Year 1"))).toBe("playful");
   expect(defaultFamilyForYear(englandYearFor("england", "Year 7"))).toBe("professional");
 });
+
+test("five themes carry Jooma's own names", () => {
+  const nameOf = (id: string) => SLIDESHOW_THEMES.find((t) => t.id === id)?.name;
+  expect(nameOf("light")).toBe("Daylight");
+  expect(nameOf("dark")).toBe("Night Sky");
+  expect(nameOf("bold")).toBe("Poster");
+  expect(nameOf("math")).toBe("Numbers");
+  expect(nameOf("science")).toBe("Lab");
+  // Ids are what saved decks store, so they must keep resolving.
+  for (const id of ["light", "dark", "bold", "math", "science"]) {
+    expect(getTheme(id).id).toBe(id);
+  }
+});
+
+test("no live theme is named after another classroom slides product's themes", () => {
+  // These are names another classroom slides product uses; keep ours distinct.
+  // "Mono" is left out on purpose: the live Mono theme was not in the owner's
+  // approved rename list, so it is flagged for a decision rather than renamed here.
+  const taken = ["Light", "Dark", "Bold", "Math", "Maths", "Science", "Classic", "Bright", "Simple", "Gradient", "Deep", "Plains"];
+  const clashes = SLIDESHOW_THEMES.filter((t) => !t.retired && taken.includes(t.name)).map((t) => `${t.id}:${t.name}`);
+  expect(clashes).toEqual([]);
+});

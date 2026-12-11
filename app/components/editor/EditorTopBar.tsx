@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Undo2, Redo2, Download, ArrowLeft, Palette, Play, Pencil, ChevronDown, X, Menu, Lock, FileText, Presentation, Share2, Globe } from "lucide-react";
+import { Undo2, Redo2, Download, ArrowLeft, Palette, Play, Pencil, ChevronDown, X, Menu, Lock, FileText, Presentation, Share2, Globe, MoreHorizontal } from "lucide-react";
 import DropdownMenu from "@/app/components/ui/DropdownMenu";
 import Wordmark from "@/app/components/v2/Wordmark";
 import ThemePicker from "@/app/components/slideshow/ThemePicker";
@@ -25,8 +25,8 @@ interface Props {
   onShareWithJooma?: () => void;
   isExporting: boolean;
   saveStatus: "idle" | "saving" | "saved" | "error";
-  /** When set, shows an "Edit prompt" button (re-open the original prompt and
-   *  regenerate). Omitted for decks with no saved generation params. */
+  /** When set, the deck menu offers "Change the brief" (re-open the original
+   *  prompt and regenerate). Omitted for decks with no saved generation params. */
   onEditPrompt?: () => void;
   disableHistory?: boolean;
   themeId?: string;
@@ -71,7 +71,7 @@ export default function EditorTopBar({
   const backLabel = guest ? "Back to your creations" : "Back to slideshows";
   const [themeOpen, setThemeOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const themeBtnRef = useRef<HTMLButtonElement>(null);
+  const titleRef = useRef<HTMLInputElement>(null);
   const themeMenuRef = useRef<HTMLDivElement>(null);
   const activeTheme = SLIDESHOW_THEMES.find((t) => t.id === themeId) ?? SLIDESHOW_THEMES[0];
   const themeArt = getThemeArt(activeTheme, artStyle ?? "watercolor");
@@ -81,7 +81,6 @@ export default function EditorTopBar({
     const h = (e: MouseEvent) => {
       const t = e.target as Node;
       if (themeMenuRef.current?.contains(t)) return;
-      if (themeBtnRef.current?.contains(t)) return;
       setThemeOpen(false);
     };
     window.addEventListener("mousedown", h);
@@ -155,6 +154,7 @@ export default function EditorTopBar({
         </Link>
         <span className="hidden md:inline text-white/40">/</span>
         <input
+          ref={titleRef}
           type="text"
           value={title}
           onChange={(e) => onTitleChange(e.target.value)}
@@ -162,19 +162,29 @@ export default function EditorTopBar({
           className="min-w-0 flex-1 md:flex-none md:min-w-56 bg-transparent text-sm text-white placeholder:text-white/50 truncate focus:outline-none focus:bg-white/10 focus:px-2 focus:py-1 focus:rounded-lg transition-all"
         />
         <span className="hidden md:inline text-xs text-white/60">{saveLabel}</span>
-        {onEditPrompt && (
-          <button
-            type="button"
-            onClick={onEditPrompt}
-            disabled={disableHistory}
-            className="hidden md:inline-flex ml-1 items-center gap-1.5 text-xs font-semibold rounded-lg border px-2.5 py-1.5 text-white hover:bg-white/10 transition-colors disabled:opacity-40"
-            style={{ borderColor: "rgba(255, 255, 255, 0.25)" }}
-            title="Edit the original prompt and regenerate"
-          >
-            <Pencil className="w-3.5 h-3.5" />
-            Edit prompt
-          </button>
-        )}
+        <span className="hidden md:inline-flex">
+          <DropdownMenu
+            ariaLabel="Deck options"
+            align="left"
+            menuClassName="w-52"
+            triggerClassName={iconBtn}
+            trigger={<MoreHorizontal className="w-4 h-4" />}
+            items={[
+              ...(onEditPrompt
+                ? [{ label: "Change the brief", onSelect: onEditPrompt, disabled: disableHistory }]
+                : []),
+              {
+                label: "Rename deck",
+                onSelect: () => {
+                  const el = titleRef.current;
+                  if (!el) return;
+                  el.focus();
+                  el.select();
+                },
+              },
+            ]}
+          />
+        </span>
       </div>
 
       <div className="flex items-center gap-0.5 md:gap-1 shrink-0">
@@ -199,20 +209,6 @@ export default function EditorTopBar({
 
         {/* Wide screens: everything in the bar. */}
         <div className="hidden md:flex items-center gap-1">
-          <div className="w-px h-6 bg-white/20 mx-2" />
-          {onThemeChange && (
-            <button
-              ref={themeBtnRef}
-              type="button"
-              onClick={() => setThemeOpen((v) => !v)}
-              className="flex items-center gap-2 px-2.5 py-1.5 text-xs font-medium text-white border border-white/25 rounded-lg hover:bg-white/10 transition-colors"
-              title="Switch theme"
-            >
-              <Palette className="w-3.5 h-3.5" />
-              {swatch}
-              <span>{activeTheme.name}</span>
-            </button>
-          )}
           <div className="w-px h-6 bg-white/20 mx-2" />
           <button
             onClick={onPresent}
@@ -386,7 +382,7 @@ export default function EditorTopBar({
               {onEditPrompt && (
                 <button type="button" className={menuRow} onClick={pick(onEditPrompt)} disabled={disableHistory}>
                   <Pencil className="w-4 h-4" />
-                  Edit prompt
+                  Change the brief
                 </button>
               )}
             </section>
